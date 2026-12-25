@@ -22,7 +22,8 @@ All 50 circuits take **2.8 GPU-hours (A100)**.
 
 <p align="center"><sub>The errors of PathTube and of the processor are taken as independent; <a href="#how-we-estimate-the-snr-at-65-qubits">how we estimate the SNR</a>.</sub></p>
 
-<p align="center"><b><a href="https://github.com/hao-zhang-quantum/PathTube/releases/tag/v0.1.0">Release v0.1.0</a></b>: all 600 computed values, the figure, and the code behind them, in a citable, time-stamped release</p>
+<p align="center"><b><a href="https://github.com/hao-zhang-quantum/PathTube/releases/tag/v0.1.0">Release v0.1.0</a></b>: all 600 computed values, the figure, and the code behind them, in a citable, time-stamped release<br>
+DOI: <a href="https://doi.org/10.5281/zenodo.25620929">10.5281/zenodo.25620929</a></p>
 
 **Reproduce it** (NVIDIA GPUs with 80 GB; 45 minutes on four A100s):
 
