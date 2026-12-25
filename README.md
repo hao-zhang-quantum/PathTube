@@ -16,7 +16,7 @@ Such a value is carried by a thin bundle of Feynman paths, the **path tube**, an
 
 To our knowledge, the **first open-source algorithm that reproduces [Google's 65-qubit OTOC<sup>(2)</sup> results](https://arxiv.org/abs/2506.10191)**,
 with a **higher signal-to-noise ratio: 3.7, assuming that of Google's processor is 3**.
-All 50 circuits take **2.8 GPU-hours (A100)**.
+The 50 circuits take **2.8 A100 GPU-hours in total**.
 
 <p align="center"><img src="docs/images/snr_65q.png" alt="Estimated SNR of PathTube against its correlation with the processor" width="560"></p>
 
