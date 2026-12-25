@@ -1,0 +1,6 @@
+# Python packages for the 65-qubit worldline run. The published values and the reproduction run used numpy 2.3.5, scipy and
+# cupy 13.6.0 for CUDA 12 (Python 3.12).
+numpy>=2.0
+scipy>=1.10
+cupy-cuda12x>=13.0
+matplotlib>=3.6      # plot_snr.py only

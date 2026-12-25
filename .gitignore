@@ -1,0 +1,21 @@
+# Sources, gates, scripts and documents are tracked; binaries, build products, results and archives are not.
+__pycache__/
+*.pyc
+*.o
+*.so
+*.tar
+*.tar.gz
+.DS_Store
+._*
+ptgpu
+sectored
+wsample
+mp/gpu/mpgpu
+tests/out_*.txt
+tests/out_waist/
+build/
+ms.res
+ms_plaquette.tsv
+mp_s*.bin
+repro/65q_worldlines/out_*/
+pt_env.sh
