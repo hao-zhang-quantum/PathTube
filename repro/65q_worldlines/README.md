@@ -3,7 +3,7 @@
 PathTube-Worldline keeps W of the 65 worldlines of Google's quantum-echo circuits quantum and replaces the others by random signs. The
 off-diagonal correlators C4_off of the 50 circuits are then compared with the processor's. Two runs are provided:
 
-| | fast run | run of the paper |
+| | main run | two-copy check |
 |---|---|---|
 | kept worldlines W | 33 | 35 |
 | sign tables per circuit | 4 | 8 |
@@ -14,10 +14,10 @@ off-diagonal correlators C4_off of the 50 circuits are then compared with the pr
 | rho_obs (Pearson, 50 circuits) | 0.9096, 68% 0.895 to 0.930 | 0.9096, 68% 0.896 to 0.931 |
 | start with | `run_fast.sh` | `run_node.sh` |
 
-The two agree in rho_obs. For the fast run, other choices of the four sign tables give 0.89 to 0.91 (mean 0.90), so the third digit is not
+The main run gives the 65-qubit result of the paper; the two-copy run checks it with more worldlines, and the two agree in rho_obs. For the main run, other choices of the four sign tables give 0.89 to 0.91 (mean 0.90), so the third digit is not
 significant.
 
-## The fast run
+## The main run (W = 33)
 
 ```bash
 pip install -r requirements.txt; export PY=$(which python)
@@ -34,7 +34,7 @@ value. A quick look at one circuit takes about 3 minutes on one GPU: `NGPU=1 CIR
 
 `rc/trunc/wl_fast.py` explains how the run is made fast. With a smaller `KEPT` list it fits smaller GPUs, at a lower rho_obs.
 
-## The run of the paper
+## The two-copy check (W = 35)
 
 The kept part is evolved with the two-copy (waist) engine. Published values:
 
@@ -135,9 +135,9 @@ for equal noise. Then run with `W=37 TCUT=auto F=auto bash run_node.sh` (or give
 | `run_node.sh`, `rank.sh` | one node: NGPU ranks on one value at a time, resumable; failed ranks restart together (at most 3 times) |
 | `slurm_example.sh` | a batch script template |
 | `readout.py` | rho_obs, bootstrap interval, implied SNR, per-value comparison with a reference |
-| `run_fast.sh` | the fast run, one process per GPU, resumable |
+| `run_fast.sh` | the main run (W = 33), one process per GPU, resumable |
 | `plot_snr.py` | the SNR figure from value files |
-| `reference/` | the 1200 values of the paper, their 96-value quick-check subset, and the 600 values of the fast run |
+| `reference/` | the 600 values of the main run, the 1200 values of the two-copy check, and their 96-value quick-check subset |
 
 Output: `OUT/n<node>/values_U.tsv`, one row per value (n W k seed branch F R U se X pairs seconds neg signs kept), headed by every
 setting; a resumed run refuses a file written with other settings. The engine itself is `rc/waist/tw_dist_k.py` with `hgt_dist.py`;

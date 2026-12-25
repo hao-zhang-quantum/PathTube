@@ -36,7 +36,7 @@ $PY readout.py out_fast --expect 0.9096 --tol 0.002
 $PY plot_snr.py out_fast --out snr.png                             # the figure above
 ```
 
-No GPU? Replace `out_fast` by `reference/w33_fast_values.tsv` in the last two lines. [Details, and the run of the paper](repro/65q_worldlines/README.md).
+No GPU? Replace `out_fast` by `reference/w33_fast_values.tsv` in the last two lines. [Details, and a check with 35 worldlines](repro/65q_worldlines/README.md).
 
 ## How we estimate the SNR at 65 qubits
 
