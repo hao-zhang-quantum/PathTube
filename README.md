@@ -3,6 +3,8 @@
 <p align="center">Hao Zhang and Matthew Otten, <b>Simulating quantum processors at both extremes of Feynman path spreading</b>,<br>
 arXiv:<i>coming very soon</i> [quant-ph] (2026)</p>
 
+<p align="center"><b><a href="https://hao-zhang-quantum.github.io/PathTube/tutorial/">Play the tutorial</a></b>: how PathTube works, in six short interactive levels</p>
+
 ## The algorithm
 
 **PathTube is a classical algorithm that simulates quantum dynamics**, of quantum circuits and of interacting electrons. It computes what a
@@ -49,18 +51,19 @@ No exact values exist at 65 qubits, so the SNR is inferred from two correlations
 
 ## Engines
 
+An **evolution kernel** evolves the state in a basis that moves with the dynamics, and one of two **compression engines** limits the number of configurations.
 Supported in the current version:
 
-**Echo engine** (`rc/`): quantum circuits that scramble
+**Averaging engine** (`rc/`), where the paths scramble: quantum circuits
 - Off-diagonal OTOC<sup>(2)</sup> of Google's quantum-echo circuits, at 18 to 40 qubits and at 65 qubits
 
-**Electron engine** (`core/`, `mp/`, `lc/`): real-time dynamics of the 2D Fermi-Hubbard model
+**Tracking engine** (`core/`, `mp/`, `lc/`), where the paths concentrate: real-time dynamics of the 2D Fermi-Hubbard model
 - Open lattices of up to 6 × 6 sites (72 qubits)
 - Hole-doped Néel and singlet-product initial states
 - Staggered magnetization, doublon density and hole-doublon Wilson lines
 - To get started, run `examples/hubbard_orbital.sh` or `examples/hubbard_plaquette.sh`
 
-**Requirements:** Python 3.9+, NumPy, SciPy and CuPy. The electron engine also needs the CUDA toolkit and Eigen 3.4.
+**Requirements:** Python 3.9+, NumPy, SciPy and CuPy. The tracking engine also needs the CUDA toolkit and Eigen 3.4.
 
 ## Acknowledgement
 

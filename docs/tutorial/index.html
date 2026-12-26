@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PathTube: a playable tutorial</title>
+<meta name="description" content="Six short levels on how PathTube simulates quantum dynamics: the path tube, the evolution kernel, the tracking engine and the averaging engine.">
+<link rel="stylesheet" href="tutorial.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+<header>
+  <h1 class="sr">PathTube: a playable tutorial</h1>
+  <img src="../images/banner.png" alt="PathTube">
+  <p>PathTube is a classical algorithm that computes what a quantum processor measures. These six levels show how it works, one idea at a time, and each has something to play with. All numbers come from real simulations of small systems, up to the last level, which is Google's 65-qubit experiment.</p>
+  <ol id="map"></ol>
+</header>
+
+<section id="l1">
+  <h2 data-lv="LEVEL 1">THE PATH TUBE</h2>
+  <p>A quantum processor can spread a state over exponentially many configurations, yet the experiment reads out a single number. Cut the evolution at any time, and this number is a sum with one term for each configuration <i>a</i>.</p>
+  <p class="eq">⟨O⟩ = Σ<sub>a</sub> c<sub>a</sub>, &nbsp; c<sub>a</sub> = Re χ<sub>a</sub><sup>*</sup> ψ<sub>a</sub></p>
+  <p>The <span class="fwd">forward amplitude ψ</span> is how strongly the initial state reaches <i>a</i>. The <span class="bwd">backward amplitude χ</span> is how strongly <i>a</i> leads to the observable. A configuration contributes only if both are large. Joined over time, the few that do form a thin tube, the <span class="con">path tube</span>.</p>
+  <div class="box">
+    <div class="row three" id="tube"></div>
+    <div class="ctl">
+      <label>Time <output id="tube-t-o"></output><input type="range" id="tube-t" min="1" max="6" value="4"></label>
+      <label>Configurations kept <output id="tube-k-o"></output><input type="range" id="tube-k" min="0" value="55"></label>
+    </div>
+  </div>
+  <p class="quest" id="q1"><i></i><span>Quest: at time 0.8/J, bring the measured value within 0.01 of the exact one with at most 512 configurations.</span></p>
+  <p class="note">Eight electrons on a 3×3 Fermi-Hubbard lattice with a hole at the center, interaction U = 4J, where J is the hopping. Each pixel is one of the 15,876 configurations of the moving frame that level 2 introduces, ordered so that the largest sit in the middle. The observable is the staggered magnetization at the final time 1.2/J.</p>
+</section>
+
+<section id="l2">
+  <h2 data-lv="LEVEL 2">THE EVOLUTION KERNEL</h2>
+  <p>Part of the spread comes only from the coordinates. An electron that hops spreads over more and more sites, but in an orbital that moves with it, it stays a single configuration. The evolution kernel therefore evolves the state in a <b>moving frame</b>, a basis that it takes from the state itself after every step.</p>
+  <div class="box">
+    <div class="row two" id="kern"></div>
+    <div class="ctl">
+      <label>Time <output id="kern-t-o"></output><input type="range" id="kern-t" min="0" max="60" value="12"></label>
+      <div class="seg" id="kern-u"><span>Interaction</span></div>
+    </div>
+  </div>
+  <p class="quest" id="q2"><i></i><span>Quest: switch the interaction off and go to time 0.6/J. Compare the two counts.</span></p>
+  <p class="note">The counts are the configurations that hold 90% of the probability. Interactions add paths in any frame. At U = 8J orbitals alone stop helping halfway through the quench, and PathTube then uses a larger unit, the many-body states of a block of 2×2 sites.</p>
+  <p>On Google's quantum-echo circuits the same idea follows qubits instead of electrons. Every two-qubit gate contains a SWAP, which passes the stored state on to the neighboring qubit. The path of one stored state is its <b>worldline</b>. In the frame that moves with the states, the SWAPs disappear.</p>
+  <div class="box">
+    <figure><figcaption id="wl-cap"></figcaption><canvas id="wl" width="460" height="186"></canvas></figure>
+    <div class="ctl"><div class="seg" id="wl-mode"><span>Frame</span></div></div>
+  </div>
+  <p class="note">One of Google's 18-qubit circuits. Each colored line is one worldline, and each white tie is a two-qubit gate.</p>
+</section>
+
+<section id="l3">
+  <h2 data-lv="LEVEL 3">THE TRACKING ENGINE</h2>
+  <p>Interactions still add new configurations at every step. Where the paths concentrate, the <b>tracking engine</b> keeps the <i>m</i> configurations with the largest score and drops the rest.</p>
+  <p class="eq">score = w |ψ||χ| + |ψ|² <small>each part normalized to one</small></p>
+  <p>The second part keeps what matters to the state. The first part keeps what matters to the measured value, but χ starts from the final state. The engine can therefore run twice: pass 1 uses w = 0 and reaches the final state, the observable is carried back, and pass 2 selects with w = 3.</p>
+  <div class="box">
+    <div class="row two">
+      <figure><figcaption>Staggered magnetization over time, exact curve dashed</figcaption><canvas id="trk" width="230" height="150"></canvas></figure>
+      <div><figcaption id="trk-cap"></figcaption><canvas id="trk-m" width="126" height="126" style="width:min(100%,252px)"></canvas><div class="read" id="trk-r"></div></div>
+    </div>
+    <div class="ctl">
+      <label>Budget m <output id="trk-k-o"></output><input type="range" id="trk-k" min="0" value="4"></label>
+      <div class="seg" id="trk-mode"><span>Engine</span></div>
+    </div>
+  </div>
+  <p class="quest" id="q3"><i></i><span>Quest: bring the error below 0.01 with a budget of at most 1,000 configurations.</span></p>
+  <p class="note">Same lattice as in level 1. The error is the root-mean-square deviation from the exact curve. On a lattice this small it does not fall at every step of the budget, but it falls by more than a factor of ten from the smallest budgets to 4,000.</p>
+</section>
+
+<section id="l4">
+  <h2 data-lv="LEVEL 4">THE AVERAGING ENGINE</h2>
+  <p>A scrambling circuit spreads the paths evenly over all configurations. No small set holds them, and always dropping the smallest pulls the measured value toward zero. The <b>averaging engine</b> decides at random instead. It keeps configuration <i>a</i> with a probability p<sub>a</sub>, and raises its amplitude to ψ<sub>a</sub>/p<sub>a</sub> when it is kept, so that the error averages to zero.</p>
+  <p>The measured value contains the state twice, and the same error would meet itself. The engine therefore makes its choices in <b>two independent copies</b>, one for the bra and one for the ket.</p>
+  <div class="box">
+    <div class="row three">
+      <figure><figcaption class="fwd">Copy A</figcaption><canvas id="avg-a" width="64" height="64"></canvas></figure>
+      <figure><figcaption class="bwd">Copy B</figcaption><canvas id="avg-b" width="64" height="64"></canvas></figure>
+      <figure style="flex-grow:2"><figcaption>Measured value of each roll</figcaption><canvas id="avg-h" width="230" height="126"></canvas></figure>
+    </div>
+    <div class="read" id="avg-r"></div>
+    <div class="ctl">
+      <label>Fraction of configurations kept <output id="avg-f-o"></output><input type="range" id="avg-f" min="0" max="4" value="1"></label>
+      <button class="go" id="avg-1">Roll once</button><button class="go" id="avg-50">Roll 50 times</button>
+    </div>
+  </div>
+  <p class="quest" id="q4"><i></i><span>Quest: roll at least 50 times and compare the average with the exact value.</span></p>
+  <p class="note">Runs live in your browser: a random circuit on 12 qubits, 4,096 configurations. The state is scrambled, one qubit is flipped, the circuit is undone, and another qubit is measured. This is a first-order echo correlator. In this small system single rolls scatter widely. The scatter shrinks as the system grows, because two random errors overlap less and less, and on 40 qubits PathTube needs only one pair of copies.</p>
+</section>
+
+<section id="l5">
+  <h2 data-lv="LEVEL 5">RANDOM SIGNS</h2>
+  <p>The largest circuits need one more step. A gate couples two worldlines <i>j</i> and <i>k</i> only through a phase that depends on the values Z = ±1 of the two.</p>
+  <p class="eq">e<sup>iθ Z<sub>j</sub> Z<sub>k</sub></sup> &nbsp;→&nbsp; e<sup>iθ z<sub>j</sub> Z<sub>k</sub></sup>, &nbsp; z<sub>j</sub> = ±1 at random</p>
+  <p>The averaging engine keeps the <i>W</i> worldlines that affect the observable most, and turns every other one into random signs. Each replaced worldline halves the number of configurations.</p>
+  <div class="box">
+    <div class="row two">
+      <figure><figcaption>Kept worldlines and random signs</figcaption><canvas id="sg" width="230" height="186"></canvas></figure>
+      <figure><figcaption>50 circuits: exact value (across), PathTube (up)</figcaption><canvas id="sg-s" width="186" height="186"></canvas></figure>
+    </div>
+    <div class="read" id="sg-r"></div>
+    <div class="ctl">
+      <label>Worldlines kept, W <output id="sg-w-o"></output><input type="range" id="sg-w" min="4" max="18" value="10"></label>
+      <div class="seg" id="sg-n"><span>Draws of the signs</span></div>
+    </div>
+  </div>
+  <p class="quest" id="q5"><i></i><span>Quest: reach a signal-to-noise ratio above 3 with as few worldlines as you can.</span></p>
+  <p class="note">Left: the worldline of the measured qubit is cyan and that of the flipped qubit orange. Dashed worldlines are replaced, and each of their gates with a kept worldline becomes a sign, + or −. The worldlines are kept in the order of how long they stay inside the light cones of these two qubits, where their gates can affect the result.</p>
+  <p class="note">Right: Google's 50 circuits on 18 qubits, computed with the averaging engine of this repository. The values are the off-diagonal second-order echo correlator, OTOC<sup>(2)</sup>. The signal-to-noise ratio is SNR = 1/√(2(1−ρ)), with ρ the correlation with the exact values. Points outside the plotted range are drawn on its edge. At W = 18 nothing is replaced, and the scatter that is left comes from the random Pauli strings in the definition of the correlator.</p>
+</section>
+
+<section id="l6">
+  <h2 data-lv="FINAL LEVEL">65 QUBITS</h2>
+  <p>At 65 qubits no exact values exist. PathTube keeps 33 worldlines, so it evolves 2<sup>33</sup> configurations instead of 2<sup>65</sup>, about one in four billion. All 50 circuits take 2.8 GPU-hours on an A100. The only thing to compare with is the processor itself.</p>
+  <p class="eq">ρ<sub>obs</sub> = ρ<sub>PathTube</sub> ρ<sub>dev</sub> <small>for independent errors</small></p>
+  <p>If the errors of the two are independent, their agreement ρ<sub>obs</sub> is the product of their correlations with the unknown exact values. An estimate of the processor's SNR then gives that of PathTube. Google estimates 2 to 3.</p>
+  <div class="box">
+    <div class="row two">
+      <figure><figcaption>50 circuits: processor (across), PathTube (up)</figcaption><canvas id="bs-s" width="186" height="186"></canvas></figure>
+      <div><figcaption>SNR relative to the exact values</figcaption><div class="bars" id="bs-b"></div><div class="read" id="bs-r"></div></div>
+    </div>
+    <div class="ctl"><label>SNR of the processor <output id="bs-d-o"></output><input type="range" id="bs-d" min="2.4" max="4" step="0.05" value="2.5"></label></div>
+  </div>
+  <p class="note">The two sets of values differ in overall scale, which does not affect the correlation. The independence of the errors is an assumption. If the errors of PathTube and the processor were partly shared, the estimate would change.</p>
+  <p class="quest" id="q6"><i></i><span>Quest: find how accurate the processor would have to be to overtake PathTube.</span></p>
+</section>
+
+<section id="end">
+  <h2 data-lv="ALL LEVELS">RUN IT YOURSELF</h2>
+  <p>You have seen the whole algorithm: one evolution kernel and two compression engines. The code that computes the 65-qubit values is open source. Without a GPU you can still read out the stored values and redraw the figure.</p>
+  <pre>git clone https://github.com/hao-zhang-quantum/PathTube
+cd PathTube/repro/65q_worldlines</pre>
+  <p>Continue with the <a href="https://github.com/hao-zhang-quantum/PathTube">repository</a> and the <a href="https://github.com/hao-zhang-quantum/PathTube/tree/main/repro/65q_worldlines">instructions for the 65-qubit run</a>.</p>
+</section>
+<footer>Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading (2026). Code: <a href="https://doi.org/10.5281/zenodo.25620929">10.5281/zenodo.25620929</a>. Circuits, exact 18-qubit values and processor values: Google Quantum AI, <a href="https://doi.org/10.5281/zenodo.15640503">10.5281/zenodo.15640503</a>, CC BY 4.0. All other data on this page: <a href="make_data.py">make_data.py</a>.</footer>
+</main>
+<script src="tutorial_data.js"></script>
+<script src="engine.js"></script>
+<script src="tutorial.js"></script>
+</body>
+</html>
