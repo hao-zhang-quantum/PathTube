@@ -1,0 +1,297 @@
+"""The way from an expectation value to its number.
+
+There are four kinds of calculations: the complete state vector, exact windows of a lattice (linked_cluster.py), the path tube
+(path_tube.py), and averages over random signs (averaging.py). A Solver finds a suitable time step for each of them, collects the errors, and
+decides which one to use.
+"""
+import time as clock
+import warnings
+from dataclasses import replace
+
+import numpy as np
+
+from . import averaging, compiler, linked_cluster, path_tube
+from .result import AveragingResult, LinkedClusterResult, PathTubeResult, StateVectorResult, TimeSeries
+from .sparse_state import MAX_QUBITS
+from .state_vector import StateVector, TooLarge, size_of
+from .time_step import COARSEST, Clusters, LargestChange, Refined, no_errors, refine, refine_on_clusters
+from .worldlines import number_events
+
+METHODS = ("auto", "state_vector", "linked_clusters", "path_tube", "averaging")
+UPDATES_WITHOUT_EFFORT = 2e9             # amplitudes times gates of a state vector that is computed before anything else is tried
+SITES_WITHOUT_EFFORT = 16                # windows of this size, and a path tube of so many configurations, are tried before larger ones
+CONFIGURATIONS_WITHOUT_EFFORT = 1024
+MOST_WORLDLINES = 24                     # unless the averaging engine is asked for by name
+UPDATES_ON_WORLDLINES = 1e11             # as well; one or two minutes. The terms of an observable are averaged one by one
+TARGET_WITHOUT_A_TARGET = 0.01           # for the time step, if only the number of configurations was given
+SHARE_OF_THE_TIME_STEP = 0.25            # part of the target error that the time step may use up if there are other errors
+SITES_FOR_THE_FIRST_TIME_STEP = 9        # windows on which the time step is chosen, before their final size is known
+SITES_FOR_THE_TIME_STEP = 16             # largest windows on which the error of the time step is measured, if they are not the whole lattice
+
+
+def known_error(result):
+    return np.inf if np.isnan(result.estimated_error) else result.estimated_error
+
+
+class Solver:
+    def __init__(self, expectation, method, target_error, memory_limit, largest_window, max_configurations, qubits_per_group,
+                 selection="path_tube", kept_worldlines=None, random_draws=None):
+        self.expectation, self.method, self.target, self.memory_limit = expectation, method, target_error, memory_limit
+        self.max_configurations, self.qubits_per_group, self.selection = max_configurations, qubits_per_group, selection
+        self.largest_window, self.started = largest_window, clock.perf_counter()
+        self.shapes = []                 # of the windows, from small to large
+        if method == "linked_clusters" or (method != "state_vector" and linked_cluster.is_applicable(expectation)):
+            self.shapes = linked_cluster.window_shapes(expectation, largest_window)
+        self.kept_worldlines, self.random_draws = kept_worldlines, random_draws
+        self.times = None                # those of a time series; None for the value at the end
+        self.windows = self.step = None  # the largest windows so far, and the time step for them and for the path tube
+
+    # ---- the value at the end of the evolution ----------------------------------------------------------------------------------------
+
+    def result(self):
+        if self.method == "state_vector":
+            return self.complete_state()[0]
+        if self.method == "linked_clusters":
+            return self.on_windows()[0]
+        if self.method == "path_tube":
+            return self.in_a_path_tube(needed=True)[0]
+        if self.method == "averaging":
+            return self.on_worldlines(needed=True)[0]
+        # First with little effort, then with as much as is allowed.
+        candidates = []
+        for attempt in (lambda: self.complete_state(UPDATES_WITHOUT_EFFORT), lambda: self.on_windows(SITES_WITHOUT_EFFORT),
+                        lambda: self.in_a_path_tube(CONFIGURATIONS_WITHOUT_EFFORT), self.on_windows, self.complete_state,
+                        lambda: self.on_worldlines(MOST_WORLDLINES, to_beat=min(map(known_error, candidates), default=np.inf)),
+                        self.in_a_path_tube):
+            result, is_final = attempt()
+            if is_final:
+                return result
+            if result is not None:
+                candidates.append(result)
+        if not candidates:
+            return self.in_a_path_tube(needed=True)[0]
+        return min(candidates, key=known_error)
+
+    # Each of the following four returns a result, or None if this kind of calculation is not suitable, and whether the result is final. It is
+    # if the target has been reached, or if only a time step shorter than the given one could improve it.
+
+    def complete_state(self, most_updates=np.inf):
+        step, amplitudes = self.solve_whole(most_updates)
+        if step is None:
+            return None, False
+        result = self.finished(StateVectorResult, step, step.values[0], 0.0, 0.0, [(amplitudes, float(step.values[0]), 0.0)], amplitudes)
+        return result, result.converged or not step.cut_short
+
+    def on_windows(self, most_sites=np.inf):
+        self.solve_windows(most_sites)
+        if self.windows is None:
+            return None, False
+        values = [float(values[-1]) + self.expectation.constant for values in self.windows.histories[0]]
+        changes = [np.inf] + [abs(change) for change in np.diff(values).tolist()]
+        result = self.finished(LinkedClusterResult, self.step, values[-1], 0.0, self.windows.window_errors[-1],
+                               list(zip(self.windows.shapes, values, changes)), self.windows.shapes[-1], self.windows)
+        return result, result.window_error <= self.left_over()
+
+    def in_a_path_tube(self, most_configurations=np.inf, needed=False):
+        """Not suitable if it is not needed and there is no reliable estimate of the error, for lack of memory."""
+        step = self.time_step_for_the_path_tube()
+        problem = self.expectation.with_evolution(step.evolution)
+        plan = problem.simulation_plan(self.qubits_per_group)
+        limit = min(most_configurations, plan.largest_number_of_configurations(self.max_configurations, self.memory_limit))
+        if not needed and (plan.active_qubits > MAX_QUBITS or limit < path_tube.FIRST_CONFIGURATIONS):
+            return None, False
+
+        def run_with(configurations, perturbed=(), reverse=False):
+            ordered = problem.with_diagonal_gates_reversed() if reverse else problem
+            return path_tube.run_once(ordered, ordered.simulation_plan(self.qubits_per_group, perturbed), configurations, self.selection)
+
+        to_beat = np.inf if self.windows is None else self.windows.window_errors[-1]
+        found = path_tube.converge(problem, plan, self.left_over(), limit, self.selection, to_beat)
+        configurations, value, error = found.history[-1]
+        result = self.finished(PathTubeResult, step, value, error, 0.0, found.history, configurations, found.run.forward.discarded_weight,
+                               found.run, found.previous_run, run_with, configurations if self.target else limit)
+        return result, self.target is not None and error <= self.left_over()
+
+    def on_worldlines(self, most_worldlines=None, needed=False, to_beat=np.inf):
+        """If it is not needed, only for circuits: in short time steps, signs that are drawn again and again have little effect. It is given up if
+        its error exceeds the one to beat, or if it would take too long."""
+        if not needed and self.expectation.evolution.splitting is not None:
+            return None, False
+        step = self.time_step_for_the_path_tube()
+        problem = self.expectation.with_evolution(step.evolution)
+        if compiler.has_unmarked_echo(number_events(problem.evolution.gates)[0]):
+            if not needed:
+                return None, False
+            warnings.warn("the evolution undoes itself, but not with the gates of evolution.adjoint(), so the signs differ between the two ways and "
+                          "the worldlines that are not kept make the echo look weaker", stacklevel=4)
+        try:
+            # Every part has its own random numbers, so that their statistical errors are independent.
+            averages = [averaging.Averaging(part, self.memory_limit, self.max_configurations, seed, self.random_draws)
+                        for seed, part in enumerate(averaging.parts_of_the_observable(problem))]
+            target, found = (self.left_over() or 0.0) / max(1, len(averages)), []
+            for average in averages:
+                if isinstance(self.kept_worldlines, list):
+                    found.append(average.fixed(self.kept_worldlines))
+                else:
+                    found.append(average.grow(target, self.kept_worldlines or most_worldlines, np.inf if needed else UPDATES_ON_WORLDLINES))
+                if not needed and sum(part.worldline_error for part in found) >= to_beat:
+                    return None, False
+                if self.random_draws:
+                    average.draw_more(found[-1], draws=self.random_draws)
+                elif target:
+                    average.draw_more(found[-1], max(averaging.SHARE_OF_THE_DRAWS * target, target - found[-1].worldline_error))
+                updates = sum(average.updates for average in averages) / len(found) * len(averages)
+                if not needed and len(found) < len(averages) and updates > UPDATES_ON_WORLDLINES:
+                    return None, False
+        except TooLarge as error:
+            if needed:
+                raise ValueError(str(error)) from None
+            return None, False
+        value = self.expectation.constant + sum(part.value for part in found)
+        statistical = float(np.sqrt(sum(part.statistical_error ** 2 for part in found)))
+        last = (max((len(part.kept) for part in found), default=0), value, float(sum(part.worldline_error for part in found) + statistical))
+        history = [(size, self.expectation.constant + value, error) for size, value, error in averages[0].history] if len(found) == 1 else [last]
+        kept = [[average.worldlines.qubits[line] for line in part.kept] for average, part in zip(averages, found)]
+        result = self.finished(AveragingResult, step, value, last[2], 0.0, history, max(kept, key=len, default=[]), statistical,
+                               max((len(part.values) for part in found), default=0))
+        return result, bool(result.converged)
+
+    def finished(self, kind, step, value, truncation_error, window_error, convergence, *details):
+        errors = [float(error) for error in (truncation_error, window_error, step.errors[0])]
+        return kind(float(value), sum(errors), None if self.target is None else bool(sum(errors) <= self.target), *errors, convergence,
+                    clock.perf_counter() - self.started, self.expectation.with_evolution(step.evolution), self.memory_limit, *details)
+
+    # ---- a time series --------------------------------------------------------------------------------------------------------------
+
+    def time_series(self):
+        evolution = self.expectation.evolution
+        times = np.array(sorted({0.0} | {gate.time for gate in evolution.gates}))
+        self.times = times[np.append(np.diff(times) > evolution.time_tolerance, True)]      # an operator at time 0 is applied before the first value
+        if self.method in ("auto", "state_vector"):
+            step, amplitudes = self.solve_whole(UPDATES_WITHOUT_EFFORT if self.method == "auto" else np.inf)
+            if step is None:
+                self.solve_windows()
+                if self.windows is None or self.windows.window_errors.max() > self.left_over():
+                    step, amplitudes = self.solve_whole()
+            if step is not None:
+                return self.finished_series(step.values, step.errors, f"complete state vector with {amplitudes} amplitudes")
+        if self.method == "linked_clusters":
+            self.solve_windows()
+        if self.windows is not None:
+            rows, columns = self.windows.shapes[-1]
+            return self.finished_series(self.windows.values + self.expectation.constant, self.windows.window_errors + self.step.errors,
+                                        f"exact windows of up to {rows} x {columns} sites")
+        self.step = self.time_step_for_the_path_tube()
+        problem = self.expectation.with_evolution(self.step.evolution)
+        limit = problem.simulation_plan(self.qubits_per_group).largest_number_of_configurations(self.max_configurations, self.memory_limit)
+        values, errors, configurations = path_tube.series(problem, self.times, self.left_over(), limit, self.qubits_per_group)
+        return self.finished_series(values, errors + self.step.errors, f"path tube of {configurations} configurations")
+
+    def finished_series(self, values, errors, description):
+        converged = None if self.target is None else errors <= self.target
+        return TimeSeries(self.times, values, errors, converged, description, clock.perf_counter() - self.started)
+
+    # ---- time steps, state vectors and windows ----------------------------------------------------------------------------------------
+
+    def left_over(self):
+        """The part of the target error that the time step leaves to the other errors."""
+        return self.target and max(self.target / 2, self.target - np.nan_to_num(self.step.errors).max())
+
+    def solve_whole(self, most_updates=np.inf):
+        """The time step with the values, and the number of amplitudes. (None, 0) if the state vector takes too much memory or too many updates
+        of amplitudes; for method="state_vector", this is an error."""
+        expectation, found = self.expectation, {}
+        strings = [string for string in expectation.observable.terms if string]
+        coefficients = np.array([expectation.observable.terms[string].real for string in strings])
+
+        def values(evolution, times):
+            problem, number = expectation.with_evolution(evolution).reduced(on_the_way=len(times) > 1)
+            gates = problem.evolution.gates
+            amplitudes, needed = size_of(problem.initial_state, gates)
+            if needed > self.memory_limit:
+                raise TooLarge(f"the state vector has {amplitudes:.3g} amplitudes and needs {needed / 1e9:.3g} GB, more than memory_limit")
+            if amplitudes * sum(len(gate.qubits) == 2 for gate in gates) > most_updates:
+                raise TooLarge("the state vector takes longer than wanted")
+            found["amplitudes"] = amplitudes
+            local = [tuple((number[qubit], letter) for qubit, letter in string) for string in strings]
+            return expectation.constant + StateVector(problem).expectation_values(local, times) @ coefficients
+
+        try:
+            step = refine(expectation.evolution, self.times, values, self.target)
+        except TooLarge as error:
+            if self.method == "state_vector":
+                raise ValueError(str(error)) from None
+            return None, 0
+        if step.cut_short and np.isnan(step.errors).any():
+            step = replace(step, errors=refine_on_clusters(expectation, self.times, self.target).errors)
+        return step, found["amplitudes"]
+
+    def window_for_the_time_step(self, shapes, most_sites):
+        """The largest of the growing shapes with no more than `most_sites`. None if it is still too small to tell how much depends on the
+        window: with couplings over several sites, the qubits in it may have too few partners for an error of the time step."""
+        shapes = [shape for number, shape in enumerate(shapes) if number == 0 or shape[0] * shape[1] <= most_sites]
+        comparison = linked_cluster.Comparison(self.expectation, shapes)
+        return shapes[-1] if shapes and (shapes[-1] == comparison.whole or comparison.first_compared(len(shapes) - 1) is not None) else None
+
+    def sites_for_the_time_step(self):
+        """All of the windows if they hold the whole lattice, or if the given time step is so coarse that something far away can matter."""
+        splitting, lattice = self.expectation.evolution.splitting, self.expectation.initial_state.lattice
+        coarse = splitting and not splitting.automatic and splitting.coarseness > COARSEST
+        return np.inf if coarse or self.windows.shapes[-1] == (lattice.rows, lattice.columns) else SITES_FOR_THE_TIME_STEP
+
+    def time_step(self, shape=None, halvings=1):
+        """The time step for a calculation in which it is not the only source of errors. It is chosen on windows of the given shape, or on
+        clusters of qubits."""
+        share = (self.target or TARGET_WITHOUT_A_TARGET) * SHARE_OF_THE_TIME_STEP
+        if shape is None:
+            return refine_on_clusters(self.expectation, self.times, share)
+        if self.expectation.evolution.splitting is None:
+            return Refined(self.expectation.evolution, None, no_errors(self.times), 0)
+
+        def values(evolution, times):
+            problems = linked_cluster.both_problems(self.expectation.with_evolution(evolution), times)
+            lattice = self.expectation.initial_state.lattice
+            whole = shape == (lattice.rows, lattice.columns)           # then the initial state alone tells everything
+            return LargestChange(np.array([problem.value(shape) for problem in problems[:1 if whole else 2]]))
+
+        return refine(self.expectation.evolution, self.times, values, share, halvings)
+
+    def time_step_for_the_path_tube(self):
+        """The time step for windows, if there is one already. Its error is measured around the observable, so it is unknown if a given time step
+        is too coarse for couplings elsewhere."""
+        shape, splitting = self.window_for_the_time_step(self.shapes, SITES_FOR_THE_TIME_STEP), self.expectation.evolution.splitting
+        self.step = self.step or self.time_step(shape)
+        if splitting and not splitting.automatic and splitting.coarseness > COARSEST:
+            measured_on = (Clusters(self.expectation).strings if shape is None else
+                           linked_cluster.WindowProblems(self.expectation, self.times).windows(shape))
+            around = {qubit for sites in measured_on for qubit in sites}
+            if any(coarseness > COARSEST for qubit, coarseness in splitting.coarseness_at.items() if qubit not in around):
+                return replace(self.step, errors=self.step.errors + np.nan)
+        return self.step
+
+    def solve_windows(self, most_sites=np.inf):
+        """Find self.windows, and self.step with its errors, measured on windows as well. Smaller windows from an earlier call are used again."""
+        shapes = [shape for shape in self.shapes if shape[0] * shape[1] <= most_sites]
+        if self.windows is not None and self.windows.shapes == shapes:
+            return
+        if self.windows is None:
+            measured_on = self.window_for_the_time_step(shapes, SITES_FOR_THE_FIRST_TIME_STEP)
+            self.step = self.time_step(measured_on)
+        else:
+            measured_on = self.window_for_the_time_step(self.windows.shapes, self.sites_for_the_time_step())
+        while shapes:
+            evolution = self.step.evolution
+            self.windows = linked_cluster.compute(self.expectation.with_evolution(evolution),
+                                                  linked_cluster.times_on_the_way(evolution) if self.times is None else self.times, shapes,
+                                                  max(self.target / 2, self.target - np.nan_to_num(self.step.errors).max()), self.memory_limit,
+                                                  self.windows and self.windows.problems, only_the_end=self.times is None)
+            final = self.windows and self.window_for_the_time_step(self.windows.shapes, self.sites_for_the_time_step())
+            if final is None or (measured_on is not None and final[0] * final[1] <= measured_on[0] * measured_on[1]):
+                break
+            measured_on, halvings = final, self.step.halvings
+            self.step = self.time_step(final, max(1, halvings))
+            if self.step.halvings == halvings:
+                break
+            self.windows = None                  # the evolution is another one
+        if self.windows is None and self.method == "linked_clusters":
+            raise ValueError(f"no window of up to {self.largest_window} sites holds all terms of the observable and all gates within memory_limit")

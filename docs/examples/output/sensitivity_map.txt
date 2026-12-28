@@ -1,0 +1,6 @@
+magnetization in the middle: 0.403209, estimated error 0.003 (windows 0.003, time step 0.0008); exact windows of up to 4 x 4 sites, 3.7 s
+change with the field on the middle spin   -0.4505 +- 0.0022
+change with the field on a neighbour       -0.0427 +- 0.0007
+change with the field two sites away       -0.0008 +- 0.0002
+change with the bond to a neighbour        +0.1588 +- 0.0047
+change with the next bond                  +0.0058 +- 0.0047

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground: PathTube examples</title>
+<meta name="description" content="Draw a lattice of up to 12 qubits, choose the couplings, and watch the evolution.">
+<link rel="stylesheet" href="../tutorial/tutorial.css">
+<link rel="stylesheet" href="examples.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+<nav class="top"><a href="../index.html">PathTube</a><a href="index.html">All examples</a></nav>
+<h1 data-pixel>Playground</h1>
+<p class="lead">Your own Hamiltonian on up to 12 qubits. Click on two qubits to add or remove the bond between them. Your browser calculates the evolution
+while you change it, and the script below does the same with PathTube, which also handles larger systems.</p>
+<p class="eq">H = Σ<sub>bonds</sub> ( J<sub>x</sub> X<sub>i</sub>X<sub>j</sub> + J<sub>y</sub> Y<sub>i</sub>Y<sub>j</sub> + J<sub>z</sub> Z<sub>i</sub>Z<sub>j</sub> ) +
+Σ<sub>i</sub> ( h<sub>x</sub> X<sub>i</sub> + h<sub>z</sub> Z<sub>i</sub> )</p>
+<div class="box" id="lab"></div>
+<section><h2 class="plain">The same calculation with PathTube</h2><div class="code"><pre data-copy id="made"></pre></div></section>
+</main>
+<script src="widgets.js"></script>
+<script src="state_vector.js"></script>
+<script src="playground.js"></script>
+</body>
+</html>

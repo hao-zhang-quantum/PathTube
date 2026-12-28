@@ -1,0 +1,4 @@
+after 1 period : -0.951 +- 0.000   without interactions -0.951
+after 2 periods: +0.965 +- 0.000   without interactions +0.809
+after 3 periods: -0.986 +- 0.000   without interactions -0.588
+after 4 periods: +0.945 +- 0.000   without interactions +0.309

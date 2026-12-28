@@ -19,7 +19,7 @@
 #   REF132     optional: a ptgpu binary of pathtube-dev1.3.2, for the identity test G30, skipped without it
 #   PYC (python3), ARCH (sm_120), CUDA_PATH (/usr/local/cuda), CUPY_CACHE_DIR, GATE_HOST_LABEL (host label of the fixed numbers)
 # Exit 0 if every part passes; skipped tests are named in the last line.
-set -u; VERSION=0.1.0; ROOT=$(cd "$(dirname "$0")/.." && pwd); GA=${1:?GPU for the orbital feature}; GB=${2:?GPU for plaquette/circuit}
+set -u; VERSION=0.1.1; ROOT=$(cd "$(dirname "$0")/.." && pwd); GA=${1:?GPU for the orbital feature}; GB=${2:?GPU for plaquette/circuit}
 [ "$(cat $ROOT/VERSION)" = "$VERSION" ] || { echo "FAIL version: VERSION file '$(cat $ROOT/VERSION)' != $VERSION"; exit 9; }
 if git -C $ROOT rev-parse --git-dir >/dev/null 2>&1; then GV="git $(git -C $ROOT rev-parse --short HEAD)$([ -z "$(git -C $ROOT status --porcelain)" ] || echo +dirty)"
 else GV="tree $(cd $ROOT && find . -type f ! -path './tests/out_*' ! -path '*/__pycache__/*' ! -name '*.pyc' ! -path './mp/gpu/mpgpu' | LC_ALL=C sort | xargs md5sum | md5sum | cut -c1-12) (not a git checkout)"; fi

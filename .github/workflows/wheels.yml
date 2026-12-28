@@ -1,0 +1,59 @@
+# Builds the package for Linux, macOS and Windows and tests every build. A version tag also publishes it, so that `pip install pathtube` works.
+name: wheels
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  wheels:
+    name: ${{ matrix.system }}
+    runs-on: ${{ matrix.system }}
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, windows-2025]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pypa/cibuildwheel@v4.4.0            # settings in pyproject.toml
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheels-${{ matrix.system }}
+          path: wheelhouse/*.whl
+
+  source:
+    name: from source, ${{ matrix.system }}
+    runs-on: ${{ matrix.system }}
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [ubuntu-24.04, macos-15, windows-2025]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m pip install build twine && python -m build --sdist && python -m twine check --strict dist/*
+      - run: python -c "import glob, subprocess, sys; subprocess.check_call([sys.executable, '-m', 'pip', 'install', glob.glob('dist/*.tar.gz')[0] + '[test]'])"
+      - run: python -m pytest -q
+      - uses: actions/upload-artifact@v7
+        if: runner.os == 'Linux'
+        with:
+          name: wheels-source
+          path: dist/*.tar.gz
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [wheels, source]
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write                              # PyPI trusts this workflow, so no password is stored
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: wheels-*
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@v1.14.3

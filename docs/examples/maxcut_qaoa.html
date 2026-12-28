@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaxCut with QAOA: PathTube examples</title>
+<meta name="description" content="A quantum optimization circuit divides a network of 48 nodes into two groups.">
+<link rel="stylesheet" href="../tutorial/tutorial.css">
+<link rel="stylesheet" href="examples.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main data-example="maxcut_qaoa">
+<nav class="top"><a href="../index.html">PathTube</a><a href="index.html">All examples</a><a href="playground.html">Playground</a></nav>
+<h1 data-pixel>MaxCut with QAOA</h1>
+<p class="lead">Divide the nodes of a network into two groups so that as many edges as possible run between them. The quantum approximate optimization algorithm (QAOA) prepares a state in which good divisions are likely. How good it is follows from one expectation value per edge.</p>
+<p class="eq">cut(i, j) = ½ ( 1 − ⟨Z<sub>i</sub>Z<sub>j</sub>⟩ )</p>
+<div class="box" id="play"></div>
+<section><h2 class="plain">What to look for</h2><ul><li>Click on an edge. With one layer, its value depends on 6 of the 48 qubits at most, and with two layers on 14.</li><li>With one layer all edges are cut with the same probability, because the neighbourhoods all look alike: the network has no triangles.</li><li>The second layer sees farther, notices the short loops of the network, and cuts more edges.</li></ul></section>
+<section><h2 class="plain">How it was calculated</h2><p>No lattice is needed, only a list of edges. For each of them, PathTube removes every gate that cannot matter and calculates the rest without approximation.</p></section>
+<section><h2 class="plain">The script</h2>
+<p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/examples/maxcut_qaoa.py">kernel/examples/maxcut_qaoa.py</a> is complete and can be run as it is.</p>
+<div class="code"><pre data-copy><span class="s">&quot;&quot;&quot;Quantum optimization (QAOA) of MaxCut on a random graph of 48 nodes with three edges each. No lattice is needed: every edge depends only on
+the qubits in its causal cone, and PathTube finds them.&quot;&quot;&quot;</span>
+<span class="k">import</span> random
+
+<span class="k">import</span> pathtube <span class="k">as</span> pt
+
+NODES = <span class="n">48</span>
+ANGLES = {<span class="n">1</span>: ([<span class="n">0.6155</span>], [<span class="n">0.3927</span>]), <span class="n">2</span>: ([<span class="n">0.4878</span>, <span class="n">0.8979</span>], [<span class="n">0.5550</span>, <span class="n">0.2924</span>])}       <span class="c"># phase and mixing angles of every layer</span>
+
+
+<span class="k">def</span> random_graph(seed=<span class="n">3</span>):
+    <span class="s">&quot;&quot;&quot;Join 3 stubs per node at random until no edge is a loop or occurs twice.&quot;&quot;&quot;</span>
+    generator = random.Random(seed)
+    <span class="k">while</span> <span class="k">True</span>:
+        stubs = [node <span class="k">for</span> node <span class="k">in</span> range(NODES) <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">3</span>)]
+        generator.shuffle(stubs)
+        edges = {tuple(sorted(pair)) <span class="k">for</span> pair <span class="k">in</span> zip(stubs[::<span class="n">2</span>], stubs[<span class="n">1</span>::<span class="n">2</span>])}
+        <span class="k">if</span> len(edges) == <span class="n">3</span> * NODES // <span class="n">2</span> <span class="k">and</span> all(i != j <span class="k">for</span> i, j <span class="k">in</span> edges):
+            <span class="k">return</span> sorted(edges)
+
+
+<span class="k">def</span> cut(edges, edge, layers):
+    <span class="s">&quot;&quot;&quot;The probability that the two ends of the edge are on different sides.&quot;&quot;&quot;</span>
+    qubits = pt.Qubits(NODES)
+    x, z = qubits.pauli_x, qubits.pauli_z
+    evolution = <span class="k">None</span>
+    <span class="k">for</span> phase, mixing <span class="k">in</span> zip(*ANGLES[layers]):
+        layer = pt.time_evolution(-sum(z[i] * z[j] <span class="k">for</span> i, j <span class="k">in</span> edges) / <span class="n">2</span>, phase).then(pt.time_evolution(sum(x), mixing))
+        evolution = evolution.then(layer) <span class="k">if</span> evolution <span class="k">else</span> layer
+    <span class="k">return</span> pt.expectation((<span class="n">1</span> - z[edge[<span class="n">0</span>]] * z[edge[<span class="n">1</span>]]) / <span class="n">2</span>, qubits.product_state([[<span class="n">1</span>, <span class="n">1</span>]] * NODES), evolution)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    edges = random_graph()
+    <span class="k">for</span> layers <span class="k">in</span> (<span class="n">1</span>, <span class="n">2</span>):
+        problems = [cut(edges, edge, layers) <span class="k">for</span> edge <span class="k">in</span> edges]
+        total = sum(problem.compute(target_error=<span class="n">0.001</span>).value <span class="k">for</span> problem <span class="k">in</span> problems)
+        print(<span class="s">f&quot;{layers} layer(s): {total:.2f} of {len(edges)} edges are cut on average ({total / len(edges):.4f} of them), &quot;</span>
+              <span class="s">f&quot;at most {max(problem.simulation_plan().active_qubits for problem in problems)} of {NODES} qubits matter for an edge&quot;</span>)</pre></div>
+<p>It prints:</p>
+<div class="code"><pre class="out">1 layer(s): 49.86 of 72 edges are cut on average (0.6925 of them), at most 6 of 48 qubits matter for an edge
+2 layer(s): 54.50 of 72 edges are cut on average (0.7569 of them), at most 14 of 48 qubits matter for an edge</pre></div>
+</section>
+<section><h2 class="plain">Things to try</h2><ul><li>Change <code>seed</code> for another network.</li><li>Vary the angles in <code>ANGLES</code>. An optimizer on top of <code>cut</code> would find the best ones.</li></ul></section>
+<nav class="pager"><a href="quantum_echo.html">Previous: Quantum echo</a><a href="sensitivity_map.html">Next: Sensitivity map</a></nav>
+</main>
+<script src="widgets.js"></script>
+<script src="data/maxcut_qaoa.js"></script>
+<script src="scenes.js"></script>
+<script src="examples.js"></script>
+</body>
+</html>

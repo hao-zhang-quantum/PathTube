@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time crystal: PathTube examples</title>
+<meta name="description" content="A kicked magnet repeats itself every second period, although the kicks are imperfect.">
+<link rel="stylesheet" href="../tutorial/tutorial.css">
+<link rel="stylesheet" href="examples.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main data-example="time_crystal">
+<nav class="top"><a href="../index.html">PathTube</a><a href="index.html">All examples</a><a href="playground.html">Playground</a></nav>
+<h1 data-pixel>Time crystal</h1>
+<p class="lead">Once per period all spins are kicked. A perfect kick would flip them, so that the magnetization returns every second period. The kicks here turn the spins slightly too little. For single spins these errors add up, and interactions between the spins correct them.</p>
+<p class="eq">one period = kick by the angle π (1 − ε), then exp( i J Σ<sub>⟨ij⟩</sub> Z<sub>i</sub>Z<sub>j</sub> )</p>
+<div class="box" id="play"></div>
+<section><h2 class="plain">What to look for</h2><ul><li>Without interactions (dashed) the errors add up. With kicks that are off by 5 percent, nothing is left of the magnetization after ten periods.</li><li>In the middle of the lattice, with J = 0.3, the magnetization returns to nearly the same value every second period, whether the kick is off by 5 or by 15 percent.</li><li>With J = 0.1 the interaction is too weak to correct an error of 15 percent.</li></ul></section>
+<section><h2 class="plain">How it was calculated</h2><p>A period consists of two evolutions joined with <code>then</code>. The state stays close to one simple pattern, so the path tube needs few configurations.</p></section>
+<section><h2 class="plain">The script</h2>
+<p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/examples/time_crystal.py">kernel/examples/time_crystal.py</a> is complete and can be run as it is.</p>
+<div class="code"><pre data-copy><span class="s">&quot;&quot;&quot;Ising magnet on a 6 x 6 lattice that is kicked once per period. The kick should flip all spins but turns them slightly too little.
+Without interactions the errors add up. With them the magnetization keeps coming back every second period: a time crystal.&quot;&quot;&quot;</span>
+<span class="k">import</span> numpy <span class="k">as</span> np
+
+<span class="k">import</span> pathtube <span class="k">as</span> pt
+
+
+<span class="k">def</span> magnetization(row, column, kick_error, coupling, periods):
+    qubits = pt.Qubits(pt.SquareLattice(<span class="n">6</span>, <span class="n">6</span>))
+    kick = np.pi * (<span class="n">1</span> - kick_error) * sum(qubits.pauli_x)                                       <span class="c"># for half a period</span>
+    interaction = -<span class="n">2</span> * coupling * sum(qubits.pauli_z[i] * qubits.pauli_z[j] <span class="k">for</span> i, j <span class="k">in</span> qubits.lattice.bonds)   <span class="c"># for the other half</span>
+    period = pt.time_evolution(kick, <span class="n">0.5</span>).then(pt.time_evolution(interaction, <span class="n">0.5</span>))
+    evolution = period
+    <span class="k">for</span> _ <span class="k">in</span> range(periods - <span class="n">1</span>):
+        evolution = evolution.then(period)
+    <span class="k">return</span> pt.expectation(qubits.pauli_z[row, column], qubits.all_zeros(), evolution)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    kick_error = <span class="n">0.1</span>
+    <span class="k">for</span> periods <span class="k">in</span> (<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>):
+        result = magnetization(<span class="n">2</span>, <span class="n">2</span>, kick_error, coupling=<span class="n">0.3</span>, periods=periods).compute(target_error=<span class="n">0.02</span>)
+        print(<span class="s">f&quot;after {periods} period{&#x27;s&#x27; if periods &gt; 1 else &#x27; &#x27;}: {result.value:+.3f} +- {result.estimated_error:.3f}   &quot;</span>
+              <span class="s">f&quot;without interactions {np.cos(np.pi * (1 - kick_error) * periods):+.3f}&quot;</span>)</pre></div>
+<p>It prints:</p>
+<div class="code"><pre class="out">after 1 period : -0.951 +- 0.000   without interactions -0.951
+after 2 periods: +0.965 +- 0.000   without interactions +0.809
+after 3 periods: -0.986 +- 0.000   without interactions -0.588
+after 4 periods: +0.945 +- 0.000   without interactions +0.309</pre></div>
+</section>
+<section><h2 class="plain">Things to try</h2><ul><li>Set <code>kick_error = 0.3</code>. The rhythm is then gone after a few periods.</li><li>Start from a Néel state instead of parallel spins.</li></ul></section>
+<nav class="pager"><a href="long_range_ions.html">Previous: Trapped ions</a><a href="quantum_echo.html">Next: Quantum echo</a></nav>
+</main>
+<script src="widgets.js"></script>
+<script src="data/time_crystal.js"></script>
+<script src="scenes.js"></script>
+<script src="examples.js"></script>
+</body>
+</html>

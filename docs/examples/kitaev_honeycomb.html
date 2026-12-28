@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitaev honeycomb: PathTube examples</title>
+<meta name="description" content="Energy moves between three kinds of bonds that each couple a different spin component.">
+<link rel="stylesheet" href="../tutorial/tutorial.css">
+<link rel="stylesheet" href="examples.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main data-example="kitaev_honeycomb">
+<nav class="top"><a href="../index.html">PathTube</a><a href="index.html">All examples</a><a href="playground.html">Playground</a></nav>
+<h1 data-pixel>Kitaev honeycomb</h1>
+<p class="lead">On the honeycomb lattice of the Kitaev model, the direction of a bond decides which spin component it couples: X, Y or Z. All spins point up at the start, so the energy sits in the z bonds. The bonds compete, and the energy spreads to the other two kinds.</p>
+<p class="eq">H = − K<sub>x</sub> Σ<sub>x bonds</sub> X<sub>i</sub>X<sub>j</sub> − K<sub>y</sub> Σ<sub>y bonds</sub> Y<sub>i</sub>Y<sub>j</sub> − K<sub>z</sub> Σ<sub>z bonds</sub> Z<sub>i</sub>Z<sub>j</sub></p>
+<div class="box" id="play"></div>
+<section><h2 class="plain">What to look for</h2><ul><li>With equal couplings, the three kinds of bonds come close to equal shares of the energy.</li><li>The energy is conserved, so the shares add up to one at all times. This confirms the time steps. The windows need their own check, because each of them conserves its energy by itself, and that is what the estimated errors are for.</li><li>With a strong z coupling the energy stays mostly where it was.</li></ul></section>
+<section><h2 class="plain">How it was calculated</h2><p>The honeycomb lattice is a square lattice with every second vertical bond missing, so windows work as before. The 45 bonds are 45 separate calculations, and symmetry reduces them to 30.</p></section>
+<section><h2 class="plain">The script</h2>
+<p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/examples/kitaev_honeycomb.py">kernel/examples/kitaev_honeycomb.py</a> is complete and can be run as it is.</p>
+<div class="code"><pre data-copy><span class="s">&quot;&quot;&quot;Kitaev model on a honeycomb lattice of 36 sites: every bond couples one spin component, and which one depends on its direction.
+
+The honeycomb lattice is drawn as a brick wall: a square lattice on which every second vertical bond is missing.
+&quot;&quot;&quot;</span>
+<span class="k">import</span> pathtube <span class="k">as</span> pt
+
+lattice = pt.SquareLattice(<span class="n">6</span>, <span class="n">6</span>)
+qubits = pt.Qubits(lattice)
+sites = [(row, column) <span class="k">for</span> row <span class="k">in</span> range(<span class="n">6</span>) <span class="k">for</span> column <span class="k">in</span> range(<span class="n">6</span>)]
+bonds = {
+    <span class="s">&quot;x&quot;</span>: [((r, c), (r, c + <span class="n">1</span>)) <span class="k">for</span> r, c <span class="k">in</span> sites <span class="k">if</span> c &lt; <span class="n">5</span> <span class="k">and</span> (r + c) % <span class="n">2</span> == <span class="n">0</span>],
+    <span class="s">&quot;y&quot;</span>: [((r, c), (r, c + <span class="n">1</span>)) <span class="k">for</span> r, c <span class="k">in</span> sites <span class="k">if</span> c &lt; <span class="n">5</span> <span class="k">and</span> (r + c) % <span class="n">2</span> == <span class="n">1</span>],
+    <span class="s">&quot;z&quot;</span>: [((r, c), (r + <span class="n">1</span>, c)) <span class="k">for</span> r, c <span class="k">in</span> sites <span class="k">if</span> r &lt; <span class="n">5</span> <span class="k">and</span> (r + c) % <span class="n">2</span> == <span class="n">0</span>],
+}
+paulis = {<span class="s">&quot;x&quot;</span>: qubits.pauli_x, <span class="s">&quot;y&quot;</span>: qubits.pauli_y, <span class="s">&quot;z&quot;</span>: qubits.pauli_z}
+
+
+<span class="k">def</span> correlation(component, first, second, couplings, duration, time_step=<span class="k">None</span>):
+    <span class="s">&quot;&quot;&quot;The correlation on one bond, for the couplings (Kx, Ky, Kz), starting with all spins up.&quot;&quot;&quot;</span>
+    hamiltonian = -sum(coupling * paulis[name][i] * paulis[name][j] <span class="k">for</span> name, coupling <span class="k">in</span> zip(<span class="s">&quot;xyz&quot;</span>, couplings) <span class="k">for</span> i, j <span class="k">in</span> bonds[name])
+    observable = paulis[component][first] * paulis[component][second]
+    <span class="k">return</span> pt.expectation(observable, qubits.all_zeros(), pt.time_evolution(hamiltonian, duration, time_step))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    in_the_middle = {<span class="s">&quot;x&quot;</span>: ((<span class="n">2</span>, <span class="n">2</span>), (<span class="n">2</span>, <span class="n">3</span>)), <span class="s">&quot;y&quot;</span>: ((<span class="n">2</span>, <span class="n">1</span>), (<span class="n">2</span>, <span class="n">2</span>)), <span class="s">&quot;z&quot;</span>: ((<span class="n">2</span>, <span class="n">2</span>), (<span class="n">3</span>, <span class="n">2</span>))}
+    <span class="k">for</span> time <span class="k">in</span> (<span class="n">0.2</span>, <span class="n">0.4</span>):
+        values = {name: correlation(name, *bond, (<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>), time).compute(target_error=<span class="n">0.01</span>) <span class="k">for</span> name, bond <span class="k">in</span> in_the_middle.items()}
+        print(<span class="s">f&quot;t = {time}:  &quot;</span> + <span class="s">&quot;   &quot;</span>.join(<span class="s">f&quot;{name} bond {result.value:+.3f} +- {result.estimated_error:.3f}&quot;</span> <span class="k">for</span> name, result <span class="k">in</span> values.items()),
+              <span class="s">f&quot;  sum {sum(result.value for result in values.values()):.3f}&quot;</span>)</pre></div>
+<p>It prints:</p>
+<div class="code"><pre class="out">t = 0.2:  x bond +0.134 +- 0.001   y bond +0.135 +- 0.002   z bond +0.731 +- 0.001   sum 1.001
+t = 0.4:  x bond +0.328 +- 0.007   y bond +0.331 +- 0.003   z bond +0.349 +- 0.002   sum 1.008</pre></div>
+</section>
+<section><h2 class="plain">Things to try</h2><ul><li>Add a magnetic field, for example <code>- 0.3 * sum(qubits.pauli_x)</code>.</li><li>Start from <code>neel_state()</code> and see how the energy flows then.</li></ul></section>
+<nav class="pager"><a href="triangular_lattice.html">Previous: Triangular lattice</a><a href="two_magnons.html">Next: Two magnons</a></nav>
+</main>
+<script src="widgets.js"></script>
+<script src="data/kitaev_honeycomb.js"></script>
+<script src="scenes.js"></script>
+<script src="examples.js"></script>
+</body>
+</html>

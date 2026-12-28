@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensitivity map: PathTube examples</title>
+<meta name="description" content="The influence of every bond and every field on the spin in the middle.">
+<link rel="stylesheet" href="../tutorial/tutorial.css">
+<link rel="stylesheet" href="examples.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main data-example="sensitivity_map">
+<nav class="top"><a href="../index.html">PathTube</a><a href="index.html">All examples</a><a href="playground.html">Playground</a></nav>
+<h1 data-pixel>Sensitivity map</h1>
+<p class="lead">A measured value depends on every term of the Hamiltonian, on some strongly and on most hardly at all. PathTube returns the derivative with respect to any term. Here it is shown for every field and bond around the spin in the middle of a 7 × 7 lattice.</p>
+<p class="eq">H = − Σ<sub>⟨ij⟩</sub> Z<sub>i</sub>Z<sub>j</sub> − 2 Σ<sub>i</sub> X<sub>i</sub>, &nbsp; shown: ∂⟨Z<sub>middle</sub>⟩ / ∂(strength of one term)</p>
+<div class="box" id="play"></div>
+<section><h2 class="plain">What to look for</h2><ul><li>A stronger field on the middle spin turns it faster (blue), and stronger bonds to its neighbours hold it back (orange).</li><li>The influence spreads with time. At t = 0.1 only the middle counts, and at t = 0.5 so do the second neighbours.</li><li>The same map tells which parameters of an experiment need a careful calibration.</li></ul></section>
+<section><h2 class="plain">How it was calculated</h2><p>The derivatives come from the same windows as the value. A backward pass through each window delivers them for all terms at once, so that 133 derivatives need no additional runs.</p></section>
+<section><h2 class="plain">The script</h2>
+<p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/examples/sensitivity_map.py">kernel/examples/sensitivity_map.py</a> is complete and can be run as it is.</p>
+<div class="code"><pre data-copy><span class="s">&quot;&quot;&quot;How much every term of a Hamiltonian matters: the change of a measured value with the strength of single bonds and fields on a 7 x 7 lattice.&quot;&quot;&quot;</span>
+<span class="k">import</span> pathtube <span class="k">as</span> pt
+
+lattice = pt.SquareLattice(<span class="n">7</span>, <span class="n">7</span>)
+qubits = pt.Qubits(lattice)
+x, z = qubits.pauli_x, qubits.pauli_z
+
+
+<span class="k">def</span> magnetization(duration):
+    <span class="s">&quot;&quot;&quot;Of the spin in the middle, after a quench of the transverse-field Ising model.&quot;&quot;&quot;</span>
+    hamiltonian = -sum(z[i] * z[j] <span class="k">for</span> i, j <span class="k">in</span> lattice.bonds) - <span class="n">2</span> * sum(x)
+    <span class="k">return</span> pt.expectation(z[<span class="n">3</span>, <span class="n">3</span>], qubits.all_zeros(), pt.time_evolution(hamiltonian, duration))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    result = magnetization(duration=<span class="n">0.4</span>).compute(target_error=<span class="n">0.01</span>)
+    print(<span class="s">&quot;magnetization in the middle:&quot;</span>, result)
+    <span class="k">for</span> name, term <span class="k">in</span> ((<span class="s">&quot;the field on the middle spin&quot;</span>, -x[<span class="n">3</span>, <span class="n">3</span>]), (<span class="s">&quot;the field on a neighbour&quot;</span>, -x[<span class="n">3</span>, <span class="n">4</span>]), (<span class="s">&quot;the field two sites away&quot;</span>, -x[<span class="n">3</span>, <span class="n">5</span>]),
+                       (<span class="s">&quot;the bond to a neighbour&quot;</span>, -z[<span class="n">3</span>, <span class="n">3</span>] * z[<span class="n">3</span>, <span class="n">4</span>]), (<span class="s">&quot;the next bond&quot;</span>, -z[<span class="n">3</span>, <span class="n">4</span>] * z[<span class="n">3</span>, <span class="n">5</span>])):
+        derivative = result.derivative(with_respect_to=term)
+        print(<span class="s">f&quot;change with {name:30s} {derivative.value:+.4f} +- {derivative.estimated_error:.4f}&quot;</span>)</pre></div>
+<p>It prints:</p>
+<div class="code"><pre class="out">magnetization in the middle: 0.403209, estimated error 0.003 (windows 0.003, time step 0.0008); exact windows of up to 4 x 4 sites, 3.7 s
+change with the field on the middle spin   -0.4505 +- 0.0022
+change with the field on a neighbour       -0.0427 +- 0.0007
+change with the field two sites away       -0.0008 +- 0.0002
+change with the bond to a neighbour        +0.1588 +- 0.0047
+change with the next bond                  +0.0058 +- 0.0047</pre></div>
+</section>
+<section><h2 class="plain">Things to try</h2><ul><li>Ask for the derivative with respect to a term that is not in the Hamiltonian, such as <code>z[3, 3]</code>. It tells what a small longitudinal field would do.</li><li>Use the derivatives to fit the parameters of a Hamiltonian to measured data.</li></ul></section>
+<nav class="pager"><a href="maxcut_qaoa.html">Previous: MaxCut with QAOA</a><a href="weak_plaquettes.html">Next: Weak plaquettes</a></nav>
+</main>
+<script src="widgets.js"></script>
+<script src="data/sensitivity_map.js"></script>
+<script src="scenes.js"></script>
+<script src="examples.js"></script>
+</body>
+</html>

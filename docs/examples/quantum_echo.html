@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum echo: PathTube examples</title>
+<meta name="description" content="One flipped qubit disturbs an echo. The map shows how far the disturbance reaches.">
+<link rel="stylesheet" href="../tutorial/tutorial.css">
+<link rel="stylesheet" href="examples.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main data-example="quantum_echo">
+<nav class="top"><a href="../index.html">PathTube</a><a href="index.html">All examples</a><a href="playground.html">Playground</a></nav>
+<h1 data-pixel>Quantum echo</h1>
+<p class="lead">A random circuit runs forward, one qubit is flipped, and the circuit runs backward. If the flip did not matter for the measured qubit in the center, the echo is perfect. The out-of-time-order correlator (OTOC) tells how much it mattered.</p>
+<p class="eq">OTOC = ⟨ B(t) M B(t) M ⟩, &nbsp; B(t) = U<sup>†</sup> X<sub>b</sub> U, &nbsp; M = Z<sub>center</sub></p>
+<div class="box" id="play"></div>
+<section><h2 class="plain">What to look for</h2><ul><li>After one layer, a flip is noticed only on the center itself and on the qubit that shares a gate with it.</li><li>Layer by layer the disturbance spreads outwards. Outside its front the OTOC is exactly 1.</li><li>After six layers a flip of any of the 25 qubits is noticed, though the corners still matter less than the middle.</li></ul></section>
+<section><h2 class="plain">How it was calculated</h2><p>Gates that cannot connect the flipped qubit with the measured one cancel between the forward and the backward circuit. PathTube removes them first, and what is left fits into a complete state vector.</p></section>
+<section><h2 class="plain">The script</h2>
+<p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/examples/quantum_echo.py">kernel/examples/quantum_echo.py</a> is complete and can be run as it is.</p>
+<div class="code"><pre data-copy><span class="s">&quot;&quot;&quot;Out-of-time-order correlator (OTOC) of a random circuit on a 5 x 5 lattice, which shows how far a disturbance has
+spread after a few layers.
+
+The circuit runs forward, the butterfly operator flips one qubit, and the circuit runs backward. The correlator is 1 as long as the measured
+qubit does not notice the flip.&quot;&quot;&quot;</span>
+<span class="k">import</span> numpy <span class="k">as</span> np
+
+<span class="k">import</span> pathtube <span class="k">as</span> pt
+
+SIDE = <span class="n">5</span>
+
+
+<span class="k">def</span> random_circuit(layers, seed=<span class="n">0</span>):
+    <span class="s">&quot;&quot;&quot;Random rotations of all qubits, then fermionic simulation gates on a quarter of the bonds, in turn.&quot;&quot;&quot;</span>
+    generator, gates = np.random.default_rng(seed), []
+    <span class="k">for</span> layer <span class="k">in</span> range(layers):
+        gates += [pt.gates.rotation(<span class="s">&quot;XYZ&quot;</span>[generator.integers(<span class="n">3</span>)], qubit, np.pi / <span class="n">2</span>) <span class="k">for</span> qubit <span class="k">in</span> range(SIDE ** <span class="n">2</span>)]
+        step, start = (<span class="n">1</span> <span class="k">if</span> layer % <span class="n">2</span> == <span class="n">0</span> <span class="k">else</span> SIDE), layer // <span class="n">2</span> % <span class="n">2</span>
+        <span class="k">for</span> site <span class="k">in</span> range(SIDE ** <span class="n">2</span>):
+            row, column = divmod(site, SIDE)
+            position = column <span class="k">if</span> step == <span class="n">1</span> <span class="k">else</span> row
+            <span class="k">if</span> position % <span class="n">2</span> == start <span class="k">and</span> position + <span class="n">1</span> &lt; SIDE:
+                gates.append(pt.gates.fermionic_simulation(site, site + step, <span class="n">0.25</span> * np.pi, np.pi / <span class="n">6</span>))
+    <span class="k">return</span> pt.Circuit(gates)
+
+
+<span class="k">def</span> correlator(butterfly, layers, measured=<span class="n">12</span>):
+    qubits = pt.Qubits(pt.SquareLattice(SIDE, SIDE))
+    <span class="k">return</span> pt.otoc(random_circuit(layers), butterfly_operator=qubits.pauli_x[butterfly], measured_operator=qubits.pauli_z[measured],
+                   initial_state=qubits.all_zeros())
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    print(<span class="s">&quot;a flip in every qubit of the middle row, the measured qubit being the one in the center&quot;</span>)
+    <span class="k">for</span> layers <span class="k">in</span> (<span class="n">2</span>, <span class="n">4</span>, <span class="n">6</span>):
+        problems = [correlator(butterfly, layers) <span class="k">for</span> butterfly <span class="k">in</span> range(<span class="n">10</span>, <span class="n">15</span>)]
+        values = [problem.compute(target_error=<span class="n">0.01</span>).value <span class="k">for</span> problem <span class="k">in</span> problems]
+        plan = problems[<span class="n">0</span>].simulation_plan()
+        print(<span class="s">f&quot;{layers} layers: &quot;</span> + <span class="s">&quot;  &quot;</span>.join(<span class="s">f&quot;{value:+.3f}&quot;</span> <span class="k">for</span> value <span class="k">in</span> values),
+              <span class="s">f&quot;   ({plan.gates_needed} of {plan.gates_given} gates matter for the first)&quot;</span>)</pre></div>
+<p>It prints:</p>
+<div class="code"><pre class="out">a flip in every qubit of the middle row, the measured qubit being the one in the center
+2 layers: +1.000  +1.000  +0.169  +0.342  +1.000    (0 of 141 gates matter for the first)
+4 layers: +1.000  +0.467  +0.161  +0.591  +0.717    (0 of 281 gates matter for the first)
+6 layers: +0.598  +0.526  +0.075  +0.245  +0.726    (108 of 421 gates matter for the first)</pre></div>
+</section>
+<section><h2 class="plain">Things to try</h2><ul><li>Change <code>seed</code> to get another random circuit.</li><li>Replace the angle <code>0.25 * np.pi</code> of the two-qubit gates by a smaller one. The front keeps its speed and becomes fainter.</li></ul></section>
+<nav class="pager"><a href="time_crystal.html">Previous: Time crystal</a><a href="maxcut_qaoa.html">Next: MaxCut with QAOA</a></nav>
+</main>
+<script src="widgets.js"></script>
+<script src="data/quantum_echo.js"></script>
+<script src="scenes.js"></script>
+<script src="examples.js"></script>
+</body>
+</html>

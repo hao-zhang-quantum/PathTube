@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trapped ions: PathTube examples</title>
+<meta name="description" content="Correlations spread along a chain whose spins interact over any distance.">
+<link rel="stylesheet" href="../tutorial/tutorial.css">
+<link rel="stylesheet" href="examples.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main data-example="long_range_ions">
+<nav class="top"><a href="../index.html">PathTube</a><a href="index.html">All examples</a><a href="playground.html">Playground</a></nav>
+<h1 data-pixel>Trapped ions</h1>
+<p class="lead">In a chain of trapped ions, every spin interacts with every other one, and the strength falls off with a power of the distance. The picture shows how strongly the ion in the middle becomes correlated with the others as time goes on.</p>
+<p class="eq">H = − Σ<sub>i&lt;j</sub> Z<sub>i</sub>Z<sub>j</sub> / |i − j|<sup>n</sup> − Σ<sub>i</sub> X<sub>i</sub></p>
+<div class="box" id="play"></div>
+<section><h2 class="plain">What to look for</h2><ul><li>For n = 6 only neighbours matter, and the correlations spread in a cone with a sharp edge.</li><li>For n = 1 there is no cone. Even the ions at the ends of the chain are correlated almost from the start.</li><li>The value n = 3 is in between: a cone, with a faint glow that runs ahead of it.</li></ul></section>
+<section><h2 class="plain">How it was calculated</h2><p>With couplings between all pairs, no window could hold everything that matters. The complete state of the 17 ions has only 131,072 amplitudes, so PathTube uses it directly.</p></section>
+<section><h2 class="plain">The script</h2>
+<p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/examples/long_range_ions.py">kernel/examples/long_range_ions.py</a> is complete and can be run as it is.</p>
+<div class="code"><pre data-copy><span class="s">&quot;&quot;&quot;Chain of 17 trapped ions whose spins interact over any distance with strength 1 / distance ** power,
+and the correlations that spread along it.&quot;&quot;&quot;</span>
+<span class="k">import</span> itertools
+
+<span class="k">import</span> pathtube <span class="k">as</span> pt
+
+
+<span class="k">def</span> correlation(distance, power, duration, time_step=<span class="k">None</span>, ions=<span class="n">17</span>, field=<span class="n">1.0</span>):
+    <span class="s">&quot;&quot;&quot;Between the ion in the middle and another one. All spins start along the field, where nothing is correlated.&quot;&quot;&quot;</span>
+    qubits, middle = pt.Qubits(ions), ions // <span class="n">2</span>
+    interaction = -sum(qubits.pauli_z[i] * qubits.pauli_z[j] / (j - i) ** power <span class="k">for</span> i, j <span class="k">in</span> itertools.combinations(range(ions), <span class="n">2</span>))
+    <span class="k">return</span> pt.expectation(
+        observable=qubits.pauli_z[middle] * qubits.pauli_z[middle + distance],
+        initial_state=qubits.product_state([[<span class="n">1</span>, <span class="n">1</span>]] * ions),
+        evolution=pt.time_evolution(interaction - field * sum(qubits.pauli_x), duration, time_step),
+    )
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    print(<span class="s">&quot;correlation at t = 0.5 with the ion at distance 1, 2, 4 and 8&quot;</span>)
+    <span class="k">for</span> power <span class="k">in</span> (<span class="n">1</span>, <span class="n">3</span>, <span class="n">6</span>):
+        results = [correlation(distance, power, duration=<span class="n">0.5</span>).compute(target_error=<span class="n">0.001</span>) <span class="k">for</span> distance <span class="k">in</span> (<span class="n">1</span>, <span class="n">2</span>, <span class="n">4</span>, <span class="n">8</span>)]
+        print(<span class="s">f&quot;1 / r^{power}:  &quot;</span> + <span class="s">&quot;   &quot;</span>.join(<span class="s">f&quot;{result.value:.4f}&quot;</span> <span class="k">for</span> result <span class="k">in</span> results), <span class="s">f&quot;   ({results[0].method()})&quot;</span>)</pre></div>
+<p>It prints:</p>
+<div class="code"><pre class="out">correlation at t = 0.5 with the ion at distance 1, 2, 4 and 8
+1 / r^1:  0.5196   0.3455   0.2119   0.1506    (complete state vector with 131072 amplitudes)
+1 / r^3:  0.5495   0.2086   0.0268   0.0029    (complete state vector with 131072 amplitudes)
+1 / r^6:  0.5205   0.1513   0.0023   0.0000    (complete state vector with 131072 amplitudes)</pre></div>
+</section>
+<section><h2 class="plain">Things to try</h2><ul><li>Set <code>ions=24</code>. For n = 1 PathTube then keeps all 16.8 million amplitudes. For n = 6 it finds that a path tube of about a thousand configurations is enough.</li><li>Flip the sign of the interaction, which frustrates the chain at small n.</li></ul></section>
+<nav class="pager"><a href="two_magnons.html">Previous: Two magnons</a><a href="time_crystal.html">Next: Time crystal</a></nav>
+</main>
+<script src="widgets.js"></script>
+<script src="data/long_range_ions.js"></script>
+<script src="scenes.js"></script>
+<script src="examples.js"></script>
+</body>
+</html>

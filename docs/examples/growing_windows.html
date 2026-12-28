@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growing windows: PathTube examples</title>
+<meta name="description" content="Small pieces of a chain, added and subtracted, give the value on the whole chain.">
+<link rel="stylesheet" href="../tutorial/tutorial.css">
+<link rel="stylesheet" href="examples.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main data-example="growing_windows">
+<nav class="top"><a href="../index.html">PathTube</a><a href="index.html">All examples</a><a href="playground.html">Playground</a></nav>
+<h1 data-pixel>Growing windows</h1>
+<p class="lead">Information spreads at a finite speed, so for a while a spin only knows its neighbourhood, and a small piece of the lattice is enough to calculate it. PathTube uses many overlapping windows instead of a single one, which makes the result far more accurate.</p>
+<p class="eq">⟨Z⟩ = Σ<sub>windows of L sites</sub> ⟨Z⟩ − Σ<sub>windows of L − 1 sites</sub> ⟨Z⟩</p>
+<div class="box" id="play"></div>
+<section><h2 class="plain">What to look for</h2><ul><li>A single window around the spin goes wrong as soon as the reflection from its ends comes back.</li><li>In the combination, the errors of the individual windows largely cancel. With 10 sites at t = 2 it is over 100 times more accurate.</li><li>Windows that are much too small make the combination worse than a single window. PathTube recognizes this from the change of the value with the window size, and reports a large error.</li></ul></section>
+<section><h2 class="plain">How it was calculated</h2><p>On a two-dimensional lattice the windows are rectangles of all shapes, and the subtraction is generalized accordingly. Windows with the same content are calculated once, so a uniform lattice of any size needs only a handful.</p></section>
+<section><h2 class="plain">The script</h2>
+<p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/examples/growing_windows.py">kernel/examples/growing_windows.py</a> is complete and can be run as it is.</p>
+<div class="code"><pre data-copy><span class="s">&quot;&quot;&quot;Why small windows are enough: the value on a chain of 40 sites, put together from windows, against a single window around the measured spin.&quot;&quot;&quot;</span>
+<span class="k">import</span> warnings
+
+<span class="k">import</span> pathtube <span class="k">as</span> pt
+
+
+<span class="k">def</span> magnetization(sites, duration, time_step=<span class="k">None</span>):
+    <span class="s">&quot;&quot;&quot;Of a spin in the middle of a Heisenberg chain that starts with alternating spins. The measured one points up at first.&quot;&quot;&quot;</span>
+    qubits, middle = pt.Qubits(pt.Chain(sites)), <span class="n">2</span> * (sites // <span class="n">4</span>)
+    paulis = (qubits.pauli_x, qubits.pauli_y, qubits.pauli_z)
+    hamiltonian = sum(pauli[i] * pauli[i + <span class="n">1</span>] <span class="k">for</span> pauli <span class="k">in</span> paulis <span class="k">for</span> i <span class="k">in</span> range(sites - <span class="n">1</span>)) / <span class="n">4</span>
+    <span class="k">return</span> pt.expectation(qubits.pauli_z[middle], qubits.neel_state(), pt.time_evolution(hamiltonian, duration, time_step))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    warnings.simplefilter(<span class="s">&quot;ignore&quot;</span>)                   <span class="c"># small windows warn that they do not reach the target</span>
+    step = <span class="n">0.05</span>                                       <span class="c"># the same time step everywhere, so that only the windows make a difference</span>
+    accurate = magnetization(<span class="n">40</span>, <span class="n">2.0</span>, step).compute(target_error=<span class="n">1e-9</span>, method=<span class="s">&quot;linked_clusters&quot;</span>, largest_window=<span class="n">20</span>).value
+    <span class="k">for</span> window <span class="k">in</span> (<span class="n">7</span>, <span class="n">9</span>, <span class="n">11</span>):
+        alone = magnetization(window + <span class="n">1</span>, <span class="n">2.0</span>, step).compute(method=<span class="s">&quot;state_vector&quot;</span>).value
+        combined = magnetization(<span class="n">40</span>, <span class="n">2.0</span>, step).compute(method=<span class="s">&quot;linked_clusters&quot;</span>, largest_window=window)
+        print(<span class="s">f&quot;one chain of {window + 1:2d} sites is off by {abs(alone - accurate):.1e}, all windows of {window:2d} sites together &quot;</span>
+              <span class="s">f&quot;by {abs(combined.value - accurate):.1e} (estimated error {combined.window_error:.1e})&quot;</span>)</pre></div>
+<p>It prints:</p>
+<div class="code"><pre class="out">one chain of  8 sites is off by 1.4e-02, all windows of  7 sites together by 2.9e-03 (estimated error 9.6e-02)
+one chain of 10 sites is off by 1.4e-03, all windows of  9 sites together by 4.1e-05 (estimated error 2.4e-02)
+one chain of 12 sites is off by 1.0e-04, all windows of 11 sites together by 3.0e-07 (estimated error 3.3e-03)</pre></div>
+</section>
+<section><h2 class="plain">Things to try</h2><ul><li>Give every bond of the chain a random strength. All windows are then different, and the combination still works.</li><li>Measure a product such as <code>pauli_z[middle] * pauli_z[middle + 1]</code>.</li></ul></section>
+<nav class="pager"><a href="worldlines.html">Previous: Worldlines</a><span></span></nav>
+</main>
+<script src="widgets.js"></script>
+<script src="data/growing_windows.js"></script>
+<script src="scenes.js"></script>
+<script src="examples.js"></script>
+</body>
+</html>

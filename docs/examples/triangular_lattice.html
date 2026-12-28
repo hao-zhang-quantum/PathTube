@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triangular lattice: PathTube examples</title>
+<meta name="description" content="An antiferromagnet loses its order faster when a third bond frustrates it.">
+<link rel="stylesheet" href="../tutorial/tutorial.css">
+<link rel="stylesheet" href="examples.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main data-example="triangular_lattice">
+<nav class="top"><a href="../index.html">PathTube</a><a href="index.html">All examples</a><a href="playground.html">Playground</a></nav>
+<h1 data-pixel>Triangular lattice</h1>
+<p class="lead">Neighbouring spins start in opposite directions, the order that a square lattice favours. A bond along one diagonal turns the square lattice into the triangular one, where three mutual neighbours cannot all be opposite. The diagonal coupling J′ goes continuously from one lattice to the other.</p>
+<p class="eq">H = J Σ<sub>⟨ij⟩</sub> S<sub>i</sub>·S<sub>j</sub> + J′ Σ<sub>diagonals</sub> S<sub>i</sub>·S<sub>j</sub>, &nbsp; J = 1</p>
+<div class="box" id="play"></div>
+<section><h2 class="plain">What to look for</h2><ul><li>In the middle of the lattice the order decays faster with the diagonal bond than without it. The dashed curve is the square lattice.</li><li>At early times all lattices behave alike, because the diagonal bonds connect parallel spins and at first have nothing to flip.</li><li>With J′ = 1.5 the entanglement spreads fastest, and the estimated error grows first.</li></ul></section>
+<section><h2 class="plain">How it was calculated</h2><p>A lattice is a list of bonds, so the script only adds the diagonals to those of the square lattice. The windows stay rectangular and contain the diagonal bonds that fit into them.</p></section>
+<section><h2 class="plain">The script</h2>
+<p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/examples/triangular_lattice.py">kernel/examples/triangular_lattice.py</a> is complete and can be run as it is.</p>
+<div class="code"><pre data-copy><span class="s">&quot;&quot;&quot;Heisenberg model between the square and the triangular lattice: a Neel state melts faster when a bond along one diagonal frustrates it.&quot;&quot;&quot;</span>
+<span class="k">import</span> pathtube <span class="k">as</span> pt
+
+
+<span class="k">def</span> magnetization(row, column, diagonal, duration, time_step=<span class="k">None</span>):
+    lattice = pt.SquareLattice(<span class="n">6</span>, <span class="n">6</span>)
+    qubits = pt.Qubits(lattice)
+    diagonals = [(lattice.site(r, c), lattice.site(r + <span class="n">1</span>, c + <span class="n">1</span>)) <span class="k">for</span> r <span class="k">in</span> range(<span class="n">5</span>) <span class="k">for</span> c <span class="k">in</span> range(<span class="n">5</span>)]
+
+    <span class="k">def</span> exchange(bonds):                              <span class="c"># S_i . S_j, summed over the bonds</span>
+        <span class="k">return</span> sum(pauli[i] * pauli[j] <span class="k">for</span> pauli <span class="k">in</span> (qubits.pauli_x, qubits.pauli_y, qubits.pauli_z) <span class="k">for</span> i, j <span class="k">in</span> bonds) / <span class="n">4</span>
+
+    hamiltonian = exchange(lattice.bonds) + diagonal * exchange(diagonals)
+    <span class="k">return</span> pt.expectation(qubits.pauli_z[row, column], qubits.neel_state(), pt.time_evolution(hamiltonian, duration, time_step))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    <span class="k">for</span> diagonal, name <span class="k">in</span> ((<span class="n">0.0</span>, <span class="s">&quot;square lattice&quot;</span>), (<span class="n">1.0</span>, <span class="s">&quot;triangular lattice&quot;</span>)):
+        <span class="k">for</span> time <span class="k">in</span> (<span class="n">0.5</span>, <span class="n">1.0</span>):
+            print(<span class="s">f&quot;{name:18s} t = {time}:&quot;</span>, magnetization(<span class="n">2</span>, <span class="n">2</span>, diagonal, time).compute(target_error=<span class="n">0.01</span>))</pre></div>
+<p>It prints:</p>
+<div class="code"><pre class="out">square lattice     t = 0.5: 0.619695, estimated error 0.005 (windows 0.003, time step 0.002); exact windows of up to 4 x 4 sites, 1.5 s
+square lattice     t = 1.0: 0.173145, estimated error 0.005 (windows 0.003, time step 0.002); exact windows of up to 5 x 5 sites, 107.7 s
+triangular lattice t = 0.5: 0.591642, estimated error 0.002 (windows 0.001, time step 0.0009); exact windows of up to 4 x 4 sites, 5.2 s
+triangular lattice t = 1.0: 0.043285, estimated error 0.01 (windows 0.009, time step 0.0007); exact windows of up to 5 x 5 sites, 82.7 s</pre></div>
+</section>
+<section><h2 class="plain">Things to try</h2><ul><li>Give the diagonal bonds random strengths. Nothing else in the script has to change.</li><li>Couple only every second diagonal, and compare the spins with and without the extra bond.</li></ul></section>
+<nav class="pager"><a href="ising_quench.html">Previous: Ising quench</a><a href="kitaev_honeycomb.html">Next: Kitaev honeycomb</a></nav>
+</main>
+<script src="widgets.js"></script>
+<script src="data/triangular_lattice.js"></script>
+<script src="scenes.js"></script>
+<script src="examples.js"></script>
+</body>
+</html>

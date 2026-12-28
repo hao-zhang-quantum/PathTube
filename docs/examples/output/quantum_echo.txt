@@ -1,0 +1,4 @@
+a flip in every qubit of the middle row, the measured qubit being the one in the center
+2 layers: +1.000  +1.000  +0.169  +0.342  +1.000    (0 of 141 gates matter for the first)
+4 layers: +1.000  +0.467  +0.161  +0.591  +0.717    (0 of 281 gates matter for the first)
+6 layers: +0.598  +0.526  +0.075  +0.245  +0.726    (108 of 421 gates matter for the first)

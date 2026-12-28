@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weak plaquettes: PathTube examples</title>
+<meta name="description" content="Nine blocks oscillate almost on their own, and the path tube follows them to late times.">
+<link rel="stylesheet" href="../tutorial/tutorial.css">
+<link rel="stylesheet" href="examples.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main data-example="weak_plaquettes">
+<nav class="top"><a href="../index.html">PathTube</a><a href="index.html">All examples</a><a href="playground.html">Playground</a></nav>
+<h1 data-pixel>Weak plaquettes</h1>
+<p class="lead">The 36 spins are arranged in blocks of four, with strong bonds inside a block and weak ones between the blocks. The spins oscillate for a long time, and few configurations of a path tube are enough to follow them.</p>
+<p class="eq">H = Σ<sub>inside</sub> S<sub>i</sub>·S<sub>j</sub> + w Σ<sub>between</sub> S<sub>i</sub>·S<sub>j</sub></p>
+<div class="box" id="play"></div>
+<section><h2 class="plain">What to look for</h2><ul><li>With w = 0.1 both methods give the same curve. The windows report an estimated error above 0.1 from t = 2.8 on, although their value is still right. The path tube reaches t = 8 with an estimated error that stays below 0.1.</li><li>The curve below shows how few configurations carry the measured value.</li><li>On the uniform lattice (w = 1) the blocks mix, and the windows are the better choice.</li></ul></section>
+<section><h2 class="plain">How it was calculated</h2><p>Each block has its own basis of 16 states, which moves with the state of the block. The path tube keeps the configurations that matter for the measured spin, and the change of the value with their number gives the estimated error.</p></section>
+<section><h2 class="plain">The script</h2>
+<p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/examples/weak_plaquettes.py">kernel/examples/weak_plaquettes.py</a> is complete and can be run as it is.</p>
+<div class="code"><pre data-copy><span class="s">&quot;&quot;&quot;Heisenberg model on a 6 x 6 lattice made of 2 x 2 plaquettes that are coupled weakly to each other. Few configurations are enough, so the path
+tube follows the oscillations of the plaquettes to late times, where small windows cannot tell any more how accurate they are.&quot;&quot;&quot;</span>
+<span class="k">import</span> warnings
+
+<span class="k">import</span> pathtube <span class="k">as</span> pt
+
+
+<span class="k">def</span> magnetization(row, column, weak, duration, time_step=<span class="k">None</span>):
+    lattice = pt.SquareLattice(<span class="n">6</span>, <span class="n">6</span>)
+    qubits = pt.Qubits(lattice)
+
+    <span class="k">def</span> strength(i, j):
+        (row_1, column_1), (row_2, column_2) = lattice.position(i), lattice.position(j)
+        <span class="k">return</span> <span class="n">1.0</span> <span class="k">if</span> (row_1 // <span class="n">2</span>, column_1 // <span class="n">2</span>) == (row_2 // <span class="n">2</span>, column_2 // <span class="n">2</span>) <span class="k">else</span> weak
+
+    paulis = (qubits.pauli_x, qubits.pauli_y, qubits.pauli_z)
+    hamiltonian = sum(strength(i, j) * pauli[i] * pauli[j] <span class="k">for</span> pauli <span class="k">in</span> paulis <span class="k">for</span> i, j <span class="k">in</span> lattice.bonds) / <span class="n">4</span>
+    <span class="k">return</span> pt.expectation(qubits.pauli_z[row, column], qubits.neel_state(), pt.time_evolution(hamiltonian, duration, time_step))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    warnings.simplefilter(<span class="s">&quot;ignore&quot;</span>)                   <span class="c"># the windows warn that they do not reach the target</span>
+    problem = magnetization(<span class="n">2</span>, <span class="n">2</span>, weak=<span class="n">0.1</span>, duration=<span class="n">4.0</span>)
+    print(<span class="s">&quot;small windows:&quot;</span>, problem.compute(target_error=<span class="n">0.01</span>, method=<span class="s">&quot;linked_clusters&quot;</span>, largest_window=<span class="n">16</span>))
+    tube = problem.compute(target_error=<span class="n">0.01</span>, method=<span class="s">&quot;path_tube&quot;</span>)
+    print(<span class="s">&quot;path tube:    &quot;</span>, tube)
+    print(<span class="s">&quot;largest contributions at t = 2:&quot;</span>, <span class="s">&quot;, &quot;</span>.join(<span class="s">f&quot;{contribution:+.3f}&quot;</span> <span class="k">for</span> contribution <span class="k">in</span> tube.path_tube(time=<span class="n">2.0</span>).contributions[:<span class="n">6</span>]))</pre></div>
+<p>It prints:</p>
+<div class="code"><pre class="out">small windows: -0.474398, estimated error 1 (windows 1, time step 0.001); exact windows of up to 4 x 4 sites, 14.2 s
+path tube:     -0.470598, estimated error 0.002 (truncation 0.0008, time step 0.001); path tube of 2764 configurations, 143.5 s
+largest contributions at t = 2: -0.449, +0.001, +0.001, -0.001, -0.001, -0.001</pre></div>
+</section>
+<section><h2 class="plain">Things to try</h2><ul><li>Leave out <code>method=</code>. <code>compute</code> then tries both methods and returns the one that reaches the target.</li><li>Shift the blocks by one site, so that they no longer match the groups of the path tube, and compare the number of configurations.</li></ul></section>
+<nav class="pager"><a href="sensitivity_map.html">Previous: Sensitivity map</a><a href="worldlines.html">Next: Worldlines</a></nav>
+</main>
+<script src="widgets.js"></script>
+<script src="data/weak_plaquettes.js"></script>
+<script src="scenes.js"></script>
+<script src="examples.js"></script>
+</body>
+</html>

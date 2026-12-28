@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PathTube: classical simulation of quantum dynamics</title>
+<meta name="description" content="PathTube is an open-source classical algorithm for quantum dynamics, based on Feynman paths. It simulates quantum circuits and interacting electrons.">
+<meta property="og:title" content="PathTube">
+<meta property="og:description" content="A classical algorithm for quantum dynamics, based on Feynman paths.">
+<meta property="og:image" content="https://hao-zhang-quantum.github.io/PathTube/images/banner.png">
+<link rel="stylesheet" href="tutorial/tutorial.css">
+<link rel="stylesheet" href="examples/examples.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="sky"><h1 class="sr">PathTube</h1><canvas id="hero" role="img" aria-label="Feynman paths of a quantum echo on 20 qubits, from the initial state on the left to the final state on the right"></canvas></div>
+<main>
+<div id="field">
+  <input type="range" id="spread" min="0" max="28" value="6" aria-label="Strength of the magnetic field" aria-describedby="spread-read">
+  <div class="ends"><span>Paths concentrate</span><span>Paths scramble</span></div>
+  <p id="spread-read"></p>
+</div>
+<div class="intro">
+  <p><b>PathTube is a classical algorithm for quantum dynamics, based on Feynman paths.</b> It simulates quantum circuits and interacting electrons,
+  and computes what a quantum processor measures: the expectation value of an observable after the time evolution.</p>
+  <nav><a class="door first" href="tutorial/index.html">Play the tutorial</a><a class="door" href="examples/index.html">Browse the examples</a><a class="door"
+  href="https://github.com/hao-zhang-quantum/PathTube">Get the code</a></nav>
+</div>
+
+<section><h2 class="plain">How it works</h2>
+<p>The expectation value comes mainly from a thin bundle of Feynman paths, the <span class="con">path tube</span>. By focusing on these paths and approximating the others, PathTube gets accurate results efficiently.
+An evolution kernel follows the state in a basis that moves with it, and one of two engines limits the number of configurations.</p>
+<img class="picture" src="images/algorithm.png" alt="Left: a frame that moves with the paths keeps them on few configurations. Right: the worldlines inside the tube stay quantum, and the others become random signs.">
+<div class="row two">
+  <p><b>Tracking engine.</b> It keeps the configurations that matter for the state and for the observable, for example when electrons move on a lattice.</p>
+  <p><b>Averaging engine.</b> It keeps the worldlines that affect the observable most and turns the others into random signs, for example in quantum echoes.
+  <a href="examples/worldlines.html">Watch them move</a></p>
+</div>
+<p>The <a href="tutorial/index.html">tutorial</a> explains both in six short levels. The picture at the top shows Feynman paths of a quantum echo on a
+ring of 20 qubits, one of them in <span class="fwd">orange</span>: the ring evolves, one qubit is flipped, and the evolution is undone. The slider
+changes the strength of the magnetic field. The numbers below it count the configurations that each engine keeps halfway, where the qubit is flipped,
+to obtain, within 10%, the probability that a qubit five places from the flipped one returns to its initial state.</p>
+</section>
+
+<section><h2 class="plain">Google's 65-qubit quantum echoes</h2>
+<p>To our knowledge, PathTube is the first open-source algorithm that reproduces <a href="https://arxiv.org/abs/2506.10191">Google's 65-qubit
+OTOC<sup>(2)</sup> results</a>, and we are the first to report a higher signal-to-noise ratio than that of the processor: <b>3.7 or higher</b>, given
+Google's estimate of 2 to 3 for the processor. The 50 circuits take 2.8 A100 GPU-hours in total.</p>
+<div class="box"><div class="row two">
+  <figure><figcaption>50 circuits: processor (across), PathTube (up)</figcaption><canvas id="echo" width="230" height="150" role="img"
+  aria-label="The values of PathTube against those of the processor, with a correlation of 0.91"></canvas>
+  <p class="note">Their correlation is 0.91. It does not depend on the overall scale, which differs between the two.</p></figure>
+  <div class="snr"><figcaption>Signal-to-noise ratio</figcaption>
+    <div class="bars"><span>PathTube</span><div style="width:92.5%;background:var(--cyan)"></div><span>3.7</span>
+    <span>Processor</span><div style="width:75%;background:var(--orange)"></div><span>3</span></div>
+    <p class="note">The errors of the two are taken as independent.
+    <a href="https://github.com/hao-zhang-quantum/PathTube#how-we-estimate-the-snr">How we estimate it</a></p></div>
+</div></div>
+<p><a href="https://github.com/hao-zhang-quantum/PathTube/tree/main/repro/65q_worldlines">Run the 50 circuits yourself</a>, or read
+<a href="https://github.com/hao-zhang-quantum/PathTube/releases/tag/v0.1.0">all 600 computed values</a>.</p>
+</section>
+
+<section><h2 class="plain">Your own quantum dynamics, in Python</h2>
+<p>Write down the Hamiltonian or the circuit, the initial state and the observable. PathTube chooses the method and returns the value with an estimate of its
+error. It takes one- and two-qubit gates, spin Hamiltonians with one- and two-body terms, and echoes, and runs on a CPU.</p>
+<div class="code"><pre data-copy>pip install pathtube</pre></div>
+<div class="code"><pre data-copy><span class="k">import</span> pathtube <span class="k">as</span> pt
+
+qubits      = pt.Qubits(pt.SquareLattice(<span class="n">6</span>, <span class="n">6</span>))
+hamiltonian = (-sum(qubits.pauli_z[i] * qubits.pauli_z[j] <span class="k">for</span> i, j <span class="k">in</span> qubits.lattice.bonds)
+               - sum(qubits.pauli_x))
+
+magnetization = pt.expectation(
+    observable    = qubits.pauli_z[<span class="n">3</span>, <span class="n">3</span>],
+    initial_state = qubits.all_zeros(),
+    evolution     = pt.time_evolution(hamiltonian, duration=<span class="n">0.5</span>),
+)
+print(magnetization.compute(target_error=<span class="n">0.01</span>))</pre></div>
+<div class="code"><pre class="out">0.868046, estimated error 0.003 (windows 0.002, time step 0.0008); exact windows of up to 4 x 4 sites, 1.4 s</pre></div>
+<p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/README.md">What it computes and how</a></p>
+</section>
+
+<section><h2 class="plain">Examples</h2>
+<div class="cards">
+<a class="card" href="examples/ising_quench.html"><canvas width="150" height="130" data-scene="ising_quench" data-at="0.42" aria-hidden="true"></canvas><h3>Ising quench</h3><p>36 spins point up when a magnetic field is switched on across them.</p></a>
+<a class="card" href="examples/kitaev_honeycomb.html"><canvas width="150" height="130" data-scene="kitaev_honeycomb" data-at="0.6" aria-hidden="true"></canvas><h3>Kitaev honeycomb</h3><p>Energy moves between three kinds of bonds that each couple a different spin component.</p></a>
+<a class="card" href="examples/quantum_echo.html"><canvas width="150" height="130" data-scene="quantum_echo" data-at="0.6" aria-hidden="true"></canvas><h3>Quantum echo</h3><p>One flipped qubit disturbs an echo. The map shows how far the disturbance reaches.</p></a>
+<a class="card" href="examples/playground.html"><canvas width="150" height="130" data-scene="playground" data-at="0.8" aria-hidden="true"></canvas><h3>Playground</h3><p>Draw the bonds, choose the couplings, and get the script for it.</p></a>
+</div>
+<p class="all"><a href="examples/index.html">All twelve examples</a></p>
+</section>
+
+<section><h2 class="plain">Citation</h2>
+<p>Hao Zhang and Matthew Otten, <b>Simulating quantum processors at both extremes of Feynman path spreading</b>, arXiv:<i>coming very soon</i> (2026)</p>
+<div class="code"><pre data-copy>@software{pathtube,
+  author = {Zhang, Hao and Otten, Matthew},
+  title  = {PathTube: classical simulation of quantum dynamics},
+  year   = {2026},
+  doi    = {10.5281/zenodo.25620929},
+  url    = {https://github.com/hao-zhang-quantum/PathTube}
+}</pre></div>
+</section>
+<footer>PathTube is free software under the MIT license. Circuits and processor values of the 65-qubit experiment: Google Quantum AI,
+<a href="https://doi.org/10.5281/zenodo.15640503">10.5281/zenodo.15640503</a>, CC BY 4.0.</footer>
+</main>
+<script src="examples/widgets.js"></script>
+<script src="home_data.js"></script>
+<script src="home.js"></script>
+<script src="examples/data/ising_quench.js"></script>
+<script src="examples/data/kitaev_honeycomb.js"></script>
+<script src="examples/data/quantum_echo.js"></script>
+<script src="examples/scenes.js"></script>
+</body>
+</html>

@@ -58,8 +58,13 @@ class ExactWindows:
                 self.log[(a, b, h)] = v
 
     def M(self, a, b, h):
-        """M_R(t_k) on TS of run (a, b, h)"""
-        return self.table[(a, b, h)] if (a, b, h) in self.table else self.log[(a, b, h)]
+        """M_R(t_k) on TS of run (a, b, h), or of another run of its symmetry class if that one is stored (M_R is the same)"""
+        for d in (self.table, self.log):
+            if (a, b, h) in d: return d[(a, b, h)]
+        for d in (self.table, self.log):
+            for k in sorted(d):
+                if canon(k) == canon((a, b, h)): return d[k]
+        raise KeyError(f"no exact window for run {(a, b, h)} or its class")
 
     def per_site(self, run, a, b):
         """{t: m_R(t)} on TS of run `run` (any member of the class of an a x b window)"""

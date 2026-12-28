@@ -1,7 +1,7 @@
 {
   "title": "PathTube: classical simulation of quantum dynamics",
   "upload_type": "software",
-  "description": "<p>PathTube is a classical algorithm that simulates quantum dynamics, of quantum circuits and of interacting electrons. This release reproduces the off-diagonal second-order out-of-time-order correlators of Google's 65-qubit quantum echo circuits (arXiv:2506.10191).</p>",
+  "description": "<p>PathTube is a classical algorithm that simulates quantum dynamics, of quantum circuits and of interacting electrons. Its Python interface computes expectation values for general qubit circuits and spin Hamiltonians, with an estimate of the error. The repository also reproduces the off-diagonal second-order out-of-time-order correlators of Google's 65-qubit quantum echo circuits (arXiv:2506.10191).</p>",
   "creators": [
     {
       "name": "Zhang, Hao",

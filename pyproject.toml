@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77", "pybind11>=2.10"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pathtube"
+version = "0.1.1"
+description = "A classical algorithm for quantum dynamics, based on Feynman paths"
+readme = "kernel/README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "numpy>=2; sys_platform == 'win32'"]          # NumPy 1 has 32-bit integers on Windows
+authors = [{ name = "Hao Zhang" }, { name = "Matthew Otten" }]
+keywords = ["quantum dynamics", "quantum circuits", "Feynman paths", "classical simulation"]
+classifiers = ["Programming Language :: Python :: 3", "Programming Language :: C++", "Topic :: Scientific/Engineering :: Physics",
+               "Operating System :: POSIX :: Linux", "Operating System :: MacOS", "Operating System :: Microsoft :: Windows"]
+
+[project.urls]
+Homepage = "https://hao-zhang-quantum.github.io/PathTube/"
+Source = "https://github.com/hao-zhang-quantum/PathTube"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["kernel"]
+include = ["pathtube*"]
+
+[tool.pytest.ini_options]
+testpaths = ["kernel/tests"]
+pythonpath = ["kernel/tests"]          # the tests use the installed package
+
+[tool.cibuildwheel]
+build = "cp39-* cp310-* cp311-* cp312-* cp313-* cp314-*"
+skip = "*-musllinux_*"
+archs = ["auto64"]
+test-extras = ["test"]
+test-command = 'pytest -q {project}/kernel/tests/test_kernel.py {project}/kernel/tests/test_state_vector.py {project}/kernel/tests/test_operators.py && pytest -q -k "circuits or echoes or evolutions" {project}/kernel/tests/test_random_problems.py'
+macos.archs = ["arm64", "x86_64"]

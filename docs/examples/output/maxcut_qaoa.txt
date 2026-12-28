@@ -1,0 +1,2 @@
+1 layer(s): 49.86 of 72 edges are cut on average (0.6925 of them), at most 6 of 48 qubits matter for an edge
+2 layer(s): 54.50 of 72 edges are cut on average (0.7569 of them), at most 14 of 48 qubits matter for an edge

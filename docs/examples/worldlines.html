@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worldlines: PathTube examples</title>
+<meta name="description" content="Quantum states travel through a circuit. A few of them are followed, and random signs replace the others.">
+<link rel="stylesheet" href="../tutorial/tutorial.css">
+<link rel="stylesheet" href="examples.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main data-example="worldlines">
+<nav class="top"><a href="../index.html">PathTube</a><a href="index.html">All examples</a><a href="playground.html">Playground</a></nav>
+<h1 data-pixel>Worldlines</h1>
+<p class="lead">An echo on 36 qubits. Every two-qubit gate swaps its qubits and adds a phase, so each quantum state moves through the lattice along a path of its own, its worldline. The averaging engine keeps the few worldlines that matter most for the measured qubit. All others act on them only through random signs.</p>
+<p class="eq">OTOC = ⟨ B(t) M B(t) M ⟩, &nbsp; two-qubit gate = SWAP · e<sup>i a ZZ</sup> · single-qubit gates</p>
+<div class="box" id="play"></div>
+<section><h2 class="plain">What to look for</h2><ul><li>Follow a colored tile. It is one quantum state on its way through the lattice.</li><li>On the way back every state returns to where it started, and the signs return in the opposite order. This keeps the echo intact.</li><li>Move the second slider. With 10 of the 36 worldlines the value agrees with a calculation that keeps all of them.</li></ul></section>
+<section><h2 class="plain">How it was calculated</h2><p>The complete state of 36 qubits would take a terabyte of memory. PathTube first leaves out the gates that cancel in the echo, so the path that the script prints turns back earlier than the one in the picture. It starts with the worldlines that connect the flipped qubit with the measured one, tries the others one by one, in pairs and many at once, and adds those that change the value most. Each value is an average over 16 draws of the signs and takes a few seconds on a laptop. The dashed line needs no signs: it keeps all 36 worldlines, and between the two halves of the circuit 270 million configurations that are selected at random.</p></section>
+<section><h2 class="plain">The script</h2>
+<p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/examples/worldlines.py">kernel/examples/worldlines.py</a> is complete and can be run as it is.</p>
+<div class="code"><pre data-copy><span class="s">&quot;&quot;&quot;A quantum echo on 36 qubits, calculated with a few of its worldlines.
+
+Every two-qubit gate swaps two qubits and adds a phase. The quantum states move through the lattice, each along its worldline, and only the
+phases couple them. A complete state vector would take a terabyte of memory. The averaging engine keeps a few worldlines as quantum states and
+puts random signs in place of the others.&quot;&quot;&quot;</span>
+<span class="k">import</span> numpy <span class="k">as</span> np
+
+<span class="k">import</span> pathtube <span class="k">as</span> pt
+
+SIDE = <span class="n">6</span>
+
+
+<span class="k">def</span> random_circuit(layers, seed=<span class="n">1</span>):
+    <span class="s">&quot;&quot;&quot;Random quarter turns of all qubits, then two-qubit gates on a quarter of the bonds, in turn.&quot;&quot;&quot;</span>
+    generator, gates = np.random.default_rng(seed), []
+    <span class="k">for</span> layer <span class="k">in</span> range(layers):
+        gates += [pt.gates.rotation(<span class="s">&quot;XYZ&quot;</span>[generator.integers(<span class="n">3</span>)], qubit, np.pi / <span class="n">2</span>) <span class="k">for</span> qubit <span class="k">in</span> range(SIDE ** <span class="n">2</span>)]
+        step, start = (<span class="n">1</span> <span class="k">if</span> layer % <span class="n">2</span> == <span class="n">0</span> <span class="k">else</span> SIDE), layer // <span class="n">2</span> % <span class="n">2</span>
+        <span class="k">for</span> site <span class="k">in</span> range(SIDE ** <span class="n">2</span>):
+            position = site % SIDE <span class="k">if</span> step == <span class="n">1</span> <span class="k">else</span> site // SIDE
+            <span class="k">if</span> position % <span class="n">2</span> == start <span class="k">and</span> position + <span class="n">1</span> &lt; SIDE:
+                gates.append(pt.gates.fermionic_simulation(site, site + step, swap_angle=np.pi / <span class="n">2</span>, phase_angle=<span class="n">0.36</span>))
+    <span class="k">return</span> pt.Circuit(gates)
+
+
+<span class="k">def</span> correlator(layers=<span class="n">10</span>, butterfly=(<span class="n">1</span>, <span class="n">2</span>), measured=(<span class="n">3</span>, <span class="n">3</span>)):
+    <span class="s">&quot;&quot;&quot;How much a flip of one qubit in the middle of the echo disturbs another one: 1 if not at all.&quot;&quot;&quot;</span>
+    qubits = pt.Qubits(pt.SquareLattice(SIDE, SIDE))
+    <span class="k">return</span> pt.otoc(random_circuit(layers), butterfly_operator=qubits.pauli_x[butterfly], measured_operator=qubits.pauli_z[measured],
+                   initial_state=qubits.all_zeros())
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    problem = correlator()
+    worldlines = problem.worldlines()
+    path = worldlines.paths[worldlines.order[<span class="n">0</span>]]
+    print(<span class="s">f&quot;{len(worldlines)} worldlines matter; the measured one runs through the qubits&quot;</span>, *[qubit <span class="k">for</span> _, qubit <span class="k">in</span> path][:<span class="n">11</span>])
+    <span class="k">for</span> number <span class="k">in</span> (<span class="n">4</span>, <span class="n">6</span>, <span class="n">8</span>, <span class="n">10</span>, <span class="n">12</span>):
+        print(problem.compute(kept_worldlines=number))</pre></div>
+<p>It prints:</p>
+<div class="code"><pre class="out">36 worldlines matter; the measured one runs through the qubits 21 20 14 13 7 6 7 13 14 20 21
+-0.728511, estimated error 0.1 (worldlines 0.07, draws 0.06); 4 worldlines kept, average over 16 random draws, 3.6 s
+-0.739659, estimated error 0.04 (worldlines 0.03, draws 0.01); 6 worldlines kept, average over 16 random draws, 4.8 s
+-0.727844, estimated error 0.03 (worldlines 0.02, draws 0.009); 8 worldlines kept, average over 16 random draws, 6.1 s
+-0.737756, estimated error 0.01 (worldlines 0.01, draws 4e-16); 10 worldlines kept, average over 16 random draws, 7.5 s
+-0.737756, estimated error 9e-15 (worldlines 8e-15, draws 6e-16); 12 worldlines kept, average over 16 random draws, 9.5 s</pre></div>
+</section>
+<section><h2 class="plain">Things to try</h2><ul><li>Replace <code>swap_angle=np.pi / 2</code> by <code>np.pi / 4</code>. The gates then swap only halfway, so the worldlines stay in place, and more of them are needed.</li><li>Call <code>problem.compute(target_error=0.02)</code>. PathTube then decides on its own how many worldlines to keep.</li></ul></section>
+<nav class="pager"><a href="weak_plaquettes.html">Previous: Weak plaquettes</a><a href="growing_windows.html">Next: Growing windows</a></nav>
+</main>
+<script src="widgets.js"></script>
+<script src="data/worldlines.js"></script>
+<script src="scenes.js"></script>
+<script src="examples.js"></script>
+</body>
+</html>

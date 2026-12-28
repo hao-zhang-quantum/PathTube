@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PathTube examples</title>
+<meta name="description" content="Twelve calculations with PathTube, each with a short script, an interactive picture and its results.">
+<link rel="stylesheet" href="../tutorial/tutorial.css">
+<link rel="stylesheet" href="examples.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+<nav class="top"><a href="../index.html">PathTube</a><a href="../tutorial/index.html">Tutorial: how PathTube works</a></nav>
+<h1 data-pixel>Examples</h1>
+<p class="lead">Write down a Hamiltonian or a circuit of qubits, an initial state and an observable, and PathTube computes the expectation value with an
+estimate of its error. Each picture below is one such calculation. The slider at the bottom of the window moves the time in all of them.</p>
+<section><h2 class="plain">Magnets after a sudden change</h2>
+<div class="cards">
+<a class="card" href="ising_quench.html"><canvas width="150" height="130" data-scene="ising_quench" aria-hidden="true"></canvas><h3>Ising quench</h3><p>36 spins point up when a magnetic field is switched on across them.</p></a>
+<a class="card" href="triangular_lattice.html"><canvas width="150" height="130" data-scene="triangular_lattice" aria-hidden="true"></canvas><h3>Triangular lattice</h3><p>An antiferromagnet loses its order faster when a third bond frustrates it.</p></a>
+<a class="card" href="kitaev_honeycomb.html"><canvas width="150" height="130" data-scene="kitaev_honeycomb" aria-hidden="true"></canvas><h3>Kitaev honeycomb</h3><p>Energy moves between three kinds of bonds that each couple a different spin component.</p></a>
+<a class="card" href="two_magnons.html"><canvas width="150" height="130" data-scene="two_magnons" aria-hidden="true"></canvas><h3>Two magnons</h3><p>Two flipped spins spread as waves, or stay together as a bound pair.</p></a>
+</div></section>
+<section><h2 class="plain">Quantum simulators and circuits</h2>
+<div class="cards">
+<a class="card" href="long_range_ions.html"><canvas width="150" height="130" data-scene="long_range_ions" aria-hidden="true"></canvas><h3>Trapped ions</h3><p>Correlations spread along a chain whose spins interact over any distance.</p></a>
+<a class="card" href="time_crystal.html"><canvas width="150" height="130" data-scene="time_crystal" aria-hidden="true"></canvas><h3>Time crystal</h3><p>A kicked magnet repeats itself every second period, although the kicks are imperfect.</p></a>
+<a class="card" href="quantum_echo.html"><canvas width="150" height="130" data-scene="quantum_echo" aria-hidden="true"></canvas><h3>Quantum echo</h3><p>One flipped qubit disturbs an echo. The map shows how far the disturbance reaches.</p></a>
+<a class="card" href="maxcut_qaoa.html"><canvas width="150" height="130" data-scene="maxcut_qaoa" aria-hidden="true"></canvas><h3>MaxCut with QAOA</h3><p>A quantum optimization circuit divides a network of 48 nodes into two groups.</p></a>
+</div></section>
+<section><h2 class="plain">A look inside</h2>
+<div class="cards">
+<a class="card" href="sensitivity_map.html"><canvas width="150" height="130" data-scene="sensitivity_map" aria-hidden="true"></canvas><h3>Sensitivity map</h3><p>The influence of every bond and every field on the spin in the middle.</p></a>
+<a class="card" href="weak_plaquettes.html"><canvas width="150" height="130" data-scene="weak_plaquettes" aria-hidden="true"></canvas><h3>Weak plaquettes</h3><p>Nine blocks oscillate almost on their own, and the path tube follows them to late times.</p></a>
+<a class="card" href="worldlines.html"><canvas width="150" height="130" data-scene="worldlines" aria-hidden="true"></canvas><h3>Worldlines</h3><p>Quantum states travel through a circuit. A few of them are followed, and random signs replace the others.</p></a>
+<a class="card" href="growing_windows.html"><canvas width="150" height="130" data-scene="growing_windows" aria-hidden="true"></canvas><h3>Growing windows</h3><p>Small pieces of a chain, added and subtracted, give the value on the whole chain.</p></a>
+</div></section>
+<section><h2 class="plain">Your own Hamiltonian</h2>
+<div class="cards">
+<a class="card" href="playground.html"><canvas width="150" height="130" data-scene="playground" aria-hidden="true"></canvas><h3>Playground</h3><p>Draw the bonds, choose the couplings, and get the script for it.</p></a>
+</div></section>
+
+<section><h2 class="plain">A complete script</h2>
+<p>These lines calculate one point of the first example.</p>
+<div class="code"><pre data-copy><span class="k">import</span> pathtube <span class="k">as</span> pt
+
+qubits      = pt.Qubits(pt.SquareLattice(<span class="n">6</span>, <span class="n">6</span>))
+x, z        = qubits.pauli_x, qubits.pauli_z
+hamiltonian = -sum(z[i] * z[j] <span class="k">for</span> i, j <span class="k">in</span> qubits.lattice.bonds) - <span class="n">3</span> * sum(x)
+evolution   = pt.time_evolution(hamiltonian, duration=<span class="n">0.4</span>)
+print(pt.expectation(z[<span class="n">2</span>, <span class="n">2</span>], qubits.all_zeros(), evolution).compute(target_error=<span class="n">0.01</span>))</pre></div>
+</section>
+<div id="clock"><div class="ctl"></div></div>
+</main>
+<script src="widgets.js"></script>
+<script src="data/ising_quench.js"></script>
+<script src="data/triangular_lattice.js"></script>
+<script src="data/kitaev_honeycomb.js"></script>
+<script src="data/long_range_ions.js"></script>
+<script src="data/two_magnons.js"></script>
+<script src="data/time_crystal.js"></script>
+<script src="data/quantum_echo.js"></script>
+<script src="data/maxcut_qaoa.js"></script>
+<script src="data/sensitivity_map.js"></script>
+<script src="data/weak_plaquettes.js"></script>
+<script src="data/worldlines.js"></script>
+<script src="data/growing_windows.js"></script>
+<script src="scenes.js"></script>
+<script src="overview.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@ usage: python lc/assemble.py --exact-table T [T ...] --exact-logs D [D ...] --fu
   --full          directories of complete lists full_U{U}_*.res; the first one holding files for that U is used
   --orb, --plq    directories of truncated orbital (orb_U{U}_{c|e|k}_m*.res, orb45_U{U}_h{h}_m*.res) and plaquette runs
   --plq-run       a plaquette run under another file name, used only for a label the directories lack
-  --U8, --U4      source of each 4x4 class, e.g. c=plq:1e6,e=plq:1e6,k=plq:1e6 (labels as in the source table: orb:m, orbx:m1/m2, plq:K);
+  --U8, --U4      source of each 4x4 class, e.g. c=plq:3e6,e=plq:3e6,k=plq:3e6 (labels as in the source table: orb:m, orbx:m1/m2, plq:K);
                   defaults = the paper's recipe (SPEC); --spec U:SPEC for another U, --Us the values of U to assemble
   --m45           budget of the 4x5 windows in the next order (orbital label orb:M)
   --save OUTDIR   write lc_U{U}_{L}x{L}.tsv (<= 4x4 PathTube-LC and exact-window LC) and lc45_U{U}_{L}x{L}_m{M}.tsv; refused if G-A fails"""
@@ -21,7 +21,7 @@ from lc.clusters import canon, all_keys, classes, representatives, rects, run_ke
 from lc.expansion import lc, ORDERS
 from lc.readers import (ExactWindows, CLASSES_44, H45, complete_lists, runs_44, runs_45, parse_extra_plq)
 
-SPEC = {8: "c=plq:1e6,e=plq:1e6,k=plq:1e6", 4: "c=orb:8.4e6,e=orb:8.4e6,k=orb:8.4e6"}   # the paper's recipe: one unit and budget per U
+SPEC = {8: "c=plq:3e6,e=plq:3e6,k=plq:3e6", 4: "c=orb:8.4e6,e=orb:8.4e6,k=orb:8.4e6"}   # the paper's recipe: one unit and budget per U
 GA_TOL = 2e-4                                    # G-A: complete lists against the exact windows, max |d m_R| per step
 
 

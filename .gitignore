@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 *.o
 *.so
+*.pyd
 *.tar
 *.tar.gz
 .DS_Store
@@ -14,8 +15,12 @@ mp/gpu/mpgpu
 tests/out_*.txt
 tests/out_waist/
 build/
+docs/examples/results/
 ms.res
 ms_plaquette.tsv
 mp_s*.bin
 repro/65q_worldlines/out_*/
 pt_env.sh
+*.egg-info/
+.pytest_cache/
+_compiled_kernel*
