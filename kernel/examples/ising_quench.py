@@ -17,6 +17,6 @@ if __name__ == "__main__":
     print("one value:", magnetization(2, 2, field=1.0, duration=0.5).compute(target_error=0.01))
 
     print("\nthe whole curve, for a strong field")
-    series = magnetization(2, 2, field=3.0, duration=0.6).time_series(target_error=0.01)
+    series = magnetization(2, 2, field=3.0, duration=0.6).time_series(target_error=0.02)
     for time, value, error in list(zip(series.times, series.values, series.estimated_errors))[::4]:
         print(f"t = {time:.2f}   {value:+.4f} +- {error:.4f}")

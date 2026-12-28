@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kagome lattice: PathTube examples</title>
+<meta name="description" content="The three spins of every triangle start at 120 degrees to each other, and this order fades.">
+<link rel="stylesheet" href="../tutorial/tutorial.css">
+<link rel="stylesheet" href="examples.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main data-example="kagome_quench">
+<nav class="top"><a href="../index.html">PathTube</a><a href="index.html">All examples</a><a href="playground.html">Playground</a></nav>
+<h1 data-pixel>Kagome lattice</h1>
+<p class="lead">Three antiferromagnetic neighbours cannot all point in opposite directions. The best that classical spins can do is an angle of 120 degrees between any two of them. In the triangular lattice the triangles share their edges, and in the kagome lattice they only share their corners. All spins start in this order, and quantum fluctuations wash it out.</p>
+<p class="eq">H = Σ<sub>⟨ij⟩</sub> S<sub>i</sub>·S<sub>j</sub></p>
+<div class="box" id="play"></div>
+<section><h2 class="plain">What to look for</h2><ul><li>The arrows keep their directions and become shorter.</li><li>On the triangular lattice every spin has six neighbours instead of four, and the order fades faster.</li></ul></section>
+<section><h2 class="plain">How it was calculated</h2><p>Both lattices come with PathTube, and any other one can be given as a list of bonds. The windows grow along the bonds, starting from sites, bonds and triangles.</p></section>
+<section><h2 class="plain">The script</h2>
+<p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/examples/kagome_quench.py">kernel/examples/kagome_quench.py</a> is complete and can be run as it is.</p>
+<div class="code"><pre data-copy><span class="s">&quot;&quot;&quot;Heisenberg antiferromagnets on a kagome and on a triangular lattice. Every triangle starts with its three spins at 120 degrees to each other, the
+best that classical spins can do. How fast is this order lost?&quot;&quot;&quot;</span>
+<span class="k">from</span> math <span class="k">import</span> cos, pi, sin
+
+<span class="k">import</span> pathtube <span class="k">as</span> pt
+
+
+<span class="k">def</span> order(lattice, third, duration, time_step=<span class="k">None</span>):
+    <span class="s">&quot;&quot;&quot;The spin in the middle along the direction in which it started. `third` is 0, 1 or 2 for every site, different within every triangle.&quot;&quot;&quot;</span>
+    qubits, angles = pt.Qubits(lattice), [<span class="n">2</span> * pi / <span class="n">3</span> * third(*lattice.position(site)) <span class="k">for</span> site <span class="k">in</span> range(len(lattice))]
+    paulis, middle = (qubits.pauli_x, qubits.pauli_y, qubits.pauli_z), lattice.center
+    hamiltonian = sum(pauli[i] * pauli[j] <span class="k">for</span> pauli <span class="k">in</span> paulis <span class="k">for</span> i, j <span class="k">in</span> lattice.bonds) / <span class="n">4</span>
+    state = qubits.product_state([[cos(angle / <span class="n">2</span>), sin(angle / <span class="n">2</span>)] <span class="k">for</span> angle <span class="k">in</span> angles])
+    observable = cos(angles[middle]) * qubits.pauli_z[middle] + sin(angles[middle]) * qubits.pauli_x[middle]
+    <span class="k">return</span> pt.expectation(observable, state, pt.time_evolution(hamiltonian, duration, time_step))
+
+
+<span class="k">def</span> kagome(rows, columns):
+    <span class="k">return</span> pt.KagomeLattice(rows, columns), <span class="k">lambda</span> row, column, corner: corner
+
+
+<span class="k">def</span> triangular(rows, columns):
+    <span class="k">return</span> pt.TriangularLattice(rows, columns), <span class="k">lambda</span> row, column: (column + <span class="n">2</span> * (row % <span class="n">2</span>)) % <span class="n">3</span>
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    <span class="k">for</span> name, (lattice, third) <span class="k">in</span> ((<span class="s">&quot;kagome&quot;</span>, kagome(<span class="n">6</span>, <span class="n">6</span>)), (<span class="s">&quot;triangular&quot;</span>, triangular(<span class="n">9</span>, <span class="n">9</span>))):
+        results = [order(lattice, third, time).compute(target_error=<span class="n">0.03</span>) <span class="k">for</span> time <span class="k">in</span> (<span class="n">0.2</span>, <span class="n">0.4</span>, <span class="n">0.6</span>, <span class="n">0.8</span>)]
+        print(<span class="s">f&quot;{name:10s} {len(lattice)} sites: &quot;</span>, <span class="s">&quot;   &quot;</span>.join(<span class="s">f&quot;{result.value:.3f} +- {result.estimated_error:.3f}&quot;</span> <span class="k">for</span> result <span class="k">in</span> results))</pre></div>
+<p>It prints:</p>
+<div class="code"><pre class="out">kagome     108 sites:  0.956 +- 0.000   0.835 +- 0.000   0.667 +- 0.002   0.488 +- 0.007
+triangular 81 sites:  0.935 +- 0.023   0.771 +- 0.013   0.561 +- 0.014   0.380 +- 0.024</pre></div>
+</section>
+<section><h2 class="plain">Things to try</h2><ul><li>Give <code>order</code> the pattern <code>lambda row, column, corner: 0</code>. All spins are then parallel, which is an eigenstate, and nothing happens.</li><li>Replace the lattice by <code>pt.HoneycombLattice(5, 5)</code>, start from <code>neel_state()</code>, and compare.</li></ul></section>
+<nav class="pager"><a href="triangular_lattice.html">Previous: Triangular lattice</a><a href="kitaev_honeycomb.html">Next: Kitaev honeycomb</a></nav>
+</main>
+<script src="widgets.js"></script>
+<script src="data/kagome_quench.js"></script>
+<script src="scenes.js"></script>
+<script src="examples.js"></script>
+</body>
+</html>

@@ -12,7 +12,7 @@ from numbers import Number
 
 import numpy as np
 
-from .lattice import SquareLattice
+from .lattice import Lattice
 
 PAULI_MATRICES = {
     "I": np.eye(2, dtype=complex),
@@ -157,7 +157,7 @@ class Qubits:
 
     def __init__(self, number_of_qubits_or_lattice):
         given = number_of_qubits_or_lattice
-        self.lattice = given if isinstance(given, SquareLattice) else None
+        self.lattice = given if isinstance(given, Lattice) else None
         self.number_of_qubits = len(given) if self.lattice else int(given)
         self.pauli_x, self.pauli_y, self.pauli_z = (PauliFamily(letter, self.number_of_qubits, self.lattice) for letter in "XYZ")
 
@@ -176,8 +176,7 @@ class Qubits:
 
     def neel_state(self):
         """Neighbours opposite, qubit 0 in |0>."""
-        parity = (lambda qubit: sum(self.lattice.position(qubit)) % 2) if self.lattice else (lambda qubit: qubit % 2)
-        return self.computational_basis_state([parity(qubit) for qubit in range(self.number_of_qubits)])
+        return self.computational_basis_state(self.lattice.two_colors() if self.lattice else [qubit % 2 for qubit in range(self.number_of_qubits)])
 
     def product_state(self, single_qubit_states):
         states = [np.asarray(state, dtype=complex) for state in single_qubit_states]
@@ -196,20 +195,3 @@ class ProductState:
         self.number_of_qubits = len(single_qubit_states)
         if any(np.shape(state) != (2,) or not abs(np.linalg.norm(state) - 1) < 1e-6 for state in single_qubit_states):
             raise ValueError("every qubit needs a normalized vector of two amplitudes; qubits.product_state() normalizes them")
-
-def generic_state(state, gates):
-    """A product state of the same qubits in which neighbours, joined by a two-qubit gate, always point in different directions, none of them
-    special. No symmetry or conserved quantity keeps such a state at rest."""
-    neighbours, colours = {}, []
-    for qubits in {gate.qubits for gate in gates if len(gate.qubits) == 2}:
-        neighbours.setdefault(max(qubits), set()).add(min(qubits))
-    for qubit in range(state.number_of_qubits):
-        taken = {colours[other] for other in neighbours.get(qubit, ())}
-        colours.append(next(colour for colour in range(len(taken) + 1) if colour not in taken))
-    return ProductState([direction(colour) for colour in colours], state.lattice)
-
-
-def direction(number):
-    """The state of a qubit that points in one of many directions spread over the sphere."""
-    height, angle = 1 - 2 * ((number + 0.5) * 0.6180339887 % 1), 0.5 + 2.4 * number
-    return np.array([np.sqrt((1 + height) / 2), np.sqrt((1 - height) / 2) * np.exp(1j * angle)])

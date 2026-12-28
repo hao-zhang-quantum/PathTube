@@ -64,10 +64,10 @@ def test_an_observable_on_many_qubits():
     expectation, exact = quench(0.1, observable=lambda qubits: np.prod([qubits.pauli_z[i] for i in range(9)]))
     parity = expectation.compute(target_error=0.5)
     assert abs(parity.value - exact) < parity.time_step_error < 10 * abs(parity.value - exact)
-    qubits, product = pt.Qubits(24), 1
-    for i in range(24):
+    qubits, product = pt.Qubits(30), 1
+    for i in range(30):
         product = product * qubits.pauli_z[i]
-    evolution = pt.time_evolution(sum(qubits.pauli_x) + sum(qubits.pauli_z[i] * qubits.pauli_z[i + 1] for i in range(23)), 0.1, time_step=0.05)
+    evolution = pt.time_evolution(sum(qubits.pauli_x) + sum(qubits.pauli_z[i] * qubits.pauli_z[i + 1] for i in range(29)), 0.1, time_step=0.05)
     with pytest.warns(UserWarning, match="time step"):
         result = pt.expectation(product, qubits.all_zeros(), evolution).compute(method="path_tube", target_error=0.5, max_configurations=16)
     assert np.isnan(result.time_step_error) and np.isnan(result.estimated_error) and result.converged is False
@@ -203,3 +203,18 @@ def test_the_error_of_an_echo_does_not_vanish_by_accident():
         result = pt.otoc(pt.time_evolution(hamiltonian, 1.6), x[4], z[1], qubits.all_zeros()).compute(target_error=0.01)
         fine = pt.otoc(pt.time_evolution(hamiltonian, 1.6, 0.01), x[4], z[1], qubits.all_zeros()).compute(target_error=0.01)
         assert abs(result.value - fine.value) < result.estimated_error + fine.estimated_error
+
+
+def test_the_error_of_a_short_echo_does_not_vanish_by_accident():
+    """The longest time step is the whole evolution, so there is nothing coarser to compare with, and one change alone can be small by accident."""
+    qubits = pt.Qubits(5)
+    x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+    butterfly, measured = x[3].matrix(range(5)), z[1].matrix(range(5))
+    for field in np.arange(0.4, 1.8, 0.2):
+        hamiltonian = sum(x[i] * x[i + 1] + 0.4 * z[i] * z[i + 1] for i in range(4)) - field * sum(z) - 0.7 * sum(y)
+        energies, vectors = np.linalg.eigh(hamiltonian.matrix(range(5)))
+        for duration in np.arange(0.1, 0.5, 0.05):
+            evolution = (vectors * np.exp(-1j * duration * energies)) @ vectors.conj().T
+            exact = np.linalg.matrix_power(evolution.conj().T @ butterfly @ evolution @ measured, 4)[0, 0].real
+            result = pt.otoc(pt.time_evolution(hamiltonian, duration), x[3], z[1], qubits.all_zeros(), order=2).compute(target_error=0.03)
+            assert abs(result.value - exact) < result.estimated_error + 1e-9

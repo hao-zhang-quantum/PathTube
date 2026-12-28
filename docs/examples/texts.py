@@ -3,8 +3,8 @@
 card: what the overview says.  lead: what the page starts with.  equation: the Hamiltonian or the circuit.  look: what to see in the picture.
 method: how the values were calculated.  try_: changes of the script that are worth a try."""
 
-GROUPS = [("Magnets after a sudden change", ["ising_quench", "triangular_lattice", "kitaev_honeycomb", "two_magnons"]),
-          ("Quantum simulators and circuits", ["long_range_ions", "time_crystal", "quantum_echo", "maxcut_qaoa"]),
+GROUPS = [("Magnets after a sudden change", ["ising_quench", "triangular_lattice", "kagome_quench", "kitaev_honeycomb", "two_magnons"]),
+          ("Quantum simulators and circuits", ["long_range_ions", "time_crystal", "kicked_ising_127", "quantum_echo", "maxcut_qaoa"]),
           ("A look inside", ["sensitivity_map", "weak_plaquettes", "worldlines", "growing_windows"])]
 
 PAGES = {
@@ -18,7 +18,7 @@ PAGES = {
               "At h = 3 the field wins. All spins turn over together and point down before t = 0.6.",
               "Spins at the edge have fewer neighbours, so they turn earlier than those in the middle. Select a corner to compare."],
         method="PathTube cuts windows out of the lattice, solves each of them exactly, and adds up what every window contributes beyond the smaller "
-               "ones inside it. Up to t = 0.8, windows of up to 25 sites keep the estimated error below 0.03. By symmetry, six of the 36 spins "
+               "ones inside it. Up to t = 0.8, windows of up to 20 sites keep the estimated error below 0.05. By symmetry, six of the 36 spins "
                "determine the whole map.",
         try_=["Set <code>duration=1.2</code> and watch the estimated error grow.",
               "Replace <code>SquareLattice(6, 6)</code> by <code>SquareLattice(20, 20)</code> and ask for the spin (10, 10). The lattice has "
@@ -33,10 +33,23 @@ PAGES = {
         look=["In the middle of the lattice the order decays faster with the diagonal bond than without it. The dashed curve is the square lattice.",
               "At early times all lattices behave alike, because the diagonal bonds connect parallel spins and at first have nothing to flip.",
               "With J′ = 1.5 the entanglement spreads fastest, and the estimated error grows first."],
-        method="A lattice is a list of bonds, so the script only adds the diagonals to those of the square lattice. The windows stay "
-               "rectangular and contain the diagonal bonds that fit into them.",
+        method="A lattice is a list of bonds, so the script only adds the diagonals to those of the square lattice. The windows grow along the "
+               "strongest bonds, so their shape changes with J′ by itself.",
         try_=["Give the diagonal bonds random strengths. Nothing else in the script has to change.",
               "Couple only every second diagonal, and compare the spins with and without the extra bond."]),
+    "kagome_quench": dict(
+        name="Kagome lattice",
+        card="The three spins of every triangle start at 120 degrees to each other, and this order fades.",
+        lead="Three antiferromagnetic neighbours cannot all point in opposite directions. The best that classical spins can do is an angle of 120 "
+             "degrees between any two of them. In the triangular lattice the triangles share their edges, and in the kagome lattice they only share "
+             "their corners. All spins start in this order, and quantum fluctuations wash it out.",
+        equation="H = Σ<sub>⟨ij⟩</sub> S<sub>i</sub>·S<sub>j</sub>",
+        look=["The arrows keep their directions and become shorter.",
+              "On the triangular lattice every spin has six neighbours instead of four, and the order fades faster."],
+        method="Both lattices come with PathTube, and any other one can be given as a list of bonds. The windows grow along the bonds, starting "
+               "from sites, bonds and triangles.",
+        try_=["Give <code>order</code> the pattern <code>lambda row, column, corner: 0</code>. All spins are then parallel, which is an eigenstate, and nothing happens.",
+              "Replace the lattice by <code>pt.HoneycombLattice(5, 5)</code>, start from <code>neel_state()</code>, and compare."]),
     "kitaev_honeycomb": dict(
         name="Kitaev honeycomb",
         card="Energy moves between three kinds of bonds that each couple a different spin component.",
@@ -48,8 +61,8 @@ PAGES = {
               "The energy is conserved, so the shares add up to one at all times. This confirms the time steps. The windows need their own "
               "check, because each of them conserves its energy by itself, and that is what the estimated errors are for.",
               "With a strong z coupling the energy stays mostly where it was."],
-        method="The honeycomb lattice is a square lattice with every second vertical bond missing, so windows work as before. The 45 bonds are 45 "
-               "separate calculations, and symmetry reduces them to 30.",
+        method="<code>HoneycombLattice</code> has its bonds sorted by direction, so each direction gets its own spin component. The 63 bonds are 63 "
+               "separate calculations.",
         try_=["Add a magnetic field, for example <code>- 0.3 * sum(qubits.pauli_x)</code>.",
               "Start from <code>neel_state()</code> and see how the energy flows then."]),
     "long_range_ions": dict(
@@ -94,6 +107,20 @@ PAGES = {
                "needs few configurations.",
         try_=["Set <code>kick_error = 0.3</code>. The rhythm is then gone after a few periods.",
               "Start from a Néel state instead of parallel spins."]),
+    "kicked_ising_127": dict(
+        name="Kicked Ising model",
+        card="A circuit on 127 qubits, connected as on an IBM processor and read from OpenQASM.",
+        lead="These 127 qubits are connected as on IBM's Eagle processor, which ran this circuit in an experiment in 2023. Every step turns all "
+             "qubits by the same angle about the x axis, and then all neighbours interact. The script writes the circuit as OpenQASM and reads it "
+             "back, as it would read one that comes from another program.",
+        equation="one step = Π<sub>⟨ij⟩</sub> R<sub>ZZ</sub>(−π/2) · Π<sub>i</sub> R<sub>X</sub>(θ)",
+        look=["For small angles the qubits stay close to where they started.",
+              "At 90 degrees all gates are Clifford gates, and the magnetization is exactly 0 after every step.",
+              "In between, qubits with three neighbours behave differently from those with two."],
+        method="During five steps, only qubits that are at most four bonds away can influence the measured one. PathTube leaves out all others and "
+               "calculates the rest without approximation.",
+        try_=["Take more steps. The number of qubits that matter grows quickly, and PathTube then reports an estimated error.",
+              "Read a circuit of your own with <code>pt.Circuit.from_openqasm(text)</code>."]),
     "quantum_echo": dict(
         name="Quantum echo",
         card="One flipped qubit disturbs an echo. The map shows how far the disturbance reaches.",
@@ -142,8 +169,8 @@ PAGES = {
         lead="The 36 spins are arranged in blocks of four, with strong bonds inside a block and weak ones between the blocks. The spins oscillate "
              "for a long time, and few configurations of a path tube are enough to follow them.",
         equation="H = Σ<sub>inside</sub> S<sub>i</sub>·S<sub>j</sub> + w Σ<sub>between</sub> S<sub>i</sub>·S<sub>j</sub>",
-        look=["With w = 0.1 both methods give the same curve. The windows report an estimated error above 0.1 from t = 2.8 on, although their "
-              "value is still right. The path tube reaches t = 8 with an estimated error that stays below 0.1.",
+        look=["With w = 0.1 both methods give the same curve. For a spin in the middle, the windows report an estimated error above 0.1 "
+              "from t = 3.1 on, although their value is still right. The path tube reaches t = 8 with an estimated error that stays below 0.1.",
               "The curve below shows how few configurations carry the measured value.",
               "On the uniform lattice (w = 1) the blocks mix, and the windows are the better choice."],
         method="Each block has its own basis of 16 states, which moves with the state of the block. The path tube keeps the configurations that "
@@ -180,8 +207,8 @@ PAGES = {
               "Windows that are much too small make the combination worse than a single window. PathTube recognizes this from the change of the "
               "value "
               "with the window size, and reports a large error."],
-        method="On a two-dimensional lattice the windows are rectangles of all shapes, and the subtraction is generalized accordingly. Windows with "
-               "the same content are calculated once, so a uniform lattice of any size needs only a handful.",
+        method="On other lattices the windows grow along the bonds, and overlaps of overlaps are taken into account as well. Windows with the same "
+               "content are calculated once, so a uniform lattice of any size needs only a small number of them.",
         try_=["Give every bond of the chain a random strength. All windows are then different, and the combination still works.",
               "Measure a product such as <code>pauli_z[middle] * pauli_z[middle + 1]</code>."]),
 }

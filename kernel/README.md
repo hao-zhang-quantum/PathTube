@@ -41,8 +41,8 @@ How wide the path tube is depends on the dynamics. PathTube has one engine for e
   therefore looks at worldlines, the paths along which the states of single qubits move through the circuit. The worldlines that matter for the
   observable remain quantum states. Random signs replace the others, and the result is averaged over several draws of these signs.
 
-Many problems need neither. Small ones are solved exactly, and on a large lattice the value can often be put together from exact solutions on
-small windows. `compute()` chooses the method. [More about the methods](https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/docs/methods.md)
+Many problems need neither. Small ones are solved exactly, and in a large system the value can often be put together from exact solutions on
+small windows, which follow the couplings of the Hamiltonian on any lattice or graph. `compute()` chooses the method. [More about the methods](https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/docs/methods.md)
 
 ## A first calculation
 
@@ -64,18 +64,19 @@ print(magnetization.compute(target_error=0.01))
 ```
 
 ```text
-0.868046, estimated error 0.003 (windows 0.002, time step 0.0008); exact windows of up to 4 x 4 sites, 3.3 s
+0.868089, estimated error 0.002 (windows 0.0008, time step 0.0008); exact windows of up to 15 qubits, 4.4 s
 ```
 
-The complete state of these 36 spins would fill a terabyte of memory. PathTube found that windows of 4 x 4 sites are enough, and chose the
-time step itself. `magnetization.time_series()` returns the whole curve up to this time.
+The complete state of these 36 spins would fill a terabyte of memory. PathTube found that windows of 15 sites are enough, and chose the time
+step itself. `magnetization.time_series()` returns the whole curve up to this time.
 
 ## What it can compute
 
 | | examples |
 |---|---|
-| Quenches | [a magnet in a field](https://hao-zhang-quantum.github.io/PathTube/examples/ising_quench.html), [two magnons that bind](https://hao-zhang-quantum.github.io/PathTube/examples/two_magnons.html), [the Kitaev honeycomb](https://hao-zhang-quantum.github.io/PathTube/examples/kitaev_honeycomb.html), [long-range interactions between ions](https://hao-zhang-quantum.github.io/PathTube/examples/long_range_ions.html) |
+| Quenches | [a magnet in a field](https://hao-zhang-quantum.github.io/PathTube/examples/ising_quench.html), [two magnons that bind](https://hao-zhang-quantum.github.io/PathTube/examples/two_magnons.html), [the Kitaev honeycomb](https://hao-zhang-quantum.github.io/PathTube/examples/kitaev_honeycomb.html), [a kagome lattice](https://hao-zhang-quantum.github.io/PathTube/examples/kagome_quench.html), [long-range interactions between ions](https://hao-zhang-quantum.github.io/PathTube/examples/long_range_ions.html) |
 | Driven systems | [a time crystal](https://hao-zhang-quantum.github.io/PathTube/examples/time_crystal.html) |
+| Circuits | [127 qubits, read from OpenQASM](https://hao-zhang-quantum.github.io/PathTube/examples/kicked_ising_127.html) |
 | Quantum echoes | [how a disturbance spreads](https://hao-zhang-quantum.github.io/PathTube/examples/quantum_echo.html), [an echo on 36 qubits](https://hao-zhang-quantum.github.io/PathTube/examples/worldlines.html) |
 | Quantum algorithms | [optimization on a graph of 48 nodes](https://hao-zhang-quantum.github.io/PathTube/examples/maxcut_qaoa.html) |
 | Derivatives | [how much every bond and every field matters](https://hao-zhang-quantum.github.io/PathTube/examples/sensitivity_map.html) |
@@ -88,7 +89,8 @@ Google's 65-qubit echoes are in the [GitHub repository](https://github.com/hao-z
 
 Every result has an `estimated_error`, and the calculation grows until this estimate is below `target_error`. If that is not possible, `compute()`
 returns the best value it has and says so in a warning. The estimate is not a strict bound. In a comparison with an independent program on
-120 000 random problems, 248 000 values were reported as converged, and one of them missed its target error, by 19 %.
+17 600 random problems, 15 000 values were reported as converged, and none of them missed its target error. Problems with very many weak couplings
+can still mislead it.
 [How the error is estimated and tested](https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/docs/accuracy.md)
 
 ## Documentation
@@ -98,7 +100,7 @@ returns the best value it has and says so in a warning. The estimate is not a st
 | [Interface](https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/docs/interface.md) | how to write down a problem, and all options of `compute()` |
 | [Methods](https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/docs/methods.md) | what the four methods do, and how one of them is chosen |
 | [Accuracy](https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/docs/accuracy.md) | how the error is estimated, and how the package is tested |
-| [Example scripts](https://github.com/hao-zhang-quantum/PathTube/tree/main/kernel/examples) | twelve short programs that can be run as they are |
+| [Example scripts](https://github.com/hao-zhang-quantum/PathTube/tree/main/kernel/examples) | fourteen short programs that can be run as they are |
 
 Ready-made packages with compiled C++ kernels exist for Linux, macOS and Windows and for Python 3.9 to 3.14. On other systems pip compiles the
 kernels itself, with the C++17 compiler that it finds.

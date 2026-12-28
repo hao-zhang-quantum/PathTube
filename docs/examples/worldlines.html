@@ -61,11 +61,11 @@ SIDE = <span class="n">6</span>
         print(problem.compute(kept_worldlines=number))</pre></div>
 <p>It prints:</p>
 <div class="code"><pre class="out">36 worldlines matter; the measured one runs through the qubits 21 20 14 13 7 6 7 13 14 20 21
--0.728511, estimated error 0.1 (worldlines 0.07, draws 0.06); 4 worldlines kept, average over 16 random draws, 3.6 s
--0.739659, estimated error 0.04 (worldlines 0.03, draws 0.01); 6 worldlines kept, average over 16 random draws, 4.8 s
--0.727844, estimated error 0.03 (worldlines 0.02, draws 0.009); 8 worldlines kept, average over 16 random draws, 6.1 s
--0.737756, estimated error 0.01 (worldlines 0.01, draws 4e-16); 10 worldlines kept, average over 16 random draws, 7.5 s
--0.737756, estimated error 9e-15 (worldlines 8e-15, draws 6e-16); 12 worldlines kept, average over 16 random draws, 9.5 s</pre></div>
+-0.728511, estimated error 0.1 (worldlines 0.06, draws 0.06); 4 worldlines kept, average over 16 random draws, 4.3 s
+-0.739659, estimated error 0.04 (worldlines 0.03, draws 0.01); 6 worldlines kept, average over 16 random draws, 5.6 s
+-0.727844, estimated error 0.03 (worldlines 0.02, draws 0.009); 8 worldlines kept, average over 16 random draws, 7.1 s
+-0.737756, estimated error 0.01 (worldlines 0.01, draws 3e-16); 10 worldlines kept, average over 16 random draws, 8.5 s
+-0.737756, estimated error 1e-14 (worldlines 1e-14, draws 6e-16); 12 worldlines kept, average over 16 random draws, 10.4 s</pre></div>
 </section>
 <section><h2 class="plain">Things to try</h2><ul><li>Replace <code>swap_angle=np.pi / 2</code> by <code>np.pi / 4</code>. The gates then swap only halfway, so the worldlines stay in place, and more of them are needed.</li><li>Call <code>problem.compute(target_error=0.02)</code>. PathTube then decides on its own how many worldlines to keep.</li></ul></section>
 <nav class="pager"><a href="weak_plaquettes.html">Previous: Weak plaquettes</a><a href="growing_windows.html">Next: Growing windows</a></nav>

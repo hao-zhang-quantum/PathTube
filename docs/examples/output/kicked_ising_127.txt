@@ -1,0 +1,4 @@
+angle 0.2: Z of qubit 62 after 5 steps 0.981077, estimated error 0; complete state vector with 524288 amplitudes, 0.0 s
+angle 0.4: Z of qubit 62 after 5 steps 0.918785, estimated error 0; complete state vector with 524288 amplitudes, 0.0 s
+angle 0.8: Z of qubit 62 after 5 steps 0.498165, estimated error 0; complete state vector with 524288 amplitudes, 0.0 s
+angle 1.2: Z of qubit 62 after 5 steps 0.048772, estimated error 0; complete state vector with 524288 amplitudes, 0.0 s

@@ -65,10 +65,7 @@ static void trim_bfam_gpu(DState &s, const std::vector<DState> &chis, const std:
         diag[2] = masked_sum(v2, score, thS) * f1; diag[3] = cB / nch; diag[4] = masked_sum(v2, v2, thA) * f1; diag[5] = cA / nch;
         diag[6] = (double)both / M;
     }
-    auto vals = thrust::make_zip_iterator(thrust::make_tuple(s.d.begin(), s.a.begin()));
-    thrust::sort_by_key(score.begin(), score.end(), vals, thrust::greater<double>());
-    s.d.resize(M); s.a.resize(M);
-    thrust::sort_by_key(s.d.begin(), s.d.end(), s.a.begin());
+    keep_top_gpu(s, score, M);
 }
 __global__ void k_overlap(const Det *d, const cdev *a, long n, const Det *db, const cdev *ab, long nb, cdev *out) {   // <b|a> terms
     long i = blockIdx.x * (long)blockDim.x + threadIdx.x; if (i >= n) return;
@@ -111,8 +108,9 @@ static void trim_common_gpu(std::vector<DState> &br, const std::vector<DState> *
                                   thrust::raw_pointer_cast(c.d.data()), thrust::raw_pointer_cast(c.a.data()), (long)c.size(),
                                   thrust::raw_pointer_cast(v2.data()), thrust::raw_pointer_cast(vc.data()));
         CUCHK(cudaGetLastError());
-        thrust::transform(P.begin(), P.end(), v2.begin(), P.begin(), thrust::plus<double>());
-        thrust::transform(Q.begin(), Q.end(), vc.begin(), Q.begin(), thrust::plus<double>());
+        auto add = [] __device__ (double x, double y) -> double { return x + y; };     // not thrust::plus<double>: list_limits.cuh
+        thrust::transform(P.begin(), P.end(), v2.begin(), P.begin(), add);
+        thrust::transform(Q.begin(), Q.end(), vc.begin(), Q.begin(), add);
     }
     double S1 = thrust::reduce(P.begin(), P.end(), 0.0), S2 = thrust::reduce(Q.begin(), Q.end(), 0.0);
     double f1 = S1 > 0 ? 1.0 / S1 : 0.0, f2 = S2 > 0 ? w / S2 : 0.0;

@@ -11,7 +11,8 @@ import numpy as np
 
 from .compiler import undoes_itself
 from .evolution import Evolution
-from .operators import Operator, ProductState, generic_state
+from .operators import Operator, ProductState
+from .second_state import generic_state
 from .state_vector import StateVector, TooLarge
 
 LONGEST_AUTOMATIC_FACTOR = 4         # the automatic time step is at most half of this times the default of time_evolution()
@@ -64,18 +65,24 @@ def refine(evolution, times, values, target_error, halvings=1):
         errors, chosen = SAFETY * np.maximum.accumulate(error), longest.with_time_steps(0.5 ** number)
         return Refined(chosen, result[-1:], errors[-1:], number) if times is None else Refined(chosen, result, errors, number)
 
+    def can_be_coarser(halvings):
+        """Not if the whole evolution is a single time step already."""
+        return len(longest.with_time_steps(0.5 ** (halvings - 1))) < len(longest.with_time_steps(0.5 ** halvings))
+
     def error_from_coarser(result, halvings):
         """For a single time. The change with half the time step can vanish there by accident, but then the one before it does not."""
         return np.abs(result - values_after(halvings - 1)) / (reduction - 1) if len(compared) == 1 else 0.0
 
     if not splitting.automatic:
         given = values_after(0)
+        needed += len(compared) == 1 and not can_be_coarser(0)
         try:
             error = np.abs(values_after(needed) - given) / (1 - reduction ** -needed)
         except TooLarge:
             return replace(refined(given, np.abs(given - given) + np.nan, 0), cut_short=True)
         return refined(given, np.maximum(error, error_from_coarser(given, 0)), 0)
     halvings, found = max(halvings, needed), None
+    confirmed = len(compared) > 1 or can_be_coarser(halvings - 1)      # otherwise there is only one change, which may vanish by accident
     coarse = values_after(halvings - 1)
     error = error_from_coarser(coarse, halvings - 1)
     while True:
@@ -87,9 +94,9 @@ def refine(evolution, times, values, target_error, halvings=1):
             return replace(found, cut_short=True)
         before, error = error, np.abs(fine - coarse) / (reduction - 1)
         found = refined(fine, np.maximum(error, before / reduction) if len(compared) == 1 else error, halvings)
-        if found.errors.max() <= target_error or halvings >= MOST_HALVINGS:
+        if (confirmed and found.errors.max() <= target_error) or halvings >= MOST_HALVINGS:
             return found
-        coarse, halvings = fine, halvings + 1
+        coarse, halvings, confirmed = fine, halvings + 1, True
 
 
 class Clusters:

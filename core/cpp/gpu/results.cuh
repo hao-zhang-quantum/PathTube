@@ -22,11 +22,11 @@ struct ResultsFile {
         for (int i = 0; i < argc; ++i) fprintf(f, " %s", argv[i]);
         fprintf(f, "\n");
         static const char *ENV[] = {"CANDCAP", "CKPT", "DIMERS", "DIST", "DROPTOL", "DROPTOL_AUTO", "ECONS", "EXPGCAP", "EXPGTOL", "FINALTRIM", "FRAME_FREEZE", "GCAP",
-            "FRAC", "FUSED", "FUSED1B", "FUSEDR1", "GROWH", "HASH_REDUCE", "HCAPF", "HOLES", "ICAP", "INIT", "IPSTEP", "LOC", "MEAS_DROPTOL", "MEMCHECK", "MEMFRAC", "MEM_SRCF", "WSITE", "VSITE", "MSITE", "BSITE", "SITEDENS", "EPRINT",
+            "FRAC", "FUSED", "FUSED1B", "FUSEDR1", "GROWH", "HASH_REDUCE", "HCAPF", "HOLES", "ICAP", "INIT", "IPSTEP", "LISTCHECK", "LOC", "MEAS_DROPTOL", "MEMCHECK", "MEMFRAC", "MEM_SRCF", "WSITE", "VSITE", "MSITE", "BSITE", "SITEDENS", "EPRINT",
             "PROTO_NORMDBG", "RALIGN_TOL", "PROTO_ADJCHECK", "DUMPSTATE", "DUMPPREFIX", "NDEVERY",
             "NSWEEPS", "OBS", "ORDER", "PHI", "PROTO", "PROTO_SPEC", "PROTO_STRIDE", "PROTO_KONLY", "ROTHR", "ROTK", "SEL_CHIM", "SEL_GATE", "SEL_W",
-            "SEL_WE", "SEL_TARGET", "SEL_ITER", "SEL_CHECK", "TAYLOR_TOL", "TPBUDGET", "TRIM", "TWOPASS", "UROWTOL", "VBS_DN", "VBS_UP",
-            "WALIGN", "WEVERY", "WILSON", "WTARGET", "YOSHIDA", "CUDA_VISIBLE_DEVICES"};
+            "SEL_WE", "SEL_TARGET", "SEL_ITER", "SEL_CHECK", "STEPGUARD", "TAYLOR_TOL", "TPBUDGET", "TRIM", "TWOPASS", "UROWTOL", "VBS_DN", "VBS_UP",
+            "WALIGN", "WEVERY", "WILSON", "WTARGET", "YOSHIDA", "Z2_RISE", "Z2_TOL", "CUDA_VISIBLE_DEVICES"};
         for (const char *e : ENV) if (const char *v = getenv(e)) fprintf(f, "# env %s=%s\n", e, v);
         char exe[4096]; ssize_t n = readlink("/proc/self/exe", exe, sizeof(exe) - 1);
         if (n > 0) { exe[n] = 0; struct stat st; if (stat(exe, &st) == 0)

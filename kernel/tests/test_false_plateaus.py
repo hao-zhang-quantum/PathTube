@@ -6,9 +6,14 @@ from test_linked_cluster import heisenberg
 
 import pathtube as pt
 from pathtube.compiler import undoes_itself
-from pathtube.linked_cluster import WindowProblems
+from pathtube.linked_cluster import WindowProblems, window_families
 
 pytestmark = pytest.mark.filterwarnings("ignore:the target")
+
+
+def assert_right(expectation, largest_window):
+    result, right = expectation.compute(method="linked_clusters", largest_window=largest_window), expectation.compute(method="state_vector").value
+    assert 1e-9 < abs(result.value - right) < min(0.01, result.estimated_error)
 
 
 def exchange(qubits, i, j, strength):
@@ -23,20 +28,31 @@ def assert_not_fooled(expectation, largest_window, target_error=0.01, right=None
     assert not result.converged and result.window_error > at_least * abs(result.value - right)
 
 
-def test_couplings_over_three_sites():
-    """A ladder with three legs, numbered along the rungs: two windows out of three hold no more legs than the one before."""
+def test_the_numbering_of_the_qubits_does_not_matter():
+    """A ladder with three legs, numbered along the rungs, and couplings to the next neighbour but one: the windows follow the couplings."""
     qubits = pt.Qubits(pt.Chain(18))
     hamiltonian = sum(exchange(qubits, i, i + 3, 0.25) for i in range(15)) + sum(exchange(qubits, i, i + 1, 0.02) for i in range(17) if i % 3 < 2)
     state = qubits.computational_basis_state([i // 3 % 2 for i in range(18)])
-    assert_not_fooled(pt.expectation(qubits.pauli_z[9], state, pt.time_evolution(hamiltonian, 1.5)), 9)
-
-
-def test_couplings_to_the_next_but_one_neighbour_in_the_plane():
+    assert_right(pt.expectation(qubits.pauli_z[9], state, pt.time_evolution(hamiltonian, 1.5)), 9)
     lattice = pt.SquareLattice(4, 6)
-    qubits, bonds = pt.Qubits(lattice), [((r, c), (r, c + 2)) for r in range(4) for c in range(4)] + [((r, c), (r + 2, c)) for r in range(2) for c in range(6)]
-    hamiltonian = sum(exchange(qubits, i, j, 0.01) for i, j in lattice.bonds) + sum(exchange(qubits, lattice.site(*i), lattice.site(*j), 0.25) for i, j in bonds)
+    qubits = pt.Qubits(lattice)
+    bonds = [((r, c), (r, c + 2)) for r in range(4) for c in range(4)] + [((r, c), (r + 2, c)) for r in range(2) for c in range(6)]
+    hamiltonian = (sum(exchange(qubits, i, j, 0.01) for i, j in lattice.bonds)
+                   + sum(exchange(qubits, lattice.site(*i), lattice.site(*j), 0.25) for i, j in bonds))
     state = qubits.computational_basis_state([(r // 2 + c // 2) % 2 for r in range(4) for c in range(6)])
-    assert_not_fooled(pt.expectation(qubits.pauli_z[1, 2], state, pt.time_evolution(hamiltonian, 1.0)), 16)
+    assert_right(pt.expectation(qubits.pauli_z[1, 2], state, pt.time_evolution(hamiltonian, 1.0)), 12)
+
+
+def test_a_qubit_with_more_partners_than_fit_into_a_window():
+    """The windows of a chain cannot grow past a qubit with sixteen others around it, so they stop changing."""
+    qubits = pt.Qubits(20)
+    x, z = qubits.pauli_x, qubits.pauli_z
+    pairs = [(0, 1), (1, 2), (2, 3)] + [(3, i) for i in range(4, 20)]
+    evolution = pt.time_evolution(sum(z[i] * z[j] for i, j in pairs) + 0.9 * sum(x), 2.0, time_step=0.1)
+    for site in (1, 3):
+        assert_not_fooled(pt.expectation(x[site], qubits.all_zeros(), evolution), 16)
+    with pytest.raises(ValueError, match="coupled to it"):
+        pt.expectation(x[3] * x[4] * x[5] * x[6], qubits.all_zeros(), evolution).compute(method="linked_clusters", largest_window=3)
 
 
 @pytest.mark.parametrize("field", [False, True])
@@ -112,7 +128,8 @@ def test_an_echo_made_with_pulses():
 def test_the_derivative_knows_of_terms_that_share_no_window_with_the_observable():
     qubits = pt.Qubits(pt.Chain(14))
     x, z = qubits.pauli_x, qubits.pauli_z
-    expectation = pt.expectation(z[2], qubits.neel_state(), pt.time_evolution(2 * heisenberg(qubits) + 0.4 * sum(x) + 0.3 * sum(z), 3.0, time_step=0.1))
+    evolution = pt.time_evolution(2 * heisenberg(qubits) + 0.4 * sum(x) + 0.3 * sum(z), 3.0, time_step=0.1)
+    expectation = pt.expectation(z[2], qubits.neel_state(), evolution)
     far = 0.01 * z[2] + 10 * (z[9] + z[10])
     from_windows = expectation.compute(method="linked_clusters", largest_window=7, target_error=0.1).derivative(far)
     right = expectation.compute(method="state_vector", target_error=0.1).derivative(far)
@@ -166,7 +183,8 @@ def pulse_echo(columns, field, duration, angle=np.pi / 2, more=0.0):
     lattice = pt.SquareLattice(2, columns)
     qubits = pt.Qubits(lattice)
     x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
-    evolution, longer = (pt.time_evolution(-sum(z[i] * z[j] for i, j in lattice.bonds) - field * sum(x), time) for time in (duration, duration + more))
+    hamiltonian = -sum(z[i] * z[j] for i, j in lattice.bonds) - field * sum(x)
+    evolution, longer = (pt.time_evolution(hamiltonian, time) for time in (duration, duration + more))
     pulse = pt.time_evolution(sum(z[i] if sum(lattice.position(i)) % 2 else y[i] for i in range(2 * columns)), angle)
     kick = pt.time_evolution(x[1, columns - 1], np.pi / 2)
     return pt.expectation(z[0, 0], qubits.all_zeros(), evolution.then(kick).then(pulse).then(longer))
@@ -213,7 +231,8 @@ def test_an_echo_of_no_more_than_the_observable_sees():
 def test_the_entanglement_tells_an_echo_from_other_evolutions():
     for angle, more, smallest, largest in ((1.02 * np.pi / 2, 0, 0.0, 0.05), (np.pi / 2, 1.0, 0.0, 0.05), (2.0, 0, 0.5, 1.0)):
         expectation = pulse_echo(4, 2.5, 2.0, angle, more)
-        left = WindowProblems(expectation, np.linspace(0, expectation.evolution.duration, 13)).entanglement_left((2, 3))
+        times = np.linspace(0, expectation.evolution.duration, 13)
+        left = WindowProblems(expectation, times, window_families(expectation, 6), 1e9).entanglement_left(6)
         assert left[:4].min() > 0.8 and smallest <= left[-1] <= largest
 
 
@@ -251,3 +270,17 @@ def test_a_time_step_that_is_coarse_everywhere_is_measured_around_the_observable
     assert evolution.splitting.coarseness > 2
     result = pt.expectation(qubits.pauli_z[5], qubits.neel_state(), evolution).compute(method="path_tube", target_error=0.5)
     assert np.isfinite(result.time_step_error)
+
+
+def test_couplings_that_fall_off_slowly():
+    """Every family of windows adds only a few of the couplings, so the value changes little although much is still missing. The exact value is a
+    product over all other sites."""
+    lattice, duration = pt.SquareLattice(5, 5), 0.3
+    qubits, points, middle = pt.Qubits(lattice), np.array(lattice.coordinates), lattice.center
+    couplings = 0.5 / (np.linalg.norm(points[:, None] - points[None], axis=2) + np.eye(25))
+    hamiltonian = sum(float(couplings[i, j]) * qubits.pauli_z[i] * qubits.pauli_z[j] for i in range(25) for j in range(i + 1, 25))
+    expectation = pt.expectation(qubits.pauli_x[middle], qubits.product_state([[2, 1]] * 25), pt.time_evolution(hamiltonian, duration))
+    result = expectation.compute(method="linked_clusters", target_error=0.03, largest_window=11)
+    angles = 2 * duration * np.delete(couplings[middle], middle)
+    exact = 0.8 * np.prod(np.cos(angles) - 0.6j * np.sin(angles)).real
+    assert 0.2 < abs(result.value - exact) < result.window_error

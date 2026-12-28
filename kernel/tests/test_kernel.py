@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from pathtube import sparse_state
+from pathtube import simulation, sparse_state
 from pathtube.sparse_state import Layout, SparseState
 
 
@@ -44,3 +44,28 @@ def test_equal_scores_are_resolved_by_the_configuration():
     state = SparseState(np.arange(0, 400, 4), np.ones(100, dtype=complex))
     kept = layout.apply_and_select(state, (0, 1), np.eye(4), 30).state
     assert np.array_equal(kept.configurations, np.arange(0, 120, 4))
+
+
+def test_rounding_errors_do_not_choose_between_equal_scores():
+    layout, generator = Layout([(0,), (1,), tuple(range(2, 12))]), np.random.default_rng(2)
+    configurations = np.arange(0, 400, 4)
+    for apply_and_select in (layout.apply_and_select, layout._apply_and_select_numpy):
+        for _ in range(5):
+            amplitudes = np.where(np.arange(100) % 3 == 0, 2.0, 1.0) * (1 + 1e-14 * generator.normal(size=100))
+            kept = apply_and_select(SparseState(configurations, amplitudes.astype(complex)), (0, 1), np.eye(4), 50, None, 0.0).state
+            expected = np.sort(np.concatenate([np.arange(0, 100, 3), np.nonzero(np.arange(100) % 3)[0][:16]]))
+            assert np.array_equal(kept.configurations, configurations[expected])
+
+
+@pytest.mark.parametrize("eigenvalues", [[0.5, 0.25, 0.25, 0, 0, 0, 0, 0], [0.125] * 8, [0.9, 0.05, 0.05, 1e-12, 0, 0, 0, 0]])
+def test_rounding_errors_do_not_choose_the_frame(eigenvalues):
+    generator = np.random.default_rng(3)
+    vectors, previous = random_unitary(generator, 8), random_unitary(generator, 8)
+    density = vectors @ np.diag(eigenvalues) @ vectors.conj().T
+    frames = []
+    for _ in range(4):
+        noise = generator.normal(size=(8, 8)) + 1j * generator.normal(size=(8, 8))
+        frames.append(simulation.natural_frame(density + 1e-16 * (noise + noise.conj().T), previous))
+        assert np.allclose(frames[-1].conj().T @ frames[-1], np.eye(8), atol=1e-13)
+        assert np.allclose(np.diag(frames[-1].conj().T @ density @ frames[-1]).real, np.sort(eigenvalues)[::-1], atol=1e-11)
+    assert all(np.allclose(frame, frames[0], atol=1e-12) for frame in frames)

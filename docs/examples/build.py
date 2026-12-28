@@ -74,8 +74,17 @@ def data(example, load):
         return curves(results, ["0", "0.5", "1", "1.5"], lambda diagonal, site: f"{diagonal} {site}",
                       [f"{r} {c}" for r in range(6) for c in range(r, 6 - r)])
     if example == "kitaev_honeycomb":
-        found = {part: curves(results, ["1 1 1", "0.4 0.4 1", "1 1 0.2"], lambda k, i: f"{k} {part} {i}", range(15)) for part in "xz"}
-        return {"times": found["x"]["times"]} | {kind: {k: {part: found[part][kind][k] for part in "xz"} for k in found["x"][kind]} for kind in "ve"}
+        place = results["1 1 1 map 0"]
+        found = {part: curves(results, ["1 1 1", "0.4 0.4 1", "1 1 0.2"], lambda k, i: f"{k} {part} {i}", range(len(place["bonds"][part])))
+                 for part in "xyz"}
+        return place | {"times": found["x"]["times"]} | {kind: {k: {part: found[part][kind][k] for part in "xyz"} for k in found["x"][kind]}
+                                                         for kind in "ve"}
+    if example == "kagome_quench":
+        return {name: results[f"{name} map"] | {"times": results[f"{name} curve"]["times"], "v": results[f"{name} curve"]["values"],
+                                                "e": results[f"{name} curve"]["errors"]} for name in ("kagome", "triangular")}
+    if example == "kicked_ising_127":
+        return results["0 0"] | {"degrees": [90 * angle / 16 for angle in range(17)],
+                                 "v": [[results[f"{steps} {angle}"]["values"] for angle in range(17)] for steps in range(1, 6)]}
     if example == "long_range_ions":
         return curves(results, ["1", "2", "3", "6"], lambda power, distance: f"{power} {distance}", range(1, 9))
     if example == "two_magnons":
@@ -213,7 +222,7 @@ def overview():
         "hamiltonian = -sum(z[i] * z[j] for i, j in qubits.lattice.bonds) - 3 * sum(x)",
         "evolution   = pt.time_evolution(hamiltonian, duration=0.4)",
         "print(pt.expectation(z[2, 2], qubits.all_zeros(), evolution).compute(target_error=0.01))"])
-    return HEAD.format(title="PathTube examples", description="Twelve calculations with PathTube, each with a short script, an interactive picture and its results.") + f"""<main>
+    return HEAD.format(title="PathTube examples", description="Fourteen calculations with PathTube, each with a short script, an interactive picture and its results.") + f"""<main>
 <nav class="top"><a href="../index.html">PathTube</a><a href="../tutorial/index.html">Tutorial: how PathTube works</a></nav>
 <h1 data-pixel>Examples</h1>
 <p class="lead">Write down a Hamiltonian or a circuit of qubits, an initial state and an observable, and PathTube computes the expectation value with an

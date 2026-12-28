@@ -18,6 +18,7 @@ from .derivatives import derivative_of_product
 from .sparse_state import Layout, SparseState, add_states, largest, overlap
 
 MOST_ENTRIES_OF_A_STRING = 256   # configurations per configuration of the state while a Pauli string on many groups is applied
+EQUAL_EIGENVALUES = 1e-8          # eigenvalues of a density matrix that are closer to each other count as equal
 
 
 @dataclass
@@ -45,9 +46,10 @@ class Simulation:
         self.observable_error = 0.0      # bound on what was neglected when the observable was applied
         self.position = {qubit: (index, place) for index, group in enumerate(groups) for place, qubit in enumerate(group)}
         self.initial_frames = [self._product_frame(group, initial_state) for group in groups]
+        self.known_matrices = {}         # many steps consist of the same gates
         self.step_matrices = [self._step_matrix(step) for step in steps]
         self.frames_after_step = None    # per step: frames of its groups after the step
-        self.transfer_matrices = None    # per step: its matrix between the old and the new frames; None if only the frame moves
+        self.transfer_matrices = None    # see transfers()
 
     # ---- matrices of the steps ------------------------------------------------------------------------------------------------------
 
@@ -66,7 +68,23 @@ class Simulation:
         return [int(offsets[self.position[qubit][0]]) + self.position[qubit][1] for qubit in qubits]
 
     def _step_matrix(self, step):
-        return product_of_gates(step.gates, lambda qubits: self.places(qubits, step.groups), self.layout.dimension(step.groups))
+        dimension = self.layout.dimension(step.groups)
+        key = dimension, tuple((gate.matrix.tobytes(), *self.places(gate.qubits, step.groups)) for gate in step.gates)
+        if key not in self.known_matrices:
+            self.known_matrices[key] = product_of_gates(step.gates, lambda qubits: self.places(qubits, step.groups), dimension)
+        return self.known_matrices[key]
+
+    def transfers(self):
+        """For every step, its matrix between the old and the new frames; None if only the frame moves. These matrices take much memory, so they
+        are kept during the three passes only, and computed again if they are needed later."""
+        if self.transfer_matrices is not None:
+            yield from self.transfer_matrices
+            return
+        frames = list(self.initial_frames)
+        for step, matrix, new_frames in zip(self.steps, self.step_matrices, self.frames_after_step):
+            yield transfer_matrix(times_product(matrix, *(frames[group] for group in step.groups)), new_frames) if len(step.groups) == 2 else None
+            for group, frame in zip(step.groups, new_frames):
+                frames[group] = frame
 
     def frames_at(self, number_of_steps):
         """The frames of all groups after the given number of steps."""
@@ -94,12 +112,13 @@ class Simulation:
                 into_bare = times_product(matrix, *old_frames)
                 densities = self.layout.reduced_density_matrices(state, step.groups, into_bare)
                 new_frames = [natural_frame(density, frame) for density, frame in zip(densities, old_frames)]
-                transfer = times_product(into_bare.conj().T, *new_frames).conj().T
+                transfer = transfer_matrix(into_bare, new_frames)
                 state = trajectory.keep(self.layout.apply_and_select(state, step.groups, transfer, max_configurations))
             for group, frame in zip(step.groups, new_frames):
                 frames[group] = frame
             self.frames_after_step.append(new_frames)
-            self.transfer_matrices.append(transfer)
+            if after_step is None:                               # otherwise this is the only pass
+                self.transfer_matrices.append(transfer)
             if after_step is not None:
                 after_step(index, state, frames, trajectory.discarded_weight)
         trajectory.states.append(state)
@@ -119,7 +138,7 @@ class Simulation:
         """Third pass. A configuration is scored by its probability plus `observable_weight` times its share of |backward* forward|."""
         state, trajectory = self.initial_sparse_state(), Trajectory()
         trajectory.states.append(state)
-        for step, transfer, backward_state in zip(self.steps, self.transfer_matrices, backward[1:]):
+        for step, transfer, backward_state in zip(self.steps, self.transfers(), backward[1:]):
             if transfer is not None:
                 state = trajectory.keep(self.layout.apply_and_select(state, step.groups, transfer, max_configurations, backward_state,
                                                                      observable_weight))
@@ -177,7 +196,7 @@ class Simulation:
         """The same derivative without the backward states: the change of the state is carried forward to the observable. Also returns whether
         nothing of the change was left out."""
         change, complete = add_states([]), True
-        for index, (step, transfer) in enumerate(zip(self.steps, self.transfer_matrices)):
+        for index, (step, transfer) in enumerate(zip(self.steps, self.transfers())):
             if transfer is not None and len(change):
                 selection = self.layout.apply_and_select(change, step.groups, transfer, max_configurations)
                 change, complete = selection.state, complete and selection.kept_norm >= selection.candidate_norm
@@ -214,6 +233,11 @@ def times_product(matrix, first, second):
     return (tensor.transpose(0, 2, 1) @ first).transpose(0, 2, 1).reshape(matrix.shape)
 
 
+def transfer_matrix(into_bare, new_frames):
+    """The matrix of a step between the old and the new frames; `into_bare` leads from the old frames to the bare basis."""
+    return times_product(into_bare.conj().T, *new_frames).conj().T
+
+
 def natural_frame(density_matrix, previous_frame):
     """Eigenvectors of the reduced density matrix, largest eigenvalue first.
 
@@ -223,13 +247,36 @@ def natural_frame(density_matrix, previous_frame):
     density = previous_frame.conj().T @ density_matrix @ previous_frame
     density = (density + density.conj().T) / 2
     connected = np.abs(density) > 1e-13
-    values, vectors, left = np.zeros(len(density)), np.zeros_like(density), set(range(len(density)))
+    values, vectors, places, left = [], [], [], set(range(len(density)))
     while left:
         block, frontier = set(), {min(left)}
         while frontier:
             block |= frontier
             frontier = set(np.nonzero(connected[list(frontier)].any(axis=0))[0].tolist()) - block
         left -= block
-        block = sorted(block)
-        values[block], vectors[np.ix_(block, block)] = np.linalg.eigh(density[np.ix_(block, block)])
-    return previous_frame @ vectors[:, np.argsort(-values, kind="stable")]
+        block = np.array(sorted(block))
+        found, inside = np.linalg.eigh(density[np.ix_(block, block)])
+        for equal in np.split(np.arange(len(block)), np.nonzero(np.diff(found) > EQUAL_EIGENVALUES)[0] + 1):
+            for vector, place in settled_basis(inside[:, equal]):
+                vectors.append(np.zeros(len(density), dtype=complex))
+                vectors[-1][block] = vector
+                values.append(found[equal].mean())
+                places.append(block[place])
+    # Equal eigenvalues of different blocks are put in the order of the previous frame.
+    order = np.argsort(-np.array(values), kind="stable")
+    level = np.concatenate([[0], np.cumsum(-np.diff(np.array(values)[order]) > EQUAL_EIGENVALUES)])
+    order = order[np.lexsort((np.array(places)[order], level))]
+    return previous_frame @ np.array(vectors)[order].T
+
+
+def settled_basis(vectors):
+    """An orthonormal basis of the space of these columns, as [(vector, place of its largest entry)]. It depends on the space alone. The
+    eigenvectors of equal eigenvalues do not: rounding errors choose them, and these change with the number of threads of the linear algebra."""
+    projector, basis = vectors @ vectors.conj().T, []
+    for _ in range(vectors.shape[1]):
+        weights = projector.diagonal().real
+        place = int(np.argmax(weights > weights.max() - 1e-6))          # the first one of equal weights
+        vector = projector[:, place] / np.sqrt(weights[place])
+        projector = projector - np.outer(vector, vector.conj())
+        basis.append((vector, place))
+    return basis

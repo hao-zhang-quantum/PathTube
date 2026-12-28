@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PathTube examples</title>
-<meta name="description" content="Twelve calculations with PathTube, each with a short script, an interactive picture and its results.">
+<meta name="description" content="Fourteen calculations with PathTube, each with a short script, an interactive picture and its results.">
 <link rel="stylesheet" href="../tutorial/tutorial.css">
 <link rel="stylesheet" href="examples.css">
 </head>
@@ -19,6 +19,7 @@ estimate of its error. Each picture below is one such calculation. The slider at
 <div class="cards">
 <a class="card" href="ising_quench.html"><canvas width="150" height="130" data-scene="ising_quench" aria-hidden="true"></canvas><h3>Ising quench</h3><p>36 spins point up when a magnetic field is switched on across them.</p></a>
 <a class="card" href="triangular_lattice.html"><canvas width="150" height="130" data-scene="triangular_lattice" aria-hidden="true"></canvas><h3>Triangular lattice</h3><p>An antiferromagnet loses its order faster when a third bond frustrates it.</p></a>
+<a class="card" href="kagome_quench.html"><canvas width="150" height="130" data-scene="kagome_quench" aria-hidden="true"></canvas><h3>Kagome lattice</h3><p>The three spins of every triangle start at 120 degrees to each other, and this order fades.</p></a>
 <a class="card" href="kitaev_honeycomb.html"><canvas width="150" height="130" data-scene="kitaev_honeycomb" aria-hidden="true"></canvas><h3>Kitaev honeycomb</h3><p>Energy moves between three kinds of bonds that each couple a different spin component.</p></a>
 <a class="card" href="two_magnons.html"><canvas width="150" height="130" data-scene="two_magnons" aria-hidden="true"></canvas><h3>Two magnons</h3><p>Two flipped spins spread as waves, or stay together as a bound pair.</p></a>
 </div></section>
@@ -26,6 +27,7 @@ estimate of its error. Each picture below is one such calculation. The slider at
 <div class="cards">
 <a class="card" href="long_range_ions.html"><canvas width="150" height="130" data-scene="long_range_ions" aria-hidden="true"></canvas><h3>Trapped ions</h3><p>Correlations spread along a chain whose spins interact over any distance.</p></a>
 <a class="card" href="time_crystal.html"><canvas width="150" height="130" data-scene="time_crystal" aria-hidden="true"></canvas><h3>Time crystal</h3><p>A kicked magnet repeats itself every second period, although the kicks are imperfect.</p></a>
+<a class="card" href="kicked_ising_127.html"><canvas width="150" height="130" data-scene="kicked_ising_127" aria-hidden="true"></canvas><h3>Kicked Ising model</h3><p>A circuit on 127 qubits, connected as on an IBM processor and read from OpenQASM.</p></a>
 <a class="card" href="quantum_echo.html"><canvas width="150" height="130" data-scene="quantum_echo" aria-hidden="true"></canvas><h3>Quantum echo</h3><p>One flipped qubit disturbs an echo. The map shows how far the disturbance reaches.</p></a>
 <a class="card" href="maxcut_qaoa.html"><canvas width="150" height="130" data-scene="maxcut_qaoa" aria-hidden="true"></canvas><h3>MaxCut with QAOA</h3><p>A quantum optimization circuit divides a network of 48 nodes into two groups.</p></a>
 </div></section>
@@ -56,10 +58,12 @@ print(pt.expectation(z[<span class="n">2</span>, <span class="n">2</span>], qubi
 <script src="widgets.js"></script>
 <script src="data/ising_quench.js"></script>
 <script src="data/triangular_lattice.js"></script>
+<script src="data/kagome_quench.js"></script>
 <script src="data/kitaev_honeycomb.js"></script>
 <script src="data/long_range_ions.js"></script>
 <script src="data/two_magnons.js"></script>
 <script src="data/time_crystal.js"></script>
+<script src="data/kicked_ising_127.js"></script>
 <script src="data/quantum_echo.js"></script>
 <script src="data/maxcut_qaoa.js"></script>
 <script src="data/sensitivity_map.js"></script>

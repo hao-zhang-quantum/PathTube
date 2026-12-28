@@ -6,7 +6,7 @@
 <a href="https://hao-zhang-quantum.github.io/PathTube/examples/"><img src="docs/images/button_examples.png" alt="Examples" width="148"></a>
 </p>
 
-<p align="center">Latest version: <b>0.1.1</b> &nbsp;|&nbsp; C++ backend with a Python interface &nbsp;|&nbsp; <code>pip install pathtube</code></p>
+<p align="center">Latest version: <a href="CHANGELOG.md"><b>0.1.2</b></a> &nbsp;|&nbsp; C++ backend with a Python interface &nbsp;|&nbsp; <code>pip install pathtube</code></p>
 
 <p align="center">Hao Zhang and Matthew Otten, <b>Simulating quantum processors at both extremes of Feynman path spreading</b>,<br>
 arXiv:<i>coming very soon</i> [quant-ph] (2026)</p>
@@ -96,12 +96,12 @@ result.value, result.estimated_error
 
 | calculation | hardware | start with |
 |:--|:--|:--|
-| your own circuit or spin Hamiltonian | CPU | [Python interface](kernel/README.md), [twelve example scripts](kernel/examples) |
+| your own circuit or spin Hamiltonian | CPU | [Python interface](kernel/README.md), [fourteen example scripts](kernel/examples) |
 | Google's quantum echoes, 65 qubits | GPUs with 80 GB | [repro/65q_worldlines](repro/65q_worldlines/README.md) |
 | Hubbard quench, 72 qubits | GPU with 96 GB | [repro/72q_magnetization](repro/72q_magnetization/README.md) |
 | Hubbard quench, 32 qubits | GPU | [hubbard_orbital.sh](examples/hubbard_orbital.sh), [hubbard_plaquette.sh](examples/hubbard_plaquette.sh) |
 
-**Requirements:** Python 3.9+ and NumPy. On GPUs also SciPy and CuPy, and for the Hubbard model the CUDA toolkit, a C++ compiler and Eigen 3.4.
+**Requirements:** Python 3.9+ and NumPy. On GPUs also SciPy and CuPy, and for the Hubbard model the CUDA toolkit 13, a C++ compiler and Eigen 3.4.
 
 ## Acknowledgement
 

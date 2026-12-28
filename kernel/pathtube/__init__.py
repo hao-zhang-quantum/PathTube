@@ -16,10 +16,11 @@ except ImportError as error:
 from . import gates
 from .evolution import Circuit, Evolution, Gate, time_evolution
 from .expectation import ExpectationValue, expectation, otoc
-from .lattice import Chain, SquareLattice
+from .lattice import Chain, HeavyHexLattice, HoneycombLattice, KagomeLattice, Lattice, SquareLattice, TriangularLattice
 from .operators import Operator, ProductState, Qubits
 from .result import PathTube, Result
 
-__version__ = "0.1.1"
-__all__ = ["Chain", "Circuit", "Evolution", "ExpectationValue", "Gate", "Operator", "PathTube", "ProductState", "Qubits", "Result",
-           "SquareLattice", "expectation", "gates", "otoc", "time_evolution"]
+__version__ = "0.1.2"
+__all__ = ["Chain", "Circuit", "Evolution", "ExpectationValue", "Gate", "HeavyHexLattice", "HoneycombLattice", "KagomeLattice", "Lattice",
+           "Operator", "PathTube", "ProductState", "Qubits", "Result", "SquareLattice", "TriangularLattice", "expectation", "gates", "otoc",
+           "time_evolution"]

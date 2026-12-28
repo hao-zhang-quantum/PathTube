@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pathtube"
-version = "0.1.1"
+version = "0.1.2"
 description = "A classical algorithm for quantum dynamics, based on Feynman paths"
 readme = "kernel/README.md"
 license = "MIT"
@@ -19,6 +19,7 @@ classifiers = ["Programming Language :: Python :: 3", "Programming Language :: C
 [project.urls]
 Homepage = "https://hao-zhang-quantum.github.io/PathTube/"
 Source = "https://github.com/hao-zhang-quantum/PathTube"
+Changelog = "https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 test = ["pytest"]

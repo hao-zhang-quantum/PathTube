@@ -41,6 +41,23 @@ def rotation_z(qubit, angle):
     return rotation("Z", qubit, angle)
 
 
+def rotation_of_two(letters, first, second, angle):
+    paulis = np.kron(PAULI_MATRICES[letters[0]], PAULI_MATRICES[letters[1]])
+    return Gate(np.cos(angle / 2) * np.eye(4) - 1j * np.sin(angle / 2) * paulis, (first, second))
+
+
+def rotation_xx(first, second, angle):
+    return rotation_of_two("XX", first, second, angle)
+
+
+def rotation_yy(first, second, angle):
+    return rotation_of_two("YY", first, second, angle)
+
+
+def rotation_zz(first, second, angle):
+    return rotation_of_two("ZZ", first, second, angle)
+
+
 def controlled_not(control, target):
     return Gate(np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]), (control, target))
 

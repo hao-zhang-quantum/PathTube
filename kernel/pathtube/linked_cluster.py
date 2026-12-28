@@ -1,300 +1,363 @@
-"""Linked clusters: the expectation value on a large lattice from exact calculations on small windows of it.
+"""Linked clusters: the expectation value in a large system from exact calculations on small windows of it.
 
-Correlations spread at a finite speed, so for a while a local observable does not notice how large the lattice is. The value on the whole
-lattice is put together from all windows of one shape, minus the overlaps of neighbouring windows. This is exact up to the correlations that
-do not fit into a window, and the change with the window shape shows how large they are.
+Correlations spread at a finite speed, so for a while a local observable does not notice how large the system is. Its value is put together from
+small windows around it, which grow along the couplings of the Hamiltonian, minus their overlaps (windows.py). This is exact up to the
+correlations that do not fit into a window, and the change with the size of the windows shows how large they are.
 
-That a value no longer changes with the window can have other reasons, and three of them are excluded:
+That a value no longer changes with the windows can have other reasons, and four of them are taken care of:
 
 - Around the observable the initial state may be at rest, for example in a polarized region, until something arrives from a distance. A second
   initial state is therefore followed as well, in which neighbouring qubits point in different directions, so that no symmetry keeps it at rest.
-- With couplings over r sites, up to r shapes in a row can hold the same partners of a qubit. The shapes that are compared differ by r sites.
+- Larger windows can hold the same surroundings of the observable, for example if they have grown at the edges of the lattice only. The families
+  that are compared differ in the distance up to which every qubit shares a window with the observable.
 - When the evolution undoes itself, as in an echo, every window finds the initial value, unless it holds what disturbs the echo. Such
   evolutions are not treated in this way if they are recognized. In the others, for example an echo made with pulses, the qubits of a window
   lose their entanglement again. The estimated error is divided by the smallest fraction of the entanglement that was left at any time, because
   what the windows missed during the echo stays missing afterwards.
+- Couplings that fall off slowly with the distance are taken in little by little, so that every family of windows adds only a small part of their
+  influence. The change is therefore multiplied by the ratio of what is still left out to what was added (left_out.py).
 """
-import itertools
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from math import comb
+from threading import Lock
 
 import numpy as np
 
-from .compiler import keep_causal_cone, undoes_itself
+from .canonical import canonical_labels
+from .compiler import undoes_itself
 from .derivatives import diagonal_terms_that_change
 from .evolution import Evolution, split_by_support
-from .operators import Operator, ProductState, generic_state
-from .state_vector import StateVector, bytes_needed, conserved_ones, derivative
+from .left_out import LeftOut, strengths_of
+from .operators import Operator, ProductState
+from .second_state import LONG_PRODUCT, generic_state, hidden_changes
+from .sparse_state import number_of_threads
+from .state_vector import BYTES_PER_TRANSITION, Known, StateVector, bytes_needed, conserved_ones, derivative_from, needs_all_amplitudes
+from .windows import TOLERANCE, Graph, WindowFamilies, number_of_sites, region_of, sites_of
 
-SMALLEST_GROWTH = 1.15           # every window shape has at least this many times the sites of the one before
-FEWEST_SHAPES = 3                # one small change can be an accident, so the error is known only after two of them
-SITES_FOR_THE_SECOND_STATE = 20  # In larger windows, the second initial state, which has no conserved quantity that would save work, is followed
-UPDATES_FOR_THE_SECOND_STATE = 2e11        # only if this takes no more updates of amplitudes than this number,
-WORTH_KNOWING = 10                         # and if the changes for the given state are not larger than this many times the target error.
+FEWEST_FAMILIES = 3              # one small change can be an accident, so the error is known only after two of them,
+MORE_SITES = 5                   # and after the windows have grown by so many sites, because a single site more changes little by itself.
+MORE_SITES_ON_A_CHAIN = 2        # There, every further site leads further away from the observable, unless this is a long product.
+SITES_FOR_THE_SECOND_STATE = 16  # In larger windows, the second initial state, which has no conserved quantity that would save work, is followed
+UPDATES_FOR_THE_SECOND_STATE = 1e10        # only if the given state alone would reach the target error, and if this takes no more updates of
+                                           # amplitudes than this number, than there were for the given state, or than the next larger windows.
 TIMES_ON_THE_WAY = 8
 SITES_FOR_THE_ENTANGLEMENT = 12  # windows of this size show whether the qubits lose their entanglement again
 LEAST_ENTANGLEMENT = 0.01        # if a smaller fraction of it is left, the windows say nothing about the derivatives
+SHARE_FOR_TRANSITIONS = 0.25     # part of the memory for what derivatives have in common
 ROUNDING = 1e-12                 # differences smaller than this, in units of the observable, are rounding errors
 
 
-def placements(length, window_length):
-    """The first sites of all intervals of the window length."""
-    return range(max(1, length - window_length + 1))
-
-
-def signed_intervals(length, window_length):
-    """(start, length, sign): all intervals of the window length, minus the overlaps of neighbouring ones."""
-    if length <= window_length:
-        return [(0, length, 1)]
-    return [(start, window_length, 1) for start in placements(length, window_length)] + [
-        (start, window_length - 1, -1) for start in placements(length, window_length)[1:]]
-
-
-def signed_windows(lattice, shape):
-    """(start, shape, sign) of all windows and overlaps for one window shape."""
-    for (row, rows, row_sign), (column, columns, column_sign) in itertools.product(signed_intervals(lattice.rows, shape[0]),
-                                                                                    signed_intervals(lattice.columns, shape[1])):
-        yield (row, column), (rows, columns), row_sign * column_sign
-
-
 def is_applicable(expectation):
-    """Linked clusters are for time evolutions on a lattice."""
+    """Linked clusters are for time evolutions."""
     gates = expectation.evolution.gates
-    return expectation.initial_state.lattice is not None and len(gates) > 0 and all(gate.generator is not None for gate in gates) and (
-        not undoes_itself(gates))
+    return len(gates) > 0 and all(gate.generator is not None for gate in gates) and not undoes_itself(gates)
 
 
-def window_shapes(expectation, largest_window):
-    """Growing window shapes (rows, columns), as square as the lattice allows, with at most `largest_window` sites. Every one can hold every
-    term of the observable and every gate that matters: what fits into no window would be missing without a trace."""
-    lattice = expectation.initial_state.lattice
-    if lattice is None:
-        raise ValueError("linked clusters need qubits on a lattice, for example Qubits(SquareLattice(6, 6))")
+def window_families(expectation, largest_window):
+    """The growing families of windows around the observable, with at most `largest_window` sites."""
     if undoes_itself(expectation.evolution.gates):
-        raise ValueError("linked clusters are not made for an echo: in a small window the evolution can cancel although it does not on the lattice")
-    gates = keep_causal_cone(expectation.evolution.gates, expectation.observable)
-    supports = {tuple(qubit for qubit, _ in string) for string in expectation.observable.terms if string} | {gate.qubits for gate in gates}
-    needed = extent(lattice, supports)
-    longest, shape, shapes = (lattice.rows, lattice.columns), [1, 1], []
-    while True:
-        growing = [direction for direction in (1, 0) if shape[direction] < longest[direction]]
-        if not growing:
-            return shapes
-        # the shorter side grows; of two equal ones, the one along the longer side of the lattice
-        shape[min(growing, key=lambda direction: (shape[direction], -longest[direction]))] += 1
-        sites = shape[0] * shape[1]
-        if sites > largest_window:
-            return shapes
-        if (sites >= 4 or tuple(shape) == longest) and all(have >= need for have, need in zip(shape, needed)) and (
-                not shapes or sites >= SMALLEST_GROWTH * shapes[-1][0] * shapes[-1][1] or tuple(shape) == longest):
-            shapes.append(tuple(shape))
+        raise ValueError("linked clusters are not made for an echo: in a small window the evolution can cancel although it does not as a whole")
+    graph = Graph(strengths_of_the_couplings(expectation.evolution))
+    return WindowFamilies(graph, [region_of(qubit for qubit, _ in string) for string in expectation.observable.terms if string], largest_window)
 
 
-def extent(lattice, supports):
-    """The number of [rows, columns] that a window needs to hold every one of the supports."""
-    needed = [1, 1]
-    for support in supports:
-        for direction, coordinates in enumerate(zip(*(lattice.position(site) for site in support))):
-            needed[direction] = max(needed[direction], max(coordinates) - min(coordinates) + 1)
-    return needed
+def strengths_of_the_couplings(evolution):
+    """{(first qubit, second qubit): the size of their part of the Hamiltonian, averaged over the evolution}"""
+    norms, strengths = {}, {}
+    for gate in evolution.gates:
+        if len(gate.qubits) == 2:
+            generator, pair = gate.generator, tuple(sorted(gate.qubits))
+            if id(generator) not in norms:
+                norms[id(generator)] = abs(generator.duration) * np.linalg.norm(generator.hamiltonian, 2) if generator else 1.0
+            strengths[pair] = strengths.get(pair, 0.0) + norms[id(generator)]
+    return strengths
+
+
+def matrix_numbers(gates):
+    """The same number for gates with the same matrix and time. Two Hamiltonians can give the same matrix, but not the same derivative."""
+    numbers, contents, found = {}, {}, []
+    for gate in gates:
+        if id(gate.matrix) not in contents:
+            generator = gate.generator
+            contents[id(gate.matrix)] = gate.matrix.tobytes(), generator and (generator.hamiltonian.tobytes(), generator.duration)
+        found.append(numbers.setdefault((contents[id(gate.matrix)], gate.time), len(numbers)))
+    return found
+
+
+def layer_numbers(gates):
+    """The gates of a layer follow each other and commute, because they act on different qubits or are diagonal. In a uniform system the layers
+    look the same everywhere, although the gates in them are applied one by one."""
+    diagonal, layer, found = {}, 0, []
+    changed, touched = set(), set()              # by a gate of the layer that is not diagonal, and by any
+    for gate in gates:
+        if id(gate.matrix) not in diagonal:
+            diagonal[id(gate.matrix)] = np.count_nonzero(gate.matrix - np.diag(np.diag(gate.matrix))) == 0
+        if not (changed if diagonal[id(gate.matrix)] else touched).isdisjoint(gate.qubits):
+            layer, changed, touched = layer + 1, set(), set()
+        touched.update(gate.qubits)
+        if not diagonal[id(gate.matrix)]:
+            changed.update(gate.qubits)
+        found.append(layer)
+    return found
+
+
+def is_symmetric(gate):
+    """Whether the two qubits of a gate can be exchanged."""
+    if len(gate.qubits) != 2:
+        return False
+    matrices = [gate.matrix] + ([gate.generator.hamiltonian] if gate.generator else [])
+    return all(np.array_equal(matrix, matrix[np.ix_([0, 2, 1, 3], [0, 2, 1, 3])]) for matrix in matrices)
 
 
 class WindowProblems:
     """The windows of one expectation value. Windows that pose the same problem, such as those in the middle of a uniform lattice, are
     computed once."""
 
-    def __init__(self, expectation, times):
-        self.expectation, self.lattice, self.times = expectation, expectation.initial_state.lattice, times
-        self.values = {}                     # shape -> {start: expectation value of the terms inside, for every time}
-        self.different = {}                  # shape -> the different problems among its windows
-        self.entanglement = {}               # shape -> smallest fraction of the entanglement that was left, for every time
-        gates, self.strings_from, self.gates_from = expectation.evolution.gates, {}, {}
+    def __init__(self, expectation, times, families, memory_limit):
+        self.expectation, self.times, self.families, self.memory_limit = expectation, times, families, memory_limit
+        self.solved = {}                     # problem -> {string on the sites of the window: its expectation value for every time}
+        self.posed, self.entanglement, self.values, self.known_matrices = {}, {}, {}, Known(memory_limit)
+        self.transitions, self.known_changes = {}, Known(memory_limit)         # for derivatives
+        self.room, self.lock = SHARE_FOR_TRANSITIONS * memory_limit, Lock()    # what the transitions may still take
+        self.products = {}                   # for every family: the values of the long products
+        self.strings = {}                    # support of a term -> all strings with this support
         for string in expectation.observable.terms:
             if string:
-                self.strings_from.setdefault(string[0][0], []).append(string)
+                self.strings.setdefault(region_of(qubit for qubit, _ in string), []).append(string)
+        gates, states = expectation.evolution.gates, expectation.initial_state.single_qubit_states
+        self.gates_on = {}
         for index, gate in enumerate(gates):
-            self.gates_from.setdefault(min(gate.qubits), {}).setdefault(gate.qubits, []).append(index)
-        self.gates_from = {site: {qubits: np.array(indices) for qubits, indices in found.items()} for site, found in self.gates_from.items()}
-        numbers, contents = {}, {}
-        for gate in gates:                   # two Hamiltonians can give the same matrix, but not the same derivative
-            contents.setdefault(id(gate.matrix), (gate.matrix.tobytes(),) + (
-                (gate.generator.hamiltonian.tobytes(), gate.generator.duration) if gate.generator else ()))
-        self.matrix_number = np.array([numbers.setdefault((contents[id(gate.matrix)], gate.time), len(numbers)) for gate in gates])
-        self.diagonal = np.array([np.count_nonzero(gate.matrix - np.diag(np.diag(gate.matrix))) == 0 for gate in gates], dtype=bool)
-        self.acts_on_two = np.array([len(gate.qubits) == 2 for gate in gates], dtype=bool)
-        states = expectation.initial_state.single_qubit_states
+            self.gates_on.setdefault(gate.qubits, []).append(index)
+        self.kinds, self.kinds_from = {}, {}       # what the gates on the same qubits are, as a number, and for every qubit where to find them
+        self.symmetric, self.known_labels = {}, {}          # whether the two qubits can be exchanged, for every kind; the labels of known windows
+        described = np.array([layer_numbers(gates), matrix_numbers(gates)], dtype=np.int64).reshape(2, -1)
+        for qubits, indices in self.gates_on.items():
+            kind = self.kinds.setdefault(described[:, indices].tobytes(), len(self.kinds))
+            self.kinds_from.setdefault(min(qubits), []).append((qubits, kind))
+            if kind not in self.symmetric:
+                self.symmetric[kind] = all(is_symmetric(gates[index]) for index in {id(gates[index].matrix): index for index in indices}.values())
         self.state_bytes = [state.tobytes() for state in states]
         self.conserving = conserved_ones(expectation.initial_state, gates) >= 0
-        self.bits = np.array([abs(state[1]) > 0.5 for state in states]).reshape(self.lattice.rows, self.lattice.columns)
+        self.ones = region_of(site for site, state in enumerate(states) if abs(state[1]) > 0.5)
 
-    def sites(self, start, shape):
-        return [self.lattice.site(start[0] + row, start[1] + column) for row in range(shape[0]) for column in range(shape[1])]
+    def pose(self, region):
+        """The sites of a region with their numbers in it, in the order of the numbers, and a key that is the same for equal problems."""
+        if region not in self.posed:
+            number = {site: index for index, site in enumerate(sites_of(region))}
+            inside = [(number[qubits[0]], number[qubits[-1]], kind) for site in number for qubits, kind in self.kinds_from.get(site, ())
+                      if qubits[0] in number and qubits[-1] in number]
+            sites, couplings = [(self.state_bytes[site],) for site in number], []
+            for first, second, kind in sorted(inside):
+                if first == second:
+                    sites[first] += (kind,)
+                else:
+                    couplings.append((first, second, kind, self.symmetric[kind]))
+            seen = tuple(sites), tuple(couplings)                   # a translated copy looks the same at once
+            if seen not in self.known_labels:
+                self.known_labels[seen] = canonical_labels(sites, couplings)
+            labels, key = self.known_labels[seen]
+            self.posed[region] = dict(sorted(zip(number, labels), key=lambda item: item[1])), key
+        return self.posed[region]
 
-    def bytes_needed(self, shape):
-        sites = shape[0] * shape[1]
-        if not self.conserving:
-            return bytes_needed(sites, -1)
-        return max(bytes_needed(sites, int(self.bits[row:row + shape[0], column:column + shape[1]].sum()))
-                   for row in placements(self.lattice.rows, shape[0]) for column in placements(self.lattice.columns, shape[1]))
+    def problem(self, number, observable):
+        """The expectation value of an observable on the sites of a window, with the gates inside."""
+        gates, states = self.expectation.evolution.gates, self.expectation.initial_state.single_qubit_states
+        indices = sorted(index for site in number for qubits, _ in self.kinds_from.get(site, ()) if all(qubit in number for qubit in qubits)
+                         for index in self.gates_on[qubits])
+        evolution = Evolution([gates[index].relabelled(number) for index in indices], self.expectation.evolution.duration)
+        return type(self.expectation)(observable, ProductState([states[site] for site in number]), evolution)
 
-    def strings_inside(self, number):
-        """{string on the lattice: the same string on the sites of the window}"""
-        return {string: tuple((number[site], letter) for site, letter in string)
-                for first in number for string in self.strings_from.get(first, ()) if all(site in number for site, _ in string)}
+    def expectation_values(self, problems, times):
+        """[values of the strings (columns) for every time (rows)] for a list of problems (numbers of the sites, strings)."""
+        def solve(index, threads):
+            number, strings = problems[index]
+            problem = self.problem(number, Operator(dict.fromkeys(strings, 1.0)))
+            return StateVector(problem, threads=threads, known_matrices=self.known_matrices).expectation_values(list(strings), times)
 
-    def gates_inside(self, sites, number, in_the_given_order=False):
-        """Indices of the gates inside the window in the order in which they are applied, and a key that is the same for equal problems."""
-        parts = [(indices, number[qubits[0]], number[qubits[-1]]) for first in sites for qubits, indices in self.gates_from.get(first, {}).items()
-                 if all(qubit in number for qubit in qubits)]
-        states = b"".join(self.state_bytes[site] for site in sites)
-        if not parts:
-            return np.zeros(0, dtype=np.int64), (states, b"")
-        lengths = [len(indices) for indices, _, _ in parts]
-        indices, first, last = (np.concatenate([part[0] for part in parts]), np.repeat([part[1] for part in parts], lengths),
-                                np.repeat([part[2] for part in parts], lengths))
-        order = np.argsort(indices)
-        indices, first, last = indices[order], first[order], last[order]
-        # Diagonal gates in a row commute. Sorted by their qubits, they look the same in windows that are shifted by one site.
-        if not in_the_given_order:
-            diagonal = self.diagonal[indices]
-            run = 2 * np.cumsum(~diagonal) - ~diagonal
-            order = np.lexsort((last, first, run))
-            indices, first, last = indices[order], first[order], last[order]
-        return indices, (states, np.stack([first, last, self.matrix_number[indices]]).tobytes())
+        problems = list(problems)
+        regions = [region_of(number) for number, _ in problems]
+        return side_by_side(solve, [self.amplitudes(region) for region in regions], [self.bytes_for(region) for region in regions], self.memory_limit)
 
-    def problem(self, sites, number, indices, observable):
-        gates = self.expectation.evolution.gates
-        state = ProductState([self.expectation.initial_state.single_qubit_states[site] for site in sites])
-        evolution = Evolution(sorted((gates[index].relabelled(number) for index in indices), key=lambda gate: gate.time),
-                              self.expectation.evolution.duration)
-        return type(self.expectation)(observable, state, evolution)
+    def parts(self, size):
+        """(region, weight, strings) for all windows and overlaps of a family. The strings are the terms of the observable that it stands for."""
+        for support, strings in self.strings.items():
+            for region, weight in self.families.weights(support, size).items():
+                yield region, weight, strings
 
-    def windows(self, shape):
-        """The sites of all windows of the shape that hold a term of the observable."""
-        for start in itertools.product(placements(self.lattice.rows, shape[0]), placements(self.lattice.columns, shape[1])):
-            sites = self.sites(start, shape)
-            if self.strings_inside(dict.fromkeys(sites, 0)):
-                yield sites
+    def bytes_for(self, region):
+        return bytes_needed(number_of_sites(region), number_of_sites(region & self.ones) if self.conserving else -1)
 
-    def different_problems(self, shape):
-        """[(sites, their numbers, gates, terms, [(start, terms inside), ...]), ...] for the windows of the shape that hold a term."""
-        if shape not in self.different:
-            found = {}
-            for start in itertools.product(placements(self.lattice.rows, shape[0]), placements(self.lattice.columns, shape[1])):
-                sites = self.sites(start, shape)
-                number = {site: index for index, site in enumerate(sites)}
-                strings = self.strings_inside(number)
-                if strings:
-                    indices, key = self.gates_inside(sites, number)
-                    members = found.setdefault(key, (sites, number, indices, {}, []))
-                    members[3].update(dict.fromkeys(strings.values()))
-                    members[4].append((start, strings))
-            self.different[shape] = list(found.values())
-        return self.different[shape]
+    def bytes_needed(self, size):
+        return max(map(self.bytes_for, self.families.windows(size)))
 
-    def updates_needed(self, shape):
-        """The number of amplitudes times gates for the value from windows of one shape, if nothing is conserved."""
-        parts = {window for _, window, _ in signed_windows(self.lattice, shape) if min(window) > 0 and window not in self.values}
-        return sum(2.0 ** len(sites) * np.count_nonzero(self.acts_on_two[indices]) for window in parts
-                   for sites, _, indices, _, _ in self.different_problems(window))
+    def updates_needed(self, size):
+        """The number of amplitudes times two-qubit gates for the value from a family of windows, without what has been solved already."""
+        different = {self.pose(region)[1]: region for region, _, _ in self.parts(size)}
+        updates = 0.0
+        for region in (region for key, region in different.items() if key not in self.solved):
+            updates += self.amplitudes(region) * self.gates_inside(self.pose(region)[0])
+        return updates
 
-    def solve(self, shape):
-        """Expectation values of the terms inside, for all windows of the shape."""
-        if shape in self.values:
-            return
-        values = {}
-        for sites, number, indices, wanted, members in self.different_problems(shape):
-            strings = {string: column for column, string in enumerate(wanted)}
-            problem = self.problem(sites, number, indices, Operator(dict.fromkeys(strings, 1.0)))
-            table = StateVector(problem).expectation_values(list(strings), self.times)
-            for start, inside in members:
-                values[start] = sum(self.expectation.observable.terms[string].real * table[:, strings[local]] for string, local in inside.items())
-        self.values[shape] = values
+    def gates_inside(self, number):
+        """The number of two-qubit gates between the sites of a window."""
+        return sum(len(self.gates_on[qubits]) for site in number for qubits, _ in self.kinds_from.get(site, ())
+                   if len(qubits) == 2 and all(qubit in number for qubit in qubits))
 
-    def entanglement_left(self, shape):
+    def amplitudes(self, region):
+        """The number of amplitudes that can differ from zero."""
+        return comb(number_of_sites(region), number_of_sites(region & self.ones)) if self.conserving else 2 ** number_of_sites(region)
+
+    def value(self, size):
+        """The value from a family of windows, for every time, without the constant part of the observable."""
+        if size not in self.values:
+            self.values[size] = self.find_value(size)
+        return self.values[size]
+
+    def find_value(self, size):
+        wanted, parts = {}, []
+        for region, weight, strings in self.parts(size):
+            number, key = self.pose(region)
+            for string in strings:
+                local = tuple((number[site], letter) for site, letter in string)
+                parts.append((key, local, weight * self.expectation.observable.terms[string].real))
+                if local not in self.solved.get(key, ()):
+                    wanted.setdefault(key, (number, {}))[1][local] = None
+        for (key, (_, strings)), values in zip(wanted.items(), self.expectation_values(wanted.values(), self.times)):
+            self.solved.setdefault(key, {}).update(zip(strings, values.T))
+        return sum((coefficient * self.solved[key][local] for key, local, coefficient in parts), np.zeros(len(self.times)))
+
+    def hidden_changes(self, sizes):
+        """What the changes of the values from one of these families to the next hide, because long products have decayed (see second_state)."""
+        coefficients = {string: coefficient.real for string, coefficient in self.expectation.observable.terms.items() if len(string) >= LONG_PRODUCT}
+        if not coefficients:
+            return None
+        for size in (size for size in sizes if size not in self.products):
+            products = {string: np.zeros(len(self.times)) for string in coefficients}
+            for region, weight, strings in self.parts(size):
+                for string in products.keys() & strings:
+                    number, key = self.pose(region)
+                    products[string] += weight * self.solved[key][tuple((number[site], letter) for site, letter in string)]
+            self.products[size] = list(products.values())
+        return hidden_changes(np.array([self.products[size] for size in sizes]), list(coefficients.values()))
+
+    def entanglement_left(self, size):
         """How far the qubits in a window have come back to states of their own, for every time: the smallest fraction that was left, up to then, of
         the entanglement that a qubit had before. It is 1 if the entanglement only grows. The entanglement of a qubit with the others is measured by
         its linear entropy. The qubit and the window with the smallest fraction count, and all time steps, so that no echo is overlooked."""
-        if shape not in self.entanglement:
+        if size not in self.entanglement:
             every = np.array(sorted({gate.time for gate in self.expectation.evolution.gates} | set(self.times)))
-            left = np.ones(len(every))
-            for sites, number, indices, _, _ in self.different_problems(shape):
-                strings = [((qubit, letter),) for qubit in range(len(sites)) for letter in "XYZ"]
-                problem = self.problem(sites, number, indices, Operator(dict.fromkeys(strings, 1.0)))
-                polarizations = StateVector(problem).expectation_values(strings, every).reshape(len(every), len(sites), 3)
-                entropies = 1 - (polarizations ** 2).sum(axis=2)
+            left, different = np.ones(len(every)), {}
+            for window in self.families.windows(size):
+                number, key = self.pose(window)
+                different.setdefault(key, number)
+            problems = [(number, [((qubit, letter),) for qubit in range(len(number)) for letter in "XYZ"]) for number in different.values()]
+            for (number, _), polarizations in zip(problems, self.expectation_values(problems, every)):
+                entropies = 1 - (polarizations.reshape(len(every), len(number), 3) ** 2).sum(axis=2)
                 left = np.minimum(left, ((entropies + ROUNDING) / (np.maximum.accumulate(entropies) + ROUNDING)).min(axis=1))
-            self.entanglement[shape] = np.minimum.accumulate(left)[np.searchsorted(every, self.times)]
-        return self.entanglement[shape]
+            self.entanglement[size] = np.minimum.accumulate(left)[np.searchsorted(every, self.times)]
+        return self.entanglement[size]
 
-    def value(self, shape):
-        """The value on the lattice from windows of one shape, for every time, without the constant part of the observable."""
-        total = np.zeros(len(self.times))
-        for start, window, sign in signed_windows(self.lattice, shape):
-            if min(window) > 0:
-                self.solve(window)
-                total = total + sign * self.values[window].get(start, 0.0)
-        return total
+    def derivative(self, size, perturbation, memory_limit):
+        """The derivative of the value at the last time from a family of windows; nan if no window holds the observable and the operator. What
+        has to be computed for it in a window serves all derivatives, and is kept."""
+        matrices = {qubits: part.matrix(qubits) for qubits, part in split_by_support(perturbation).items()}
+        changing, observables = diagonal_terms_that_change(matrices, self.expectation.evolution.gates), {}
+        for region, weight, strings in self.parts(size):
+            number = self.pose(region)[0]
+            if region in observables or any(all(qubit in number for qubit in qubits) for qubits in matrices):
+                observable = observables.setdefault(region, {})
+                for string in strings:
+                    local = tuple((number[site], letter) for site, letter in string)
+                    observable[local] = observable.get(local, 0.0) + weight * self.expectation.observable.terms[string].real
+        parts, wanted, smallest = {}, [], ROUNDING * self.expectation.observable.size()
+        for region, observable in observables.items():
+            scale = max(observable.values(), key=abs)
+            if abs(scale) > smallest:
+                number, key = self.pose(region)
+                observable = tuple(sorted((string, coefficient / scale) for string, coefficient in observable.items()))
+                keep_all = needs_all_amplitudes(Operator(dict(observable)), perturbation)
+                # The order of diagonal gates matters if the perturbation is not diagonal, and it is not part of the key.
+                key = region if changing else key, observable, keep_all
+                if key not in parts:
+                    wanted.append((key, number, -1 if keep_all or not self.conserving else number_of_sites(region & self.ones)))
+                inside = {tuple(number[qubit] for qubit in qubits): matrix for qubits, matrix in matrices.items()
+                          if all(qubit in number for qubit in qubits)}
+                parts.setdefault(key, []).append((scale, inside))
 
-    def derivative(self, shape, perturbation, memory_limit):
-        """The derivative of the value at the last time from windows of one shape; nan if no window holds the observable and the operator."""
-        found, perturbation_matrices = {}, {qubits: part.matrix(qubits) for qubits, part in split_by_support(perturbation).items()}
-        changing = diagonal_terms_that_change(perturbation_matrices, self.expectation.evolution.gates)
-        for start, window, sign in signed_windows(self.lattice, shape):
-            sites = self.sites(start, window)
-            number = {site: index for index, site in enumerate(sites)}
-            strings = self.strings_inside(number)
-            inside = {tuple(number[qubit] for qubit in qubits): matrix for qubits, matrix in perturbation_matrices.items()
-                      if all(qubit in number for qubit in qubits)}
-            if not strings or not inside:
-                continue
-            indices, key = self.gates_inside(sites, number, in_the_given_order=bool(changing))
-            key += (tuple(sorted((qubits, matrix.tobytes()) for qubits, matrix in inside.items())),)
-            observable = found.setdefault(key, (sites, number, indices, inside, {}))[4]
-            for string, local in strings.items():
-                observable[local] = observable.get(local, 0.0) + sign * self.expectation.observable.terms[string]
-        total = np.zeros(1)
-        for sites, number, indices, inside, observable in found.values():
-            if max(map(abs, observable.values())) > ROUNDING * self.expectation.observable.size():
-                local = Operator({tuple((number[site], letter) for site, letter in string): coefficient for string, coefficient
-                                  in perturbation.terms.items() if string and all(site in number for site, _ in string)})
-                problems = self.problem(sites, number, indices, Operator(observable)).orders_for_a_derivative(changing)
-                total += np.mean([derivative(problem, local, inside, memory_limit) for problem in problems])
-        return total if found else total + np.nan
+        def solve(index, threads):
+            key, number, _ = wanted[index]
+            found = self.transitions.get(key)
+            if found is None:
+                problems = self.problem(number, Operator(dict(key[1]))).orders_for_a_derivative(changing)
+                found = [StateVector(problem, key[2], memory_limit=memory_limit, threads=threads, known_matrices=self.known_matrices)
+                         .transitions(problem.observable) for problem in problems]
+                with self.lock:
+                    needed = BYTES_PER_TRANSITION * sum(map(len, found))
+                    if needed <= self.room:
+                        self.room -= needed
+                        self.transitions[key] = found
+            return sum(scale * np.mean([derivative_from(transitions, inside, self.known_changes) for transitions in found])
+                       for scale, inside in parts[key])
+
+        known = [key in self.transitions for key, _, _ in wanted]
+        amplitudes = [1 if there else 2 ** len(number) if ones < 0 else comb(len(number), ones) for there, (_, number, ones) in zip(known, wanted)]
+        memory = [1 if there else bytes_needed(len(number), ones, states=2) + BYTES_PER_TRANSITION * self.gates_inside(number)
+                  for there, (_, number, ones) in zip(known, wanted)]
+        return np.full(1, sum(side_by_side(solve, amplitudes, memory, memory_limit)) if observables else np.nan)
+
+
+def side_by_side(solve, amplitudes, memory, memory_limit):
+    """[solve(index, number of threads)] for problems with these numbers of amplitudes and bytes. As many problems are solved side by side as fit
+    into the memory. The threads work together only when there are fewer problems than threads."""
+    left, found, threads = sorted(range(len(amplitudes)), key=lambda index: amplitudes[index]), {}, number_of_threads()
+    while left:
+        most = amplitudes[left[-1]]
+        fitting = memory_limit // max(memory[index] for index in left)
+        workers = int(max(1, min(threads, fitting, np.ceil(sum(amplitudes[index] for index in left) / most))))
+        together = [index for index in reversed(left) if workers == threads or 4 * amplitudes[index] > most]
+        with ThreadPoolExecutor(workers) as pool:
+            found.update(zip(together, pool.map(lambda index: solve(index, threads // workers), together)))
+        left = left[:len(left) - len(together)]
+    return [found[index] for index in range(len(amplitudes))]
 
 
 class Comparison:
-    """How uncertain a value is, judged from its changes with the window shape."""
+    """How uncertain a value is, judged from its changes from one family of windows to the next."""
 
-    def __init__(self, expectation, shapes=()):
-        lattice = expectation.initial_state.lattice
-        self.whole = lattice and (lattice.rows, lattice.columns)
-        self.reach = lattice and [max(1, sites - 1) for sites in extent(lattice, {gate.qubits for gate in expectation.evolution.gates})]
-        self.shapes, self.most = list(shapes), 2 * expectation.observable.size()                 # no two expectation values differ by more
-        self.rounding = ROUNDING * expectation.observable.size()
+    def __init__(self, expectation, families, sizes=(), scale=1.0, perturbation=None):
+        """`scale` is the size of what is compared, in units of the observable. `perturbation` belongs to a derivative (see LeftOut)."""
+        self.families, self.sizes, self.scale = families, list(sizes), scale
+        self.most, self.rounding = 2 * scale * expectation.observable.size(), ROUNDING * scale * expectation.observable.size()   # no change is larger
+        self.has_long_products = any(len(string) >= LONG_PRODUCT for string in expectation.observable.terms)
+        self.left_out = LeftOut(families, [(coefficient, region_of(qubit for qubit, _ in string))
+                                           for string, coefficient in expectation.observable.terms.items() if string], scale, perturbation)
 
-    def first_compared(self, last):
-        """The shape from which on the values are compared with the one of the shape `last`. In between, the windows have grown by the reach of
-        the couplings, in both directions of the lattice, or twice in one of them if the other one is used up. None if there is no such shape."""
-        for first in range(last - FEWEST_SHAPES + 1, -1, -1):
-            growth = [(new - old) / reach for new, old, reach in zip(self.shapes[last], self.shapes[first], self.reach)]
-            if sum(growth) >= 2 and all(grown >= 1 or new == most for grown, new, most in zip(growth, self.shapes[last], self.whole)):
-                return first
-        return None
+    def first_compared(self, last, more_sites=None):
+        """The family from which on the values are compared with those of the family `last`. In between, the windows have grown by `more_sites`, and
+        so has the distance up to which every qubit shares a window with the observable. None if there is no such family."""
+        covered = [self.families.distance_covered(size) for size in self.sizes[:last + 1]]
+        if more_sites is None:
+            more_sites = MORE_SITES_ON_A_CHAIN if self.families.graph.is_chain and not self.has_long_products else MORE_SITES
+        return next((first for first in range(last - FEWEST_FAMILIES + 1, -1, -1) if self.sizes[last] >= self.sizes[first] + more_sites and
+                     (covered[last] >= covered[first] + 1 - TOLERANCE or np.isinf(covered[first]))), None)
 
-    def change(self, history, last=-1):
-        """The largest change between neighbouring shapes before the shape `last`, for every time. It is infinite if there are too few shapes."""
+    def change(self, history, last=-1, hidden=None):
+        """The largest change from one family to the next, for every time, between the first one that is compared and the family `last`, or what the
+        couplings that are still left out can add if this is more. Infinite if there are too few families. `hidden` is added to the changes."""
         last = range(len(history))[last]
         first = self.first_compared(last)
         if first is None:
             return np.full(np.shape(history[last]), np.inf)
-        return np.nan_to_num(np.abs(np.diff(history[first:last + 1], axis=0)).max(axis=0), nan=np.inf)
+        changes = np.nan_to_num(np.abs(np.diff(history[first:last + 1], axis=0)) + (0.0 if hidden is None else hidden[first:last]), nan=np.inf)
+        return np.maximum(changes.max(axis=0), np.minimum(self.left_out.can_add(changes, self.sizes[first:last + 1]), self.most))
 
-    def change_of_both(self, given, second, own_fall=None):
+    def change_of_both(self, given, second, own_fall=None, hidden=None):
         """The larger one of the changes for the two initial states. If the second state was not followed in the largest windows, its change is
-        assumed to have fallen there like the one of the given state, but no faster than it fell itself in as many shapes before, or than
+        assumed to have fallen there like the one of the given state, but no faster than it fell itself in as many families before, or than
         `own_fall` if this is known from another quantity."""
-        change, change_of_second, missing = self.change(given), self.change(second), len(given) - len(second)
-        given_before, second_before = self.change(given, len(second) - 1), self.change(second, max(-1 - missing, -len(second)))
+        change, change_of_second, missing = self.change(given), self.change(second, hidden=hidden), len(given) - len(second)
+        given_before, second_before = self.change(given, len(second) - 1), self.change(second, max(-1 - missing, -len(second)), hidden)
         if missing and all(np.isfinite(changes).all() for changes in (change, change_of_second, given_before, second_before)):
             change_until, second_until, given_before, second_before = (
                 np.maximum.accumulate(changes) for changes in (change, change_of_second, given_before, second_before))
@@ -304,10 +367,10 @@ class Comparison:
             change_of_second = change_of_second * np.minimum(1, np.maximum((change_until + small) / (given_before + small), own_fall))
         return np.maximum(change, change_of_second)
 
-    def errors(self, given, second, entanglement_left, own_fall=None):
-        """The errors of the last values in the history `given` for every time. `second` is the history for the second initial state. What did not
-        fit into the windows does not come back later, so the largest change up to then counts."""
-        largest = np.maximum.accumulate(self.change_of_both(given, second, own_fall))
+    def errors(self, given, second, entanglement_left, own_fall=None, hidden=None):
+        """The errors of the last values in the history `given` for every time. `second` is the history for the second initial state, and `hidden`
+        what its changes do not show. What did not fit into the windows does not come back later, so the largest change up to then counts."""
+        largest = np.maximum.accumulate(self.change_of_both(given, second, own_fall, hidden))
         known = np.isfinite(largest)
         largest[known] = np.minimum(largest / np.maximum(entanglement_left, ROUNDING), np.maximum(largest, self.most))[known]
         return largest
@@ -319,31 +382,35 @@ class WindowSeries:
     values: np.ndarray
     window_errors: np.ndarray
     entanglement_left: np.ndarray                  # a fraction, for every time; see WindowProblems.entanglement_left()
-    histories: tuple = field(repr=False)           # values for every shape, for the initial state and for the second one
+    histories: tuple = field(repr=False)           # values for every family, for the initial state and for the second one
     comparison: Comparison = field(repr=False)
     problems: tuple = field(repr=False)            # for the initial state, and for the second one
 
     @property
-    def shapes(self):
-        return self.comparison.shapes
+    def sizes(self):
+        """The largest number of sites of the windows, for every family."""
+        return self.comparison.sizes
 
     def derivative(self, perturbation, memory_limit):
         """The derivative of the value at the last time, and its error. The parts of the perturbation that share no window with the observable
         are missing in the value. The second problem shows whether they matter, because there the perturbation acts everywhere."""
         given, second = self.problems
-        if self.shapes[-1] == self.comparison.whole:
-            return float(given.derivative(self.shapes[-1], perturbation, memory_limit)[-1]), 0.0
+        if given.families.is_whole(self.sizes[-1]):
+            return float(given.derivative(self.sizes[-1], perturbation, memory_limit)[-1]), 0.0
         everywhere, values = spread_out(perturbation, given.expectation.evolution.gates), self.histories[1]
-        followed = sum(rows * columns <= SITES_FOR_THE_SECOND_STATE for rows, columns in self.shapes[:len(values)])
+        duration = given.expectation.evolution.duration
+        comparison = Comparison(given.expectation, given.families, self.sizes, duration * everywhere.size(),
+                                strengths_of(split_by_support(perturbation), duration))
+        followed = sum(size <= SITES_FOR_THE_SECOND_STATE for size in self.sizes[:len(values)])
         if self.comparison.first_compared(followed - 1) is None:
             followed = len(values)
         own_fall = None
-        if len(self.shapes) == len(values) > followed:             # how fast the value settled in the windows that are not used here
+        if len(self.sizes) == len(values) > followed:             # how fast the value settled in the windows that are not used here
             own_fall = self.comparison.change(values)[-1] / max(self.comparison.change(values, followed - 1)[-1], self.comparison.rounding)
-        histories = [[problem.derivative(shape, operator, memory_limit) for shape in shapes]
-                     for problem, operator, shapes in ((given, perturbation, self.shapes), (second, everywhere, self.shapes[:followed]))]
+        histories = [[problem.derivative(size, operator, memory_limit) for size in sizes]
+                     for problem, operator, sizes in ((given, perturbation, self.sizes), (second, everywhere, self.sizes[:followed]))]
         value, left = float(np.nan_to_num(histories[0][-1][-1])), self.entanglement_left[-1:]
-        return value, float(self.comparison.errors(*histories, left, own_fall)[-1]) if left > LEAST_ENTANGLEMENT else np.inf
+        return value, float(comparison.errors(*histories, left, own_fall)[-1]) if left > LEAST_ENTANGLEMENT else np.inf
 
 
 def spread_out(perturbation, gates):
@@ -360,10 +427,11 @@ def spread_out(perturbation, gates):
     return Operator(terms)
 
 
-def both_problems(expectation, times):
+def both_problems(expectation, times, families, memory_limit):
     """The windows for the initial state, and for a second one that is not at rest anywhere."""
-    second = type(expectation)(expectation.observable, generic_state(expectation.initial_state, expectation.evolution.gates), expectation.evolution)
-    return WindowProblems(expectation, times), WindowProblems(second, times)
+    second = type(expectation)(expectation.observable, generic_state(expectation.initial_state, expectation.evolution.gates, expectation.observable),
+                              expectation.evolution)
+    return WindowProblems(expectation, times, families, memory_limit), WindowProblems(second, times, families, memory_limit)
 
 
 def times_on_the_way(evolution):
@@ -372,37 +440,46 @@ def times_on_the_way(evolution):
     return np.array([ends[index] for index in sorted({round(position) for position in np.linspace(0, len(ends) - 1, TIMES_ON_THE_WAY + 1)})])
 
 
-def compute(expectation, times, shapes, target_error, memory_limit, problems=None, only_the_end=False):
-    """Let the windows grow until the values settle, the shapes are used up, or the memory is. `problems` are those of an earlier call for the
-    same expectation value and times; their windows are not computed again. `only_the_end` says that the values on the way are not wanted."""
-    given, second = problems or both_problems(expectation, times)
-    comparison, histories, errors, left = Comparison(expectation), ([], []), np.zeros(len(times)), np.ones(len(times))
-    wanted = slice(-1 if only_the_end else 0, None)
-    for shape in shapes:
-        whole = shape == comparison.whole                  # then nothing is missing, and there is nothing to compare
-        needed = not histories[1] or comparison.first_compared(len(histories[1]) - 1) is None
-        follow_second = not whole and (shape[0] * shape[1] <= SITES_FOR_THE_SECOND_STATE or needed)
-        if given.bytes_needed(shape) > memory_limit or (follow_second and second.bytes_needed(shape) > memory_limit):
+def compute(expectation, times, families, sizes, target_error, memory_limit, problems=None, only_the_end=False, allowed=lambda size, updates: True):
+    """Let the windows grow until the values settle, the sizes are used up, the memory is, or a family is not `allowed`. `problems` are those of
+    an earlier call for the same expectation value and times; their windows are not computed again. `only_the_end` says that the values on the
+    way are not wanted."""
+    given, second = problems or both_problems(expectation, times, families, memory_limit)
+    comparison, histories, errors, left = Comparison(expectation, families), ([], []), np.zeros(len(times)), np.ones(len(times))
+    wanted, updates = slice(-1 if only_the_end else 0, None), [0.0, 0.0]            # for the given state, and for the second one in large windows
+    for size, larger in zip(sizes, [*sizes[1:], None]):
+        whole = families.is_whole(size)                    # then nothing is missing, and there is nothing to compare
+        too_short = not histories[1] or comparison.first_compared(len(histories[1]) - 1) is None
+        follow_second = not whole and (size <= SITES_FOR_THE_SECOND_STATE or too_short)
+        if not families.is_manageable(size):
             break
-        comparison.shapes.append(shape)
-        histories[0].append(given.value(shape))
+        needed = given.updates_needed(size)
+        if given.bytes_needed(size) > memory_limit or (follow_second and second.bytes_needed(size) > memory_limit) or not allowed(size, needed):
+            break
+        comparison.sizes.append(size)
+        updates[0] += needed
+        histories[0].append(given.value(size))
         if whole:
             errors, left = np.zeros(len(times)), np.ones(len(times))
             break
         if follow_second:
-            histories[1].append(second.value(shape))
-        if comparison.first_compared(len(comparison.shapes) - 1) is None:
+            histories[1].append(second.value(size))
+        if comparison.first_compared(len(comparison.sizes) - 1) is None:
             errors = np.full(len(times), np.inf)
             continue
-        small = [shape for shape in comparison.shapes if shape[0] * shape[1] <= SITES_FOR_THE_ENTANGLEMENT]
-        left = second.entanglement_left((small or comparison.shapes)[-1 if small else 0])
-        errors = comparison.errors(*histories, left)
-        missing = comparison.shapes[len(histories[1]):]
-        settled = comparison.errors(histories[0], histories[0], left) <= WORTH_KNOWING * target_error
-        if missing and (settled & (errors > target_error))[wanted].any() and second.bytes_needed(shape) <= memory_limit and (
-                sum(map(second.updates_needed, missing)) <= UPDATES_FOR_THE_SECOND_STATE):
-            histories[1].extend(map(second.value, missing))
-            errors = comparison.errors(*histories, left)
+        small = [size for size in comparison.sizes if size <= SITES_FOR_THE_ENTANGLEMENT]
+        left = second.entanglement_left((small or comparison.sizes)[-1 if small else 0])
+        errors = comparison.errors(*histories, left, hidden=second.hidden_changes(comparison.sizes[:len(histories[1])]))
+        settled = comparison.errors(histories[0], histories[0], left) <= target_error
+        if len(histories[1]) < len(histories[0]) and (settled & (errors > target_error))[wanted].any():
+            most = max(updates[0], UPDATES_FOR_THE_SECOND_STATE, given.updates_needed(larger) if larger and families.is_manageable(larger) else 0)
+        for missing in comparison.sizes[len(histories[1]):]:
+            needed = second.updates_needed(missing)
+            if not (settled & (errors > target_error))[wanted].any() or second.bytes_needed(missing) > memory_limit or updates[1] + needed > most:
+                break
+            updates[1] += needed
+            histories[1].append(second.value(missing))
+            errors = comparison.errors(*histories, left, hidden=second.hidden_changes(comparison.sizes[:len(histories[1])]))
         if errors[wanted].max() <= target_error:
             break
-    return WindowSeries(histories[0][-1], errors, left, histories, comparison, (given, second)) if comparison.shapes else None
+    return WindowSeries(histories[0][-1], errors, left, histories, comparison, (given, second)) if comparison.sizes else None

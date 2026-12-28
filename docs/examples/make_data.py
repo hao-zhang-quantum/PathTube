@@ -17,6 +17,8 @@ sys.path[:0] = [str(HERE.parents[1] / "kernel" / "examples"), str(HERE.parents[1
 
 import growing_windows
 import ising_quench
+import kagome_quench
+import kicked_ising_127
 import kitaev_honeycomb
 import long_range_ions
 import maxcut_qaoa
@@ -28,11 +30,16 @@ import two_magnons
 import weak_plaquettes
 import worldlines
 import pathtube as pt
-from pathtube.linked_cluster import WindowProblems
+from pathtube.linked_cluster import WindowProblems, window_families
 
 warnings.simplefilter("ignore")
 TIMES = {"ising_quench": (0.8, 0.02), "triangular_lattice": (1.6, 0.04), "kitaev_honeycomb": (0.6, 0.02), "long_range_ions": (1.5, 0.025),
-         "two_magnons": (12.0, 0.05), "weak_plaquettes": (8.0, 0.1)}
+         "kagome_quench": (1.6, 0.04), "two_magnons": (12.0, 0.05), "weak_plaquettes": (8.0, 0.1)}
+
+
+def in_windows(expectation):
+    """20 qubits are enough for a picture, and larger windows would take much longer."""
+    return curve(expectation, target_error=0.01, largest_window=20)
 
 
 def curve(expectation, **options):
@@ -51,16 +58,43 @@ def number_and_error(result):
 # ---- one function for every kind of calculation; the keys of the jobs are their arguments --------------------------------------------------
 
 def ising(field, row, column):
-    return curve(ising_quench.magnetization(row, column, field, *TIMES["ising_quench"]), target_error=0.01)
+    return in_windows(ising_quench.magnetization(row, column, field, *TIMES["ising_quench"]))
 
 
 def triangular(diagonal, row, column):
-    return curve(triangular_lattice.magnetization(row, column, diagonal, *TIMES["triangular_lattice"]), target_error=0.01)
+    return in_windows(triangular_lattice.magnetization(row, column, diagonal, *TIMES["triangular_lattice"]))
+
+
+def geometry(lattice, bonds=None):
+    return {"sites": lattice.coordinates, "bonds": bonds or lattice.bonds}
+
+
+def kagome(name, part):
+    """The curve for a spin in the middle of a large lattice, or a smaller lattice for the picture, with the number of 120 degrees for every spin."""
+    if part == "map":
+        lattice, third = {"kagome": kagome_quench.kagome(4, 4), "triangular": kagome_quench.triangular(6, 7)}[name]
+        assert all(third(*lattice.position(i)) != third(*lattice.position(j)) for i, j in lattice.bonds)
+        return geometry(lattice) | {"thirds": [third(*lattice.position(site)) for site in range(len(lattice))]}
+    lattice, third = {"kagome": kagome_quench.kagome(6, 6), "triangular": kagome_quench.triangular(9, 9)}[name]
+    return in_windows(kagome_quench.order(lattice, third, *TIMES["kagome_quench"]))
+
+
+def eagle(steps, angle):
+    """Z of all qubits after a number of steps, for an angle in units of pi/32. For 0 steps, where the qubits are."""
+    if steps == 0:
+        lines = [range(14)] + 5 * [range(15)] + [range(1, 15)]
+        joined = [[(place, 2 * line + 1) for place in range(line % 2 * 2, 15, 4)] for line in range(6)] + [[]]
+        return {"sites": [site for line in range(7) for site in [(place, 2 * line) for place in lines[line]] + joined[line]],
+                "bonds": kicked_ising_127.eagle()}
+    results = [kicked_ising_127.magnetization(round(np.pi * angle / 32, 8), steps, qubit).compute(target_error=0.01) for qubit in range(127)]
+    return {"values": [result.value for result in results], "errors": [result.estimated_error for result in results]}
 
 
 def kitaev(kx, ky, kz, component, index):
+    if component == "map":
+        return geometry(kitaev_honeycomb.lattice, kitaev_honeycomb.bonds)
     bond = kitaev_honeycomb.bonds[component][index]
-    return curve(kitaev_honeycomb.correlation(component, *bond, (kx, ky, kz), *TIMES["kitaev_honeycomb"]), target_error=0.01)
+    return in_windows(kitaev_honeycomb.correlation(component, *bond, (kx, ky, kz), *TIMES["kitaev_honeycomb"]))
 
 
 def ions(power, distance):
@@ -170,8 +204,9 @@ def windows(length):
     """The value from all windows of one length, and from the window in the middle alone, at every time."""
     problem = growing_windows.magnetization(40, 5.0, 0.05)
     times = np.linspace(0, 5, 51)
-    series = WindowProblems(problem, times)
-    return {"times": times, "together": series.value((1, length)), "alone": series.values[(1, length)][(0, 20 - length // 2)]}
+    alone = growing_windows.magnetization(length, 5.0, 0.05).time_series(method="state_vector")
+    return {"times": times, "together": WindowProblems(problem, times, window_families(problem, length), 4e9).value(length),
+            "alone": np.interp(times, alone.times, alone.values)}
 
 
 CORNER = [(row, column) for row in range(3) for column in range(row, 3)]       # sites of a 6 x 6 lattice that no symmetry relates
@@ -179,8 +214,10 @@ JOBS = {
     "ising_quench": (ising, [(field, *site) for field in (0.5, 1, 2, 3) for site in CORNER]),
     "triangular_lattice": (triangular, [(diagonal, row, column) for diagonal in (0, 0.5, 1, 1.5)
                                         for row in range(6) for column in range(row, 6 - row)]),
-    "kitaev_honeycomb": (kitaev, [(*couplings, component, index) for couplings in ((1, 1, 1), (0.4, 0.4, 1), (1, 1, 0.2))
-                                  for component in "xz" for index in range(15)]),
+    "kagome_quench": (kagome, [(name, part) for name in ("kagome", "triangular") for part in ("map", "curve")]),
+    "kicked_ising_127": (eagle, [(0, 0)] + [(steps, angle) for steps in range(1, 6) for angle in range(17)]),
+    "kitaev_honeycomb": (kitaev, [(1, 1, 1, "map", 0)] + [(*couplings, component, index) for couplings in ((1, 1, 1), (0.4, 0.4, 1), (1, 1, 0.2))
+                                                         for component in "xyz" for index in range(len(kitaev_honeycomb.bonds[component]))]),
     "long_range_ions": (ions, [(power, distance) for power in (1, 2, 3, 6) for distance in range(1, 9)]),
     "two_magnons": (magnons, [(attraction, row, column) for attraction in (0, 1, 2, 5) for row in range(8) for column in range(4)]),
     "time_crystal": (crystal, [(error, coupling, *site) for error in (0.05, 0.1, 0.15) for coupling in (0.1, 0.3) for site in CORNER]),

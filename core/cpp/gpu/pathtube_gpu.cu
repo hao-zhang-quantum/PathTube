@@ -47,6 +47,9 @@
 #include <thrust/remove.h>
 #include <thrust/count.h>
 #include <thrust/copy.h>
+#include <thrust/gather.h>
+#include <thrust/inner_product.h>
+#include <thrust/sequence.h>
 #include <thrust/complex.h>
 #include <thrust/iterator/zip_iterator.h>
 #include <thrust/functional.h>
@@ -71,6 +74,7 @@ using areal = double;
 using cdev = thrust::complex<areal>;        // GPU device amplitudes (the big arrays) -> FP32 under AMP32
 using chost = std::complex<double>;         // host-side stays FP64 (CPU twin / H construction; tiny, no memory win)
 
+#include "list_limits.cuh"
 #define CUCHK(x) do { cudaError_t e_=(x); if(e_!=cudaSuccess){ \
   fprintf(stderr,"CUDA %s:%d %s\n",__FILE__,__LINE__,cudaGetErrorString(e_)); exit(1);} } while(0)
 
@@ -643,17 +647,29 @@ static double gpu_normalize(DState &s) {
     return n2;
 }
 
+// keep the M entries with the largest score (ties keep the input order), then restore det order. A 4-byte index is sorted and the list
+// gathered: sorting zip(det, amplitude) uses the copy described in list_limits.cuh, which kept the largest amplitudes twice for M > 2^27.
+struct DetNotAscending { __host__ __device__ bool operator()(const Det &a, const Det &b) const { return !(a < b); } };
+static void keep_top_gpu(DState &s, thrust::device_vector<double> &score, size_t M) {
+    const size_t n = s.size(); if (n <= M) return;
+    pt_check_len(n, PT_LIST_MAX, "list to trim");
+    thrust::device_vector<uint32_t> idx(n); thrust::sequence(idx.begin(), idx.end());
+    thrust::stable_sort_by_key(score.begin(), score.end(), idx.begin(), thrust::greater<double>());
+    { DState t; t.resize(M);
+      thrust::gather(idx.begin(), idx.begin() + M, s.d.begin(), t.d.begin()); thrust::gather(idx.begin(), idx.begin() + M, s.a.begin(), t.a.begin());
+      s.d.swap(t.d); s.a.swap(t.a); }
+    thrust::sort_by_key(s.d.begin(), s.d.end(), s.a.begin());                        // restore det order
+    if (M < 2) return;                                                               // every det once, ascending (one pass over M)
+    const size_t bad = thrust::inner_product(s.d.begin(), s.d.end() - 1, s.d.begin() + 1, (size_t)0, thrust::plus<size_t>(), DetNotAscending());
+    if (bad) { fprintf(stderr, "[limits] trim of %zu to %zu entries: %zu out of order or repeated, stopping (exit 4)\n", n, M, bad); exit(4); }
+}
 // trim to top-M by |amp|, then restore det-sorted order.
 static void trim_amp_gpu(DState &s, size_t M) {
     size_t n = s.size(); if (n <= M) return;
     thrust::device_vector<double> nrm(n);
     thrust::transform(s.a.begin(), s.a.end(), nrm.begin(),
         [] __device__ (const cdev &v){ return v.real()*v.real()+v.imag()*v.imag(); });
-    auto vals = thrust::make_zip_iterator(thrust::make_tuple(s.d.begin(), s.a.begin()));
-    thrust::stable_sort_by_key(nrm.begin(), nrm.end(), vals, thrust::greater<double>());   // descending by norm; ties keep
-                                                                                          // det order (deterministic)
-    s.d.resize(M); s.a.resize(M);
-    thrust::sort_by_key(s.d.begin(), s.d.end(), s.a.begin());                        // restore det order
+    keep_top_gpu(s, nrm, M);                                          // ties keep det order (deterministic)
 }
 
 // ---- rdm1_orbital: g(p,q) via device binary-search partner lookup ------------------------------
@@ -723,10 +739,7 @@ static void trim_grow_gpu(DState &s, const DState &s0, size_t M, double hdt) {  
                              thrust::raw_pointer_cast(s0.d.data()), thrust::raw_pointer_cast(s0.a.data()), (long)s0.size(), hdt,
                              thrust::raw_pointer_cast(score.data()));
     CUCHK(cudaGetLastError());
-    auto vals = thrust::make_zip_iterator(thrust::make_tuple(s.d.begin(), s.a.begin()));
-    thrust::sort_by_key(score.begin(), score.end(), vals, thrust::greater<double>());
-    s.d.resize(M); s.a.resize(M);
-    thrust::sort_by_key(s.d.begin(), s.d.end(), s.a.begin());
+    keep_top_gpu(s, score, M);
 }
 
 // ---- apply_2orbital: exact 2-orbital fermionic rotation by 2x2 unitary V2 on (p,q) --------------
@@ -808,10 +821,7 @@ static void trim_oclosed_gpu(DState &s, size_t M, const std::function<DState(con
         thrust::raw_pointer_cast(Ocore.d.data()), thrust::raw_pointer_cast(Ocore.a.data()), (long)Ocore.size(),
         thrust::raw_pointer_cast(score.data()));
     CUCHK(cudaGetLastError()); CUCHK(cudaDeviceSynchronize());
-    auto vals = thrust::make_zip_iterator(thrust::make_tuple(s.d.begin(), s.a.begin()));
-    thrust::sort_by_key(score.begin(), score.end(), vals, thrust::greater<double>());   // top-M by score
-    s.d.resize(M); s.a.resize(M);
-    thrust::sort_by_key(s.d.begin(), s.d.end(), s.a.begin());        // restore det order
+    keep_top_gpu(s, score, M);                                       // top-M by score
 }
 
 // <psi|phi> real part over matching dets (both sorted); used for 2-body <O>=Re<psi|O psi>.
@@ -1136,6 +1146,7 @@ static void rotate_to_NO_gpu(DState &s, HMat &C, int L, int nsweeps, size_t rcap
 #include "local_ops.cuh"
 #include "results.cuh"
 #include "memguard.cuh"
+#include "step_guard.cuh"
 #include "statedump.cuh"
 #include "protocol.cuh"
 #include "protocol_run.cuh"
@@ -1237,6 +1248,7 @@ int main(int argc, char **argv) {
         g_fused_cap = (size_t)(fk*base);
         fprintf(stderr,"[FUSED top-K on: cap=%zu (=%g x %ld)]\n", g_fused_cap, fk, base);
     }
+    pt_check_settings(Marg, midcap, icap, g_fused_cap);           // list_limits.cuh
     int nsweeps = getenv("NSWEEPS")?atoi(getenv("NSWEEPS")):6;   // rotate_to_NO Jacobi sweeps (perf knob)
     int rotk    = getenv("ROTK")?atoi(getenv("ROTK")):1;        // rotate every ROTK steps (moving-NO lazily; perf knob)
     double rothr= getenv("ROTHR")?atof(getenv("ROTHR")):1e-6;   // skip off-diagonals below ROTHR*nrm2 (perf knob)
@@ -1326,6 +1338,7 @@ int main(int argc, char **argv) {
     if (ipstep) fprintf(stderr, "[IPSTEP on: yoshida=%d LOC=%d]\n", (int)yoshida, loc_iters);
     if (grow && !ipstep) { fprintf(stderr, "TRIM=grow needs IPSTEP=1 (labels persist only in the interaction picture)\n"); return 2; }
     if (grow) fprintf(stderr, "[TRIM=grow: h=%g/J, h/dt=%g]\n", growh, growh / dt);
+    StepGuard guard(ipstep);                                       // step_guard.cuh
     double Nms=0, Nnd=0, Z2=1.0; size_t ndet=0;   // renorm-each-step + track cumulative survival Z2 (raw = Z2*N)
     int ndevery = getenv("NDEVERY")?atoi(getenv("NDEVERY")):1;   // measure 2-body doublon every NDEVERY steps (cost knob)
     // ---- two-pass selection (SEL_W = w > 0; rule in select_bfam.cuh): pass 1 selects by amplitude and records frames and sources
@@ -1423,7 +1436,7 @@ int main(int argc, char **argv) {
         // FINALTRIM=k (diagnostic): run untruncated, trim to the k largest |c| only at the last step, then measure.
         // Gives the representation floor of keeping k configurations at the final time, without dynamical selection error.
         if (getenv("FINALTRIM") && step == nstep - 1) trim_amp_gpu(s, (size_t)atol(getenv("FINALTRIM")));
-        double nrm2 = gpu_norm2(s); Z2 *= nrm2;             // renorm-each-step: track cumulative survival, scale to 1
+        double nrm2 = gpu_norm2(s); Z2 *= nrm2; guard.norm(step, Z2);   // renorm-each-step: track cumulative survival, scale to 1
         if (nrm2 > 0) gpu_scale(s, 1.0/std::sqrt(nrm2));
         if (econs && Marg) { double Eb; double lam = energy_restore(s, [&](const DState &x) { return applyH_in(C, x); }, E0, Eb);
             if (loud && getenv("EPRINT")) { printf("  econs step %2d E_before=%.6f lam=%.4e (per site)\n", step, Eb / Ls, lam); fflush(stdout); } }
@@ -1438,7 +1451,7 @@ int main(int argc, char **argv) {
         if (OBS.has1) { std::vector<chost> g = rdm1_gpu(s, L); Nms = expect_1body(g, O_NO, L); }   // <O>=Re sum g*O_NO
         else          { Nms = expect_2body_sum_gpu(s, OBS.O2, ocrow, L); }   // 2-body <O>: scalar sum pair by pair
         if (loud && (step%ndevery==0 || step==nstep-1))                  // doublon density: every NDEVERY steps, output pass only;
-            Nnd = expect_2body_sum_gpu(s, DBL.O2, ocrow, L);             // in between, the output repeats the last value
+        { Nnd = expect_2body_sum_gpu(s, DBL.O2, ocrow, L); guard.density(step, Nnd); }   // in between, the output repeats the last value
         g_droptol = dyn_droptol;                                         // back to the dynamics' filter (selection sources below use it)
         ndet = s.size();
         if (sel2 && !last && sel.wants_source(step))
@@ -1486,7 +1499,7 @@ int main(int argc, char **argv) {
       if (sel.iter != 1 || sel.check) { fprintf(stderr, "CKPT needs SEL_ITER=1 and no SEL_CHECK\n"); return 2; }
       struct Snap { HState s; HMat C; std::vector<double> wVr; double wVrun = 0, droptol = 0, Z2 = 1, Nms = 0, Nnd = 0; size_t ndet = 0; };
       auto take = [&]() { Snap q; q.s = to_host(s); q.C = C; q.wVr = wVr; q.wVrun = wVrun; q.droptol = g_droptol; q.Z2 = Z2; q.Nms = Nms; q.Nnd = Nnd; q.ndet = ndet; return q; };
-      auto put = [&](const Snap &q) { s = to_dev(q.s); C = q.C; wVr = q.wVr; wVrun = q.wVrun; g_droptol = q.droptol; Z2 = q.Z2; Nms = q.Nms; Nnd = q.Nnd; ndet = q.ndet; };
+      auto put = [&](const Snap &q) { s = to_dev(q.s); C = q.C; wVr = q.wVr; wVrun = q.wVrun; g_droptol = q.droptol; Z2 = q.Z2; Nms = q.Nms; Nnd = q.Nnd; ndet = q.ndet; guard.reset(); guard.zmin[0] = std::min(1.0, Z2); };
       const int K = std::max(1, std::min(ckptK, nstep)), S = (nstep + K - 1) / K;
       std::vector<int> a; for (int k = 0; k < nstep; k += S) a.push_back(k); a.push_back(nstep); const int nseg = (int)a.size() - 1;
       fprintf(stderr, "[CKPT: %d segments of <= %d steps]\n", nseg, S);
@@ -1504,7 +1517,7 @@ int main(int argc, char **argv) {
             chik[c][jj] = to_host(bfam_backward_seg(sel, c, jj == nseg - 1 ? DState() : to_dev(chik[c][jj + 1]), a[jj], a[jj + 1], ipairs, L, dt, (size_t)midcap, (size_t)Marg));
         bfam_free(sel, a[jj], a[jj + 1], true, true);
       }
-      s = s_init; C = C_init; wVrun = wVrun_init; wVr = wVr_init; g_droptol = droptol_init; Z2 = 1.0; Nms = Nnd = 0; ndet = 0;
+      s = s_init; C = C_init; wVrun = wVrun_init; wVr = wVr_init; g_droptol = droptol_init; Z2 = 1.0; Nms = Nnd = 0; ndet = 0; guard.reset();
       for (int jj = 0; jj < nseg; ++jj) {                                               // phase C
         Snap p2 = take(); put(ck[jj]); sel.win_lo = a[jj]; sel.win_hi = a[jj + 1];
         { const long rj = g_ip_rejected, gc = g_ip_gcapped;
@@ -1522,7 +1535,7 @@ int main(int argc, char **argv) {
       if (pass >= 1) {
         g_droptol = droptol_init;                         // the sweep must not inherit pass 1's last adaptive (psi-scale) threshold
         bfam_backward(sel, ipairs, L, dt, (size_t)midcap, (size_t)Marg);
-        s = s_init; C = C_init; wVrun = wVrun_init; wVr = wVr_init; g_droptol = droptol_init; Z2 = 1.0; Nms = Nnd = 0; ndet = 0;
+        s = s_init; C = C_init; wVrun = wVrun_init; wVr = wVr_init; g_droptol = droptol_init; Z2 = 1.0; Nms = Nnd = 0; ndet = 0; guard.reset();
       }
       for (int step = 0; step < nstep; ++step) do_step(step, pass, last, loud);
       if (sel2 && !last) { printf("HubGPU-pass%d ms=%.6f msN=%.6f Z2=%.6f ndet=%zu\n", pass + 1, Z2 * Nms, Nms, Z2, ndet); fflush(stdout); }

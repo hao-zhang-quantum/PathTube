@@ -1,4 +1,4 @@
-square lattice     t = 0.5: 0.619695, estimated error 0.005 (windows 0.003, time step 0.002); exact windows of up to 4 x 4 sites, 1.5 s
-square lattice     t = 1.0: 0.173145, estimated error 0.005 (windows 0.003, time step 0.002); exact windows of up to 5 x 5 sites, 107.7 s
-triangular lattice t = 0.5: 0.591642, estimated error 0.002 (windows 0.001, time step 0.0009); exact windows of up to 4 x 4 sites, 5.2 s
-triangular lattice t = 1.0: 0.043285, estimated error 0.01 (windows 0.009, time step 0.0007); exact windows of up to 5 x 5 sites, 82.7 s
+square lattice     t = 0.5: 0.619644, estimated error 0.005 (windows 0.004, time step 0.002); exact windows of up to 15 qubits, 1.7 s
+square lattice     t = 1.0: 0.172899, estimated error 0.008 (windows 0.006, time step 0.002); exact windows of up to 20 qubits, 6.0 s
+triangular lattice t = 0.5: 0.591581, estimated error 0.002 (windows 0.001, time step 0.0009); exact windows of up to 16 qubits, 6.2 s
+triangular lattice t = 1.0: 0.043491, estimated error 0.006 (windows 0.005, time step 0.0007); exact windows of up to 21 qubits, 43.2 s

@@ -77,7 +77,7 @@ magnetization = pt.expectation(
     evolution     = pt.time_evolution(hamiltonian, duration=<span class="n">0.5</span>),
 )
 print(magnetization.compute(target_error=<span class="n">0.01</span>))</pre></div>
-<div class="code"><pre class="out">0.868046, estimated error 0.003 (windows 0.002, time step 0.0008); exact windows of up to 4 x 4 sites, 1.4 s</pre></div>
+<div class="code"><pre class="out">0.868089, estimated error 0.002 (windows 0.0008, time step 0.0008); exact windows of up to 15 qubits, 4.4 s</pre></div>
 <p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/README.md">What it computes and how</a></p>
 </section>
 
@@ -88,7 +88,7 @@ print(magnetization.compute(target_error=<span class="n">0.01</span>))</pre></di
 <a class="card" href="examples/quantum_echo.html"><canvas width="150" height="130" data-scene="quantum_echo" data-at="0.6" aria-hidden="true"></canvas><h3>Quantum echo</h3><p>One flipped qubit disturbs an echo. The map shows how far the disturbance reaches.</p></a>
 <a class="card" href="examples/playground.html"><canvas width="150" height="130" data-scene="playground" data-at="0.8" aria-hidden="true"></canvas><h3>Playground</h3><p>Draw the bonds, choose the couplings, and get the script for it.</p></a>
 </div>
-<p class="all"><a href="examples/index.html">All twelve examples</a></p>
+<p class="all"><a href="examples/index.html">All fourteen examples</a></p>
 </section>
 
 <section><h2 class="plain">Citation</h2>

@@ -1,9 +1,13 @@
+import time
+
 import numpy as np
 import pytest
 from exact import exact_expectation
 
 import pathtube as pt
 from pathtube import linked_cluster
+from pathtube.state_vector import BYTES_PER_TRANSITION, bytes_needed
+from pathtube.windows import Graph, WindowFamilies, sites_of
 
 
 def heisenberg(qubits):
@@ -41,28 +45,47 @@ def test_windows_count_every_site_once(shape):
     assert result.value == pytest.approx(exact_expectation(observable, qubits.neel_state(), evolution), abs=1e-10)
 
 
-def test_window_shapes_grow_evenly():
-    def shapes(lattice, largest_window):
+def test_sizes_of_the_windows():
+    """The sizes at which most windows grow, and not those at which only a few near the edges do."""
+    def sizes(lattice, largest_window):
         qubits = pt.Qubits(lattice)
         evolution = pt.time_evolution(heisenberg(qubits), 0.1, time_step=0.1)
-        return linked_cluster.window_shapes(pt.expectation(qubits.pauli_z[len(qubits) // 2], qubits.neel_state(), evolution), largest_window)
+        middle = lattice.site(lattice.rows // 2, lattice.columns // 2)
+        return linked_cluster.window_families(pt.expectation(qubits.pauli_z[middle], qubits.neel_state(), evolution), largest_window).sizes
 
-    assert shapes(pt.SquareLattice(6, 6), 25) == [(2, 2), (2, 3), (3, 3), (3, 4), (4, 4), (4, 5), (5, 5)]
-    assert shapes(pt.SquareLattice(3, 8), 20) == [(2, 2), (2, 3), (3, 3), (3, 4), (3, 5), (3, 6)]
-    assert shapes(pt.Chain(12), 25)[-1] == (1, 12)
+    assert sizes(pt.SquareLattice(30, 30), 25) == [4, 5, 8, 9, 12, 16, 18, 21, 24]
+    assert sizes(pt.Chain(12), 25) == [4, 5, 6, 7, 8, 9, 11, 12]
+
+
+def test_rotated_and_mirrored_windows_are_computed_once():
+    """Copies of a window share one simulation. The values have to be those of windows that are all computed one by one."""
+    qubits = pt.Qubits(pt.SquareLattice(5, 5))
+    x, y, z, bonds = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z, qubits.lattice.bonds
+    lopsided = sum(x[i] * y[j] + 0.3 * z[i] for i, j in bonds)                       # the two qubits of a gate cannot be exchanged
+    for hamiltonian, fewer in ((sum(z[i] * z[j] for i, j in bonds) + sum(x), 4), (lopsided, 1), (heisenberg(qubits), 1.5)):
+        expectation = pt.expectation(sum(z) + x[7] * z[8], qubits.neel_state(), pt.time_evolution(hamiltonian, 0.4, time_step=0.2))
+        once, all_of_them = (linked_cluster.WindowProblems(expectation, [0.4], linked_cluster.window_families(expectation, 9), 1e9) for _ in range(2))
+        all_of_them.pose = lambda region: ({site: index for index, site in enumerate(sites_of(region))}, region)
+        assert once.value(9) == pytest.approx(all_of_them.value(9), abs=1e-11)
+        assert fewer * len(once.solved) <= len(all_of_them.solved)
 
 
 def test_equal_windows_are_computed_once(monkeypatch):
-    qubits, solved = pt.Qubits(pt.SquareLattice(8, 9)), []
-    evolve = linked_cluster.StateVector.expectation_values
+    """On a larger lattice there are more windows, but no more different ones."""
+    solved, evolve = [], linked_cluster.StateVector.expectation_values
     monkeypatch.setattr(linked_cluster.StateVector, "expectation_values", lambda self, *a: solved.append(1) or evolve(self, *a))
-    for hamiltonian, state, most in ((heisenberg(qubits), qubits.neel_state(), 4),
-                                     (sum(qubits.pauli_z[i] * qubits.pauli_z[j] for i, j in qubits.lattice.bonds) + sum(qubits.pauli_x),
-                                      qubits.all_zeros(), 1)):
-        expectation = pt.expectation(sum(qubits.pauli_z), state, pt.time_evolution(hamiltonian, 0.2, time_step=0.1))
+
+    def number_of_problems(rows, columns):
+        qubits = pt.Qubits(pt.SquareLattice(rows, columns))
+        ising = sum(qubits.pauli_z[i] * qubits.pauli_z[j] for i, j in qubits.lattice.bonds) + sum(qubits.pauli_x)
+        expectation = pt.expectation(sum(qubits.pauli_z), qubits.all_zeros(), pt.time_evolution(ising, 0.2, time_step=0.1))
         solved.clear()
-        linked_cluster.WindowProblems(expectation, [0.2]).solve((3, 3))
-        assert len(solved) <= most
+        problems = linked_cluster.WindowProblems(expectation, [0.2], linked_cluster.window_families(expectation, 9), 1e9)
+        problems.value(9)
+        assert len(solved) == len(problems.solved)
+        return len(solved)
+
+    assert number_of_problems(8, 9) == number_of_problems(11, 10) < 100
 
 
 @pytest.mark.parametrize("shape", [(3, 4), (1, 11)])
@@ -108,7 +131,7 @@ def test_method_is_chosen_from_the_problem():
     assert method(pt.SquareLattice(4, 4), 1.0) == "StateVectorResult"
     assert method(pt.SquareLattice(9, 9), 0.5) == "LinkedClusterResult"
     assert method(pt.SquareLattice(3, 7), 0.5, largest_window=4) == "StateVectorResult"                       # the windows are too small
-    assert method(pt.SquareLattice(3, 7), 0.5, largest_window=4, memory_limit="30MB") == "PathTubeResult"     # and the memory as well
+    assert method(pt.SquareLattice(3, 8), 0.5, largest_window=4, memory_limit="200MB") == "PathTubeResult"    # and the memory as well
 
 
 def test_what_does_not_fit_is_refused():
@@ -152,5 +175,99 @@ def test_the_time_step_is_measured_on_windows():
     result = expectation.compute()
     options = dict(method="linked_clusters", largest_window=12, target_error=1e-9)
     with pytest.warns(UserWarning, match="not reached"):
-        same, fine = (result._expectation.with_evolution(result._expectation.evolution.with_time_steps(factor)).compute(**options) for factor in (1, 0.25))
+        problem = result._expectation
+        same, fine = (problem.with_evolution(problem.evolution.with_time_steps(factor)).compute(**options) for factor in (1, 0.25))
     assert result.converged and abs(same.value - fine.value) < result.time_step_error
+
+
+@pytest.mark.parametrize("method", ["linked_clusters", "state_vector"])
+def test_derivatives_do_not_depend_on_earlier_ones(method):
+    """What one backward pass has found is used again for the next derivative."""
+    qubits = pt.Qubits(pt.SquareLattice(3, 4))
+    x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+    ising = sum(z[i] * z[j] for i, j in qubits.lattice.bonds)
+    heisenberg = sum(p[i] * p[j] for p in (x, y, z) for i, j in qubits.lattice.bonds) / 4
+    for hamiltonian, state, observable in ((ising + sum(x), qubits.all_zeros(), z[5] + 0.3 * x[2] * x[6]), (heisenberg, qubits.neel_state(), z[5]),
+                                           (ising + 0.2 * z[0], qubits.product_state([[1, 1]] * 12), x[5])):
+        expectation = pt.expectation(observable, state, pt.time_evolution(hamiltonian, 0.5, time_step=0.1))
+        result = expectation.compute(method=method, target_error=0.1)
+        changes = [x[5], z[5] * z[6], z[1], x[5] * x[6] + y[5] * y[6], x[0], z[5] * z[6], x[5] + 0.5 * z[5] * z[9]]
+        changes = [change for change in changes if set(map(frozenset, (dict(string) for string in change.terms))) <= set(
+            frozenset(dict(string)) for string in hamiltonian.terms)]
+        assert len(changes) > 1
+        together = [result.derivative(change) for change in changes]
+        for change, found in zip(changes, together):
+            alone = expectation.compute(method=method, target_error=0.1).derivative(change)
+            assert found.value == pytest.approx(alone.value, abs=1e-12) and found.estimated_error == pytest.approx(alone.estimated_error, abs=1e-12)
+            step = 1e-4
+            values = [pt.expectation(observable, state, pt.time_evolution(hamiltonian + sign * step * change, 0.5, time_step=0.05, order=4))
+                      .compute(method="state_vector").value for sign in (1, -1)]
+            assert abs(found.value - (values[0] - values[1]) / (2 * step)) < found.estimated_error + 0.02
+
+
+def test_translated_windows_with_other_bonds_have_weights_of_their_own():
+    """The windows at two places can look alike although different sites are neighbours in them."""
+    strengths = {(site, site + 1): 1.0 for site in range(19)} | {(6, 11): 0.01, (8, 13): 0.01, (9, 14): 0.01}
+    families = WindowFamilies(Graph(strengths), [1 << site for site in range(20)], 12)
+    for size in families.sizes:
+        for support in families.supports:
+            assert families.weights_and_overlaps(support, size) == list(families.compute_weights(support, families.holding(support, size)))
+
+
+@pytest.mark.parametrize("power, every_site", [(6, True), (3, False), (0, False)])
+def test_couplings_at_all_distances(power, every_site):
+    """There are thousands of loops, but only those of strong couplings are centers. All equal couplings give no windows at all."""
+    qubits = pt.Qubits(40)
+    z, x = qubits.pauli_z, qubits.pauli_x
+    hamiltonian = sum(1 / (j - i) ** power * z[i] * z[j] for i in range(40) for j in range(i + 1, 40)) + sum(x)
+    observable = sum(z) / 40 if every_site else z[20]
+    expectation = pt.expectation(observable, qubits.all_zeros(), pt.time_evolution(hamiltonian, 0.2, time_step=0.05))
+    started = time.perf_counter()
+    families = linked_cluster.window_families(expectation, 25)
+    regions = sum(len(families.weights(support, size)) for support in families.supports for size in families.sizes)
+    assert time.perf_counter() - started < 20 and regions < 100_000
+    assert bool(families.sizes) == (power > 0)
+
+
+def test_the_memory_limit_holds_for_what_derivatives_have_in_common():
+    """If the transitions of a driven evolution do not fit into the memory, they are computed again, with the same result."""
+    qubits = pt.Qubits(14)
+    x, z, strengths = qubits.pauli_x, qubits.pauli_z, np.random.default_rng(1).uniform(0.5, 1.5, size=14)
+    ising = sum(float(strengths[i]) * z[i] * z[i + 1] for i in range(13))
+    evolution = pt.time_evolution(lambda t: (1 + t) * ising + (1.2 + 0.1 * t) * sum(x), 0.5, time_step=0.05)
+    expectation = pt.expectation(sum(z) / 14, qubits.all_zeros(), evolution)
+    values, kept = [], []
+    for memory_limit in (1e9, 5e6):
+        problems = linked_cluster.WindowProblems(expectation, [0.5], linked_cluster.window_families(expectation, 8), memory_limit)
+        values.append([float(problems.derivative(8, term, memory_limit)[0]) for term in (x[7], z[3] * z[4], sum(x))])
+        kept.append(sum(len(steps) for found in problems.transitions.values() for steps in found))
+        assert kept[-1] * BYTES_PER_TRANSITION <= linked_cluster.SHARE_FOR_TRANSITIONS * memory_limit
+    assert kept[1] < kept[0] and values[0] == pytest.approx(values[1], abs=1e-12)
+
+
+def test_the_memory_limit_holds_for_the_time_step(monkeypatch):
+    """The second state does not conserve the number of ones, so it needs far more memory than the given one."""
+    needed, evolve = [], linked_cluster.StateVector.expectation_values
+    monkeypatch.setattr(linked_cluster.StateVector, "expectation_values",
+                        lambda self, *a: needed.append(bytes_needed(self.number_of_qubits, self.ones)) or evolve(self, *a))
+    qubits = pt.Qubits(pt.Chain(40))
+    evolution = pt.time_evolution(heisenberg(qubits), 0.5, time_step=0.5)                      # coarse, so large windows are asked for
+    expectation = pt.expectation(qubits.pauli_z[20], qubits.neel_state(), evolution)
+    result = expectation.compute(method="linked_clusters", target_error=1e-7, memory_limit="1MB", largest_window=18)
+    assert max(needed) <= 1e6 and np.isfinite(result.value)
+
+
+def test_windows_for_a_constant():
+    qubits = pt.Qubits(pt.Chain(30))
+    evolution = pt.time_evolution(heisenberg(qubits), 0.5, time_step=0.1)
+    assert pt.expectation(0.5 + 0 * qubits.pauli_z[0], qubits.neel_state(), evolution).compute(method="linked_clusters").value == 0.5
+
+
+def test_a_derivative_that_the_smaller_windows_know_nothing_about():
+    """Its error is infinite, not `nan`."""
+    qubits = pt.Qubits(pt.Chain(30))
+    expectation = pt.expectation(qubits.pauli_z[15], qubits.neel_state(), pt.time_evolution(heisenberg(qubits), 0.2, time_step=0.05))
+    families = linked_cluster.window_families(expectation, 12)
+    comparison = linked_cluster.Comparison(expectation, families, [6, 7, 8])
+    assert not comparison.left_out.parts([6, 7, 8])[0].any()
+    assert comparison.change([np.array([np.nan]), np.array([np.nan]), np.array([1e-6])])[0] == np.inf

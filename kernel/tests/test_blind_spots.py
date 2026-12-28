@@ -71,7 +71,8 @@ def test_a_circuit_on_other_qubits_is_not_inserted_into_an_echo():
 
 def scrambling_echo(seed, qubits=10, layers=6):
     generator, register = np.random.default_rng(seed), pt.Qubits(qubits)
-    circuit = pt.Circuit([pt.gates.unitary(random_unitary(generator, 4), a, a + 1) for layer in range(layers) for a in range(layer % 2, qubits - 1, 2)])
+    circuit = pt.Circuit([pt.gates.unitary(random_unitary(generator, 4), a, a + 1)
+                          for layer in range(layers) for a in range(layer % 2, qubits - 1, 2)])
     return pt.otoc(circuit, register.pauli_x[qubits - 3], register.pauli_z[2], register.all_zeros())
 
 

@@ -62,6 +62,7 @@ def test_units_do_not_matter():
     x, z = qubits.pauli_x, qubits.pauli_z
     assert not (0.1 * x[0] + 0.2 * x[0] - 0.3 * x[0]).terms and not (x[0] * z[0] + z[0] * x[0]).terms
     hamiltonian = 2.0 * sum(x) + 0.9 * sum(z[i] * z[i + 1] for i in range(3))
-    values = [pt.expectation(z[1], qubits.all_zeros(), pt.time_evolution(unit * hamiltonian, 0.7 / unit)).compute().value for unit in (1, 1e-20, 1e20)]
+    values = [pt.expectation(z[1], qubits.all_zeros(), pt.time_evolution(unit * hamiltonian, 0.7 / unit)).compute().value
+              for unit in (1, 1e-20, 1e20)]
     assert np.allclose(values, values[0], atol=1e-9)
     assert not (1e-20 * hamiltonian + 1e-21j * x[0]).is_hermitian()

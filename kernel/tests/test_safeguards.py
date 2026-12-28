@@ -1,9 +1,12 @@
 """Situations in which a simulation could return a wrong number, or too small an error, without saying so."""
+import tracemalloc
+
 import numpy as np
 import pytest
 from exact import exact_expectation
 
 import pathtube as pt
+from pathtube.windows import Graph, WindowFamilies
 
 
 def exchange(qubits, bonds, strength=0.25):
@@ -16,15 +19,13 @@ def finite_difference(value_at, step=1e-4):
 
 # ---- linked clusters ------------------------------------------------------------------------------------------------------------------
 
-def test_couplings_longer_than_the_windows_are_not_lost():
+def test_a_ring_needs_no_window_with_all_qubits():
     qubits = pt.Qubits(pt.Chain(18))
     ring = [(i, (i + 1) % 18) for i in range(18)]
     evolution = pt.time_evolution(exchange(qubits, ring), 0.5, time_step=0.1)
     expectation = pt.expectation(qubits.pauli_z[0], qubits.neel_state(), evolution)
-    for method in ("auto", "path_tube"):
-        assert expectation.compute(method=method).value == pytest.approx(0.7700, abs=0.001), method       # state vector
-    with pytest.raises(ValueError, match="no window"):
-        expectation.compute(method="linked_clusters", largest_window=17)
+    for options in (dict(), dict(method="path_tube"), dict(method="linked_clusters", largest_window=8)):
+        assert expectation.compute(**options).value == pytest.approx(0.7700, abs=0.001), options          # state vector
 
 
 def test_an_accidentally_small_change_does_not_stop_the_windows():
@@ -33,6 +34,20 @@ def test_an_accidentally_small_change_does_not_stop_the_windows():
     evolution = pt.time_evolution(hamiltonian, 0.63, time_step=0.1)
     result = pt.expectation(qubits.pauli_x[12], qubits.all_zeros(), evolution).compute(target_error=0.03, method="linked_clusters", largest_window=16)
     assert abs(result.value - 0.5891) < result.estimated_error
+
+
+def test_the_matrices_of_a_path_tube_count_for_the_memory():
+    """A long evolution has many steps, each with matrices of the size 256 x 256."""
+    qubits = pt.Qubits(pt.Chain(32))
+    evolution = pt.time_evolution(exchange(qubits, qubits.lattice.bonds), 2.0, time_step=0.05)
+    problem = pt.expectation(qubits.pauli_z[16], qubits.neel_state(), evolution)
+    tracemalloc.start()
+    problem.compute(method="path_tube", max_configurations=256, memory_limit="400MB")
+    most = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    assert most < 400e6
+    with pytest.warns(UserWarning, match="fit into memory_limit"):
+        problem.compute(method="path_tube", max_configurations=256, memory_limit="100MB")
 
 
 def test_window_derivative_refuses_a_missing_term():
@@ -259,6 +274,13 @@ def test_an_evolution_can_take_no_time():
     assert values[0] == pytest.approx(values[1], abs=1e-12)
 
 
+def test_couplings_without_strength_let_the_windows_grow():
+    pairs = [(site, site + 1) for site in range(9)]
+    for strength in (0.0, 1e-300, 1.0):
+        sizes = [WindowFamilies(Graph(dict.fromkeys(pairs, strength)), [1 << 4], most).sizes for most in (6, 10)]
+        assert sizes[0][-1] == 6 and sizes[1][-1] == 10
+
+
 def test_rounding_does_not_disturb_the_order_of_time():
     qubits = pt.Qubits(4)
     x, z = qubits.pauli_x, qubits.pauli_z
@@ -280,7 +302,8 @@ def test_an_inserted_operator_keeps_its_time_in_the_adjoint():
 
 def test_the_path_tube_is_not_asked_when_only_the_time_step_is_too_long():
     qubits = pt.Qubits(pt.SquareLattice(6, 6))
-    evolution = pt.time_evolution(sum(qubits.pauli_z[i] * qubits.pauli_z[j] for i, j in qubits.lattice.bonds) + sum(qubits.pauli_x), 0.2, time_step=0.1)
+    hamiltonian = sum(qubits.pauli_z[i] * qubits.pauli_z[j] for i, j in qubits.lattice.bonds) + sum(qubits.pauli_x)
+    evolution = pt.time_evolution(hamiltonian, 0.2, time_step=0.1)
     with pytest.warns(UserWarning, match="time step"):
         result = pt.expectation(qubits.pauli_z[2, 2], qubits.all_zeros(), evolution).compute(target_error=2e-4)
     assert result.converged is False and result.window_error < 1e-4 < result.time_step_error and result.truncation_error == 0
@@ -288,11 +311,13 @@ def test_the_path_tube_is_not_asked_when_only_the_time_step_is_too_long():
 
 def test_fewer_configurations_than_wanted_are_announced():
     qubits = pt.Qubits(pt.SquareLattice(4, 4))
-    evolution = pt.time_evolution(sum(qubits.pauli_z[i] * qubits.pauli_z[j] for i, j in qubits.lattice.bonds) + sum(qubits.pauli_x), 0.5, time_step=0.1)
+    hamiltonian = sum(qubits.pauli_z[i] * qubits.pauli_z[j] for i, j in qubits.lattice.bonds) + sum(qubits.pauli_x)
+    evolution = pt.time_evolution(hamiltonian, 0.5, time_step=0.1)
     with pytest.warns(UserWarning, match="fit into memory_limit"):
         result = pt.expectation(qubits.pauli_z[5], qubits.all_zeros(), evolution).compute(max_configurations=10 ** 6, memory_limit="5MB")
     assert result.max_configurations < 10 ** 6
-    assert np.isfinite(pt.expectation(qubits.pauli_z[5], qubits.all_zeros(), evolution).compute(max_configurations=4).derivative(sum(qubits.pauli_x)).value)
+    result = pt.expectation(qubits.pauli_z[5], qubits.all_zeros(), evolution).compute(max_configurations=4)
+    assert np.isfinite(result.derivative(sum(qubits.pauli_x)).value)
 
 
 def test_a_term_far_from_the_observable_is_not_said_to_have_no_effect():

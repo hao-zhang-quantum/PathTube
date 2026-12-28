@@ -17,7 +17,7 @@
 <p class="eq">H = J Σ<sub>⟨ij⟩</sub> S<sub>i</sub>·S<sub>j</sub> + J′ Σ<sub>diagonals</sub> S<sub>i</sub>·S<sub>j</sub>, &nbsp; J = 1</p>
 <div class="box" id="play"></div>
 <section><h2 class="plain">What to look for</h2><ul><li>In the middle of the lattice the order decays faster with the diagonal bond than without it. The dashed curve is the square lattice.</li><li>At early times all lattices behave alike, because the diagonal bonds connect parallel spins and at first have nothing to flip.</li><li>With J′ = 1.5 the entanglement spreads fastest, and the estimated error grows first.</li></ul></section>
-<section><h2 class="plain">How it was calculated</h2><p>A lattice is a list of bonds, so the script only adds the diagonals to those of the square lattice. The windows stay rectangular and contain the diagonal bonds that fit into them.</p></section>
+<section><h2 class="plain">How it was calculated</h2><p>A lattice is a list of bonds, so the script only adds the diagonals to those of the square lattice. The windows grow along the strongest bonds, so their shape changes with J′ by itself.</p></section>
 <section><h2 class="plain">The script</h2>
 <p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/examples/triangular_lattice.py">kernel/examples/triangular_lattice.py</a> is complete and can be run as it is.</p>
 <div class="code"><pre data-copy><span class="s">&quot;&quot;&quot;Heisenberg model between the square and the triangular lattice: a Neel state melts faster when a bond along one diagonal frustrates it.&quot;&quot;&quot;</span>
@@ -41,13 +41,13 @@
         <span class="k">for</span> time <span class="k">in</span> (<span class="n">0.5</span>, <span class="n">1.0</span>):
             print(<span class="s">f&quot;{name:18s} t = {time}:&quot;</span>, magnetization(<span class="n">2</span>, <span class="n">2</span>, diagonal, time).compute(target_error=<span class="n">0.01</span>))</pre></div>
 <p>It prints:</p>
-<div class="code"><pre class="out">square lattice     t = 0.5: 0.619695, estimated error 0.005 (windows 0.003, time step 0.002); exact windows of up to 4 x 4 sites, 1.5 s
-square lattice     t = 1.0: 0.173145, estimated error 0.005 (windows 0.003, time step 0.002); exact windows of up to 5 x 5 sites, 107.7 s
-triangular lattice t = 0.5: 0.591642, estimated error 0.002 (windows 0.001, time step 0.0009); exact windows of up to 4 x 4 sites, 5.2 s
-triangular lattice t = 1.0: 0.043285, estimated error 0.01 (windows 0.009, time step 0.0007); exact windows of up to 5 x 5 sites, 82.7 s</pre></div>
+<div class="code"><pre class="out">square lattice     t = 0.5: 0.619644, estimated error 0.005 (windows 0.004, time step 0.002); exact windows of up to 15 qubits, 1.7 s
+square lattice     t = 1.0: 0.172899, estimated error 0.008 (windows 0.006, time step 0.002); exact windows of up to 20 qubits, 6.0 s
+triangular lattice t = 0.5: 0.591581, estimated error 0.002 (windows 0.001, time step 0.0009); exact windows of up to 16 qubits, 6.2 s
+triangular lattice t = 1.0: 0.043491, estimated error 0.006 (windows 0.005, time step 0.0007); exact windows of up to 21 qubits, 43.2 s</pre></div>
 </section>
 <section><h2 class="plain">Things to try</h2><ul><li>Give the diagonal bonds random strengths. Nothing else in the script has to change.</li><li>Couple only every second diagonal, and compare the spins with and without the extra bond.</li></ul></section>
-<nav class="pager"><a href="ising_quench.html">Previous: Ising quench</a><a href="kitaev_honeycomb.html">Next: Kitaev honeycomb</a></nav>
+<nav class="pager"><a href="ising_quench.html">Previous: Ising quench</a><a href="kagome_quench.html">Next: Kagome lattice</a></nav>
 </main>
 <script src="widgets.js"></script>
 <script src="data/triangular_lattice.js"></script>

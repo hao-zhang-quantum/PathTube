@@ -42,27 +42,46 @@ window.scenes = (function () {
     squareBonds(6, 6).forEach(([a, b]) => G.line(g, ...s[a], ...s[b], COL.bond));
     s.forEach((q, i) => G.spin(g, ...q, size(p), D.v[diagonal][skew(i)][t], D.e[diagonal][skew(i)][t])); return s;
   };
+  /* The points (x, y), y upwards or downwards, as positions in the canvas with a margin, and the distance of neighbours. */
+  const fit = (g, sites, margin = 9, up = false) => {
+    const W = g.canvas.width, H = g.canvas.height, X = sites.map(q => q[0]), Y = sites.map(q => up ? -q[1] : q[1]);
+    const [x0, x1, y0, y1] = [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y)];
+    const p = Math.min((W - 2 * margin) / (x1 - x0), (H - 2 * margin) / (y1 - y0));
+    return { p, s: sites.map((_, i) => [Math.round(W / 2 + p * (X[i] - (x0 + x1) / 2)), Math.round(H / 2 + p * (Y[i] - (y0 + y1) / 2))]) };
+  };
+  const THIRD = ["cyan", "up", "violet"];
+  list.kagome_quench = (g, u, { lattice = "kagome" } = {}) => {                              // arrows at 120 degrees, as long as the order is strong
+    const D = DATA.kagome_quench[lattice], t = frame(D.times, u), v = D.v[t], known = D.e[t] !== null && D.e[t] <= .1;
+    const { s, p } = fit(g, D.sites, 11, true);
+    G.clear(g); D.bonds.forEach(([a, b]) => G.line(g, ...s[a], ...s[b], COL.bond));
+    s.forEach(([x, y], i) => {
+      const angle = 2 * Math.PI / 3 * D.thirds[i], long = p * .44 * Math.max(0, v), [dx, dy] = [Math.sin(angle) * long, -Math.cos(angle) * long];
+      g.fillStyle = COL.bg; g.fillRect(x - 2, y - 2, 5, 5); g.fillStyle = known ? COL.axis : COL.dim; g.fillRect(x - 1, y - 1, 3, 3);
+      if (!known || long < 1) return;
+      const color = step(THIRD[D.thirds[i]], .55 + .3 * v);
+      G.line(g, x - dx, y - dy, x + dx, y + dy, color, 2); g.fillRect(Math.round(x + dx) - 1, Math.round(y + dy) - 1, 4, 4);
+    }); return s;
+  };
+  list.kicked_ising_127 = (g, u, { steps = 5, marked = null } = {}) => {
+    const D = DATA.kicked_ising_127, k = frame(D.degrees, u), { s, p } = fit(g, D.sites); G.clear(g);
+    D.bonds.forEach(([a, b]) => G.line(g, ...s[a], ...s[b], COL.bond));
+    s.forEach((q, i) => G.tile(g, ...q, odd(Math.floor(p * .8)), signed(D.v[steps - 1][k][i]), i === marked ? COL.white : COL.bg)); return s;
+  };
   const BOND = { x: "#5fe6f0", y: "#b9a2ff", z: "#ffb347" };
-  const honeycomb = (() => { const b = [], order = { x: 0, z: 0 },
-    first = {}; for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) if ((r + c) % 2 === 0) { if (c < 5) first[`${r} ${c}`] = order.x++; }
-    for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
-      const i = r * 6 + c, even = (r + c) % 2 === 0;
-      if (c < 5) b.push({ a: i, b: i + 1, kind: even ? "x" : "y", from: "x", k: first[`${even ? r : 5 - r} ${c}`] });
-      if (r < 5 && even) b.push({ a: i, b: i + 6, kind: "z", from: "z", k: order.z++ });
-    } return b;
-    })();
   list.kitaev_honeycomb = (g, u, { couplings = "1 1 1", marked = null } = {}) => {
-    const D = DATA.kitaev_honeycomb, t = frame(D.times, u), p = Math.min(g.canvas.width / 5.6, g.canvas.height / 9), s = []; G.clear(g);
-    for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) s.push([Math.round(g.canvas.width / 2 + p * .92 * (c - 2.5)),
-      Math.round(g.canvas.height / 2 + p * (1.5 * (r - 2.5) + ((r + c) % 2 ? -.25 : .25)))]);
-    honeycomb.forEach((b, i) => {
-      const v = Math.abs(D.v[couplings][b.from][b.k][t]), e = D.e[couplings][b.from][b.k][t];
+    const D = DATA.kitaev_honeycomb, t = frame(D.times, u), { s } = fit(g, D.sites, 6), bonds = [];
+    for (const kind of "xyz") D.bonds[kind].forEach(([a, b], k) => bonds.push({ a, b, kind, k }));
+    const middle = bonds.map(b => [(s[b.a][0] + s[b.b][0]) / 2, (s[b.a][1] + s[b.b][1]) / 2]);
+    const far = ([x, y]) => Math.hypot(x - g.canvas.width / 2, y - g.canvas.height / 2);
+    G.clear(g);
+    bonds.forEach((b, i) => {
+      const v = Math.abs(D.v[couplings][b.kind][b.k][t]), e = D.e[couplings][b.kind][b.k][t];
       G.line(g, ...s[b.a], ...s[b.b], marked === i ? COL.white : COL.grid, marked === i ? 9 : 7);
       if (e === null || e > .1) return;                                                 // not accurate enough to show
       if (v > .02) G.line(g, ...s[b.a], ...s[b.b], BOND[b.kind], v > .7 ? 5 : v > .4 ? 4 : v > .2 ? 3 : v > .08 ? 2 : 1);
     });
-    s.forEach(q => G.tile(g, ...q, 5, COL.text)); const middle = honeycomb.map(b => [(s[b.a][0] + s[b.b][0]) / 2, (s[b.a][1] + s[b.b][1]) / 2]);
-    middle.bonds = honeycomb; return middle;
+    s.forEach(q => G.tile(g, ...q, 5, COL.text));
+    middle.bonds = bonds; middle.central = middle.reduce((best, q, i) => far(q) < far(middle[best]) ? i : best, 0); return middle;
   };
   const decades = v => Math.max(0, 1 + Math.log10(Math.max(1e-9, Math.abs(v))) / 3);      // 0.001 -> 0, 1 -> 1
   list.long_range_ions = (g, u, { power = 3 } = {}) => {

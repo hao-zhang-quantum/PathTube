@@ -252,6 +252,17 @@ struct Candidate {
     double score;
 };
 
+// A score with about six significant digits. Configurations that are equally important by symmetry have scores that differ in the last digits
+// because of rounding errors; now they are equal, and the choice between them is always the same.
+double settled(double score) {
+    constexpr int DROPPED = 33;       // of the 52 bits after the leading one
+    std::uint64_t pattern;
+    std::memcpy(&pattern, &score, sizeof(pattern));
+    pattern = (pattern + (std::uint64_t{1} << (DROPPED - 1))) >> DROPPED << DROPPED;
+    std::memcpy(&score, &pattern, sizeof(pattern));
+    return score;
+}
+
 // Counts of positive numbers in bins that follow the leading bits of the floating-point format, 4 bins per factor of two.
 struct Histogram {
     static constexpr int SHIFT = 50;
@@ -373,7 +384,7 @@ py::tuple apply_and_select(const Configurations& configurations, const Amplitude
         const double smallest_probability = keep_all ? 0.0 : Histogram::lower_edge(histogram.bin_of_rank(count, above));
         const double probability_scale = use_products ? 1 / total.norm : 1.0;
         const double product_scale = use_products ? observable_weight / total.products : 0.0;
-        const double smallest_score = smallest_probability * probability_scale * (1 - 1e-12);
+        const double smallest_score = smallest_probability * probability_scale * (1 - 1e-5);
         std::vector<std::vector<Candidate>> candidates(number_of_partitions);
         in_parallel(number_of_partitions, threads, [&](std::size_t p) {
             const std::unique_ptr<Block> block = keep_blocks ? std::move(blocks[p]) : std::make_unique<Block>(compute(p));
@@ -381,7 +392,7 @@ py::tuple apply_and_select(const Configurations& configurations, const Amplitude
                 const Complex amplitude = block->forward[entry];
                 if (!is_candidate(amplitude)) return;
                 const Complex product = backward_size > 0 ? std::conj(block->backward[entry]) * amplitude : Complex(0);
-                const double score = std::norm(amplitude) * probability_scale + std::sqrt(std::norm(product)) * product_scale;
+                const double score = settled(std::norm(amplitude) * probability_scale + std::sqrt(std::norm(product)) * product_scale);
                 if (score >= smallest_score)
                     candidates[p].push_back({block->rows.environments[row] | groups.bits[columns.label[place]], amplitude, product, score});
             });

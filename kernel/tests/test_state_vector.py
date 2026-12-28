@@ -26,7 +26,8 @@ def test_random_gates_on_all_pairs(conserving, compiled):
     evolution = pt.Circuit([pt.gates.unitary(random_unitary(generator, conserving), int(i), int(j)) for i, j in pairs])
     state = qubits.computational_basis_state(generator.integers(0, 2, 15))
     x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
-    observable = z[14] + 0.4 * (x[2] * x[14] + y[2] * y[14]) + 0.7 * y[13] * x[14] + 0.2 * z[0] * z[5] * z[13] + 0.3 * x[1] - x[0] * y[14] * y[3] * z[7]
+    observable = (z[14] + 0.4 * (x[2] * x[14] + y[2] * y[14]) + 0.7 * y[13] * x[14] + 0.2 * z[0] * z[5] * z[13] + 0.3 * x[1]
+                  - x[0] * y[14] * y[3] * z[7])
     problem = state_vector.StateVector(pt.expectation(observable, state, evolution), compiled=compiled)
     assert (problem.ones >= 0) == conserving
     strings = list(observable.terms)

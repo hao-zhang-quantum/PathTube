@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kicked Ising model: PathTube examples</title>
+<meta name="description" content="A circuit on 127 qubits, connected as on an IBM processor and read from OpenQASM.">
+<link rel="stylesheet" href="../tutorial/tutorial.css">
+<link rel="stylesheet" href="examples.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main data-example="kicked_ising_127">
+<nav class="top"><a href="../index.html">PathTube</a><a href="index.html">All examples</a><a href="playground.html">Playground</a></nav>
+<h1 data-pixel>Kicked Ising model</h1>
+<p class="lead">These 127 qubits are connected as on IBM's Eagle processor, which ran this circuit in an experiment in 2023. Every step turns all qubits by the same angle about the x axis, and then all neighbours interact. The script writes the circuit as OpenQASM and reads it back, as it would read one that comes from another program.</p>
+<p class="eq">one step = Π<sub>⟨ij⟩</sub> R<sub>ZZ</sub>(−π/2) · Π<sub>i</sub> R<sub>X</sub>(θ)</p>
+<div class="box" id="play"></div>
+<section><h2 class="plain">What to look for</h2><ul><li>For small angles the qubits stay close to where they started.</li><li>At 90 degrees all gates are Clifford gates, and the magnetization is exactly 0 after every step.</li><li>In between, qubits with three neighbours behave differently from those with two.</li></ul></section>
+<section><h2 class="plain">How it was calculated</h2><p>During five steps, only qubits that are at most four bonds away can influence the measured one. PathTube leaves out all others and calculates the rest without approximation.</p></section>
+<section><h2 class="plain">The script</h2>
+<p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/examples/kicked_ising_127.py">kernel/examples/kicked_ising_127.py</a> is complete and can be run as it is.</p>
+<div class="code"><pre data-copy><span class="s">&quot;&quot;&quot;The kicked Ising model on 127 qubits that are connected as on IBM&#x27;s Eagle processor (Kim et al., Nature 618, 500 (2023)): every step turns all
+qubits by an angle about x and then lets all neighbours interact. The circuit is written and read as OpenQASM here, as if it came from elsewhere.&quot;&quot;&quot;</span>
+<span class="k">import</span> pathtube <span class="k">as</span> pt
+
+
+<span class="k">def</span> eagle():
+    <span class="s">&quot;&quot;&quot;The pairs of neighbours: seven lines of qubits, joined by four qubits between every two of them.&quot;&quot;&quot;</span>
+    lines, bonds, first = [], [], <span class="n">0</span>
+    <span class="k">for</span> line <span class="k">in</span> range(<span class="n">7</span>):
+        places = range(<span class="n">14</span>) <span class="k">if</span> line == <span class="n">0</span> <span class="k">else</span> range(<span class="n">1</span>, <span class="n">15</span>) <span class="k">if</span> line == <span class="n">6</span> <span class="k">else</span> range(<span class="n">15</span>)
+        numbers = {place: first + index <span class="k">for</span> index, place <span class="k">in</span> enumerate(places)}
+        bonds += [(numbers[place], numbers[place + <span class="n">1</span>]) <span class="k">for</span> place <span class="k">in</span> places <span class="k">if</span> place + <span class="n">1</span> <span class="k">in</span> numbers]
+        lines.append(numbers)
+        first += len(places) + <span class="n">4</span>
+    <span class="k">for</span> line, (above, below) <span class="k">in</span> enumerate(zip(lines, lines[<span class="n">1</span>:])):
+        <span class="k">for</span> index, place <span class="k">in</span> enumerate(range(line % <span class="n">2</span> * <span class="n">2</span>, <span class="n">15</span>, <span class="n">4</span>)):
+            joining = max(above.values()) + <span class="n">1</span> + index
+            bonds += [(above[place], joining), (joining, below[place])]
+    <span class="k">return</span> bonds
+
+
+<span class="k">def</span> openqasm(angle, steps):
+    step = [<span class="s">f&quot;rx({angle}) q;&quot;</span>] + [<span class="s">f&quot;rzz(-pi/2) q[{i}],q[{j}];&quot;</span> <span class="k">for</span> i, j <span class="k">in</span> eagle()]
+    <span class="k">return</span> <span class="s">&quot;\n&quot;</span>.join([<span class="s">&quot;OPENQASM 2.0;&quot;</span>, &#x27;include <span class="s">&quot;qelib1.inc&quot;</span>;&#x27;, <span class="s">&quot;qreg q[127];&quot;</span>] + steps * step)
+
+
+<span class="k">def</span> magnetization(angle, steps, qubit=<span class="k">None</span>):
+    <span class="s">&quot;&quot;&quot;The average of Z over all qubits, or Z of one of them.&quot;&quot;&quot;</span>
+    circuit = pt.Circuit.from_openqasm(openqasm(angle, steps))
+    qubits = pt.Qubits(circuit.number_of_qubits)
+    observable = sum(qubits.pauli_z) / len(qubits) <span class="k">if</span> qubit is <span class="k">None</span> <span class="k">else</span> qubits.pauli_z[qubit]
+    <span class="k">return</span> pt.expectation(observable, qubits.all_zeros(), circuit)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    <span class="k">for</span> angle <span class="k">in</span> (<span class="n">0.2</span>, <span class="n">0.4</span>, <span class="n">0.8</span>, <span class="n">1.2</span>):
+        print(<span class="s">f&quot;angle {angle}: Z of qubit 62 after 5 steps&quot;</span>, magnetization(angle, <span class="n">5</span>, qubit=<span class="n">62</span>).compute(target_error=<span class="n">0.01</span>))</pre></div>
+<p>It prints:</p>
+<div class="code"><pre class="out">angle 0.2: Z of qubit 62 after 5 steps 0.981077, estimated error 0; complete state vector with 524288 amplitudes, 0.0 s
+angle 0.4: Z of qubit 62 after 5 steps 0.918785, estimated error 0; complete state vector with 524288 amplitudes, 0.0 s
+angle 0.8: Z of qubit 62 after 5 steps 0.498165, estimated error 0; complete state vector with 524288 amplitudes, 0.0 s
+angle 1.2: Z of qubit 62 after 5 steps 0.048772, estimated error 0; complete state vector with 524288 amplitudes, 0.0 s</pre></div>
+</section>
+<section><h2 class="plain">Things to try</h2><ul><li>Take more steps. The number of qubits that matter grows quickly, and PathTube then reports an estimated error.</li><li>Read a circuit of your own with <code>pt.Circuit.from_openqasm(text)</code>.</li></ul></section>
+<nav class="pager"><a href="time_crystal.html">Previous: Time crystal</a><a href="quantum_echo.html">Next: Quantum echo</a></nav>
+</main>
+<script src="widgets.js"></script>
+<script src="data/kicked_ising_127.js"></script>
+<script src="scenes.js"></script>
+<script src="examples.js"></script>
+</body>
+</html>

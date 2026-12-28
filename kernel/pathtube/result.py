@@ -33,7 +33,7 @@ class Result:
     estimated_error    the sum of the three errors below; an estimate, not a bound
     converged          whether target_error was reached (None if no target was set)
     truncation_error   from the configurations that were left out, or from the worldlines that were replaced and the random draws
-    window_error       from the correlations that do not fit into the windows of the lattice
+    window_error       from the correlations that do not fit into the windows
     time_step_error    from splitting the evolution into time steps; nan if it could not be measured
     convergence        [(size of the calculation, value, error), ...], the last one being the result"""
     value: float
@@ -72,31 +72,35 @@ class Result:
 class StateVectorResult(Result):
     """The exact value, apart from the time step."""
     number_of_amplitudes: int
+    _transitions: dict = field(default_factory=dict, repr=False)       # what all derivatives have in common
 
     def method(self):
         return f"complete state vector with {self.number_of_amplitudes} amplitudes"
 
     def _derivative(self, perturbation, matrices):
         changing, values = diagonal_terms_that_change(matrices, self._expectation.evolution.gates), []
-        for expectation in self._expectation.orders_for_a_derivative(changing):
+        keep_all = state_vector.needs_all_amplitudes(self._expectation.observable, perturbation)
+        for order, expectation in enumerate(self._expectation.orders_for_a_derivative(changing)):
             problem, number = expectation.reduced(perturbed=changing)          # what can be left out depends on the order
             inside = {tuple(number[qubit] for qubit in qubits): matrix for qubits, matrix in matrices.items()
                       if all(qubit in number for qubit in qubits)}
-            local = Operator({tuple((number[qubit], letter) for qubit, letter in string): coefficient
-                              for string, coefficient in perturbation.terms.items() if all(qubit in number for qubit, _ in string)})
-            values.append(state_vector.derivative(problem, local, inside, self._memory_limit) if inside else 0.0)
+            key = order, frozenset(changing), keep_all
+            if inside and key not in self._transitions:
+                solver = state_vector.StateVector(problem, keep_all, memory_limit=self._memory_limit)
+                self._transitions[key] = solver.transitions(problem.observable)
+            values.append(state_vector.derivative_from(self._transitions[key], inside) if inside else 0.0)
         return Derivative(float(np.mean(values)), 0.0)
 
 
 @dataclass
 class LinkedClusterResult(Result):
-    """The value from exact calculations on windows of the lattice. `window_size` is the shape (rows, columns) of the largest ones. The window
-    error comes from the changes with the window shape; it is infinite if there are too few shapes to compare."""
-    window_size: tuple
+    """The value from exact calculations on windows around the observable. `window_size` is the number of qubits in the largest ones. The
+    window error comes from the changes while the windows grow; it is infinite if there are too few sizes to compare."""
+    window_size: int
     _series: object = field(repr=False)
 
     def method(self):
-        return f"exact windows of up to {self.window_size[0]} x {self.window_size[1]} sites"
+        return f"exact windows of up to {self.window_size} qubits"
 
     def _derivative(self, perturbation, matrices):
         gates = self._expectation.evolution.gates

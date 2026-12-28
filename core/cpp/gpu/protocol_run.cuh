@@ -50,7 +50,7 @@ struct ProtoRun {
         const int nb = (int)P.br.size(), L = X.L; const bool sel = pass > 0;
         if (pass == 0) { recs.assign(total_steps(), IPRec()); Cops.assign(P.evo.size() + 1, HMat()); }
         std::vector<DState> A(nb); for (auto &a : A) dappend(a, X.psi0);
-        HMat C = X.C0; int g = 0; std::vector<double> zb(nb, 1.0);     // per branch: product over steps of norm2 after / before
+        HMat C = X.C0; int g = 0; std::vector<double> zb(nb, 1.0); StepGuard guard(false, nb);     // per branch: product over steps of norm2 after / before
         for (size_t s = 0; s <= P.evo.size(); ++s) {
             if (pass == 0) Cops[s] = C;
             if (pass == 0 && adjcheck()) { if (stageA.empty()) stageA.assign(P.evo.size() + 1, std::vector<HState>(nb));
@@ -85,7 +85,7 @@ struct ProtoRun {
                 if (!sel) trim_common_gpu(A, nullptr, 0.0, X.M);
                 else if (X.gate_nochi) trim_common_gpu(A, nullptr, X.w, X.M);   // gate: replay + same score as pass 0 -> bit-identical
                 else { std::vector<DState> cv(nb); for (int b = 0; b < nb; ++b) cv[b] = to_dev(chis[b][g]); trim_common_gpu(A, &cv, X.w, X.M); }
-                for (int b = 0; b < nb; ++b) if (nbef[b] > 0) zb[b] *= gpu_norm2(A[b]) / nbef[b];
+                for (int b = 0; b < nb; ++b) if (nbef[b] > 0) { zb[b] *= gpu_norm2(A[b]) / nbef[b]; guard.norm(g, zb[b], b); }
                 if (dbg) { for (int b = 0; b < nb; ++b) nb2 += gpu_norm2(A[b]);
                            double gmax = 0; for (auto &x : G) gmax = std::max(gmax, std::abs(x));
                            fprintf(stderr, "  normdbg pass %d stage %zu step %d: norm2 %.10f -realign-> %.10f -trim-> %.10f  max|G| %.3e\n",

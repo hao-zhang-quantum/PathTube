@@ -59,6 +59,7 @@ def run_once(expectation, plan, configurations, selection):
     first = simulation.find_frames(configurations)
     backward = simulation.carry_observable_back(first.states[-1], BACKWARD_RATIO * configurations)
     forward = simulation.follow_path_tube(backward, configurations, 1.0 if selection == "path_tube" else 0.0)
+    simulation.transfer_matrices = None
     return Run(simulation, forward, backward, simulation.expectation_value(forward.states[-1], simulation.frames_at(len(plan.steps))))
 
 

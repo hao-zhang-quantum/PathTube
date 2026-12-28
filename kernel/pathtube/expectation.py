@@ -3,7 +3,6 @@
 An ExpectationValue holds the initial state, the evolution and the observable, which together form a closed contour in time. Nothing is
 computed when it is written down. compute() returns the value at the end of the evolution, time_series() the values on the way.
 """
-import re
 import warnings
 from dataclasses import dataclass, field
 from numbers import Integral
@@ -13,7 +12,9 @@ import numpy as np
 
 from . import compiler, path_tube
 from .evolution import Evolution
+from .memory import larger_limit, parse_memory
 from .operators import Operator, ProductState
+from .result import LinkedClusterResult
 from .simulation import MOST_ENTRIES_OF_A_STRING
 from .solver import METHODS, Solver
 from .worldlines import Worldlines
@@ -101,20 +102,20 @@ class ExpectationValue:
 
     # ---- calculation ----------------------------------------------------------------------------------------------------------------
 
-    def compute(self, target_error=None, max_configurations=None, memory_limit="4GB", method="auto", largest_window=25, selection="path_tube",
+    def compute(self, target_error=None, max_configurations=None, memory_limit=None, method="auto", largest_window=25, selection="path_tube",
                 qubits_per_group=4, kept_worldlines=None, random_draws=None):
         """The expectation value at the end of the evolution.
 
         target_error        the calculation grows until the estimated error is below this (default 0.01)
         memory_limit        for example "24GB"; the calculation does not grow beyond it. The list of gates, about 0.6 GB for a
-                            million of them, comes on top
+                            million of them, comes on top. By default 4 GB, or half of the memory of a machine with less than 8 GB
         method              "state_vector"     exact, with all configurations of the qubits that matter
-                            "linked_clusters"  exact calculations on growing windows of the lattice, for time evolutions
+                            "linked_clusters"  exact calculations on growing windows around the observable, for time evolutions
                             "path_tube"        only the configurations that matter, in moving frames
                             "averaging"        some worldlines exactly, random signs in place of the others; for circuits that scramble
                             "auto"             small calculations first, then larger ones, and for circuits the averaging engine, until one
                                                of them reaches the target; if none does, the one with the smallest estimated error
-        largest_window      number of sites of the largest windows
+        largest_window      number of qubits in the largest windows
 
         For the path tube:
         max_configurations  configurations kept at every step. On its own it fixes the calculation, which then runs with a sixteenth, with a
@@ -137,10 +138,12 @@ class ExpectationValue:
         result = Solver(self, method, target, memory, largest_window, max_configurations, qubits_per_group, selection, kept_worldlines,
                         random_draws).result()
         if result.converged is False:
-            warnings.warn(f"the target {target:.2g} was not reached: {result}", stacklevel=2)
+            size_was_chosen = any(size is not None for size in (max_configurations, kept_worldlines, random_draws))
+            advice = "" if size_was_chosen else what_may_help(result, memory)
+            warnings.warn(f"the target {target:.2g} was not reached: {result}{advice}", stacklevel=2)
         return result
 
-    def time_series(self, target_error=None, max_configurations=None, memory_limit="4GB", method="auto", largest_window=25, qubits_per_group=4):
+    def time_series(self, target_error=None, max_configurations=None, memory_limit=None, method="auto", largest_window=25, qubits_per_group=4):
         """The expectation value at the end of every time step, all from one calculation. The arguments are those of compute(). The path tube is
         used only if there is no other way, and keeps the largest amplitudes, because there is no single final time to look back from; for the
         times that matter most, compute() is more accurate."""
@@ -183,6 +186,15 @@ class ExpectationValue:
 
     def with_evolution(self, evolution):
         return ExpectationValue(self.observable, self.initial_state, evolution)
+
+
+def what_may_help(result, memory):
+    """More memory, unless the time step is to blame or the machine has no more."""
+    larger = larger_limit(memory)
+    if larger is None or not result.time_step_error < result.truncation_error + result.window_error:
+        return ""
+    windows = " and a larger largest_window" if isinstance(result, LinkedClusterResult) else ""
+    return f'. A larger memory_limit, for example "{larger}",{windows} may help.'
 
 
 def worldlines_to_keep(chosen, number_of_qubits):
@@ -231,8 +243,13 @@ class SimulationPlan:
             entries = max(entries, min(MOST_ENTRIES_OF_A_STRING, 2 ** sum(len(self.groups[group]) for group in groups)))
         return BYTES_PER_CONFIGURATION * (1.25 * (1 + path_tube.BACKWARD_RATIO) * (self.entangling_steps + 1) + max(WORK_SPACE, 8 * entries))
 
+    def bytes_of_matrices(self):
+        """Memory for the matrices of the steps: those between the moving bases, and those of the gates, of which equal ones are kept once."""
+        different = {tuple((gate.matrix.tobytes(), gate.qubits) for gate in step.gates): step for step in self.steps}
+        return sum(16 * 4 ** sum(len(self.groups[group]) for group in step.groups) for steps in (self.steps, different.values()) for step in steps)
+
     def largest_number_of_configurations(self, wanted, memory_limit):
-        possible = int(memory_limit // self.bytes_per_configuration())
+        possible = max(0, int((memory_limit - self.bytes_of_matrices()) // self.bytes_per_configuration()))
         if wanted is not None and possible < wanted:
             warnings.warn(f"{max(4, possible)} configurations instead of {wanted} fit into memory_limit", stacklevel=3)
         return max(4, int(min(wanted or np.inf, possible)))
@@ -242,12 +259,3 @@ class SimulationPlan:
                 f"{self.gates_given} gates, of which {self.gates_needed} remain after cancellation and the causal cone\n"
                 f"{len(self.groups)} groups of up to {max((len(g) for g in self.groups), default=0)} qubits, {self.entangling_steps} "
                 f"entangling steps\nup to {self.bytes_per_configuration() * 1e6 / 1e9:.2g} GB per million configurations")
-
-
-def parse_memory(text):
-    if isinstance(text, (int, float)):
-        return float(text)
-    match = re.fullmatch(r"\s*([\d.]+)\s*([KMGT]?)B?\s*", text.upper())
-    if not match:
-        raise ValueError(f'cannot read the memory limit {text!r}; write it like "24GB"')
-    return float(match[1]) * {"": 1, "K": 1e3, "M": 1e6, "G": 1e9, "T": 1e12}[match[2]]

@@ -54,21 +54,22 @@
       let K = "1 1 1", over = null, spots = [];
       const totals = k => {
         const c = k.split(" ").map(Number), sum = part => D.times.map((_, t) => D.v[k][part].reduce((a, v) => a + v[t], 0)), x = sum("x"),
-          z = sum("z"), all = 15 * c[2];
-        const error = part => D.times.map((_, t) => D.e[k][part].reduce((a, e) => a + (e[t] === null ? Infinity : e[t]), 0) * c[part === "x" ? 0 : 2] / all);
-        return { x: x.map(v => v * c[0] / all), z: z.map(v => v * c[2] / all), ex: error("x"), ez: error("z"),
-          sum: x.map((v, t) => (2 * v * c[0] + z[t] * c[2]) / all) };
+          y = sum("y"), z = sum("z"), all = D.bonds.z.length * c[2];
+        const errors = (part, t) => D.e[k][part].reduce((a, e) => a + (e[t] === null ? Infinity : e[t]), 0);
+        const error = (part, i) => D.times.map((_, t) => errors(part, t) * c[i] / all);
+        return { x: x.map(v => v * c[0] / all), y: y.map(v => v * c[1] / all), z: z.map(v => v * c[2] / all),
+          ex: error("x", 0), ey: error("y", 1), ez: error("z", 2), sum: x.map((v, t) => (v * c[0] + y[t] * c[1] + z[t] * c[2]) / all) };
       };
       const draw = () => { const t = time.index, T = totals(K); spots = S.kitaev_honeycomb(left.g, t / 30, { couplings: K, marked: over });
-        const b = spots.bonds[over === null ? 21 : over];
-        const v = D.v[K][b.from][b.k][t], e = D.e[K][b.from][b.k][t], good = e !== null && e <= CUT;
+        const b = spots.bonds[over === null ? spots.central : over];
+        const v = D.v[K][b.kind][b.k][t], e = D.e[K][b.kind][b.k][t], good = e !== null && e <= CUT;
         left.read.innerHTML = `<strong>${good ? pm(v, e) : v.toFixed(3).replace("-", "\u2212")}</strong>`
           + `\u27e8${b.kind.toUpperCase().repeat(2)}\u27e9 on ${over === null ? "a bond in the middle" : "this " + b.kind + " bond"}`
           + (good ? "" : ", <b>not accurate any more</b>");
         G.chart(right.canvas,
           { x: [0, .6], y: [0, 1.1], xt: tenths(0, .6, .2), yt: [[0, "0"], [.5, "0.5"], [1, "1"]], at: D.times[t], cut: CUT,
             series: [{ x: D.times, y: T.sum, color: COL.white, dash: 1 }, { x: D.times, y: T.x, e: T.ex, color: S.BOND.x },
-              { x: D.times, y: T.x, e: T.ex.map(e => e > CUT ? null : 0), color: S.BOND.y, dash: 1 }, { x: D.times, y: T.z, e: T.ez, color: S.BOND.z }] });
+              { x: D.times, y: T.y, e: T.ey.map(e => e > CUT ? null : 0), color: S.BOND.y, dash: 1 }, { x: D.times, y: T.z, e: T.ez, color: S.BOND.z }] });
         right.read.innerHTML = `<strong>${T.sum[t].toFixed(4)}</strong>sum of the three. The energy is conserved.`; };
       const time = G.slider(controls, "Time", D.times, 12, t => t.toFixed(2), draw);
       G.buttons(controls, "Couplings Kx, Ky, Kz", [["1, 1, 1", "1 1 1"], ["0.4, 0.4, 1", "0.4 0.4 1"], ["1, 1, 0.2", "1 1 0.2"]], K,
@@ -78,6 +79,34 @@
       notes.innerHTML = legend([[S.BOND.x, "x bonds"], [S.BOND.y, "y bonds"], [S.BOND.z, "z bonds"], [COL.white, "sum", 1]])
         + "<span>The thicker the bond, the stronger the correlation. Bonds with an error above 0.1 stay dark.</span>";
       draw(); },
+    kagome_quench: () => {
+      const left = G.figure(row, "A part of the lattice. The arrows are as long as the magnetization of a spin", 190, 160),
+        right = G.figure(row, "Magnetization in the middle, along the direction of the start", 230, 160);
+      const names = ["kagome", "triangular"], T = D.kagome.times; let chosen = "kagome";
+      const draw = () => { const t = time.index, C = D[chosen]; S.kagome_quench(left.g, t / (T.length - 1), { lattice: chosen });
+        left.read.innerHTML = `<strong>${pm(C.v[t], C.e[t])}</strong>`;
+        G.chart(right.canvas, { x: [0, 1.6], y: [-.2, 1], xt: tenths(0, 1.6, .4), yt: [[0, "0"], [.5, "0.5"], [1, "1"]], at: T[t], cut: CUT,
+          series: names.map((k, i) => ({ x: D[k].times, y: D[k].v, e: D[k].e, color: PAIR[i] })) });
+        const known = k => D[k].e[t] !== null && D[k].e[t] <= CUT;
+        right.read.innerHTML = names.map(k => `${k} <b>${known(k) ? show(D[k].v[t]) : "error above 0.1"}</b>`).join(", "); };
+      const time = G.slider(controls, "Time", T, 10, t => t.toFixed(2), draw);
+      G.buttons(controls, "Lattice", names.map(k => [k, k]), chosen, v => { chosen = v; draw(); });
+      G.player(controls, time); G.follow(right.canvas, time, T);
+      notes.innerHTML = legend(names.map((k, i) => [PAIR[i], k])); draw(); },
+    kicked_ising_127: () => {
+      const left = G.figure(row, "Magnetization \u27e8Z\u27e9 of every qubit", 190, 160),
+        right = G.figure(row, "Average over all qubits, against the angle in degrees", 230, 160);
+      let steps = 5, over = null, spots = []; const mean = v => v.reduce((a, b) => a + b, 0) / v.length;
+      const draw = () => { const k = angle.index, i = over === null ? 62 : over; spots = S.kicked_ising_127(left.g, k / 16, { steps, marked: i });
+        left.read.innerHTML = `<strong>${show(D.v[steps - 1][k][i], 4)}</strong>qubit ${i}`;
+        const lines = [1, 2, 3, 4, 5].filter(n => n !== steps).concat([steps]);                          // the selected one on top
+        G.chart(right.canvas, { x: [0, 90], y: [-.4, 1], xt: [0, 30, 60, 90].map(x => [x, String(x)]), yt: [[0, "0"], [.5, "0.5"], [1, "1"]],
+          at: D.degrees[k], series: lines.map(n => ({ x: D.degrees, y: D.v[n - 1].map(mean), color: n === steps ? COL.cyan : COL.dim })) });
+        right.read.innerHTML = `<strong>${show(mean(D.v[steps - 1][k]), 4)}</strong>average after ${steps} step${steps > 1 ? "s" : ""}`; };
+      const angle = G.slider(controls, "Angle", D.degrees, 5, d => `${d.toFixed(1)}\u00b0`, draw);
+      G.buttons(controls, "Steps", [1, 2, 3, 4, 5].map(n => [String(n), n]), steps, v => { steps = v; draw(); }); G.player(controls, angle);
+      G.pointer(left.canvas, () => spots, 10, i => { over = i; draw(); }); G.follow(right.canvas, angle, D.degrees);
+      notes.innerHTML = scale(UPDOWN, "\u22121", "+1") + legend([[COL.cyan, "selected number of steps"], [COL.dim, "the others"]]); draw(); },
     long_range_ions: () => {
       const left = G.figure(row, "Correlation with the ion in the middle: now (top), and over time, upwards (below)", 190, 160),
         right = G.figure(row, "Correlation over time, for ions at distance 2, 4 and 8", 230, 160);

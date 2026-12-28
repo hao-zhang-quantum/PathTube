@@ -55,7 +55,12 @@ class Gate:
         return copy
 
     def relabelled(self, number):
-        return self.changed(qubits=tuple(number[qubit] for qubit in self.qubits))
+        """The gate on the qubits number[qubit]. This is changed(qubits=...), but faster, because it is done for every gate in every window."""
+        copy = object.__new__(Gate)
+        copy.matrix, copy.time, copy.generator, copy.instantaneous, copy.origin = (
+            self.matrix, self.time, self.generator, self.instantaneous, self.origin)
+        copy.qubits = tuple([number[qubit] for qubit in self.qubits])
+        return copy
 
 
 @dataclass(frozen=True)
@@ -132,15 +137,24 @@ class Evolution:
 
 
 class Circuit(Evolution):
-    """A quantum circuit from a list of gates (see pathtube.gates). Gates on different qubits share a layer; layer n ends at time n."""
+    """A quantum circuit from a list of gates (see pathtube.gates). Gates on different qubits share a layer; layer n ends at time n.
+    `number_of_qubits` is the smallest number that has room for all gates, unless it is given."""
 
-    def __init__(self, gates):
-        layer_of_qubit, timed = {}, []
+    def __init__(self, gates, number_of_qubits=None):
+        layer_of_qubit, timed, gates = {}, [], list(gates)
+        self.number_of_qubits = number_of_qubits or 1 + max((qubit for gate in gates for qubit in gate.qubits), default=0)
         for gate in gates:
             layer = 1 + max(layer_of_qubit.get(qubit, 0) for qubit in gate.qubits)
             layer_of_qubit.update({qubit: layer for qubit in gate.qubits})
             timed.append(gate.changed(time=float(layer)))
         super().__init__(sorted(timed, key=lambda gate: gate.time))
+
+    @classmethod
+    def from_openqasm(cls, text):
+        """The circuit in a text in the language OpenQASM, version 2 or 3. Other packages can write such a text, for example Qiskit with
+        qiskit.qasm2.dumps(circuit) and Cirq with circuit.to_qasm(). Measurements at the end are left out."""
+        from .openqasm import gates_from_openqasm                        # which needs the gates of this module
+        return cls(*gates_from_openqasm(text))
 
 
 def new_origins():
@@ -178,18 +192,19 @@ def split_by_support(hamiltonian):
 def layers_of(parts):
     """Distribute the supports of the terms over layers whose members commute. `parts` are dictionaries {qubits: Operator}, one for each time.
 
-    Terms that contain only Pauli Z form the last layer. Of the others, the single-qubit terms form the first layer, and pairs at the same
-    distance d two layers, according to whether first // d is even or odd. On a lattice the layers then repeat after two sites, and most of
-    its windows pose the same problem."""
+    Terms that contain only Pauli Z form the last layer. Of the others, the single-qubit terms form the first layer. Pairs whose numbers differ by
+    the same amount form chains, in which every pair begins where the one before ends, and the pairs of a chain belong to two layers in turn. On a
+    lattice the layers then repeat after two sites, and most of its windows pose the same problem."""
     diagonal = {qubits: True for part in parts for qubits in part}
     for part in {id(part): part for part in parts}.values():
         for qubits, operator in part.items():
             diagonal[qubits] = diagonal[qubits] and all(letter == "Z" for string in operator.terms for _, letter in string)
-    layers = {}
+    layers, place = {}, {}
     for qubits in sorted(diagonal, key=lambda qubits: (len(qubits), qubits)):
         distance = qubits[-1] - qubits[0]
-        key = (1, 0, 0) if diagonal[qubits] else (0, distance, qubits[0] // distance % 2 if distance else 0)
-        layers.setdefault(key, []).append(qubits)
+        if not diagonal[qubits] and distance:
+            place[qubits] = 1 - place.get((qubits[0] - distance, qubits[0]), 1)
+        layers.setdefault((1, 0, 0) if diagonal[qubits] else (0, distance, place.get(qubits, 0)), []).append(qubits)
     return [layers[key] for key in sorted(layers)]
 
 

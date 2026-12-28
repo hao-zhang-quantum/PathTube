@@ -8,7 +8,7 @@ ask for one of them.
 | method | what it does | what it is for |
 |---|---|---|
 | `state_vector` | keeps every configuration of the qubits that matter | whatever fits into `memory_limit`: about 27 qubits in the default 4 GB, and more if the evolution conserves the number of ones |
-| `linked_clusters` | puts the value together from exact calculations on windows of the lattice | time evolutions on a lattice of any size |
+| `linked_clusters` | puts the value together from exact calculations on windows, small sets of qubits around the observable | time evolutions of systems of any size, with couplings between any qubits |
 | `path_tube` | keeps the configurations that matter for the observable | states that stay close to a few patterns, up to 62 qubits that matter |
 | `averaging` | keeps the worldlines that matter for the observable, and puts random signs in place of the others | circuits that scramble, such as quantum echoes, on any number of qubits |
 
@@ -16,7 +16,7 @@ The path tube is the tracking engine, and `averaging` is the averaging engine.
 
 ## The choice
 
-`compute()` starts with small calculations: a state vector that takes a few seconds, windows of up to 16 sites, and a path tube of 1024
+`compute()` starts with small calculations: a state vector that takes a few seconds, windows of up to 16 qubits, and a path tube of 1024
 configurations. If the target asks for more, it goes on to
 
 1. larger windows,
@@ -29,11 +29,21 @@ warning.
 
 ## Linked clusters
 
-Information spreads at a finite speed, so for a while a local observable does not notice how large the lattice is. The windows grow, by default
-up to 5 x 5 sites, until the value settles. Equal windows are computed once, so that a large lattice costs little more than a small one.
+Information spreads at a finite speed, so for a while a local observable does not notice how large the system is. Its value is put together from
+exact calculations on windows, small sets of qubits around the observable. Overlaps of windows are subtracted, so that everything that fits into a
+window counts exactly once.
 
-`largest_window=30` and a larger `memory_limit` reach later times. Echoes are left to the other methods, because inside a small window an echo can
-cancel although it does not on the lattice.
+**No lattice is needed.** The windows follow the couplings of the Hamiltonian. Each one starts from a qubit, a pair, or a shortest loop near the
+observable, and takes in next the qubit that influences the start most: through a strong coupling, or in several ways. On a square lattice this
+gives squares and diamonds, on a kagome lattice stars, and in a disordered system windows that stretch along the strong bonds.
+Couplings at all distances, as in chains of ions, are allowed as well. If every qubit is coupled equally strongly to all others, no windows exist,
+and `compute()` uses the other methods.
+
+**The windows grow until the value settles**, by default up to 25 qubits. Copies of a window that are translated, rotated, mirrored or numbered
+differently are computed once, so that a large uniform system costs little more than a small one. `largest_window=30` and a larger `memory_limit`
+reach later times.
+
+Echoes are left to the other methods, because inside a small window an echo can cancel although it does not in the whole system.
 
 ## Path tube
 

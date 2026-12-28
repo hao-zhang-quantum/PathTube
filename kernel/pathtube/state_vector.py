@@ -4,18 +4,22 @@ Every configuration of the qubits is kept, or every configuration with the right
 gives the expectation values of any number of Pauli strings at any number of times.
 """
 from math import comb
+from typing import NamedTuple
 
 import numpy as np
 
 from ._state_vector import Basis
 from .compiler import collect_steps, product_of_gates
-from .derivatives import derivative_of_product
+from .derivatives import derivative_of_product, matching
 from .sparse_state import number_of_threads
 
 BYTES_PER_AMPLITUDE = 16
 BITS_OF_A_BLOCK = 13                 # see LOW_BITS in state_vector.cpp
 BYTES_PER_BLOCK = 24
 MAX_QUBITS = 64
+MOST_KNOWN_MATRICES = 200_000        # no more than this, and
+BYTES_PER_KNOWN_MATRIX = 4000        # no more than fit into the memory limit if each takes so much; it is about a quarter of this
+BYTES_PER_TRANSITION = 3000          # with its key and its gates
 ONES = np.array([0, 1, 1, 2])
 
 
@@ -94,17 +98,18 @@ class TooLarge(ValueError):
 
 
 class StateVector:
-    """The state of an ExpectationValue, all of whose qubits are simulated. `keep_all` keeps configurations with every number of ones."""
+    """The state of an ExpectationValue, all of whose qubits are simulated. `keep_all` keeps configurations with every number of ones.
+    `known_matrices` can be shared by problems whose gates have the same matrices (the same objects), such as the windows of one evolution."""
 
-    def __init__(self, expectation, keep_all=False, compiled=True, memory_limit=np.inf):
-        self.expectation = expectation
+    def __init__(self, expectation, keep_all=False, compiled=True, memory_limit=np.inf, threads=None, known_matrices=None):
+        self.expectation, self.threads = expectation, threads or number_of_threads()
         self.number_of_qubits = max(2, expectation.initial_state.number_of_qubits)          # a single qubit gets an idle partner
         self.ones = -1 if keep_all else conserved_ones(expectation.initial_state, expectation.evolution.gates)
         needed = bytes_needed(self.number_of_qubits, self.ones, states=2)
         if needed > memory_limit:
             raise TooLarge(f"this needs state vectors of {needed / 1e9:.3g} GB, more than memory_limit")
         self.basis = (Basis if compiled else NumpyBasis)(self.number_of_qubits, self.ones)
-        self.known_matrices = {}
+        self.known_matrices = Known(memory_limit) if known_matrices is None else known_matrices
 
     def initial_amplitudes(self):
         states = list(self.expectation.initial_state.single_qubit_states)
@@ -126,15 +131,17 @@ class StateVector:
 
     def matrix(self, pair, gates):
         key = tuple((id(gate.matrix), tuple(pair.index(qubit) for qubit in gate.qubits)) for gate in gates)
-        if key not in self.known_matrices:
-            self.known_matrices[key] = product_of_gates(gates, lambda qubits: [pair.index(qubit) for qubit in qubits], 4)
-        return self.known_matrices[key]
+        matrix = self.known_matrices.get(key)
+        if matrix is None:
+            matrix = product_of_gates(gates, lambda qubits: [pair.index(qubit) for qubit in qubits], 4)
+            self.known_matrices.remember(key, matrix)
+        return matrix
 
     def apply(self, amplitudes, gates):
         steps = self.steps(gates)
         if steps:
             matrices = np.array([self.matrix(pair, gates_of_step) for pair, gates_of_step in steps])
-            self.basis.apply(amplitudes, [pair for pair, _ in steps], matrices, number_of_threads())
+            self.basis.apply(amplitudes, [pair for pair, _ in steps], matrices, self.threads)
 
     def expectation_values(self, strings, times):
         """The expectation value of every Pauli string (columns) after every time (rows). The times increase."""
@@ -145,32 +152,75 @@ class StateVector:
             while done < len(gates) and gates[done].time <= time + self.expectation.evolution.time_tolerance:
                 done += 1
             self.apply(amplitudes, gates[start:done])
-            values.append(self.basis.expectation_values(amplitudes, flips, signs, number_of_threads()))
+            values.append(self.basis.expectation_values(amplitudes, flips, signs, self.threads))
         return np.array(values).reshape(len(values), len(strings))
 
-    def derivative(self, observable, perturbation_matrices):
-        """d<observable>/d(strength) at the end of the evolution, when `strength * perturbation` is added to the Hamiltonian. The state and
-        observable|state> are carried back together, and every step adds its share."""
-        threads, state = number_of_threads(), self.initial_amplitudes()
+    def transitions(self, observable):
+        """What the derivatives of <observable> at the end of the evolution need: for every kind of step on two qubits an example of its gates, the
+        inverse of its matrix, and the matrix T for which the derivative is the sum of 2 Re tr(T^T d(step) inverse). The state and
+        observable|state> are carried back together, and T sums what they give at all steps of this kind. One pass serves all derivatives."""
+        threads, state = self.threads, self.initial_amplitudes()
         self.apply(state, self.expectation.evolution.gates)
         strings = [string for string in observable.terms if string]
         backward = self.basis.apply_strings(state, *masks(strings), [observable.terms[string].real for string in strings], threads)
-        total = 0.0
+        found = {}
         for pair, gates in reversed(self.steps(self.expectation.evolution.gates)):
-            places, inverse = lambda qubits, pair=pair: [pair.index(qubit) for qubit in qubits], self.matrix(pair, gates).conj().T
-            change = derivative_of_product(gates, places, 4, perturbation_matrices)
-            if change is not None:
-                total += 2 * float(np.sum(change @ inverse * self.basis.transition_matrix(backward, state, *pair, threads)).real)
+            kind = tuple([(id(gate.matrix), id(gate.generator), tuple([pair.index(qubit) for qubit in gate.qubits])) for gate in gates])
+            if (pair, kind) not in found:
+                found[pair, kind] = Transition(pair, kind, gates, self.matrix(pair, gates).conj().T, np.zeros((4, 4), dtype=complex))
+            step = found[pair, kind]
+            step.total[:] += self.basis.transition_matrix(backward, state, *pair, threads)
             for amplitudes in (state, backward):
-                self.basis.apply(amplitudes, [pair], inverse[None], threads)
-        return total
+                self.basis.apply(amplitudes, [pair], step.inverse[None], threads)
+        return list(found.values())
+
+    def derivative(self, observable, perturbation_matrices):
+        """d<observable>/d(strength) at the end of the evolution, when `strength * perturbation` is added to the Hamiltonian."""
+        return derivative_from(self.transitions(observable), perturbation_matrices)
 
 
-def derivative(expectation, perturbation, perturbation_matrices, memory_limit):
-    """The derivative of a whole expectation value, for this order of the gates. A sector with a fixed number of ones is enough if the observable
-    or the perturbation conserves this number: the parts that leave the sector do not contribute."""
-    keep_all = not (conserves_ones(expectation.observable) or conserves_ones(perturbation))
-    return StateVector(expectation, keep_all, memory_limit=memory_limit).derivative(expectation.observable, perturbation_matrices)
+class Known(dict):
+    """4 x 4 matrices that will be needed again, by their keys, but not too many of them."""
+
+    def __init__(self, memory_limit=np.inf):
+        super().__init__()
+        self.most = min(MOST_KNOWN_MATRICES, memory_limit / BYTES_PER_KNOWN_MATRIX)
+
+    def remember(self, key, matrix):
+        if len(self) < self.most:
+            self[key] = matrix
+
+
+class Transition(NamedTuple):
+    """See StateVector.transitions()."""
+    pair: tuple
+    kind: tuple
+    gates: list
+    inverse: np.ndarray
+    total: np.ndarray
+
+
+def derivative_from(transitions, perturbation_matrices, known_changes=None):
+    """The derivative with respect to the strength of a perturbation, {qubits: matrix}. `known_changes` keeps the changes of the matrices of the
+    steps for later calls, as long as the gates are the same objects."""
+    total, known_changes = 0.0, Known() if known_changes is None else known_changes
+    for step in transitions:
+        changed = [(place, matching(perturbation_matrices, gate)) for place, gate in enumerate(step.gates)]
+        changed = tuple([(place, matrix.tobytes()) for place, matrix in changed if matrix is not None])
+        if changed:
+            change = known_changes.get((step.kind, changed))
+            if change is None:
+                change = derivative_of_product(step.gates, lambda qubits: [step.pair.index(qubit) for qubit in qubits], 4, perturbation_matrices)
+                change = change @ step.inverse
+                known_changes.remember((step.kind, changed), change)
+            total += 2 * float(np.sum(change * step.total).real)
+    return total
+
+
+def needs_all_amplitudes(observable, perturbation):
+    """For a derivative, a sector with a fixed number of ones is enough if the observable or the perturbation conserves this number: the parts
+    that leave the sector do not contribute."""
+    return not (conserves_ones(observable) or conserves_ones(perturbation))
 
 
 def size_of(initial_state, gates):

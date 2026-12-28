@@ -74,10 +74,15 @@ def add_states(states):
 
 
 def largest(scores, count):
-    """Positions of the `count` largest scores, in increasing order."""
+    """Positions of the `count` largest scores, in increasing order. Scores that agree in about six digits count as equal, and the first ones of
+    them are taken: rounding errors must not choose between configurations that are equally important by symmetry."""
     if scores.size <= count:
         return np.arange(scores.size)
-    return np.sort(np.argpartition(scores, scores.size - count)[scores.size - count:])
+    dropped = 33           # of the 52 bits after the leading one; the compiled kernel does the same
+    scores = (np.ascontiguousarray(scores, dtype=float).view(np.uint64) + np.uint64(1 << (dropped - 1))) >> np.uint64(dropped)
+    threshold = np.partition(scores, scores.size - count)[scores.size - count]
+    above = np.nonzero(scores > threshold)[0]
+    return np.sort(np.concatenate([above, np.nonzero(scores == threshold)[0][:count - above.size]]))
 
 
 class Layout:

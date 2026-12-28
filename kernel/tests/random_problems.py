@@ -18,132 +18,11 @@ import numpy as np
 
 import pathtube as pt
 import reference as ref
+from problem_data import (compared, pick, random_circuit, random_couplings, random_graph, random_model, random_observable, random_state,
+                          random_strings, run, to_operator)
+from problems_on_large_systems import (clifford_circuits, couplings_at_all_distances, derivatives_on_chains, flipped_spins, free_fermions,
+                                       long_products, still_neighbours)
 
-LATTICES = [(1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9), (2, 2), (2, 3), (3, 2), (2, 4), (3, 3), (4, 2), (2, 5)]
-
-
-# ---- the same data for both programs ------------------------------------------------------------------------------------------------
-
-def pick(g, options):
-    return options[int(g.integers(len(options)))]
-
-
-def to_operator(qubits, terms):
-    family, total = {"X": qubits.pauli_x, "Y": qubits.pauli_y, "Z": qubits.pauli_z}, 0
-    for coefficient, string in terms:
-        part = coefficient
-        for qubit, letter in string.items():
-            part = part * family[letter][qubit]
-        total = total + part
-    return total
-
-
-def random_strings(g, n, number, heaviest):
-    return [(float(g.normal()), {int(q): pick(g, "XYZ") for q in g.choice(n, int(g.integers(1, min(n, heaviest) + 1)), replace=False)})
-            for _ in range(number)]
-
-
-def random_observable(g, n):
-    identity = [(float(g.normal()), {})] if g.random() < 0.3 else []
-    return random_strings(g, n, int(g.integers(1, 4)), pick(g, [1, 2, n])) + identity
-
-
-def random_state(g, n):
-    kind = g.random()
-    if kind < 0.2:
-        return [[1, 0]] * n
-    if kind < 0.6:
-        return [[0, 1] if g.random() < 0.5 else [1, 0] for _ in range(n)]
-    return (g.normal(size=(n, 2)) + 1j * g.normal(size=(n, 2))).tolist()
-
-
-def random_unitary(g, dimension):
-    q, r = np.linalg.qr(g.normal(size=(dimension, dimension)) + 1j * g.normal(size=(dimension, dimension)))
-    return q * (np.diag(r) / abs(np.diag(r)))
-
-
-def exponential(number_of_qubits, *terms):
-    """exp(-i sum of the terms)"""
-    return ref.evolution_operator(terms, number_of_qubits, 1.0)
-
-
-def random_gate(g, n, share_of_pairs=0.6):
-    """(the gate of PathTube, its matrix from the definition, its qubits)"""
-    if n > 1 and g.random() < share_of_pairs:
-        a, b = (int(q) for q in g.choice(n, 2, replace=False))
-        u, v, eighth, X, Z, XX, YY, ZZ = *g.uniform(-np.pi, np.pi, 2), np.pi / 4, {1: "X"}, {0: "Z"}, *({0: p, 1: p} for p in "XYZ")
-        kind = int(g.integers(5))
-        if kind == 0:           # exp(-i pi/4 (1 - Z)(1 - X))
-            return pt.gates.controlled_not(a, b), exponential(2, (eighth, {}), (-eighth, Z), (-eighth, X), (eighth, {**Z, **X})), [a, b]
-        if kind == 1:           # exp(-i pi/4 (1 - Z)(1 - Z))
-            return pt.gates.controlled_z(a, b), exponential(2, (eighth, {}), (-eighth, Z), (-eighth, {1: "Z"}), (eighth, ZZ)), [a, b]
-        if kind == 2:
-            return pt.gates.iswap(a, b), exponential(2, (-eighth, XX), (-eighth, YY)), [a, b]
-        if kind == 3:
-            phase = exponential(2, (v / 4, {}), (-v / 4, Z), (-v / 4, {1: "Z"}), (v / 4, ZZ))
-            return pt.gates.fermionic_simulation(a, b, u, v), exponential(2, (u / 2, XX), (u / 2, YY)) @ phase, [a, b]
-        matrix = random_unitary(g, 4)
-        return pt.gates.unitary(matrix, a, b), matrix, [a, b]
-    qubit, angle, letter, kind = int(g.integers(n)), float(g.uniform(-np.pi, np.pi)), pick(g, "XYZ"), int(g.integers(5))
-    if kind == 0:               # half a turn about the axis between X and Z
-        return pt.gates.hadamard(qubit), 1j * exponential(1, (np.pi / 8 ** 0.5, {0: "X"}), (np.pi / 8 ** 0.5, {0: "Z"})), [qubit]
-    if kind == 1:
-        return getattr(pt.gates, "pauli_" + letter.lower())(qubit), ref.PAULI[letter], [qubit]
-    if kind in (2, 3):
-        return getattr(pt.gates, "rotation_" + letter.lower())(qubit, angle), exponential(1, (angle / 2, {0: letter})), [qubit]
-    matrix = random_unitary(g, 2)
-    return pt.gates.unitary(matrix, qubit), matrix, [qubit]
-
-
-def random_circuit(g, n, number_of_gates, share_of_pairs=0.6):
-    made = [random_gate(g, n, share_of_pairs) for _ in range(number_of_gates)]
-    return pt.Circuit([gate for gate, _, _ in made]), [(matrix, qubits) for _, matrix, qubits in made]
-
-
-def run(gates, psi):
-    for matrix, qubits in gates:
-        psi = ref.act(matrix, qubits, psi)
-    return psi
-
-
-def inverse(gates):
-    return [(matrix.conj().T, qubits) for matrix, qubits in reversed(gates)]
-
-
-def square_lattice(rows, columns):
-    """The lattice, and its bonds from the reference."""
-    lattice, bonds = pt.SquareLattice(rows, columns), ref.neighbours(rows, columns)
-    assert len(lattice.bonds) == len(bonds) and {frozenset(bond) for bond in lattice.bonds} == {frozenset(bond) for bond in bonds}
-    return lattice, bonds
-
-
-def random_model(g, largest=9, on_a_lattice=False):
-    """The number of qubits, the lattice or None, and the terms of a Hamiltonian, with all kinds of couplings between two qubits."""
-    if on_a_lattice or g.random() < 0.75:
-        lattice, pairs = square_lattice(*pick(g, [shape for shape in LATTICES if shape[0] * shape[1] <= largest]))
-        n = len(lattice)
-    else:
-        lattice, n = None, int(g.integers(2, largest + 1))
-        pairs = [(a, b) for a in range(n) for b in range(a)]
-        pairs = [pairs[k] for k in g.choice(len(pairs), min(len(pairs), int(g.integers(1, 2 * n))), replace=False)]
-    strength, kind, uniform, terms = float(g.uniform(0.2, 1.2)), int(g.integers(5)), g.random() < 0.6, []
-    for a, b in pairs:
-        J = strength if uniform else float(strength * g.uniform(-1, 1))
-        terms += [[(J, {a: "Z", b: "Z"})],
-                  [(J, {a: "X", b: "X"}), (J, {a: "Y", b: "Y"}), (0.7 * J, {a: "Z", b: "Z"})],
-                  [(J, {a: p, b: p}) for p in "XYZ"],
-                  [(J, {a: pick(g, "XYZ"), b: pick(g, "XYZ")})],
-                  [(J * float(g.uniform(-1, 1)), {a: p, b: q}) for p in "XYZ" for q in "XYZ" if g.random() < 0.4]][kind]
-    terms += [(0.8 if uniform else float(g.uniform(-1, 1)), {q: p}) for p in pick(g, ["X", "XZ", "XYZ", ""]) for q in range(n)]
-    return n, lattice, terms or [(1.0, {0: "X"})]
-
-
-def compared(result, exact, target=None, **more):
-    return dict(value=float(result.value), error=float(result.estimated_error), exact=float(exact), target=target,
-                converged=bool(target and result.converged), method=type(result).__name__, **more)
-
-
-# ---- the kinds of problems ----------------------------------------------------------------------------------------------------------
 
 def operators(g):
     """Sums, products, adjoints, and matrices of operators."""
@@ -164,7 +43,7 @@ def circuits(g):
     qubits, state, observable = pt.Qubits(n), random_state(g, n), random_observable(g, n)
     circuit, gates = random_circuit(g, n, int(g.integers(1, 80)))
     if g.random() < 0.2:
-        circuit, gates = circuit.adjoint(), inverse(gates)
+        circuit, gates = circuit.adjoint(), ref.inverse(gates)
     exact = ref.mean(observable, run(gates, ref.product_state(state)))
     problem = pt.expectation(to_operator(qubits, observable), qubits.product_state(state), circuit)
     yield compared(problem.compute(), exact)
@@ -181,8 +60,27 @@ def evolutions(g):
     exact = ref.mean(observable, ref.act(ref.evolution_operator(hamiltonian, n, duration), list(range(n)), ref.product_state(state)))
     evolution = pt.time_evolution(to_operator(qubits, hamiltonian), duration, order=pick(g, [2, 2, 4]))
     problem = pt.expectation(to_operator(qubits, observable), qubits.product_state(state), evolution)
-    for method in ("auto", pick(g, ["path_tube", "state_vector"] + ["linked_clusters"] * (lattice is not None))):
+    for method in ("auto", pick(g, ["path_tube", "state_vector", "linked_clusters"])):
         yield compared(problem.compute(target_error=target, method=method), exact, target)
+
+
+def graphs(g):
+    """Time evolutions on graphs of 10 to 15 qubits, from windows that hold only a part of them."""
+    n, pairs = random_graph(g, 10, 15)
+    hamiltonian, state, target = random_couplings(g, n, pairs), random_state(g, n), pick(g, [0.03, 0.01, 1e-3])
+    duration, first = float(g.uniform(0.1, 1.2)), pairs[int(g.integers(len(pairs)))]
+    observable = pick(g, [[(1.0, {first[0]: pick(g, "XYZ")})], [(1.0, {q: pick(g, "XYZ") for q in first})],
+                          [(1 / n, {q: "Z"}) for q in range(n)], random_strings(g, n, 2, 2)])
+    exact = ref.mean(observable, ref.evolve(hamiltonian, duration, ref.product_state(state)))
+    qubits = pt.Qubits(n)
+    evolution = pt.time_evolution(to_operator(qubits, hamiltonian), duration)
+    problem = pt.expectation(to_operator(qubits, observable), qubits.product_state(state), evolution)
+    largest = int(g.integers(7, n))
+    try:
+        result = problem.compute(target_error=target, method="linked_clusters", largest_window=largest)
+        yield compared(result, exact, target, sites=n, largest=largest)
+    except ValueError as error:                                          # two qubits that are far apart fit into no window
+        assert "no window" in str(error)
 
 
 def pulses(g):
@@ -222,7 +120,7 @@ def echoes(g):
         state[qubit] = {"X": [1, sign], "Y": [1, 1j * sign], "Z": [1, 0] if sign > 0 else [0, 1]}[letter]
     start = psi = ref.product_state(state)
     for _ in range(2 * order):
-        psi = run(inverse(gates), ref.act_operator(butterfly, run(gates, ref.act_operator(measured, psi))))
+        psi = run(ref.inverse(gates), ref.act_operator(butterfly, run(gates, ref.act_operator(measured, psi))))
     problem = pt.otoc(forward, to_operator(qubits, butterfly), to_operator(qubits, measured), qubits.product_state(state), order=order)
     exact = np.vdot(start, psi).real
     yield compared(problem.compute(target_error=target), exact, target)
@@ -272,7 +170,7 @@ def time_series(g):
     duration, target = float(g.uniform(0.3, 2.0)), pick(g, [0.03, 0.01, 1e-3])
     evolution = pt.time_evolution(to_operator(qubits, hamiltonian), duration)
     problem = pt.expectation(to_operator(qubits, observable), qubits.product_state(state), evolution)
-    series = problem.time_series(target_error=target, method=pick(g, ["auto", "path_tube"] + ["linked_clusters"] * (lattice is not None)))
+    series = problem.time_series(target_error=target, method=pick(g, ["auto", "path_tube", "linked_clusters"]))
     yield dict(value=float(series.times[-1]), error=0.0, exact=duration)
     for time, value, error, converged in zip(series.times, series.values, series.estimated_errors, series.converged):
         psi = ref.act(ref.evolution_operator(hamiltonian, n, float(time)), list(range(n)), ref.product_state(state))
@@ -304,7 +202,7 @@ def few_worldlines(g):
     if g.random() < 0.5:
         qubit, letter = int(g.integers(n)), pick(g, "XYZ")
         evolution = evolution.then(to_operator(qubits, [(1.0, {qubit: letter})])).then(evolution.adjoint())
-        gates = gates + [(ref.PAULI[letter], [qubit])] + inverse(gates)
+        gates = gates + [(ref.PAULI[letter], [qubit])] + ref.inverse(gates)
     problem = pt.expectation(to_operator(qubits, observable), qubits.product_state(state), evolution)
     try:
         result = problem.compute(method="averaging", kept_worldlines=int(g.integers(2, n)))
@@ -314,83 +212,10 @@ def few_worldlines(g):
     yield compared(result, ref.mean(observable, run(gates, ref.product_state(state))))
 
 
-def spins_from_fermions(C, i, j):
-    """<Z_i Z_j> for j > i, and <Z_i> for j = i, from the correlations of the fermions."""
-    value = 1 - 2 * C[i, i].real
-    return value if i == j else value - 2 * C[j, j].real + 4 * (C[i, i] * C[j, j] - abs(C[i, j]) ** 2).real
-
-
-def derivatives_on_chains(g):
-    """Hopping chains of 13 to 24 sites, with too few configurations for the state: is the error of the derivative estimated correctly?"""
-    n, duration = int(g.integers(13, 21)), float(g.uniform(0.3, 1.0))
-    couplings, fields, bits = g.uniform(0.3, 0.8, n - 1), g.normal(size=n) * pick(g, [0.1, 0.5]), g.integers(2, size=n).tolist()
-    i, h = int(g.integers(3, n - 6)), 1e-3
-    j, bond, of_a_field = i + int(g.integers(3)), i + int(g.integers(-2, 3)), g.random() < 0.3
-
-    def value(strength):
-        change = strength * (np.arange(n) == bond)
-        return spins_from_fermions(ref.hopping_chain(couplings + (not of_a_field) * change[:-1], fields + of_a_field * change, bits, duration), i, j)
-
-    hamiltonian = [(float(J), {a: p, a + 1: p}) for a, J in enumerate(couplings) for p in "XY"] + [(float(f), {a: "Z"}) for a, f in enumerate(fields)]
-    qubits = pt.Qubits(pt.Chain(n))
-    evolution = pt.time_evolution(to_operator(qubits, hamiltonian), duration, time_step=0.1, order=4)
-    problem = pt.expectation(to_operator(qubits, [(1.0, {i: "Z", j: "Z"})]), qubits.computational_basis_state(bits), evolution)
-    found = problem.compute(method="path_tube", max_configurations=2 ** int(g.integers(4, 9))).derivative(
-        to_operator(qubits, [(1.0, {bond: "Z"})] if of_a_field else [(1.0, {bond: p, bond + 1: p}) for p in "XY"]))
-    yield dict(value=float(found.value), error=float(found.estimated_error), allowed=1e-5,
-               exact=float((8 * (value(h) - value(-h)) - (value(2 * h) - value(-2 * h))) / (12 * h)))
-
-
-def free_fermions(g):
-    """Hopping chains of 16 to 60 sites."""
-    n, duration, target = int(g.integers(16, 61)), float(g.uniform(0.2, 1.4)), pick(g, [0.03, 0.01, 1e-3])
-    couplings = float(g.uniform(0.2, 0.8)) * (np.ones(n - 1) if g.random() < 0.5 else g.uniform(0.3, 1.3, n - 1))
-    fields, bits = g.normal(size=n) * pick(g, [0, 1]), [site % 2 for site in range(n)] if g.random() < 0.4 else g.integers(2, size=n).tolist()
-    C = ref.hopping_chain(couplings, fields, bits, duration)
-    i = int(g.integers(n - 3))
-    j = i + int(g.integers(4))
-    exact = spins_from_fermions(C, i, j)
-    hamiltonian = [(float(J), {a: p, a + 1: p}) for a, J in enumerate(couplings) for p in "XY"]
-    hamiltonian += [(float(h), {a: "Z"}) for a, h in enumerate(fields) if h]
-    qubits = pt.Qubits(pt.Chain(n))
-    problem = pt.expectation(to_operator(qubits, [(1.0, {i: "Z", j: "Z"})]), qubits.computational_basis_state(bits),
-                             pt.time_evolution(to_operator(qubits, hamiltonian), duration))
-    yield compared(problem.compute(target_error=target, memory_limit="1GB", largest_window=16), exact, target)
-
-
-def flipped_spins(g):
-    """One or two flipped spins on square lattices of 16 to 49 sites."""
-    lattice, bonds = square_lattice(*pick(g, [(4, 4), (4, 5), (5, 5), (5, 6), (6, 6), (7, 7)]))
-    n, bits = len(lattice), [0] * len(lattice)
-    for site in g.choice(n, 1 if n > 36 else int(g.integers(1, 3)), replace=False):
-        bits[site] = 1
-    J, D, duration, target = float(g.uniform(0.1, 0.6)), float(g.uniform(-1, 1)), float(g.uniform(0.3, 2.0)), pick(g, [0.03, 0.01, 1e-3])
-    sites = pick(g, [bond for bond in bonds if bits.index(1) in bond])[:int(g.integers(1, 3))]
-    hamiltonian = [(c, {a: p, b: p}) for a, b in bonds for c, p in ((J, "X"), (J, "Y"), (D, "Z"))]
-    qubits = pt.Qubits(lattice)
-    problem = pt.expectation(to_operator(qubits, [(1.0, {site: "Z" for site in sites})]), qubits.computational_basis_state(bits),
-                             pt.time_evolution(to_operator(qubits, hamiltonian), duration))
-    yield compared(problem.compute(target_error=target, memory_limit="1GB", largest_window=16),
-                   ref.few_flips(n, bonds, J, D, bits, duration, sites), target)
-
-
-def clifford_circuits(g):
-    """Clifford circuits on 20 to 60 qubits."""
-    n, gates = int(g.integers(20, 61)), []
-    matrices = [np.array([[1, 1], [1, -1]]) / 2 ** 0.5, np.diag([1, 1j]), np.eye(4)[[0, 1, 3, 2]], np.diag([1.0, 1, 1, -1]),
-                np.array([[1, 0, 0, 0], [0, 0, 1j, 0], [0, 1j, 0, 0], [0, 0, 0, 1]])]
-    for _ in range(int(g.integers(n, 6 * n))):
-        first, matrix = int(g.integers(n)), pick(g, matrices)
-        gates.append((matrix, [first, (first + pick(g, [1, 1, 1, 5])) % n][:len(matrix) // 2]))
-    qubits, state, string = pt.Qubits(n), random_state(g, n), random_strings(g, n, 1, 3)[0][1]
-    circuit = pt.Circuit([pt.gates.unitary(matrix, *places) for matrix, places in gates])
-    problem = pt.expectation(to_operator(qubits, [(1.0, string)]), qubits.product_state(state), circuit)
-    yield compared(problem.compute(target_error=0.01, memory_limit="1GB"), ref.clifford_value(gates, string, state), 0.01)
-
-
-KINDS = {kind.__name__: kind for kind in (operators, circuits, evolutions, pulses, echoes, two_hamiltonians, derivatives,
+KINDS = {kind.__name__: kind for kind in (operators, circuits, evolutions, graphs, pulses, echoes, two_hamiltonians, derivatives,
                                           derivatives_on_chains, time_series, few_configurations,
-                                          few_worldlines, free_fermions, flipped_spins, clifford_circuits)}
+                                          few_worldlines, free_fermions, flipped_spins, couplings_at_all_distances,
+                                          clifford_circuits, still_neighbours, long_products)}
 
 
 def solve(job):
