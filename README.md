@@ -3,7 +3,8 @@
 <p align="center">
 <a href="https://hao-zhang-quantum.github.io/PathTube/"><img src="docs/images/button_home.png" alt="Home page" width="148"></a>&nbsp;
 <a href="https://hao-zhang-quantum.github.io/PathTube/tutorial/"><img src="docs/images/button_tutorial.png" alt="Tutorial" width="148"></a>&nbsp;
-<a href="https://hao-zhang-quantum.github.io/PathTube/examples/"><img src="docs/images/button_examples.png" alt="Examples" width="148"></a>
+<a href="https://hao-zhang-quantum.github.io/PathTube/examples/"><img src="docs/images/button_examples.png" alt="Examples" width="148"></a>&nbsp;
+<a href="https://hao-zhang-quantum.github.io/PathTube/guide/"><img src="docs/images/button_documentation.png" alt="Documentation" width="148"></a>
 </p>
 
 <p align="center">Latest version: <a href="CHANGELOG.md"><b>0.1.3</b></a> &nbsp;|&nbsp; C++ backend with a Python interface &nbsp;|&nbsp; <code>pip install pathtube</code></p>
@@ -92,11 +93,14 @@ result.value, result.estimated_error
 
 `compute()` selects a suitable engine and estimates the error. [What it computes and how](kernel/README.md).
 
+The [documentation](https://hao-zhang-quantum.github.io/PathTube/guide/) has 27 complete programs to start from, from a single spin to recent
+experiments. AI assistants can read all of it in [one text file](https://hao-zhang-quantum.github.io/PathTube/llms-full.txt).
+
 ## Run it yourself
 
 | calculation | hardware | start with |
 |:--|:--|:--|
-| your own circuit or spin Hamiltonian | CPU | [Python interface](kernel/README.md), [fourteen example scripts](kernel/examples) |
+| your own circuit or spin Hamiltonian | CPU | [documentation with 27 examples](https://hao-zhang-quantum.github.io/PathTube/guide/), [Python interface](kernel/README.md) |
 | Google's quantum echoes, 65 qubits | GPUs with 80 GB | [repro/65q_worldlines](repro/65q_worldlines/README.md) |
 | Hubbard quench, 72 qubits | GPU with 96 GB | [repro/72q_magnetization](repro/72q_magnetization/README.md) |
 | Hubbard quench, 32 qubits | GPU | [hubbard_orbital.sh](examples/hubbard_orbital.sh), [hubbard_plaquette.sh](examples/hubbard_plaquette.sh) |

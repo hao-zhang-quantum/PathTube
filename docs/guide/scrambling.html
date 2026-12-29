@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrambling of quantum information | PathTube</title>
+<meta name="description" content="Out-of-time-order correlators of random circuits, which show how a small disturbance spreads over a processor.">
+<link rel="alternate" type="text/markdown" href="scrambling.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.3</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><ul><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html" aria-current="page">Scrambling of quantum information</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#fractional-gates">Fractional gates</a></li><li class="depth2"><a href="#49-qubits">49 qubits</a></li></ul></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.3</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Landmark papers</p><h1>Scrambling of quantum information</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">If one qubit of a large circuit is disturbed, the disturbance spreads until no single qubit shows it any more. This is called scrambling and also describes how black holes hide information. An experiment on a superconducting processor followed it in 2021 with an echo: run a random circuit, flip one qubit, run the circuit backwards, and look at another qubit. This program follows the same echo on 16 qubits.</p><p class="paper">Paper: <a href="https://doi.org/10.1126/science.abg5029">X. Mi et al., Information scrambling in quantum circuits, Science 374, 1479 (2021)</a></p>
+<dl class="facts"><div><dt>Size</dt><dd>16 qubits</dd></div><div><dt>Run time</dt><dd>3 s</dd></div><div><dt>Compared with</dt><dd>separate NumPy program</dd></div><div><dt>Evolution</dt><dd>circuit</dd></div><div><dt>Observable</dt><dd>out-of-time-order correlator</dd></div></dl>
+<figure id="figure" data-figure="scrambling">
+<div class="control"><label for="setting">Cycles</label><input type="range" id="setting" min="0" max="11" value="4" aria-valuetext="5">
+<output for="setting">5</output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="device" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="average correlator of every qubit on the processor"><text class="letter" x="4" y="15">(a)</text><path class="bond" d="M78.8 58.8L144.2 58.8M144.2 58.8L209.8 58.8M209.8 58.8L275.2 58.8M78.8 124.2L144.2 124.2M144.2 124.2L209.8 124.2M209.8 124.2L275.2 124.2M78.8 189.8L144.2 189.8M144.2 189.8L209.8 189.8M209.8 189.8L275.2 189.8M78.8 255.2L144.2 255.2M144.2 255.2L209.8 255.2M209.8 255.2L275.2 255.2M78.8 58.8L78.8 124.2M144.2 58.8L144.2 124.2M209.8 58.8L209.8 124.2M275.2 58.8L275.2 124.2M78.8 124.2L78.8 189.8M144.2 124.2L144.2 189.8M209.8 124.2L209.8 189.8M275.2 124.2L275.2 189.8M78.8 189.8L78.8 255.2M144.2 189.8L144.2 255.2M209.8 189.8L209.8 255.2M275.2 189.8L275.2 255.2"/><clipPath id="qubits-16"><circle cx="78.8" cy="58.8" r="23.6"/><circle cx="144.2" cy="58.8" r="23.6"/><circle cx="209.8" cy="58.8" r="23.6"/><circle cx="275.2" cy="58.8" r="23.6"/><circle cx="78.8" cy="124.2" r="23.6"/><circle cx="144.2" cy="124.2" r="23.6"/><circle cx="209.8" cy="124.2" r="23.6"/><circle cx="275.2" cy="124.2" r="23.6"/><circle cx="78.8" cy="189.8" r="23.6"/><circle cx="144.2" cy="189.8" r="23.6"/><circle cx="209.8" cy="189.8" r="23.6"/><circle cx="275.2" cy="189.8" r="23.6"/><circle cx="78.8" cy="255.2" r="23.6"/><circle cx="144.2" cy="255.2" r="23.6"/><circle cx="209.8" cy="255.2" r="23.6"/><circle cx="275.2" cy="255.2" r="23.6"/></clipPath><g clip-path="url(#qubits-16)"><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAMAAACeL25MAAADAFBMVEUfQ4ogRYwgRo0gSI8gSZEhSpMhTJUhTZYhT5giUJoiUpwiU54iVaAiVqEjV6MjWaUjWqcjXKkjXaskX6wkYK4kYrAkY7IlZbQlZrUmaLcmabkma7snbL0nbr4ob8ApccIpcsMqdMUrdccrd8gsecoteswufM0vfc8xf9AygNEzgtM1hNQ2hdU4h9c5iNg7itk9i9o+jdtAj9xCkN1Ekt5Gk99HleBJluFLmOJNmeNPm+RRneVTnuVVoOZXoedZo+hbpOhdpulfp+piqepkqutmrOxorexqr+1ssO1vsu5xs+5zte91tu93t/B6ufB8uvF+vPGAvfKDv/KFwPOHwfOKw/SMxPSOxvWRx/WTyPWWyvaYy/abzPadzvegz/ei0Pel0ven0/iq1Pis1fiv1/ix2Pi02fi32vi53Pm83fm/3vnB3/nE4fnG4vnJ4/nM5PnO5fnR5/nU6PnW6fnZ6vnc6/ne7Pnh7fjj7/jm8Pjp8fjr8vju8/jx9Pjz9vj29/j39fL38+/38uz38On27+b27eP27OD26t316dr159f15tT05ND048304crz4Mfz3sTz3cHz277y2rvy2Ljx17Xx1bLx06/w0qzw0Knwz6bvzaPvy6Duyp3uyJruxpftxZTtw5HswY/swIzrvonrvIbqu4TquYHpt3/ptXzotHrosnfnsHXnrnLmrHDmqm7lqWvlp2nkpWfko2TjoWLjn2DinV7inFvhmlnhmFfgllXglFPfklHekE/ej03djUvci0nciUfbh0XahUPZg0HYgkDXgD7WfjzVfDrUejnTeTfSdzXRdTTQdDLOcjHNcC/Mby7KbSzJayvIairGaCnFZyjDZSfBZCbAYiW+YSW9YCS7XiO6XSK4WyK2WiG1WSGzVyCxViCwVR+uUx+sUh6rUR6pUB6nTh2mTR2kTB2iShyhSRyfSBydRxycRRuaRBuYQxuWQhuVQRuTPxqRPhqQPRqOPBqMOxqLORmJOBmHNxmGNhmENRiCMxiBMhh/MRfN0db75qjPAAAAG0lEQVR42mPIKw7zYKj/H7+aoSjPOZDhHxAAAE9VCXTqtN5JAAAAAElFTkSuQmCC" x="46.0" y="26.0" width="262.0" height="262.0" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAMAAACeL25MAAADAFBMVEWZ2/+Y2f+W1/+U1v+S1P6Q0/6O0f2Mz/2KzvyIzPyGy/uEyfqCx/qAxvl+xPh8w/h6wfd4v/d3vvZ1vPVzu/RxufRvt/NttvJrtPFps/FosfBmr+9kru5irO1gquxfqetdp+pbpulapOhYoudWoeZVn+VTneRSnONQmuFPmeBOl99Mld1LlNxKktpJkNhIj9dHjdVGjNRFitJEiNBDh89Chc1BhMtAgslAgMg/f8Y+fcQ9fMI9esA8eb87d707drs6dLk6crc5cbU4b7M4brE3bK83a602aqs2aKk1Z6c1ZaU0ZKM0YqE0YZ8zX5wzXpoyXZgyW5YxWpQxWZIxV5AwVo0wVYsvU4kvUocvUYQuUIIuToAuTX0tTHstS3gtSnYsSHQsR3EsRm8sRWwsRGorQ2grQmUrQGMrP2AqPl4qPVsqPFkqO1YpOlQpOVIpOE8pN00pNkooNUgoM0YoMkMoMUEnMD4nLzwnLjonLTcmLDUmKzMmKjAlKS4lKCwlJykrJyQtJyQvKCQxKSQzKSQ1KiQ4KyQ6KyQ8LCQ+LCRALSVCLiVELiVHLyVJMCVLMCVNMSVPMSVRMiRTMyRWMyRYNCRaNSRcNSReNiRgNiRiNyRlOCRnOCRpOSRrOiRtOyRvOyRxPCRzPSR1PiR3PiR6PyR8QCR+QSSAQiSCQyWERCWGRSWIRiWKRyWLSCWNSSaPSiaRSyaTTCaVTSeXTyeZUCebUSedUiifUyihVCiiVimkVymmWCmoWSqqWyqsXCutXSuvXyyxYCyzYS20Yy22ZC64ZS+6Zy+7aDC9ajG/azHAbTLCbjPEcDTFcTXHczbIdDfKdjjMeDnNeTrOezvQfD3Rfj7TgD/UgkHVg0LWhUTYh0XZiUfai0nbjErcjkzdkE7ekk/flFHgllPhl1XimVbjm1jknVrln1zmoV3mo1/npWHop2PpqWXqqmfqrGnrrmrssGztsm7ttHDutnLvuHTwunbwvHjxvnnywHvywn3zw3/0xYH0x4P1yYRcYmuiFPlAAAAAG0lEQVR42mPIKw7zYKj/H7+aoSjPOZDhHxAAAE9VCXTqtN5JAAAAAElFTkSuQmCC" x="46.0" y="26.0" width="262.0" height="262.0" preserveAspectRatio="none"/></g></g><g class="outline"><circle cx="78.8" cy="58.8" r="23.6"/><circle cx="144.2" cy="58.8" r="23.6"/><circle cx="209.8" cy="58.8" r="23.6"/><circle cx="275.2" cy="58.8" r="23.6"/><circle cx="78.8" cy="124.2" r="23.6"/><circle cx="144.2" cy="124.2" r="23.6"/><circle cx="209.8" cy="124.2" r="23.6"/><circle cx="275.2" cy="124.2" r="23.6"/><circle cx="78.8" cy="189.8" r="23.6"/><circle cx="144.2" cy="189.8" r="23.6"/><circle cx="209.8" cy="189.8" r="23.6"/><circle cx="275.2" cy="189.8" r="23.6"/><circle cx="78.8" cy="255.2" r="23.6"/><circle cx="144.2" cy="255.2" r="23.6"/><circle cx="209.8" cy="255.2" r="23.6"/><circle cx="275.2" cy="255.2" r="23.6"/></g><circle class="marked" cx="144.2" cy="124.2" r="26.1"/><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUfQ4ogRYwgRo0gSI8gSZEhSpMhTJUhTZYhT5giUJoiUpwiU54iVaAiVqEjV6MjWaUjWqcjXKkjXaskX6wkYK4kYrAkY7IlZbQlZrUmaLcmabkma7snbL0nbr4ob8ApccIpcsMqdMUrdccrd8gsecoteswufM0vfc8xf9AygNEzgtM1hNQ2hdU4h9c5iNg7itk9i9o+jdtAj9xCkN1Ekt5Gk99HleBJluFLmOJNmeNPm+RRneVTnuVVoOZXoedZo+hbpOhdpulfp+piqepkqutmrOxorexqr+1ssO1vsu5xs+5zte91tu93t/B6ufB8uvF+vPGAvfKDv/KFwPOHwfOKw/SMxPSOxvWRx/WTyPWWyvaYy/abzPadzvegz/ei0Pel0ven0/iq1Pis1fiv1/ix2Pi02fi32vi53Pm83fm/3vnB3/nE4fnG4vnJ4/nM5PnO5fnR5/nU6PnW6fnZ6vnc6/ne7Pnh7fjj7/jm8Pjp8fjr8vju8/jx9Pjz9vj29/j39fL38+/38uz38On27+b27eP27OD26t316dr159f15tT05ND048304crz4Mfz3sTz3cHz277y2rvy2Ljx17Xx1bLx06/w0qzw0Knwz6bvzaPvy6Duyp3uyJruxpftxZTtw5HswY/swIzrvonrvIbqu4TquYHpt3/ptXzotHrosnfnsHXnrnLmrHDmqm7lqWvlp2nkpWfko2TjoWLjn2DinV7inFvhmlnhmFfgllXglFPfklHekE/ej03djUvci0nciUfbh0XahUPZg0HYgkDXgD7WfjzVfDrUejnTeTfSdzXRdTTQdDLOcjHNcC/Mby7KbSzJayvIairGaCnFZyjDZSfBZCbAYiW+YSW9YCS7XiO6XSK4WyK2WiG1WSGzVyCxViCwVR+uUx+sUh6rUR6pUB6nTh2mTR2kTB2iShyhSRyfSBydRxycRRuaRBuYQxuWQhuVQRuTPxqRPhqQPRqOPBqMOxqLORmJOBmHNxmGNhmENRiCMxiBMhh/MRfN0db75qjPAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="262" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEWZ2/+Y2f+W1/+U1v+S1P6Q0/6O0f2Mz/2KzvyIzPyGy/uEyfqCx/qAxvl+xPh8w/h6wfd4v/d3vvZ1vPVzu/RxufRvt/NttvJrtPFps/FosfBmr+9kru5irO1gquxfqetdp+pbpulapOhYoudWoeZVn+VTneRSnONQmuFPmeBOl99Mld1LlNxKktpJkNhIj9dHjdVGjNRFitJEiNBDh89Chc1BhMtAgslAgMg/f8Y+fcQ9fMI9esA8eb87d707drs6dLk6crc5cbU4b7M4brE3bK83a602aqs2aKk1Z6c1ZaU0ZKM0YqE0YZ8zX5wzXpoyXZgyW5YxWpQxWZIxV5AwVo0wVYsvU4kvUocvUYQuUIIuToAuTX0tTHstS3gtSnYsSHQsR3EsRm8sRWwsRGorQ2grQmUrQGMrP2AqPl4qPVsqPFkqO1YpOlQpOVIpOE8pN00pNkooNUgoM0YoMkMoMUEnMD4nLzwnLjonLTcmLDUmKzMmKjAlKS4lKCwlJykrJyQtJyQvKCQxKSQzKSQ1KiQ4KyQ6KyQ8LCQ+LCRALSVCLiVELiVHLyVJMCVLMCVNMSVPMSVRMiRTMyRWMyRYNCRaNSRcNSReNiRgNiRiNyRlOCRnOCRpOSRrOiRtOyRvOyRxPCRzPSR1PiR3PiR6PyR8QCR+QSSAQiSCQyWERCWGRSWIRiWKRyWLSCWNSSaPSiaRSyaTTCaVTSeXTyeZUCebUSedUiifUyihVCiiVimkVymmWCmoWSqqWyqsXCutXSuvXyyxYCyzYS20Yy22ZC64ZS+6Zy+7aDC9ajG/azHAbTLCbjPEcDTFcTXHczbIdDfKdjjMeDnNeTrOezvQfD3Rfj7TgD/UgkHVg0LWhUTYh0XZiUfai0nbjErcjkzdkE7ekk/flFHgllPhl1XimVbjm1jknVrln1zmoV3mo1/npWHop2PpqWXqqmfqrGnrrmrssGztsm7ttHDutnLvuHTwunbwvHjxvnnywHvywn3zw3/0xYH0x4P1yYRcYmuiFPlAAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="262" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="262"/><path class="axis" d="M373 288.0h-4"/><text x="378" y="288.0" dy="0.35em">−1</text><path class="axis" d="M373 222.0h-4"/><text x="378" y="222.0" dy="0.35em">−0.5</text><path class="axis" d="M373 157.0h-4"/><text x="378" y="157.0" dy="0.35em">0</text><path class="axis" d="M373 92.0h-4"/><text x="378" y="92.0" dy="0.35em">0.5</text><path class="axis" d="M373 26.0h-4"/><text x="378" y="26.0" dy="0.35em">1</text><text class="label" transform="translate(418 157.0) rotate(-90)" text-anchor="middle">average correlator</text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="average correlator against cycles: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="56.4" y="26" width="363.6" height="230"/><text x="56.4" y="272" text-anchor="middle">0</text><text x="114.6" y="272" text-anchor="middle">2</text><text x="172.8" y="272" text-anchor="middle">4</text><text x="230.9" y="272" text-anchor="middle">6</text><text x="289.1" y="272" text-anchor="middle">8</text><text x="347.3" y="272" text-anchor="middle">10</text><text x="405.5" y="272" text-anchor="middle">12</text><text x="50.4" y="242.1" dy="0.35em" text-anchor="end">−0.5</text><text x="50.4" y="172.4" dy="0.35em" text-anchor="end">0</text><text x="50.4" y="102.7" dy="0.35em" text-anchor="end">0.5</text><text x="50.4" y="33.0" dy="0.35em" text-anchor="end">1</text><path class="axis" d="M56.4 256v-5M56.4 26v5M114.6 256v-5M114.6 26v5M172.8 256v-5M172.8 26v5M230.9 256v-5M230.9 26v5M289.1 256v-5M289.1 26v5M347.3 256v-5M347.3 26v5M405.5 256v-5M405.5 26v5M56.4 242.1h5M420.0 242.1h-5M56.4 172.4h5M420.0 172.4h-5M56.4 102.7h5M420.0 102.7h-5M56.4 33.0h5M420.0 33.0h-5"/><text class="label" x="238.20000000000002" y="291" text-anchor="middle">cycles</text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">average correlator</text><path class="position" data-position="" d="M201.8 26v230"/><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M82.5 30.0h6v6h-6zM111.6 30.0h6v6h-6zM140.7 30.0h6v6h-6zM169.8 225.1h6v6h-6zM198.8 235.6h6v6h-6zM227.9 235.6h6v6h-6zM257.0 203.3h6v6h-6zM286.1 166.5h6v6h-6zM315.2 168.0h6v6h-6zM344.3 169.5h6v6h-6zM373.4 169.1h6v6h-6zM402.5 169.3h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M85.5 33.0L114.6 33.0L143.7 33.0L172.8 228.1L201.8 238.6L230.9 238.6L260.0 206.3L289.1 169.5L318.2 171.0L347.3 172.5L376.4 172.1L405.5 172.3"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Average correlator of the qubit with the ring and a flip on every other qubit. (b) The average for a flip of qubit 10, over 20 circuits. The correlator is 1 until the flip can reach the measured qubit. All estimated errors are 0.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>Each cycle of the circuit <math><mrow><mi>U</mi></mrow></math> applies a random root of X, Y, <math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>X</mi><mo>+</mo><mi>Y</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><msqrt><mn>2</mn></msqrt></mrow></math> or <math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>X</mi><mo>−</mo><mi>Y</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><msqrt><mn>2</mn></msqrt></mrow></math> to every qubit, and then an iSWAP gate to one of four groups of bonds. The out-of-time-order correlator compares two orders of the flip <math><mrow><msub><mi>X</mi><mi>b</mi></msub></mrow></math> and the measurement <span class="kept"><math><mrow><msub><mi>Z</mi><mi>m</mi></msub></mrow></math>:</span></p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>X</mi><mi>b</mi></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mspace width="0.17em"/><msub><mi>Z</mi><mi>m</mi></msub><mspace width="0.17em"/><msub><mi>X</mi><mi>b</mi></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mspace width="0.17em"/><msub><mi>Z</mi><mi>m</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>,</mo><mspace width="2em"/><msub><mi>X</mi><mi>b</mi></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><msup><mi>U</mi><mo lspace="0" rspace="0">†</mo></msup><msub><mi>X</mi><mi>b</mi></msub><mspace width="0.17em"/><mi>U</mi></mrow></math></div>
+<p>As long as the flip has not reached the measured qubit, the two commute and <span class="kept"><math><mrow><mi>C</mi><mo>=</mo><mn>1</mn></mrow></math>.</span> After complete scrambling the average over random circuits goes to 0.</p></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">Fractional gates</option><option value="2">49 qubits</option></select></label>
+<a href="scrambling.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">SIDE, MEASURED, FLIPPED = <i class="n">4</i>, <i class="n">5</i>, <i class="n">10</i>
+</span><span id="L5" data-n="5">CIRCUITS = <i class="n">40</i>
+</span><span id="L6" data-n="6">
+</span><span id="L7" data-n="7">lattice = pt.SquareLattice(SIDE, SIDE)
+</span><span id="L8" data-n="8">qubits = pt.Qubits(lattice)
+</span><span id="L9" data-n="9">AXES = [(<i class="n">1</i>, <i class="n">0</i>), (<i class="n">0</i>, <i class="n">1</i>), (np.sqrt(<i class="n">0.5</i>), np.sqrt(<i class="n">0.5</i>)), (np.sqrt(<i class="n">0.5</i>), -np.sqrt(<i class="n">0.5</i>))]
+</span><span id="L10" data-n="10">ISWAP = np.array([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">1j</i>, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">1j</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]])
+</span><span id="L11" data-n="11">
+</span><span id="L12" data-n="12">
+</span><span id="L13" data-n="13"><i class="k">def</i> random_gates(cycles, seed):
+</span><span id="L14" data-n="14">    <i class="s">"""The circuit as a list of matrices and the qubits that they act on."""</i>
+</span><span id="L15" data-n="15">    generator, gates, last = np.random.default_rng(seed), [], np.full(len(lattice), -<i class="n">1</i>)
+</span><span id="L16" data-n="16">    <i class="k">for</i> cycle <i class="k">in</i> range(cycles):
+</span><span id="L17" data-n="17">        <i class="c"># Never the same root twice in a row on a qubit</i>
+</span><span id="L18" data-n="18">        last = ((last + generator.integers(<i class="n">1</i>, <i class="n">4</i>, len(lattice))) % <i class="n">4</i> <i class="k">if</i> cycle
+</span><span id="L19" data-n="19">                <i class="k">else</i> generator.integers(<i class="n">4</i>, size=len(lattice)))
+</span><span id="L20" data-n="20">        <i class="k">for</i> qubit, choice <i class="k">in</i> enumerate(last):
+</span><span id="L21" data-n="21">            a, b = AXES[choice]
+</span><span id="L22" data-n="22">            gates.append((np.array([[<i class="n">1</i>, -<i class="n">1j</i> * a - b], [-<i class="n">1j</i> * a + b, <i class="n">1</i>]]) / np.sqrt(<i class="n">2</i>), (qubit,)))
+</span><span id="L23" data-n="23">        <i class="k">for</i> i, j <i class="k">in</i> lattice.bonds:
+</span><span id="L24" data-n="24">            row, column = lattice.position(i)
+</span><span id="L25" data-n="25">            place = column <i class="k">if</i> j == i + <i class="n">1</i> <i class="k">else</i> row
+</span><span id="L26" data-n="26">            <i class="k">if</i> (j == i + <i class="n">1</i>) == (cycle % <i class="n">2</i> == <i class="n">0</i>) <i class="k">and</i> place % <i class="n">2</i> == cycle // <i class="n">2</i> % <i class="n">2</i>:
+</span><span id="L27" data-n="27">                gates.append((ISWAP, (i, j)))
+</span><span id="L28" data-n="28">    <i class="k">return</i> gates
+</span><span id="L29" data-n="29">
+</span><span id="L30" data-n="30">
+</span><span id="L31" data-n="31"><i class="k">def</i> correlator(cycles, seed):
+</span><span id="L32" data-n="32">    circuit = pt.Circuit([pt.gates.unitary(matrix, *places)
+</span><span id="L33" data-n="33">                          <i class="k">for</i> matrix, places <i class="k">in</i> random_gates(cycles, seed)])
+</span><span id="L34" data-n="34">    <i class="k">return</i> pt.otoc(circuit, butterfly_operator=qubits.pauli_x[FLIPPED],
+</span><span id="L35" data-n="35">                   measured_operator=qubits.pauli_z[MEASURED], initial_state=qubits.all_zeros())
+</span><span id="L36" data-n="36">
+</span><span id="L37" data-n="37">
+</span><span id="L38" data-n="38"><i class="k">def</i> exact(cycles, seed):
+</span><span id="L39" data-n="39">    <i class="s">"""The same with a complete state vector in NumPy."""</i>
+</span><span id="L40" data-n="40">    <i class="k">def</i> apply(state, matrix, places):
+</span><span id="L41" data-n="41">        size = len(places)
+</span><span id="L42" data-n="42">        state = np.tensordot(matrix.reshape((<i class="n">2</i>,) * <i class="n">2</i> * size), state, (range(size, <i class="n">2</i> * size), places))
+</span><span id="L43" data-n="43">        <i class="k">return</i> np.moveaxis(state, range(size), places)
+</span><span id="L44" data-n="44">
+</span><span id="L45" data-n="45">    state = np.zeros((<i class="n">2</i>,) * len(lattice), complex)
+</span><span id="L46" data-n="46">    state[(<i class="n">0</i>,) * len(lattice)] = <i class="n">1</i>
+</span><span id="L47" data-n="47">    gates = random_gates(cycles, seed)
+</span><span id="L48" data-n="48">    <i class="k">for</i> matrix, places <i class="k">in</i> gates:
+</span><span id="L49" data-n="49">        state = apply(state, matrix, places)
+</span><span id="L50" data-n="50">    state = np.flip(state, FLIPPED)
+</span><span id="L51" data-n="51">    <i class="k">for</i> matrix, places <i class="k">in</i> reversed(gates):
+</span><span id="L52" data-n="52">        state = apply(state, matrix.conj().T, places)
+</span><span id="L53" data-n="53">    up, down = np.moveaxis(np.abs(state) ** <i class="n">2</i>, MEASURED, <i class="n">0</i>)
+</span><span id="L54" data-n="54">    <i class="k">return</i> up.sum() - down.sum()
+</span><span id="L55" data-n="55">
+</span><span id="L56" data-n="56">
+</span><span id="L57" data-n="57"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L58" data-n="58">    print(<i class="s">f"</i><i class="s">cycles   average over </i>{CIRCUITS}<i class="s"> circuits   first circuit   exact</i><i class="s">"</i>)
+</span><span id="L59" data-n="59">    <i class="k">for</i> cycles <i class="k">in</i> (<i class="n">2</i>, <i class="n">4</i>, <i class="n">6</i>, <i class="n">8</i>, <i class="n">12</i>):
+</span><span id="L60" data-n="60">        values = [correlator(cycles, seed).compute().value <i class="k">for</i> seed <i class="k">in</i> range(CIRCUITS)]
+</span><span id="L61" data-n="61">        first, reference = round(values[<i class="n">0</i>], <i class="n">6</i>) + <i class="n">0.0</i>, round(exact(cycles, <i class="n">0</i>), <i class="n">6</i>) + <i class="n">0.0</i>
+</span><span id="L62" data-n="62">        print(<i class="s">f"</i>{cycles:<i class="s">2d</i>}<i class="s">       </i>{np.mean(values):<i class="s">+.4f</i>}<i class="s">                    </i>{first:<i class="s">+.6f</i>}<i class="s">"</i>
+</span><span id="L63" data-n="63">              <i class="s">f"</i><i class="s">       </i>{reference:<i class="s">+.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: Fractional gates" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><span id="c1L4" data-n="4">SIDE, MEASURED, FLIPPED = <i class="n">4</i>, <i class="n">5</i>, <i class="n">10</i>
+</span><span id="c1L5" data-n="5">CIRCUITS = <i class="n">40</i>
+</span><span id="c1L6" data-n="6">
+</span><span id="c1L7" data-n="7">lattice = pt.SquareLattice(SIDE, SIDE)
+</span><span id="c1L8" data-n="8">qubits = pt.Qubits(lattice)
+</span><span id="c1L9" data-n="9">AXES = [(<i class="n">1</i>, <i class="n">0</i>), (<i class="n">0</i>, <i class="n">1</i>), (np.sqrt(<i class="n">0.5</i>), np.sqrt(<i class="n">0.5</i>)), (np.sqrt(<i class="n">0.5</i>), -np.sqrt(<i class="n">0.5</i>))]
+</span><del>ISWAP = np.array([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">1j</i>, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">1j</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]])
+</del><ins id="c1L10" data-n="10">HALF = np.sqrt(<i class="n">0.5</i>)
+</ins><ins id="c1L11" data-n="11">ISWAP = np.array([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, HALF, <i class="n">1j</i> * HALF, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">1j</i> * HALF, HALF, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]])
+</ins><span id="c1L12" data-n="12">
+</span><span id="c1L13" data-n="13">
+</span><span id="c1L14" data-n="14"><i class="k">def</i> random_gates(cycles, seed):
+</span><span id="c1L15" data-n="15">    <i class="s">"""The circuit as a list of matrices and the qubits that they act on."""</i>
+</span><span id="c1L16" data-n="16">    generator, gates, last = np.random.default_rng(seed), [], np.full(len(lattice), -<i class="n">1</i>)
+</span><span id="c1L17" data-n="17">    <i class="k">for</i> cycle <i class="k">in</i> range(cycles):
+</span><span id="c1L18" data-n="18">        <i class="c"># Never the same root twice in a row on a qubit</i>
+</span><span id="c1L19" data-n="19">        last = ((last + generator.integers(<i class="n">1</i>, <i class="n">4</i>, len(lattice))) % <i class="n">4</i> <i class="k">if</i> cycle
+</span><span id="c1L20" data-n="20">                <i class="k">else</i> generator.integers(<i class="n">4</i>, size=len(lattice)))
+</span><span id="c1L21" data-n="21">        <i class="k">for</i> qubit, choice <i class="k">in</i> enumerate(last):
+</span><span id="c1L22" data-n="22">            a, b = AXES[choice]
+</span><span id="c1L23" data-n="23">            gates.append((np.array([[<i class="n">1</i>, -<i class="n">1j</i> * a - b], [-<i class="n">1j</i> * a + b, <i class="n">1</i>]]) / np.sqrt(<i class="n">2</i>), (qubit,)))
+</span><span id="c1L24" data-n="24">        <i class="k">for</i> i, j <i class="k">in</i> lattice.bonds:
+</span><span id="c1L25" data-n="25">            row, column = lattice.position(i)
+</span><span id="c1L26" data-n="26">            place = column <i class="k">if</i> j == i + <i class="n">1</i> <i class="k">else</i> row
+</span><span id="c1L27" data-n="27">            <i class="k">if</i> (j == i + <i class="n">1</i>) == (cycle % <i class="n">2</i> == <i class="n">0</i>) <i class="k">and</i> place % <i class="n">2</i> == cycle // <i class="n">2</i> % <i class="n">2</i>:
+</span><span id="c1L28" data-n="28">                gates.append((ISWAP, (i, j)))
+</span><span id="c1L29" data-n="29">    <i class="k">return</i> gates
+</span><span id="c1L30" data-n="30">
+</span><span id="c1L31" data-n="31">
+</span><span id="c1L32" data-n="32"><i class="k">def</i> correlator(cycles, seed):
+</span><span id="c1L33" data-n="33">    circuit = pt.Circuit([pt.gates.unitary(matrix, *places)
+</span><span id="c1L34" data-n="34">                          <i class="k">for</i> matrix, places <i class="k">in</i> random_gates(cycles, seed)])
+</span><span id="c1L35" data-n="35">    <i class="k">return</i> pt.otoc(circuit, butterfly_operator=qubits.pauli_x[FLIPPED],
+</span><span id="c1L36" data-n="36">                   measured_operator=qubits.pauli_z[MEASURED], initial_state=qubits.all_zeros())
+</span><span id="c1L37" data-n="37">
+</span><span id="c1L38" data-n="38">
+</span><span id="c1L39" data-n="39"><i class="k">def</i> exact(cycles, seed):
+</span><span id="c1L40" data-n="40">    <i class="s">"""The same with a complete state vector in NumPy."""</i>
+</span><span id="c1L41" data-n="41">    <i class="k">def</i> apply(state, matrix, places):
+</span><span id="c1L42" data-n="42">        size = len(places)
+</span><span id="c1L43" data-n="43">        state = np.tensordot(matrix.reshape((<i class="n">2</i>,) * <i class="n">2</i> * size), state, (range(size, <i class="n">2</i> * size), places))
+</span><span id="c1L44" data-n="44">        <i class="k">return</i> np.moveaxis(state, range(size), places)
+</span><span id="c1L45" data-n="45">
+</span><span id="c1L46" data-n="46">    state = np.zeros((<i class="n">2</i>,) * len(lattice), complex)
+</span><span id="c1L47" data-n="47">    state[(<i class="n">0</i>,) * len(lattice)] = <i class="n">1</i>
+</span><span id="c1L48" data-n="48">    gates = random_gates(cycles, seed)
+</span><span id="c1L49" data-n="49">    <i class="k">for</i> matrix, places <i class="k">in</i> gates:
+</span><span id="c1L50" data-n="50">        state = apply(state, matrix, places)
+</span><span id="c1L51" data-n="51">    state = np.flip(state, FLIPPED)
+</span><span id="c1L52" data-n="52">    <i class="k">for</i> matrix, places <i class="k">in</i> reversed(gates):
+</span><span id="c1L53" data-n="53">        state = apply(state, matrix.conj().T, places)
+</span><span id="c1L54" data-n="54">    up, down = np.moveaxis(np.abs(state) ** <i class="n">2</i>, MEASURED, <i class="n">0</i>)
+</span><span id="c1L55" data-n="55">    <i class="k">return</i> up.sum() - down.sum()
+</span><span id="c1L56" data-n="56">
+</span><span id="c1L57" data-n="57">
+</span><span id="c1L58" data-n="58"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L59" data-n="59">    print(<i class="s">f"</i><i class="s">cycles   average over </i>{CIRCUITS}<i class="s"> circuits   first circuit   exact</i><i class="s">"</i>)
+</span><span id="c1L60" data-n="60">    <i class="k">for</i> cycles <i class="k">in</i> (<i class="n">2</i>, <i class="n">4</i>, <i class="n">6</i>, <i class="n">8</i>, <i class="n">12</i>):
+</span><span id="c1L61" data-n="61">        values = [correlator(cycles, seed).compute().value <i class="k">for</i> seed <i class="k">in</i> range(CIRCUITS)]
+</span><span id="c1L62" data-n="62">        first, reference = round(values[<i class="n">0</i>], <i class="n">6</i>) + <i class="n">0.0</i>, round(exact(cycles, <i class="n">0</i>), <i class="n">6</i>) + <i class="n">0.0</i>
+</span><span id="c1L63" data-n="63">        print(<i class="s">f"</i>{cycles:<i class="s">2d</i>}<i class="s">       </i>{np.mean(values):<i class="s">+.4f</i>}<i class="s">                    </i>{first:<i class="s">+.6f</i>}<i class="s">"</i>
+</span><span id="c1L64" data-n="64">              <i class="s">f"</i><i class="s">       </i>{reference:<i class="s">+.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: 49 qubits" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><del>SIDE, MEASURED, FLIPPED = <i class="n">4</i>, <i class="n">5</i>, <i class="n">10</i>
+</del><ins id="c2L4" data-n="4">SIDE, MEASURED, FLIPPED = <i class="n">7</i>, <i class="n">24</i>, <i class="n">25</i>
+</ins><span id="c2L5" data-n="5">CIRCUITS = <i class="n">40</i>
+</span><span id="c2L6" data-n="6">
+</span><span id="c2L7" data-n="7">lattice = pt.SquareLattice(SIDE, SIDE)
+</span><span id="c2L8" data-n="8">qubits = pt.Qubits(lattice)
+</span><span id="c2L9" data-n="9">AXES = [(<i class="n">1</i>, <i class="n">0</i>), (<i class="n">0</i>, <i class="n">1</i>), (np.sqrt(<i class="n">0.5</i>), np.sqrt(<i class="n">0.5</i>)), (np.sqrt(<i class="n">0.5</i>), -np.sqrt(<i class="n">0.5</i>))]
+</span><span id="c2L10" data-n="10">ISWAP = np.array([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">1j</i>, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">1j</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]])
+</span><span id="c2L11" data-n="11">
+</span><span id="c2L12" data-n="12">
+</span><span id="c2L13" data-n="13"><i class="k">def</i> random_gates(cycles, seed):
+</span><span id="c2L14" data-n="14">    <i class="s">"""The circuit as a list of matrices and the qubits that they act on."""</i>
+</span><span id="c2L15" data-n="15">    generator, gates, last = np.random.default_rng(seed), [], np.full(len(lattice), -<i class="n">1</i>)
+</span><span id="c2L16" data-n="16">    <i class="k">for</i> cycle <i class="k">in</i> range(cycles):
+</span><span id="c2L17" data-n="17">        <i class="c"># Never the same root twice in a row on a qubit</i>
+</span><span id="c2L18" data-n="18">        last = ((last + generator.integers(<i class="n">1</i>, <i class="n">4</i>, len(lattice))) % <i class="n">4</i> <i class="k">if</i> cycle
+</span><span id="c2L19" data-n="19">                <i class="k">else</i> generator.integers(<i class="n">4</i>, size=len(lattice)))
+</span><span id="c2L20" data-n="20">        <i class="k">for</i> qubit, choice <i class="k">in</i> enumerate(last):
+</span><span id="c2L21" data-n="21">            a, b = AXES[choice]
+</span><span id="c2L22" data-n="22">            gates.append((np.array([[<i class="n">1</i>, -<i class="n">1j</i> * a - b], [-<i class="n">1j</i> * a + b, <i class="n">1</i>]]) / np.sqrt(<i class="n">2</i>), (qubit,)))
+</span><span id="c2L23" data-n="23">        <i class="k">for</i> i, j <i class="k">in</i> lattice.bonds:
+</span><span id="c2L24" data-n="24">            row, column = lattice.position(i)
+</span><span id="c2L25" data-n="25">            place = column <i class="k">if</i> j == i + <i class="n">1</i> <i class="k">else</i> row
+</span><span id="c2L26" data-n="26">            <i class="k">if</i> (j == i + <i class="n">1</i>) == (cycle % <i class="n">2</i> == <i class="n">0</i>) <i class="k">and</i> place % <i class="n">2</i> == cycle // <i class="n">2</i> % <i class="n">2</i>:
+</span><span id="c2L27" data-n="27">                gates.append((ISWAP, (i, j)))
+</span><span id="c2L28" data-n="28">    <i class="k">return</i> gates
+</span><span id="c2L29" data-n="29">
+</span><span id="c2L30" data-n="30">
+</span><span id="c2L31" data-n="31"><i class="k">def</i> correlator(cycles, seed):
+</span><span id="c2L32" data-n="32">    circuit = pt.Circuit([pt.gates.unitary(matrix, *places)
+</span><span id="c2L33" data-n="33">                          <i class="k">for</i> matrix, places <i class="k">in</i> random_gates(cycles, seed)])
+</span><span id="c2L34" data-n="34">    <i class="k">return</i> pt.otoc(circuit, butterfly_operator=qubits.pauli_x[FLIPPED],
+</span><span id="c2L35" data-n="35">                   measured_operator=qubits.pauli_z[MEASURED], initial_state=qubits.all_zeros())
+</span><span id="c2L36" data-n="36">
+</span><span id="c2L37" data-n="37">
+</span><span id="c2L38" data-n="38"><i class="k">def</i> exact(cycles, seed):
+</span><span id="c2L39" data-n="39">    <i class="s">"""The same with a complete state vector in NumPy."""</i>
+</span><span id="c2L40" data-n="40">    <i class="k">def</i> apply(state, matrix, places):
+</span><span id="c2L41" data-n="41">        size = len(places)
+</span><span id="c2L42" data-n="42">        state = np.tensordot(matrix.reshape((<i class="n">2</i>,) * <i class="n">2</i> * size), state, (range(size, <i class="n">2</i> * size), places))
+</span><span id="c2L43" data-n="43">        <i class="k">return</i> np.moveaxis(state, range(size), places)
+</span><span id="c2L44" data-n="44">
+</span><span id="c2L45" data-n="45">    state = np.zeros((<i class="n">2</i>,) * len(lattice), complex)
+</span><span id="c2L46" data-n="46">    state[(<i class="n">0</i>,) * len(lattice)] = <i class="n">1</i>
+</span><span id="c2L47" data-n="47">    gates = random_gates(cycles, seed)
+</span><span id="c2L48" data-n="48">    <i class="k">for</i> matrix, places <i class="k">in</i> gates:
+</span><span id="c2L49" data-n="49">        state = apply(state, matrix, places)
+</span><span id="c2L50" data-n="50">    state = np.flip(state, FLIPPED)
+</span><span id="c2L51" data-n="51">    <i class="k">for</i> matrix, places <i class="k">in</i> reversed(gates):
+</span><span id="c2L52" data-n="52">        state = apply(state, matrix.conj().T, places)
+</span><span id="c2L53" data-n="53">    up, down = np.moveaxis(np.abs(state) ** <i class="n">2</i>, MEASURED, <i class="n">0</i>)
+</span><span id="c2L54" data-n="54">    <i class="k">return</i> up.sum() - down.sum()
+</span><span id="c2L55" data-n="55">
+</span><span id="c2L56" data-n="56">
+</span><span id="c2L57" data-n="57"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c2L58" data-n="58">    print(<i class="s">f"</i><i class="s">cycles   average over </i>{CIRCUITS}<i class="s"> circuits   first circuit   exact</i><i class="s">"</i>)
+</span><del>    <i class="k">for</i> cycles <i class="k">in</i> (<i class="n">2</i>, <i class="n">4</i>, <i class="n">6</i>, <i class="n">8</i>, <i class="n">12</i>):
+</del><ins id="c2L59" data-n="59">    <i class="k">for</i> cycles <i class="k">in</i> (<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>):
+</ins><span id="c2L60" data-n="60">        values = [correlator(cycles, seed).compute().value <i class="k">for</i> seed <i class="k">in</i> range(CIRCUITS)]
+</span><del>        first, reference = round(values[<i class="n">0</i>], <i class="n">6</i>) + <i class="n">0.0</i>, round(exact(cycles, <i class="n">0</i>), <i class="n">6</i>) + <i class="n">0.0</i>
+</del><del>        print(<i class="s">f"</i>{cycles:<i class="s">2d</i>}<i class="s">       </i>{np.mean(values):<i class="s">+.4f</i>}<i class="s">                    </i>{first:<i class="s">+.6f</i>}<i class="s">"</i>
+</del><del>              <i class="s">f"</i><i class="s">       </i>{reference:<i class="s">+.6f</i>}<i class="s">"</i>)
+</del><ins id="c2L61" data-n="61">        print(<i class="s">f"</i>{cycles:<i class="s">2d</i>}<i class="s">       </i>{np.mean(values):<i class="s">+.4f</i>}<i class="s">"</i>
+</ins><ins id="c2L62" data-n="62">              <i class="s">f"</i><i class="s">                    </i>{round(values[<i class="n">0</i>], <i class="n">6</i>) + <i class="n">0.0</i>:<i class="s">+.6f</i>}<i class="s">       -</i><i class="s">"</i>)
+</ins></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">3 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>3 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">cycles   average over 40 circuits   first circuit   exact
+ 2       <a href="#L60" data-to="60" title="Computed in line 60">+1.0000</a>                    <a href="#L61" data-to="61" title="Computed in line 61">+1.000000</a>       <a href="#L61" data-to="61" title="Computed in line 61">+1.000000</a>
+ 4       <a href="#L60" data-to="60" title="Computed in line 60" tabindex="-1">-0.5250</a>                    <a href="#L61" data-to="61" title="Computed in line 61" tabindex="-1">-1.000000</a>       <a href="#L61" data-to="61" title="Computed in line 61" tabindex="-1">-1.000000</a>
+ 6       <a href="#L60" data-to="60" title="Computed in line 60" tabindex="-1">-0.5750</a>                    <a href="#L61" data-to="61" title="Computed in line 61" tabindex="-1">+0.000000</a>       <a href="#L61" data-to="61" title="Computed in line 61" tabindex="-1">+0.000000</a>
+ 8       <a href="#L60" data-to="60" title="Computed in line 60" tabindex="-1">-0.0105</a>                    <a href="#L61" data-to="61" title="Computed in line 61" tabindex="-1">+0.000000</a>       <a href="#L61" data-to="61" title="Computed in line 61" tabindex="-1">+0.000000</a>
+12       <a href="#L60" data-to="60" title="Computed in line 60" tabindex="-1">+0.0001</a>                    <a href="#L61" data-to="61" title="Computed in line 61" tabindex="-1">+0.003040</a>       <a href="#L61" data-to="61" title="Computed in line 61" tabindex="-1">+0.003040</a></pre><pre class="output" data-version="1" tabindex="0" hidden>cycles   average over 40 circuits   first circuit   exact
+ 2       <a href="#c1L61" data-to="61" title="Computed in line 61">+1.0000</a>                    <a href="#c1L62" data-to="62" title="Computed in line 62">+1.000000</a>       <a href="#c1L62" data-to="62" title="Computed in line 62">+1.000000</a>
+ 4       <a href="#c1L61" data-to="61" title="Computed in line 61" tabindex="-1">+0.6243</a>                    <a href="#c1L62" data-to="62" title="Computed in line 62" tabindex="-1">+0.631096</a>       <a href="#c1L62" data-to="62" title="Computed in line 62" tabindex="-1">+0.631096</a>
+ 6       <a href="#c1L61" data-to="61" title="Computed in line 61" tabindex="-1">+0.6205</a>                    <a href="#c1L62" data-to="62" title="Computed in line 62" tabindex="-1">+0.674509</a>       <a href="#c1L62" data-to="62" title="Computed in line 62" tabindex="-1">+0.674509</a>
+ 8       <a href="#c1L61" data-to="61" title="Computed in line 61" tabindex="-1">+0.2476</a>                    <a href="#c1L62" data-to="62" title="Computed in line 62" tabindex="-1">+0.332156</a>       <a href="#c1L62" data-to="62" title="Computed in line 62" tabindex="-1">+0.332156</a>
+12       <a href="#c1L61" data-to="61" title="Computed in line 61" tabindex="-1">+0.0920</a>                    <a href="#c1L62" data-to="62" title="Computed in line 62" tabindex="-1">+0.121970</a>       <a href="#c1L62" data-to="62" title="Computed in line 62" tabindex="-1">+0.121970</a></pre><pre class="output" data-version="2" tabindex="0" hidden>cycles   average over 40 circuits   first circuit   exact
+ 1       <a href="#c2L60" data-to="60" title="Computed in line 60">+1.0000</a>                    <a href="#c2L60" data-to="60" title="Computed in line 60">+1.000000</a>       -
+ 2       <a href="#c2L60" data-to="60" title="Computed in line 60" tabindex="-1">+1.0000</a>                    <a href="#c2L60" data-to="60" title="Computed in line 60" tabindex="-1">+1.000000</a>       -
+ 3       <a href="#c2L60" data-to="60" title="Computed in line 60" tabindex="-1">-0.0250</a>                    <a href="#c2L60" data-to="60" title="Computed in line 60" tabindex="-1">+0.000000</a>       -
+ 4       <a href="#c2L60" data-to="60" title="Computed in line 60" tabindex="-1">+0.0500</a>                    <a href="#c2L60" data-to="60" title="Computed in line 60" tabindex="-1">-1.000000</a>       -</pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>The exact column writes the state of all 16 qubits as a NumPy array and applies the matrices of the gates one after the other. It shares the list of gates with PathTube, but not the code that applies them. The estimated error of PathTube is 0 here, because it also follows a complete state after removing the gates that cancel in the echo.</p>
+<p>Without the last two of the four roots every gate is a Clifford gate, and <math><mrow><mi>C</mi></mrow></math> is exactly <math><mrow><mo form="prefix" lspace="0" rspace="0">+</mo><mn>1</mn></mrow></math> or <span class="kept"><math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></math>.</span> The experiment used such circuits to calibrate its results, and the test of this page contains one.</p></section>
+<section><h2 id="changes">Changes</h2>
+<p>Every change was made to the program above and run.</p>
+<section class="change"><h3 id="fractional-gates">Fractional gates</h3>
+<p>With the square root of the iSWAP gate the disturbance is weak when it arrives and grows inside its light cone, so that the correlator falls more slowly.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="10" style="--in: 2">ISWAP = np.array([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">1j</i>, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">1j</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]])
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="10" style="--in: 2">HALF = np.sqrt(<i class="n">0.5</i>)
+</span><span data-n="11" style="--in: 2">ISWAP = np.array([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, HALF, <i class="n">1j</i> * HALF, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">1j</i> * HALF, HALF, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]])
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>3 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">cycles   average over 40 circuits   first circuit   exact
+ 2       +1.0000                    +1.000000       +1.000000
+ 4       +0.6243                    +0.631096       +0.631096
+ 6       +0.6205                    +0.674509       +0.674509
+ 8       +0.2476                    +0.332156       +0.332156
+12       +0.0920                    +0.121970       +0.121970</pre></section>
+<section class="change"><h3 id="49-qubits">49 qubits</h3>
+<p>Gates outside the light cones of the two qubits cancel in the echo, so that a few cycles on a larger processor need no more than the same cycles on a small one. The exact column cannot store a state of this size.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="4" style="--in: 2">SIDE, MEASURED, FLIPPED = <i class="n">4</i>, <i class="n">5</i>, <i class="n">10</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="4" style="--in: 2">SIDE, MEASURED, FLIPPED = <i class="n">7</i>, <i class="n">24</i>, <i class="n">25</i>
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="59" style="--in: 6">    <i class="k">for</i> cycles <i class="k">in</i> (<i class="n">2</i>, <i class="n">4</i>, <i class="n">6</i>, <i class="n">8</i>, <i class="n">12</i>):
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="59" style="--in: 6">    <i class="k">for</i> cycles <i class="k">in</i> (<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>):
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="61" style="--in: 10">        first, reference = round(values[<i class="n">0</i>], <i class="n">6</i>) + <i class="n">0.0</i>, round(exact(cycles, <i class="n">0</i>), <i class="n">6</i>) + <i class="n">0.0</i>
+</span><span data-n="62" style="--in: 10">        print(<i class="s">f"</i>{cycles:<i class="s">2d</i>}<i class="s">       </i>{np.mean(values):<i class="s">+.4f</i>}<i class="s">                    </i>{first:<i class="s">+.6f</i>}<i class="s">"</i>
+</span><span data-n="63" style="--in: 16">              <i class="s">f"</i><i class="s">       </i>{reference:<i class="s">+.6f</i>}<i class="s">"</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="61" style="--in: 10">        print(<i class="s">f"</i>{cycles:<i class="s">2d</i>}<i class="s">       </i>{np.mean(values):<i class="s">+.4f</i>}<i class="s">"</i>
+</span><span data-n="62" style="--in: 16">              <i class="s">f"</i><i class="s">                    </i>{round(values[<i class="n">0</i>], <i class="n">6</i>) + <i class="n">0.0</i>:<i class="s">+.6f</i>}<i class="s">       -</i><i class="s">"</i>)
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>less than 1 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">cycles   average over 40 circuits   first circuit   exact
+ 1       +1.0000                    +1.000000       -
+ 2       +1.0000                    +1.000000       -
+ 3       -0.0250                    +0.000000       -
+ 4       +0.0500                    -1.000000       -</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="time_crystal.html"><span>Previous</span> Discrete time crystal</a><a href="digital_magnetism.html"><span>Next</span> Digital quantum magnetism</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="scrambling.md">scrambling.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Scrambling of quantum information
+
+If one qubit of a large circuit is disturbed, the disturbance spreads until no single qubit shows it any more. This is called scrambling and also describes how black holes hide information. An experiment on a superconducting processor followed it in 2021 with an echo: run a random circuit, flip one qubit, run the circuit backwards, and look at another qubit. This program follows the same echo on 16 qubits.
+
+- System: qubits of a processor
+- Lattice: square
+- Evolution: circuit
+- Observable: out-of-time-order correlator
+- Size: 16 qubits
+- Compared with: separate NumPy program
+- Paper: [X. Mi et al., Information scrambling in quantum circuits, Science 374, 1479 (2021)](https://doi.org/10.1126/science.abg5029)
+
+## Model
+
+Each cycle of the circuit $U$ applies a random root of X, Y, $(X+Y)/\sqrt 2$ or $(X-Y)/\sqrt 2$ to every qubit, and then an iSWAP gate to one of four groups of bonds. The out-of-time-order correlator compares two orders of the flip $X_b$ and the measurement $Z_m$:
+
+$$
+C = \langle X_b(t) \, Z_m \, X_b(t) \, Z_m \rangle, \qquad X_b(t) = U^\dagger X_b \, U
+$$
+
+As long as the flip has not reached the measured qubit, the two commute and $C = 1$. After complete scrambling the average over random circuits goes to 0.
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.3).
+
+```python
+import numpy as np
+import pathtube as pt
+
+SIDE, MEASURED, FLIPPED = 4, 5, 10
+CIRCUITS = 40
+
+lattice = pt.SquareLattice(SIDE, SIDE)
+qubits = pt.Qubits(lattice)
+AXES = [(1, 0), (0, 1), (np.sqrt(0.5), np.sqrt(0.5)), (np.sqrt(0.5), -np.sqrt(0.5))]
+ISWAP = np.array([[1, 0, 0, 0], [0, 0, 1j, 0], [0, 1j, 0, 0], [0, 0, 0, 1]])
+
+
+def random_gates(cycles, seed):
+    """The circuit as a list of matrices and the qubits that they act on."""
+    generator, gates, last = np.random.default_rng(seed), [], np.full(len(lattice), -1)
+    for cycle in range(cycles):
+        # Never the same root twice in a row on a qubit
+        last = ((last + generator.integers(1, 4, len(lattice))) % 4 if cycle
+                else generator.integers(4, size=len(lattice)))
+        for qubit, choice in enumerate(last):
+            a, b = AXES[choice]
+            gates.append((np.array([[1, -1j * a - b], [-1j * a + b, 1]]) / np.sqrt(2), (qubit,)))
+        for i, j in lattice.bonds:
+            row, column = lattice.position(i)
+            place = column if j == i + 1 else row
+            if (j == i + 1) == (cycle % 2 == 0) and place % 2 == cycle // 2 % 2:
+                gates.append((ISWAP, (i, j)))
+    return gates
+
+
+def correlator(cycles, seed):
+    circuit = pt.Circuit([pt.gates.unitary(matrix, *places)
+                          for matrix, places in random_gates(cycles, seed)])
+    return pt.otoc(circuit, butterfly_operator=qubits.pauli_x[FLIPPED],
+                   measured_operator=qubits.pauli_z[MEASURED], initial_state=qubits.all_zeros())
+
+
+def exact(cycles, seed):
+    """The same with a complete state vector in NumPy."""
+    def apply(state, matrix, places):
+        size = len(places)
+        state = np.tensordot(matrix.reshape((2,) * 2 * size), state, (range(size, 2 * size), places))
+        return np.moveaxis(state, range(size), places)
+
+    state = np.zeros((2,) * len(lattice), complex)
+    state[(0,) * len(lattice)] = 1
+    gates = random_gates(cycles, seed)
+    for matrix, places in gates:
+        state = apply(state, matrix, places)
+    state = np.flip(state, FLIPPED)
+    for matrix, places in reversed(gates):
+        state = apply(state, matrix.conj().T, places)
+    up, down = np.moveaxis(np.abs(state) ** 2, MEASURED, 0)
+    return up.sum() - down.sum()
+
+
+if __name__ == "__main__":
+    print(f"cycles   average over {CIRCUITS} circuits   first circuit   exact")
+    for cycles in (2, 4, 6, 8, 12):
+        values = [correlator(cycles, seed).compute().value for seed in range(CIRCUITS)]
+        first, reference = round(values[0], 6) + 0.0, round(exact(cycles, 0), 6) + 0.0
+        print(f"{cycles:2d}       {np.mean(values):+.4f}                    {first:+.6f}"
+              f"       {reference:+.6f}")
+```
+
+## Output
+
+Printed by this program in 3 s on a CPU.
+
+```text
+cycles   average over 40 circuits   first circuit   exact
+ 2       +1.0000                    +1.000000       +1.000000
+ 4       -0.5250                    -1.000000       -1.000000
+ 6       -0.5750                    +0.000000       +0.000000
+ 8       -0.0105                    +0.000000       +0.000000
+12       +0.0001                    +0.003040       +0.003040
+```
+
+## Why the result is right
+
+The exact column writes the state of all 16 qubits as a NumPy array and applies the matrices of the gates one after the other. It shares the list of gates with PathTube, but not the code that applies them. The estimated error of PathTube is 0 here, because it also follows a complete state after removing the gates that cancel in the echo.
+
+Without the last two of the four roots every gate is a Clifford gate, and $C$ is exactly $+1$ or $-1$. The experiment used such circuits to calibrate its results, and the test of this page contains one.
+
+## Changes
+
+Every change is made to the program above, and was run.
+
+### Fractional gates
+
+With the square root of the iSWAP gate the disturbance is weak when it arrives and grows inside its light cone, so that the correlator falls more slowly.
+
+```diff
+-ISWAP = np.array([[1, 0, 0, 0], [0, 0, 1j, 0], [0, 1j, 0, 0], [0, 0, 0, 1]])
++HALF = np.sqrt(0.5)
++ISWAP = np.array([[1, 0, 0, 0], [0, HALF, 1j * HALF, 0], [0, 1j * HALF, HALF, 0], [0, 0, 0, 1]])
+```
+
+Output (3 s):
+
+```text
+cycles   average over 40 circuits   first circuit   exact
+ 2       +1.0000                    +1.000000       +1.000000
+ 4       +0.6243                    +0.631096       +0.631096
+ 6       +0.6205                    +0.674509       +0.674509
+ 8       +0.2476                    +0.332156       +0.332156
+12       +0.0920                    +0.121970       +0.121970
+```
+
+### 49 qubits
+
+Gates outside the light cones of the two qubits cancel in the echo, so that a few cycles on a larger processor need no more than the same cycles on a small one. The exact column cannot store a state of this size.
+
+```diff
+-SIDE, MEASURED, FLIPPED = 4, 5, 10
++SIDE, MEASURED, FLIPPED = 7, 24, 25
+
+-    for cycles in (2, 4, 6, 8, 12):
++    for cycles in (1, 2, 3, 4):
+
+-        first, reference = round(values[0], 6) + 0.0, round(exact(cycles, 0), 6) + 0.0
+-        print(f"{cycles:2d}       {np.mean(values):+.4f}                    {first:+.6f}"
+-              f"       {reference:+.6f}")
++        print(f"{cycles:2d}       {np.mean(values):+.4f}"
++              f"                    {round(values[0], 6) + 0.0:+.6f}       -")
+```
+
+Output (less than 1 s):
+
+```text
+cycles   average over 40 circuits   first circuit   exact
+ 1       +1.0000                    +1.000000       -
+ 2       +1.0000                    +1.000000       -
+ 3       -0.0250                    +0.000000       -
+ 4       +0.0500                    -1.000000       -
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#fractional-gates">Fractional gates</a></li><li class="depth2"><a href="#49-qubits">49 qubits</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/scrambling.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

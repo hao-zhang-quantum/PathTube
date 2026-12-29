@@ -1,0 +1,113 @@
+{
+ "package": "63666559be5200ff",
+ "program": {
+  "fingerprint": "349d455714a04c01",
+  "output": "45 edges\nlayers   qubits that matter   fraction   published\n1        6                    0.692450   0.6924\n2        14                   0.755906   0.7559",
+  "numbers": [
+   [
+    2,
+    9,
+    10,
+    34,
+    34
+   ],
+   [
+    2,
+    30,
+    38,
+    35,
+    35
+   ],
+   [
+    3,
+    9,
+    11,
+    34,
+    34
+   ],
+   [
+    3,
+    30,
+    38,
+    35,
+    35
+   ]
+  ],
+  "seconds": 0.1
+ },
+ "changes": [
+  {
+   "fingerprint": "39b3b75f2c3a26b3",
+   "output": "72 edges\nlayers   qubits that matter   fraction   published\n1        6                    0.692450   0.6924\n2        14                   0.757341   0.7559",
+   "numbers": [
+    [
+     2,
+     9,
+     10,
+     34,
+     34
+    ],
+    [
+     2,
+     30,
+     38,
+     35,
+     35
+    ],
+    [
+     3,
+     9,
+     11,
+     34,
+     34
+    ],
+    [
+     3,
+     30,
+     38,
+     35,
+     35
+    ]
+   ],
+   "seconds": 1.0
+  },
+  {
+   "fingerprint": "efb9ed697aa33222",
+   "output": "45 edges\nlayers   qubits that matter   fraction   published\n1        6                    0.500000   0.6924\n2        14                   0.588835   0.7559",
+   "numbers": [
+    [
+     2,
+     9,
+     10,
+     34,
+     34
+    ],
+    [
+     2,
+     30,
+     38,
+     35,
+     35
+    ],
+    [
+     3,
+     9,
+     11,
+     34,
+     34
+    ],
+    [
+     3,
+     30,
+     38,
+     35,
+     35
+    ]
+   ],
+   "seconds": 0.1
+  }
+ ],
+ "test": {
+  "fingerprint": "2f1381f50905c591"
+ }
+}

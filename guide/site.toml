@@ -1,0 +1,51 @@
+name = "PathTube"
+about = "PathTube is a Python package that computes how many-body quantum systems evolve in time, and gives an estimated error with every value."
+summary = "Every example is a complete program. Take the one closest to your problem, run it, and change the lines that differ."
+address = "https://hao-zhang-quantum.github.io/PathTube/"
+folder = "guide"
+source = "https://github.com/hao-zhang-quantum/PathTube"
+
+# The version that computed everything under results/. The fingerprint is that of its source files without the line of the version.
+[package]
+version = "0.1.3"
+fingerprint = "63666559be5200ff"
+
+# The only entry to cite.
+[paper]
+authors = "Hao Zhang and Matthew Otten"
+title = "Simulating quantum processors at both extremes of Feynman path spreading"
+number = "arXiv:2612.44801"
+url = "https://arxiv.org/abs/2612.44801"
+bibtex = """
+@article{zhang2026simulating,
+  author  = {Zhang, Hao and Otten, Matthew},
+  title   = {Simulating quantum processors at both extremes of Feynman path spreading},
+  journal = {arXiv:2612.44801},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.44801}
+}"""
+
+# The order of the levels, and of the examples inside them, is the order on the page. `planned` is a list for the authors and not shown.
+[[level]]
+name = "basics"
+title = "Basics"
+text = "One spin or one particle, and a formula to compare with."
+examples = ["rabi_oscillation", "ghz_states", "spin_echo", "landau_zener", "square_lattice_particle", "bloch_oscillations", "anderson_localization"]
+
+[[level]]
+name = "advanced"
+title = "Advanced"
+text = "Many interacting spins or fermions, in the standard models of condensed matter."
+examples = ["trotter_error", "ssh_chain", "two_magnons", "ising_quench", "fermion_light_cone", "kibble_zurek", "linear_response", "frustrated_magnets"]
+
+[[level]]
+name = "landmark"
+title = "Landmark papers"
+text = "Results that opened a field, computed again."
+examples = ["kitaev_honeycomb", "qaoa_maxcut", "rydberg_scars", "many_body_localization", "kicked_ising_127", "trapped_ions", "time_crystal", "scrambling"]
+
+[[level]]
+name = "recent"
+title = "Recent papers"
+text = "Experiments of the past year, as far as this version can follow them."
+examples = ["digital_magnetism", "string_breaking", "dual_unitary_circuit", "quantum_battery"]

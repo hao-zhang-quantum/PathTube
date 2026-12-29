@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interface | PathTube</title>
+<meta name="description" content="Signatures, units, signs and common mistakes.">
+<link rel="alternate" type="text/markdown" href="interface.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.3</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><ul><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html" aria-current="page">Interface</a><ul class="inside"><li class="depth1"><a href="#shape-of-a-program">Shape of a program</a></li><li class="depth1"><a href="#conventions">Conventions</a></li><li class="depth1"><a href="#operators">Operators</a></li><li class="depth1"><a href="#particles">Particles</a></li><li class="depth1"><a href="#lattices">Lattices</a></li><li class="depth1"><a href="#initial-states">Initial states</a></li><li class="depth1"><a href="#evolutions-in-several-parts">Evolutions in several parts</a></li><li class="depth1"><a href="#methods">Methods</a></li><li class="depth1"><a href="#classes">Classes</a></li><li class="depth1"><a href="#derivatives-and-echoes">Derivatives and echoes</a></li><li class="depth1"><a href="#common-mistakes">Common mistakes</a></li><li class="depth1"><a href="#reliable-results">Reliable results</a></li><li class="depth1"><a href="#outside-of-this-version">Outside of this version</a></li><li class="depth1"><a href="#signatures">Signatures</a></li></ul></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.3</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><h1>Interface</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+
+<p>What a program needs, on one page. All code here was run, including the mistakes. The remaining options are in the <a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/docs/interface.md">interface document</a> of the package.</p>
+<h2 id="shape-of-a-program">Shape of a program</h2>
+<pre data-copy="" tabindex="0"><code><i class="k">import</i> numpy <i class="k">as</i> np
+<i class="k">import</i> pathtube <i class="k">as</i> pt
+
+qubits      = pt.Qubits(pt.SquareLattice(<i class="n">4</i>, <i class="n">5</i>))             <i class="c"># 1. the qubits</i>
+x, y, z     = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+hamiltonian = -sum(z[i] * z[j] <i class="k">for</i> i, j <i class="k">in</i> qubits.lattice.bonds) - <i class="n">2</i> * sum(x)
+evolution   = pt.time_evolution(hamiltonian, duration=<i class="n">0.5</i>)  <i class="c"># 2. exp(-i H t), or a pt.Circuit</i>
+problem     = pt.expectation(z[<i class="n">2</i>, <i class="n">2</i>], qubits.all_zeros(), evolution)
+result      = problem.compute(target_error=<i class="n">0.01</i>)            <i class="c"># 3. nothing is computed before this line</i>
+print(result.value, result.estimated_error, result.converged)</code></pre>
+<h2 id="conventions">Conventions</h2>
+<table><tbody><tr><th scope="row">Units</th><td><span class="kept"><math><mrow><mi>ħ</mi><mo>=</mo><mn>1</mn></mrow></math>.</span> <code>time_evolution(H, t)</code> is <span class="kept"><math><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>i</mi><mi>H</mi><mi>t</mi></mrow></msup></mrow></math>.</span></td></tr><tr><th scope="row">Operators</th><td><code>pauli_x</code>, <code>pauli_y</code> and <code>pauli_z</code> are Pauli matrices with eigenvalues ±1. A spin is half of one, so <span class="kept"><math><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>·</mo><msub><mi>S</mi><mi>j</mi></msub><mo>=</mo><mo stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>X</mi><mi>i</mi></msub><msub><mi>X</mi><mi>j</mi></msub><mo>+</mo><msub><mi>Y</mi><mi>i</mi></msub><msub><mi>Y</mi><mi>j</mi></msub><mo>+</mo><msub><mi>Z</mi><mi>i</mi></msub><msub><mi>Z</mi><mi>j</mi></msub><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>4</mn></mrow></math>.</span></td></tr><tr><th scope="row">States</th><td><math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> has <math><mrow><mi>Z</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">+</mo><mn>1</mn></mrow></math> and is spin up. In <code>computational_basis_state("0110")</code> the first character belongs to qubit 0.</td></tr><tr><th scope="row">Rotations</th><td><code>rotation_x(qubit, angle)</code> is <span class="kept"><math><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>i</mi><mspace width="0.17em"/><mtext>angle</mtext><mspace width="0.17em"/><mi>X</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></msup></mrow></math>,</span> and <code>rotation_zz(first, second, angle)</code> is <span class="kept"><math><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>i</mi><mspace width="0.17em"/><mtext>angle</mtext><mspace width="0.17em"/><mi>Z</mi><mi>Z</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></msup></mrow></math>.</span> Qubits come first, the angle last.</td></tr><tr><th scope="row">Gates</th><td>They act on one or two qubits. <code>unitary(matrix, first, second)</code> uses the order <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mtext>first</mtext><mspace width="0.28em"/><mtext>second</mtext><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> = 00, 01, 10, 11, which is <code>np.kron(on_first, on_second)</code>.</td></tr><tr><th scope="row">Order in time</th><td>The first gate of a list acts first, and in <code>a.then(b)</code> the evolution <code>a</code> acts first.</td></tr><tr><th scope="row">Time of a circuit</th><td>Every layer of gates takes one unit of time.</td></tr><tr><th scope="row">Target</th><td><code>target_error</code> is an absolute error of the whole observable, also if it is a sum. It is 0.01 if it is not given.</td></tr></tbody></table>
+<h2 id="operators">Operators</h2>
+<p>An operator is built from Pauli matrices with <code>+</code>, <code>-</code>, <code>*</code> and numbers, on any qubits and not only on the bonds of the lattice. The same kind of object serves as Hamiltonian and as observable, so a sum such as the magnetization is computed in one calculation.</p>
+<pre data-copy="" tabindex="0"><code>magnetization = sum(z) / <i class="n">20</i>
+filled        = (<i class="n">1</i> - z[<i class="n">0</i>, <i class="n">0</i>]) / <i class="n">2</i>                               <i class="c"># numbers can be added</i>
+far_apart     = <i class="n">0.3</i> * x[<i class="n">0</i>, <i class="n">0</i>] * y[<i class="n">3</i>, <i class="n">4</i>]                         <i class="c"># different matrices, any two qubits</i></code></pre>
+<h2 id="particles">Particles</h2>
+<p>A filled site is the state <span class="kept"><math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math>,</span> and its density is <span class="kept"><math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><mn>1</mn><mo>−</mo><mi>Z</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>.</span> The table shows how the hopping <math><mrow><msubsup><mi>c</mi><mi>i</mi><mo lspace="0" rspace="0">†</mo></msubsup><msub><mi>c</mi><mi>j</mi></msub><mo>+</mo><msubsup><mi>c</mi><mi>j</mi><mo lspace="0" rspace="0">†</mo></msubsup><msub><mi>c</mi><mi>i</mi></msub></mrow></math> is written.</p>
+<table><thead><tr><th scope="col">particles</th><th scope="col">hopping</th></tr></thead><tbody><tr><th scope="row">one particle, on any lattice or ring</th><td><math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>X</mi><mi>i</mi></msub><msub><mi>X</mi><mi>j</mi></msub><mo>+</mo><msub><mi>Y</mi><mi>i</mi></msub><msub><mi>Y</mi><mi>j</mi></msub><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math></td></tr><tr><th scope="row">bosons that cannot share a site, on any lattice</th><td><math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>X</mi><mi>i</mi></msub><msub><mi>X</mi><mi>j</mi></msub><mo>+</mo><msub><mi>Y</mi><mi>i</mi></msub><msub><mi>Y</mi><mi>j</mi></msub><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math></td></tr><tr><th scope="row">fermions on an open chain, hopping between neighbours</th><td><math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>X</mi><mi>i</mi></msub><msub><mi>X</mi><mi>j</mi></msub><mo>+</mo><msub><mi>Y</mi><mi>i</mi></msub><msub><mi>Y</mi><mi>j</mi></msub><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math></td></tr><tr><th scope="row">fermions with spin on an open chain</th><td>the same, if the qubits first list all sites for spin up and then all sites for spin down</td></tr></tbody></table>
+<p>With a phase, for example from a magnetic flux, <math><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>φ</mi></mrow></msup><msubsup><mi>c</mi><mi>i</mi><mo lspace="0" rspace="0">†</mo></msubsup><msub><mi>c</mi><mi>j</mi></msub><mo>+</mo><mtext>h.c.</mtext></mrow></math> is <span class="kept"><math><mrow><mo stretchy="false" lspace="0" rspace="0">[</mo><mi>cos</mi><mspace width="0.17em"/><mi>φ</mi><mspace width="0.17em"/><mo stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>X</mi><mi>i</mi></msub><msub><mi>X</mi><mi>j</mi></msub><mo>+</mo><msub><mi>Y</mi><mi>i</mi></msub><msub><mi>Y</mi><mi>j</mi></msub><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>−</mo><mi>sin</mi><mspace width="0.17em"/><mi>φ</mi><mspace width="0.17em"/><mo stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>X</mi><mi>i</mi></msub><msub><mi>Y</mi><mi>j</mi></msub><mo>−</mo><msub><mi>Y</mi><mi>i</mi></msub><msub><mi>X</mi><mi>j</mi></msub><mo stretchy="false" lspace="0" rspace="0">)</mo><mo stretchy="false" lspace="0" rspace="0">]</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>.</span> The number of particles is the number of ones in the initial state. If the Hamiltonian conserves it, PathTube only follows the configurations with this number, and one particle on 40 sites takes seconds.</p>
+<pre data-copy="" tabindex="0"><code>SITES, PHASE = <i class="n">6</i>, <i class="n">0.3</i>
+bonds  = [(site, (site + <i class="n">1</i>) % SITES) <i class="k">for</i> site <i class="k">in</i> range(SITES)]    <i class="c"># all in one direction</i>
+ring   = pt.Qubits(pt.Lattice(bonds))
+rx, ry = ring.pauli_x, ring.pauli_y
+flux   = -sum(np.cos(PHASE) / <i class="n">2</i> * (rx[i] * rx[j] + ry[i] * ry[j])
+              - np.sin(PHASE) / <i class="n">2</i> * (rx[i] * ry[j] - ry[i] * rx[j]) <i class="k">for</i> j, i <i class="k">in</i> bonds)
+one    = ring.computational_basis_state([<i class="n">1</i>] + [<i class="n">0</i>] * (SITES - <i class="n">1</i>))</code></pre>
+<h2 id="lattices">Lattices</h2>
+<p>All lattices have open edges. A site can be written with its name or with its number, and <code>qubits.lattice.bonds</code> is a list of pairs of numbers.</p>
+<table><thead><tr><th scope="col">lattice</th><th scope="col">size</th><th scope="col">name of a site</th></tr></thead><tbody><tr><th scope="row"><code>Chain(sites)</code></th><td data-head="size">number of sites</td><td data-head="name of a site">number</td></tr><tr><th scope="row"><code>SquareLattice(rows, columns)</code></th><td data-head="size">rows × columns sites</td><td data-head="name of a site">(row, column), with the number row × columns + column</td></tr><tr><th scope="row"><code>TriangularLattice(rows, columns)</code></th><td data-head="size">rows × columns sites</td><td data-head="name of a site">(row, column), every second row shifted by half a site</td></tr><tr><th scope="row"><code>HoneycombLattice(rows, columns)</code></th><td data-head="size">rows × columns hexagons</td><td data-head="name of a site">(line, place) on the zigzag lines around the hexagons</td></tr><tr><th scope="row"><code>HeavyHexLattice(rows, columns)</code></th><td data-head="size">rows × columns hexagons</td><td data-head="name of a site">(line, place), with one more qubit on every edge of the hexagons</td></tr><tr><th scope="row"><code>KagomeLattice(rows, columns)</code></th><td data-head="size">rows × columns triangles</td><td data-head="name of a site">(row, column, corner)</td></tr><tr><th scope="row"><code>Lattice(bonds)</code></th><td data-head="size">any graph, for example a ring or a torus</td><td data-head="name of a site">number</td></tr></tbody></table>
+<pre data-copy="" tabindex="0"><code>honeycomb = pt.Qubits(pt.HoneycombLattice(<i class="n">3</i>, <i class="n">4</i>))                  <i class="c"># 12 hexagons, 38 qubits</i>
+middle    = honeycomb.pauli_z[honeycomb.lattice.center]           <i class="c"># a site in the middle</i>
+processor = pt.Qubits(pt.HeavyHexLattice(<i class="n">3</i>, <i class="n">6</i>))                   <i class="c"># with a qubit on every edge</i>
+ring      = pt.Qubits(pt.Lattice([(site, (site + <i class="n">1</i>) % <i class="n">12</i>) <i class="k">for</i> site <i class="k">in</i> range(<i class="n">12</i>)]))</code></pre>
+<h2 id="initial-states">Initial states</h2>
+<pre data-copy="" tabindex="0"><code>up        = qubits.all_zeros()                                 <i class="c"># every qubit in |0&gt;</i>
+neel      = qubits.neel_state()                                <i class="c"># neighbours opposite, qubit 0 in |0&gt;</i>
+pattern   = qubits.computational_basis_state([<i class="n">0</i>, <i class="n">1</i>] * <i class="n">10</i>)      <i class="c"># or a string of 0 and 1</i>
+plus      = qubits.product_state([[<i class="n">1</i>, <i class="n">1</i>]] * <i class="n">20</i>)                <i class="c"># two amplitudes per qubit, normalized</i>
+pair      = pt.Circuit([pt.gates.hadamard(<i class="n">0</i>), pt.gates.controlled_not(<i class="n">0</i>, <i class="n">1</i>)])
+entangled = pair.then(evolution)                               <i class="c"># a circuit in front of the evolution</i></code></pre>
+<p>A circuit in front of an evolution comes first in time as well. In <code>entangled.time_series()</code> the Hamiltonian starts at <code>pair.duration</code>, which is 2 here, and not at 0.</p>
+<h2 id="evolutions-in-several-parts">Evolutions in several parts</h2>
+<p><code>then</code> joins any two evolutions or circuits on the same qubits. The gates that <code>pt.gates</code> does not have, such as a swap or a controlled phase, are matrices for <code>unitary</code>, and may act on any two qubits.</p>
+<pre data-copy="" tabindex="0"><code>quench    = pt.time_evolution(hamiltonian, <i class="n">0.3</i>).then(pt.time_evolution(-<i class="n">0.5</i> * sum(x), <i class="n">0.2</i>))
+SWAP      = np.array([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]])
+phase     = np.diag([<i class="n">1</i>, <i class="n">1</i>, <i class="n">1</i>, np.exp(<i class="n">0.25j</i> * np.pi)])
+two_gates = pt.Circuit([pt.gates.unitary(phase, <i class="n">0</i>, <i class="n">3</i>), pt.gates.unitary(SWAP, <i class="n">1</i>, <i class="n">4</i>)])</code></pre>
+<h2 id="methods">Methods</h2>
+<p><code>compute()</code> chooses the method. <code>print(result)</code> says which one it was, and <code>method=</code> sets it.</p>
+<table><thead><tr><th scope="col"><code>method</code></th><th scope="col">what it does</th></tr></thead><tbody><tr><th scope="row"><code>"state_vector"</code></th><td>exact for a circuit, with all configurations of the qubits that influence the observable. A time evolution still has the error of its time step, and <code>target_error</code> limits it.</td></tr><tr><th scope="row"><code>"linked_clusters"</code></th><td>exact calculations on growing windows around the observable, for time evolutions</td></tr><tr><th scope="row"><code>"path_tube"</code></th><td>keeps the configurations that matter, in a basis that moves with the dynamics</td></tr><tr><th scope="row"><code>"averaging"</code></th><td>keeps some qubits as quantum states and replaces the others by random signs, for circuits that scramble</td></tr><tr><th scope="row"><code>"auto"</code></th><td>the default: small calculations first, then larger ones, until one of them reaches the target</td></tr></tbody></table>
+<p>Qubits that cannot influence the observable are left out before the calculation starts. The path tube works with up to 62 qubits that remain. If there are more, <code>"auto"</code> uses windows for a time evolution and averages for a circuit.</p>
+<h2 id="classes">Classes</h2>
+<p>These objects come from the functions above, and a program rarely has to name them.</p>
+<table><thead><tr><th scope="col">class</th><th scope="col">where it comes from</th><th scope="col">what it offers</th></tr></thead><tbody><tr><th scope="row"><code>pt.Operator</code></th><td data-head="where it comes from">sums and products of <code>pauli_x</code>, <code>pauli_y</code>, <code>pauli_z</code></td><td data-head="what it offers"><code>+</code>, <code>-</code>, <code>*</code> and division by a number</td></tr><tr><th scope="row"><code>pt.ProductState</code></th><td data-head="where it comes from"><code>all_zeros()</code>, <code>neel_state()</code>, <code>product_state(...)</code></td><td data-head="what it offers">the state for <code>expectation</code></td></tr><tr><th scope="row"><code>pt.Gate</code></th><td data-head="where it comes from">the functions in <code>pt.gates</code></td><td data-head="what it offers">an entry in the list of a <code>Circuit</code></td></tr><tr><th scope="row"><code>pt.Evolution</code></th><td data-head="where it comes from"><code>time_evolution(...)</code>, <code>Circuit(...)</code></td><td data-head="what it offers"><code>duration</code>, <code>then(b)</code>, and <code>adjoint()</code>, which runs it backwards</td></tr><tr><th scope="row"><code>pt.ExpectationValue</code></th><td data-head="where it comes from"><code>expectation(...)</code>, <code>otoc(...)</code></td><td data-head="what it offers"><code>compute()</code>, <code>time_series()</code>, <code>simulation_plan()</code></td></tr><tr><th scope="row"><code>pt.Result</code></th><td data-head="where it comes from"><code>compute()</code></td><td data-head="what it offers"><code>value</code>, <code>estimated_error</code>, <code>converged</code>, <code>elapsed_seconds</code>, <code>derivative()</code></td></tr><tr><th scope="row"><code>pt.PathTube</code></th><td data-head="where it comes from"><code>path_tube(time)</code> of a result with <code>method="path_tube"</code></td><td data-head="what it offers"><code>contributions</code>, the shares of the kept configurations in the value</td></tr></tbody></table>
+<pre data-copy="" tabindex="0"><code>there_and_back = evolution.then(evolution.adjoint())             <i class="c"># ends in the initial state again</i>
+tube = problem.compute(method=<i class="s">"path_tube"</i>, max_configurations=<i class="n">1024</i>).path_tube(time=<i class="n">0.25</i>)
+tube.contributions[:<i class="n">5</i>]                                           <i class="c"># the largest shares, at this time</i></code></pre>
+<h2 id="derivatives-and-echoes">Derivatives and echoes</h2>
+<p><code>derivative()</code> answers how the value changes when a term of the Hamiltonian grows. The Hamiltonian must already have a term on the same qubits. <code>otoc()</code> computes <math><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>B</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mspace width="0.17em"/><mi>M</mi><msup><mo stretchy="false" lspace="0" rspace="0">)</mo><mn>2</mn></msup><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> from an echo: the circuit, the operator <span class="kept"><math><mrow><mi>B</mi></mrow></math>,</span> and the circuit backwards. The initial state has to be an eigenstate of <math><mrow><mi>M</mi></mrow></math> with eigenvalue 1.</p>
+<pre data-copy="" tabindex="0"><code>derivative = result.derivative(with_respect_to=z[<i class="n">2</i>, <i class="n">2</i>] * z[<i class="n">2</i>, <i class="n">3</i>])
+derivative.value, derivative.estimated_error
+
+scramble = pt.Circuit([pt.gates.hadamard(<i class="n">0</i>), pt.gates.controlled_z(<i class="n">0</i>, <i class="n">1</i>), pt.gates.hadamard(<i class="n">1</i>)])
+echo = pt.otoc(scramble, butterfly_operator=x[<i class="n">1</i>], measured_operator=z[<i class="n">0</i>],
+               initial_state=qubits.all_zeros())
+echo.compute().value</code></pre>
+<h2 id="common-mistakes">Common mistakes</h2>
+<h3 id="a-spin-model-written-with-pauli-matrices-and-no-factor-of-1-4">A spin model written with Pauli matrices and no factor of 1/4</h3>
+<p>Nothing fails, and the evolution is four times too fast.</p>
+<pre data-copy="" tabindex="0"><code>J = <i class="n">1.0</i>
+heisenberg = J / <i class="n">4</i> * sum(x[i] * x[j] + y[i] * y[j] + z[i] * z[j] <i class="k">for</i> i, j <i class="k">in</i> qubits.lattice.bonds)</code></pre>
+<h3 id="the-angle-before-the-qubit">The angle before the qubit</h3>
+<p><code>rotation_x(0.3, 0)</code> does not fail, and turns qubit 0 by the angle 0. The right order is <code>rotation_x(qubit, angle)</code>.</p>
+<pre data-copy="" tabindex="0"><code>circuit = pt.Circuit([pt.gates.hadamard(<i class="n">0</i>), pt.gates.rotation_x(<i class="n">0</i>, <i class="n">0.3</i>),
+                      pt.gates.rotation_zz(<i class="n">0</i>, <i class="n">1</i>, <i class="n">0.7</i>)])</code></pre>
+<h3 id="names-of-other-packages">Names of other packages</h3>
+<p>There is no <code>cnot</code>, <code>rx</code>, <code>cx</code> or <code>h</code>. The names are <code>controlled_not</code>, <code>rotation_x</code> and <code>hadamard</code>.</p>
+<pre class="fails" data-copy="" tabindex="0"><code>pt.gates.cnot(<i class="n">0</i>, <i class="n">1</i>)
+<i class="c"># AttributeError: module 'pathtube.gates' has no attribute 'cnot'</i></code></pre>
+<h3 id="a-hamiltonian-that-depends-on-time-without-a-time-step">A Hamiltonian that depends on time, without a time step</h3>
+<p>Pass a function of time and a step that is short enough to follow it. A pulse that is shorter than a quarter of a step can be missed.</p>
+<pre class="fails" data-copy="" tabindex="0"><code>pt.time_evolution(<i class="k">lambda</i> t: <i class="n">2</i> * t * z[<i class="n">0</i>, <i class="n">0</i>] - sum(x), duration=<i class="n">1.0</i>)
+<i class="c"># ValueError: a time-dependent Hamiltonian needs a time_step, short enough to follow its changes</i></code></pre>
+<pre data-copy="" tabindex="0"><code>sweep = pt.time_evolution(<i class="k">lambda</i> t: <i class="n">2</i> * t * z[<i class="n">0</i>, <i class="n">0</i>] - sum(x), duration=<i class="n">1.0</i>, time_step=<i class="n">0.01</i>)</code></pre>
+<h3 id="a-term-on-three-or-more-qubits-in-the-hamiltonian">A term on three or more qubits in the Hamiltonian</h3>
+<p>Terms act on one or two qubits. Observables may be products of any length.</p>
+<pre class="fails" data-copy="" tabindex="0"><code>pt.time_evolution(z[<i class="n">0</i>, <i class="n">0</i>] * z[<i class="n">0</i>, <i class="n">1</i>] * z[<i class="n">0</i>, <i class="n">2</i>], duration=<i class="n">1.0</i>)
+<i class="c"># NotImplementedError: Hamiltonian terms on more than two qubits are not supported in this version</i></code></pre>
+<h3 id="a-list-of-gates-in-place-of-a-circuit">A list of gates in place of a circuit</h3>
+<p>Wrap it in <code>pt.Circuit</code>.</p>
+<pre class="fails" data-copy="" tabindex="0"><code>pt.expectation(z[<i class="n">0</i>, <i class="n">0</i>], qubits.all_zeros(), [pt.gates.hadamard(<i class="n">0</i>)])
+<i class="c"># TypeError: the evolution must be made by time_evolution() or be a Circuit, for example Circuit([gate, gate])</i></code></pre>
+<h3 id="a-result-used-as-a-number">A result used as a number</h3>
+<p>The number is <code>result.value</code>.</p>
+<pre class="fails" data-copy="" tabindex="0"><code>float(problem.compute())
+<i class="c"># TypeError: float() argument must be a string or a number, not 'StateVectorResult'</i></code></pre>
+<h3 id="a-loop-over-times-with-one-calculation-for-each">A loop over times with one calculation for each</h3>
+<p><code>time_series()</code> returns the whole curve. A given <code>time_step</code> puts several curves on the same times.</p>
+<pre data-copy="" tabindex="0"><code>steps  = pt.time_evolution(hamiltonian, <i class="n">0.5</i>, time_step=<i class="n">0.02</i>)
+series = pt.expectation(z[<i class="n">2</i>, <i class="n">2</i>], qubits.all_zeros(), steps).time_series(target_error=<i class="n">0.01</i>)
+series.times, series.values, series.estimated_errors</code></pre>
+<h3 id="commuting-couplings-along-x-in-a-circuit">Commuting couplings along x in a circuit</h3>
+<p>A layer of <code>rotation_zz</code> gates commutes, and PathTube uses this to leave out all gates that cannot influence the observable. It does not look for the same in a layer of <code>rotation_xx</code> gates, where a chain of overlapping gates seems to connect all qubits. The same model with x and z exchanged gives the same physics and is faster to compute. <code>quantum_battery</code> is written in this way.</p>
+<h3 id="several-fermions-on-a-ring">Several fermions on a ring</h3>
+<p>The bond that closes the ring needs a sign that depends on the number of fermions. For two or more of them, <math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>X</mi><mi>X</mi><mo>+</mo><mi>Y</mi><mi>Y</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math> is right on an open chain only.</p>
+<h2 id="reliable-results">Reliable results</h2>
+<ul><li>Look at <code>result.converged</code>. If it is <code>False</code>, a warning was printed and the value has the error <code>result.estimated_error</code>. A larger <code>memory_limit</code>, a larger <code>largest_window</code> or a shorter time may help. Windows have up to 25 qubits if <code>largest_window</code> is not given, and up to 28 where this takes a few minutes at most and the value has almost settled. Without a <code>memory_limit</code>, a calculation uses up to 4 GB, or half of the memory of a machine with less than 8 GB.</li><li>The estimated error is not a strict bound. Compare with an independent value first: an exact formula, a small system that NumPy solves with matrices, or a published number. Every example shows one.</li><li>Without a <code>time_step</code>, a constant Hamiltonian gets one that suits the target. A step that you give is not made shorter, and its error is part of <code>estimated_error</code>.</li><li><code>print(problem.simulation_plan())</code> shows how many qubits influence the observable. Up to 27 of them can be solved exactly in 4 GB, with <code>method="state_vector"</code>.</li><li>Errors of products and differences are not added up for you. <code>fermion_light_cone</code> shows how to do it for a connected correlation.</li></ul>
+<h2 id="outside-of-this-version">Outside of this version</h2>
+<p>Several fermions in two dimensions or on a ring, noise, measurements in the middle of a circuit, ground states and thermal states, sites with more than two levels, and Hamiltonian terms on more than two qubits.</p>
+<h2 id="signatures">Signatures</h2>
+<h3 id="pt"><code>pt</code></h3>
+<pre data-copy="" tabindex="0"><code>Qubits(number_of_qubits_or_lattice)
+Chain(number_of_sites)
+SquareLattice(rows, columns)
+TriangularLattice(rows, columns)
+HoneycombLattice(rows, columns)
+HeavyHexLattice(rows, columns)
+KagomeLattice(rows, columns)
+Lattice(bonds, number_of_sites=<i class="k">None</i>, coordinates=<i class="k">None</i>)
+time_evolution(hamiltonian, duration, time_step=<i class="k">None</i>, order=<i class="n">2</i>)
+Circuit(gates, number_of_qubits=<i class="k">None</i>)
+Circuit.from_openqasm(text)
+expectation(observable, initial_state, evolution=<i class="k">None</i>)
+otoc(circuit, butterfly_operator, measured_operator, initial_state, order=<i class="n">1</i>)</code></pre>
+<h3 id="pt-gates"><code>pt.gates</code></h3>
+<pre data-copy="" tabindex="0"><code>pauli_x(qubit)
+pauli_y(qubit)
+pauli_z(qubit)
+hadamard(qubit)
+rotation(letter, qubit, angle)
+rotation_x(qubit, angle)
+rotation_y(qubit, angle)
+rotation_z(qubit, angle)
+rotation_xx(first, second, angle)
+rotation_yy(first, second, angle)
+rotation_zz(first, second, angle)
+controlled_not(control, target)
+controlled_z(first, second)
+iswap(first, second)
+fermionic_simulation(first, second, swap_angle, phase_angle)
+unitary(matrix, *qubits)</code></pre>
+<h3 id="qubits"><code>qubits</code></h3>
+<pre data-copy="" tabindex="0"><code>all_zeros()
+neel_state()
+computational_basis_state(bits)
+product_state(single_qubit_states)</code></pre>
+<h3 id="evolution"><code>evolution</code></h3>
+<pre data-copy="" tabindex="0"><code>then(following)
+adjoint()</code></pre>
+<h3 id="problem"><code>problem</code></h3>
+<pre data-copy="" tabindex="0"><code>compute(target_error=<i class="k">None</i>, max_configurations=<i class="k">None</i>, memory_limit=<i class="k">None</i>, method=<i class="s">'auto'</i>,
+    largest_window=<i class="k">None</i>, selection=<i class="s">'path_tube'</i>, qubits_per_group=<i class="n">4</i>, kept_worldlines=<i class="k">None</i>,
+    random_draws=<i class="k">None</i>)
+time_series(target_error=<i class="k">None</i>, max_configurations=<i class="k">None</i>, memory_limit=<i class="k">None</i>, method=<i class="s">'auto'</i>,
+    largest_window=<i class="k">None</i>, qubits_per_group=<i class="n">4</i>)
+simulation_plan(qubits_per_group=<i class="n">4</i>, perturbed=())
+worldlines()</code></pre>
+<h3 id="result"><code>result</code></h3>
+<pre data-copy="" tabindex="0"><code>derivative(with_respect_to)
+path_tube(time)</code></pre>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="interface.md">interface.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Interface
+
+What a program needs, on one page. All code here was run, including the mistakes. The remaining options are in the
+[interface document](https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/docs/interface.md) of the package.
+
+## Shape of a program
+
+```python
+import numpy as np
+import pathtube as pt
+
+qubits      = pt.Qubits(pt.SquareLattice(4, 5))             # 1. the qubits
+x, y, z     = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+hamiltonian = -sum(z[i] * z[j] for i, j in qubits.lattice.bonds) - 2 * sum(x)
+evolution   = pt.time_evolution(hamiltonian, duration=0.5)  # 2. exp(-i H t), or a pt.Circuit
+problem     = pt.expectation(z[2, 2], qubits.all_zeros(), evolution)
+result      = problem.compute(target_error=0.01)            # 3. nothing is computed before this line
+print(result.value, result.estimated_error, result.converged)
+```
+
+## Conventions
+
+| | |
+|---|---|
+| Units | $\hbar = 1$. `time_evolution(H, t)` is $e^{-iHt}$. |
+| Operators | `pauli_x`, `pauli_y` and `pauli_z` are Pauli matrices with eigenvalues ±1. A spin is half of one, so $S_i \cdot S_j = (X_i X_j + Y_i Y_j + Z_i Z_j)/4$. |
+| States | $\vert 0 \rangle$ has $Z = +1$ and is spin up. In `computational_basis_state("0110")` the first character belongs to qubit 0. |
+| Rotations | `rotation_x(qubit, angle)` is $e^{-i\,\mathrm{angle}\,X/2}$, and `rotation_zz(first, second, angle)` is $e^{-i\,\mathrm{angle}\,ZZ/2}$. Qubits come first, the angle last. |
+| Gates | They act on one or two qubits. `unitary(matrix, first, second)` uses the order $\vert \mathrm{first}\;\mathrm{second} \rangle$ = 00, 01, 10, 11, which is `np.kron(on_first, on_second)`. |
+| Order in time | The first gate of a list acts first, and in `a.then(b)` the evolution `a` acts first. |
+| Time of a circuit | Every layer of gates takes one unit of time. |
+| Target | `target_error` is an absolute error of the whole observable, also if it is a sum. It is 0.01 if it is not given. |
+
+## Operators
+
+An operator is built from Pauli matrices with `+`, `-`, `*` and numbers, on any qubits and not only on the bonds of the lattice. The same kind of object
+serves as Hamiltonian and as observable, so a sum such as the magnetization is computed in one calculation.
+
+```python
+magnetization = sum(z) / 20
+filled        = (1 - z[0, 0]) / 2                               # numbers can be added
+far_apart     = 0.3 * x[0, 0] * y[3, 4]                         # different matrices, any two qubits
+```
+
+## Particles
+
+A filled site is the state $\vert 1 \rangle$, and its density is $(1 - Z)/2$. The table shows how the hopping
+$c^\dagger_i c_j + c^\dagger_j c_i$ is written.
+
+| particles | hopping |
+|---|---|
+| one particle, on any lattice or ring | $(X_i X_j + Y_i Y_j)/2$ |
+| bosons that cannot share a site, on any lattice | $(X_i X_j + Y_i Y_j)/2$ |
+| fermions on an open chain, hopping between neighbours | $(X_i X_j + Y_i Y_j)/2$ |
+| fermions with spin on an open chain | the same, if the qubits first list all sites for spin up and then all sites for spin down |
+
+With a phase, for example from a magnetic flux, $e^{i\varphi} c^\dagger_i c_j + \mathrm{h.c.}$ is
+$[\cos\varphi\,(X_i X_j + Y_i Y_j) - \sin\varphi\,(X_i Y_j - Y_i X_j)]/2$. The number of particles is the number of ones in the initial state. If the
+Hamiltonian conserves it, PathTube only follows the configurations with this number, and one particle on 40 sites takes seconds.
+
+```python
+SITES, PHASE = 6, 0.3
+bonds  = [(site, (site + 1) % SITES) for site in range(SITES)]    # all in one direction
+ring   = pt.Qubits(pt.Lattice(bonds))
+rx, ry = ring.pauli_x, ring.pauli_y
+flux   = -sum(np.cos(PHASE) / 2 * (rx[i] * rx[j] + ry[i] * ry[j])
+              - np.sin(PHASE) / 2 * (rx[i] * ry[j] - ry[i] * rx[j]) for j, i in bonds)
+one    = ring.computational_basis_state([1] + [0] * (SITES - 1))
+```
+
+## Lattices
+
+All lattices have open edges. A site can be written with its name or with its number, and `qubits.lattice.bonds` is a list of pairs of numbers.
+
+| lattice | size | name of a site |
+|---|---|---|
+| `Chain(sites)` | number of sites | number |
+| `SquareLattice(rows, columns)` | rows × columns sites | (row, column), with the number row × columns + column |
+| `TriangularLattice(rows, columns)` | rows × columns sites | (row, column), every second row shifted by half a site |
+| `HoneycombLattice(rows, columns)` | rows × columns hexagons | (line, place) on the zigzag lines around the hexagons |
+| `HeavyHexLattice(rows, columns)` | rows × columns hexagons | (line, place), with one more qubit on every edge of the hexagons |
+| `KagomeLattice(rows, columns)` | rows × columns triangles | (row, column, corner) |
+| `Lattice(bonds)` | any graph, for example a ring or a torus | number |
+
+```python
+honeycomb = pt.Qubits(pt.HoneycombLattice(3, 4))                  # 12 hexagons, 38 qubits
+middle    = honeycomb.pauli_z[honeycomb.lattice.center]           # a site in the middle
+processor = pt.Qubits(pt.HeavyHexLattice(3, 6))                   # with a qubit on every edge
+ring      = pt.Qubits(pt.Lattice([(site, (site + 1) % 12) for site in range(12)]))
+```
+
+## Initial states
+
+```python
+up        = qubits.all_zeros()                                 # every qubit in |0&gt;
+neel      = qubits.neel_state()                                # neighbours opposite, qubit 0 in |0&gt;
+pattern   = qubits.computational_basis_state([0, 1] * 10)      # or a string of 0 and 1
+plus      = qubits.product_state([[1, 1]] * 20)                # two amplitudes per qubit, normalized
+pair      = pt.Circuit([pt.gates.hadamard(0), pt.gates.controlled_not(0, 1)])
+entangled = pair.then(evolution)                               # a circuit in front of the evolution
+```
+
+A circuit in front of an evolution comes first in time as well. In `entangled.time_series()` the Hamiltonian starts at `pair.duration`, which is 2 here,
+and not at 0.
+
+## Evolutions in several parts
+
+`then` joins any two evolutions or circuits on the same qubits. The gates that `pt.gates` does not have, such as a swap or a controlled phase, are
+matrices for `unitary`, and may act on any two qubits.
+
+```python
+quench    = pt.time_evolution(hamiltonian, 0.3).then(pt.time_evolution(-0.5 * sum(x), 0.2))
+SWAP      = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]])
+phase     = np.diag([1, 1, 1, np.exp(0.25j * np.pi)])
+two_gates = pt.Circuit([pt.gates.unitary(phase, 0, 3), pt.gates.unitary(SWAP, 1, 4)])
+```
+
+## Methods
+
+`compute()` chooses the method. `print(result)` says which one it was, and `method=` sets it.
+
+| `method` | what it does |
+|---|---|
+| `"state_vector"` | exact for a circuit, with all configurations of the qubits that influence the observable. A time evolution still has the error of its time step, and `target_error` limits it. |
+| `"linked_clusters"` | exact calculations on growing windows around the observable, for time evolutions |
+| `"path_tube"` | keeps the configurations that matter, in a basis that moves with the dynamics |
+| `"averaging"` | keeps some qubits as quantum states and replaces the others by random signs, for circuits that scramble |
+| `"auto"` | the default: small calculations first, then larger ones, until one of them reaches the target |
+
+Qubits that cannot influence the observable are left out before the calculation starts. The path tube works with up to 62 qubits that remain. If there
+are more, `"auto"` uses windows for a time evolution and averages for a circuit.
+
+## Classes
+
+These objects come from the functions above, and a program rarely has to name them.
+
+| class | where it comes from | what it offers |
+|---|---|---|
+| `pt.Operator` | sums and products of `pauli_x`, `pauli_y`, `pauli_z` | `+`, `-`, `*` and division by a number |
+| `pt.ProductState` | `all_zeros()`, `neel_state()`, `product_state(...)` | the state for `expectation` |
+| `pt.Gate` | the functions in `pt.gates` | an entry in the list of a `Circuit` |
+| `pt.Evolution` | `time_evolution(...)`, `Circuit(...)` | `duration`, `then(b)`, and `adjoint()`, which runs it backwards |
+| `pt.ExpectationValue` | `expectation(...)`, `otoc(...)` | `compute()`, `time_series()`, `simulation_plan()` |
+| `pt.Result` | `compute()` | `value`, `estimated_error`, `converged`, `elapsed_seconds`, `derivative()` |
+| `pt.PathTube` | `path_tube(time)` of a result with `method="path_tube"` | `contributions`, the shares of the kept configurations in the value |
+
+```python
+there_and_back = evolution.then(evolution.adjoint())             # ends in the initial state again
+tube = problem.compute(method="path_tube", max_configurations=1024).path_tube(time=0.25)
+tube.contributions[:5]                                           # the largest shares, at this time
+```
+
+## Derivatives and echoes
+
+`derivative()` answers how the value changes when a term of the Hamiltonian grows. The Hamiltonian must already have a term on the same qubits. `otoc()`
+computes $\langle (B(t)\,M)^2 \rangle$ from an echo: the circuit, the operator $B$, and the circuit backwards. The initial state has to be an eigenstate
+of $M$ with eigenvalue 1.
+
+```python
+derivative = result.derivative(with_respect_to=z[2, 2] * z[2, 3])
+derivative.value, derivative.estimated_error
+
+scramble = pt.Circuit([pt.gates.hadamard(0), pt.gates.controlled_z(0, 1), pt.gates.hadamard(1)])
+echo = pt.otoc(scramble, butterfly_operator=x[1], measured_operator=z[0],
+               initial_state=qubits.all_zeros())
+echo.compute().value
+```
+
+## Common mistakes
+
+### A spin model written with Pauli matrices and no factor of 1/4
+
+Nothing fails, and the evolution is four times too fast.
+
+```python
+J = 1.0
+heisenberg = J / 4 * sum(x[i] * x[j] + y[i] * y[j] + z[i] * z[j] for i, j in qubits.lattice.bonds)
+```
+
+### The angle before the qubit
+
+`rotation_x(0.3, 0)` does not fail, and turns qubit 0 by the angle 0. The right order is `rotation_x(qubit, angle)`.
+
+```python
+circuit = pt.Circuit([pt.gates.hadamard(0), pt.gates.rotation_x(0, 0.3),
+                      pt.gates.rotation_zz(0, 1, 0.7)])
+```
+
+### Names of other packages
+
+There is no `cnot`, `rx`, `cx` or `h`. The names are `controlled_not`, `rotation_x` and `hadamard`.
+
+```python fails
+pt.gates.cnot(0, 1)
+# AttributeError: module 'pathtube.gates' has no attribute 'cnot'
+```
+
+### A Hamiltonian that depends on time, without a time step
+
+Pass a function of time and a step that is short enough to follow it. A pulse that is shorter than a quarter of a step can be missed.
+
+```python fails
+pt.time_evolution(lambda t: 2 * t * z[0, 0] - sum(x), duration=1.0)
+# ValueError: a time-dependent Hamiltonian needs a time_step, short enough to follow its changes
+```
+```python
+sweep = pt.time_evolution(lambda t: 2 * t * z[0, 0] - sum(x), duration=1.0, time_step=0.01)
+```
+
+### A term on three or more qubits in the Hamiltonian
+
+Terms act on one or two qubits. Observables may be products of any length.
+
+```python fails
+pt.time_evolution(z[0, 0] * z[0, 1] * z[0, 2], duration=1.0)
+# NotImplementedError: Hamiltonian terms on more than two qubits are not supported in this version
+```
+
+### A list of gates in place of a circuit
+
+Wrap it in `pt.Circuit`.
+
+```python fails
+pt.expectation(z[0, 0], qubits.all_zeros(), [pt.gates.hadamard(0)])
+# TypeError: the evolution must be made by time_evolution() or be a Circuit, for example Circuit([gate, gate])
+```
+
+### A result used as a number
+
+The number is `result.value`.
+
+```python fails
+float(problem.compute())
+# TypeError: float() argument must be a string or a number, not 'StateVectorResult'
+```
+
+### A loop over times with one calculation for each
+
+`time_series()` returns the whole curve. A given `time_step` puts several curves on the same times.
+
+```python
+steps  = pt.time_evolution(hamiltonian, 0.5, time_step=0.02)
+series = pt.expectation(z[2, 2], qubits.all_zeros(), steps).time_series(target_error=0.01)
+series.times, series.values, series.estimated_errors
+```
+
+### Commuting couplings along x in a circuit
+
+A layer of `rotation_zz` gates commutes, and PathTube uses this to leave out all gates that cannot influence the observable. It does not look for the same
+in a layer of `rotation_xx` gates, where a chain of overlapping gates seems to connect all qubits. The same model with x and z exchanged gives the same
+physics and is faster to compute. `quantum_battery` is written in this way.
+
+### Several fermions on a ring
+
+The bond that closes the ring needs a sign that depends on the number of fermions. For two or more of them, $(XX + YY)/2$ is right on an open chain only.
+
+## Reliable results
+
+- Look at `result.converged`. If it is `False`, a warning was printed and the value has the error `result.estimated_error`. A larger `memory_limit`, a larger
+  `largest_window` or a shorter time may help. Windows have up to 25 qubits if `largest_window` is not given, and up to 28 where this takes a few minutes at
+  most and the value has almost settled. Without a `memory_limit`, a calculation uses up to 4 GB, or half of the memory of a machine with less than 8 GB.
+- The estimated error is not a strict bound. Compare with an independent value first: an exact formula, a small system that NumPy solves with matrices, or a
+  published number. Every example shows one.
+- Without a `time_step`, a constant Hamiltonian gets one that suits the target. A step that you give is not made shorter, and its error is part of
+  `estimated_error`.
+- `print(problem.simulation_plan())` shows how many qubits influence the observable. Up to 27 of them can be solved exactly in 4 GB, with
+  `method="state_vector"`.
+- Errors of products and differences are not added up for you. `fermion_light_cone` shows how to do it for a connected correlation.
+
+## Outside of this version
+
+Several fermions in two dimensions or on a ring, noise, measurements in the middle of a circuit, ground states and thermal states, sites with more than two levels,
+and Hamiltonian terms on more than two qubits.
+
+## Signatures
+
+### `pt`
+
+```python
+Qubits(number_of_qubits_or_lattice)
+Chain(number_of_sites)
+SquareLattice(rows, columns)
+TriangularLattice(rows, columns)
+HoneycombLattice(rows, columns)
+HeavyHexLattice(rows, columns)
+KagomeLattice(rows, columns)
+Lattice(bonds, number_of_sites=None, coordinates=None)
+time_evolution(hamiltonian, duration, time_step=None, order=2)
+Circuit(gates, number_of_qubits=None)
+Circuit.from_openqasm(text)
+expectation(observable, initial_state, evolution=None)
+otoc(circuit, butterfly_operator, measured_operator, initial_state, order=1)
+```
+
+### `pt.gates`
+
+```python
+pauli_x(qubit)
+pauli_y(qubit)
+pauli_z(qubit)
+hadamard(qubit)
+rotation(letter, qubit, angle)
+rotation_x(qubit, angle)
+rotation_y(qubit, angle)
+rotation_z(qubit, angle)
+rotation_xx(first, second, angle)
+rotation_yy(first, second, angle)
+rotation_zz(first, second, angle)
+controlled_not(control, target)
+controlled_z(first, second)
+iswap(first, second)
+fermionic_simulation(first, second, swap_angle, phase_angle)
+unitary(matrix, *qubits)
+```
+
+### `qubits`
+
+```python
+all_zeros()
+neel_state()
+computational_basis_state(bits)
+product_state(single_qubit_states)
+```
+
+### `evolution`
+
+```python
+then(following)
+adjoint()
+```
+
+### `problem`
+
+```python
+compute(target_error=None, max_configurations=None, memory_limit=None, method='auto',
+    largest_window=None, selection='path_tube', qubits_per_group=4, kept_worldlines=None,
+    random_draws=None)
+time_series(target_error=None, max_configurations=None, memory_limit=None, method='auto',
+    largest_window=None, qubits_per_group=4)
+simulation_plan(qubits_per_group=4, perturbed=())
+worldlines()
+```
+
+### `result`
+
+```python
+derivative(with_respect_to)
+path_tube(time)
+```
+</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#shape-of-a-program">Shape of a program</a></li><li class="depth1"><a href="#conventions">Conventions</a></li><li class="depth1"><a href="#operators">Operators</a></li><li class="depth1"><a href="#particles">Particles</a></li><li class="depth1"><a href="#lattices">Lattices</a></li><li class="depth1"><a href="#initial-states">Initial states</a></li><li class="depth1"><a href="#evolutions-in-several-parts">Evolutions in several parts</a></li><li class="depth1"><a href="#methods">Methods</a></li><li class="depth1"><a href="#classes">Classes</a></li><li class="depth1"><a href="#derivatives-and-echoes">Derivatives and echoes</a></li><li class="depth1"><a href="#common-mistakes">Common mistakes</a></li><li class="depth1"><a href="#reliable-results">Reliable results</a></li><li class="depth1"><a href="#outside-of-this-version">Outside of this version</a></li><li class="depth1"><a href="#signatures">Signatures</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

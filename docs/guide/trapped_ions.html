@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long-range interacting ions | PathTube</title>
+<meta name="description" content="Correlations that spread through a chain of trapped ions, with couplings that decrease as a power of the distance.">
+<link rel="alternate" type="text/markdown" href="trapped_ions.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.3</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><ul><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html" aria-current="page">Long-range interacting ions</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#the-xy-model">The XY model</a></li><li class="depth2"><a href="#a-single-excited-ion">A single excited ion</a></li></ul></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.3</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Landmark papers</p><h1>Long-range interacting ions</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">If only neighbours interact, a signal travels through a quantum system with a limited speed, much like light. Ions in a trap interact over long distances, and in 2014 two experiments followed how correlations spread there. This program computes the correlations in a chain of 11 ions with the four power laws of one of these experiments.</p><p class="paper">Paper: <a href="https://doi.org/10.1038/nature13450">P. Richerme et al., Non-local propagation of correlations in quantum systems with long-range interactions, Nature 511, 198 (2014)</a></p>
+<dl class="facts"><div><dt>Size</dt><dd>11 ions</dd></div><div><dt>Run time</dt><dd>2 s</dd></div><div><dt>Compared with</dt><dd>exact formula</dd></div><div><dt>Evolution</dt><dd>constant Hamiltonian</dd></div><div><dt>Observable</dt><dd>correlation</dd></div></dl>
+<figure id="figure" data-figure="trapped_ions">
+<div class="control"><label for="setting">Exponent</label><input type="range" id="setting" min="0" max="3" value="0" aria-valuetext="α = 0.63">
+<output for="setting"><math><mrow><mi>α</mi><mo>=</mo><mn>0.63</mn></mrow></math></output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the correlation with ion 1, time Jt to the right and ion upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACkAAAAKCAMAAAAehodcAAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAABfElEQVR42mNgAAJGJmZWdi5eQTFpRXVdY0s7Z3cvH18/X29PV0dbCxN9LVUFGQkRsEJGJhY2Dh4BUSkFNR0jcxsHZ1c3N1dnBxu4KkE+bk6ISmYWdi4+IQk5FW1DC1snd09vH29Pd2d7KzMDbTUlWUlRIX4eLpjlHNwCotJKmgYW9q5e/kEhISFB/t7uTrbmRjrqSnJSYsL8vFCVbJy8QCPV9Mzs3XxDImPiE+LjosODfD2cbMwNoWohKoGW84tIK2mb2Lr5R8SnZubm5eVmpyfHRQT5ujtam4LcIAdxJisHj6C4vLqhtWtAVEpOSVVdY1NTY11VWUF2anxkMNBooDMgRrKBjFTRtXD2j04rqmnrmzJz7rz5c2fPmNLf1VpfVZKfmRIfCVIJdCWfsJSStqmjb2RacUPvjMVrtuw+cOTY8eNHDx/cu2vbpnWrli6cC1LIzisio6pv5RYUl13e3D9rybrt+4+duXj1xq07d+/evXP71o1rVy6dPwsA1tRsy53ERVgAAAAASUVORK5CYII=" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACkAAAAKCAMAAAAehodcAAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAABfElEQVR42mNgAAJGJmZWdi5eQTFpRXVdY0s7Z3cvH18/X29PV0dbCxN9LVUFGQkRsEJGJhY2Dh4BUSkFNR0jcxsHZ1c3N1dnBxu4KkE+bk6ISmYWdi4+IQk5FW1DC1snd09vH29Pd2d7KzMDbTUlWUlRIX4eLpjlHNwCotJKmgYW9q5e/kEhISFB/t7uTrbmRjrqSnJSYsL8vFCVbJy8QCPV9Mzs3XxDImPiE+LjosODfD2cbMwNoWohKoGW84tIK2mb2Lr5R8SnZubm5eVmpyfHRQT5ujtam4LcIAdxJisHj6C4vLqhtWtAVEpOSVVdY1NTY11VWUF2anxkMNBooDMgRrKBjFTRtXD2j04rqmnrmzJz7rz5c2fPmNLf1VpfVZKfmRIfCVIJdCWfsJSStqmjb2RacUPvjMVrtuw+cOTY8eNHDx/cu2vbpnWrli6cC1LIzisio6pv5RYUl13e3D9rybrt+4+duXj1xq07d+/evXP71o1rVy6dPwsA1tRsy53ERVgAAAAASUVORK5CYII=" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="50" y="26" width="300" height="230"/><text x="53.7" y="272" text-anchor="middle">0</text><text x="126.8" y="272" text-anchor="middle">0.2</text><text x="200.0" y="272" text-anchor="middle">0.4</text><text x="273.2" y="272" text-anchor="middle">0.6</text><text x="346.3" y="272" text-anchor="middle">0.8</text><text x="44" y="244.5" dy="0.35em" text-anchor="end">2</text><text x="44" y="198.5" dy="0.35em" text-anchor="end">4</text><text x="44" y="152.5" dy="0.35em" text-anchor="end">6</text><text x="44" y="106.5" dy="0.35em" text-anchor="end">8</text><text x="44" y="60.5" dy="0.35em" text-anchor="end">10</text><path class="axis" d="M53.7 256v-5M53.7 26v5M126.8 256v-5M126.8 26v5M200.0 256v-5M200.0 26v5M273.2 256v-5M273.2 26v5M346.3 256v-5M346.3 26v5M50 244.5h5M350 244.5h-5M50 198.5h5M350 198.5h-5M50 152.5h5M350 152.5h-5M50 106.5h5M350 106.5h-5M50 60.5h5M350 60.5h-5"/><text class="label" x="200.0" y="291" text-anchor="middle">time <tspan font-style="italic">J</tspan><tspan font-style="italic">t</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">ion</text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">0</text><path class="axis" d="M373 209.8h-4"/><text x="378" y="209.8" dy="0.35em">0.1</text><path class="axis" d="M373 163.6h-4"/><text x="378" y="163.6" dy="0.35em">0.2</text><path class="axis" d="M373 118.4h-4"/><text x="378" y="118.4" dy="0.35em">0.3</text><path class="axis" d="M373 72.2h-4"/><text x="378" y="72.2" dy="0.35em">0.4</text><path class="axis" d="M373 26.0h-4"/><text x="378" y="26.0" dy="0.35em">0.5</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle">correlation with ion 1</text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="correlation of ions 1 and 6 against time Jt: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="50" y="26" width="370" height="230"/><text x="50.0" y="272" text-anchor="middle">0</text><text x="142.5" y="272" text-anchor="middle">0.2</text><text x="235.0" y="272" text-anchor="middle">0.4</text><text x="327.5" y="272" text-anchor="middle">0.6</text><text x="420.0" y="272" text-anchor="middle">0.8</text><text x="44" y="256.0" dy="0.35em" text-anchor="end">0</text><text x="44" y="198.5" dy="0.35em" text-anchor="end">0.1</text><text x="44" y="141.0" dy="0.35em" text-anchor="end">0.2</text><text x="44" y="83.5" dy="0.35em" text-anchor="end">0.3</text><text x="44" y="26.0" dy="0.35em" text-anchor="end">0.4</text><path class="axis" d="M50.0 256v-5M50.0 26v5M142.5 256v-5M142.5 26v5M235.0 256v-5M235.0 26v5M327.5 256v-5M327.5 26v5M420.0 256v-5M420.0 26v5M50 256.0h5M420 256.0h-5M50 198.5h5M420 198.5h-5M50 141.0h5M420 141.0h-5M50 83.5h5M420 83.5h-5M50 26.0h5M420 26.0h-5"/><text class="label" x="235.0" y="291" text-anchor="middle">time <tspan font-style="italic">J</tspan><tspan font-style="italic">t</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">correlation of ions 1 and 6</text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M47.0 253.0h6v6h-6zM56.2 252.9h6v6h-6zM65.5 252.5h6v6h-6zM74.8 251.7h6v6h-6zM84.0 250.4h6v6h-6zM93.2 248.4h6v6h-6zM102.5 245.5h6v6h-6zM111.8 241.6h6v6h-6zM121.0 236.5h6v6h-6zM130.2 230.2h6v6h-6zM139.5 222.6h6v6h-6zM148.8 214.0h6v6h-6zM158.0 204.4h6v6h-6zM167.2 194.2h6v6h-6zM176.5 183.7h6v6h-6zM185.7 173.2h6v6h-6zM195.0 163.1h6v6h-6zM204.2 153.8h6v6h-6zM213.5 145.7h6v6h-6zM222.8 138.9h6v6h-6zM232.0 133.6h6v6h-6zM241.2 130.1h6v6h-6zM250.5 128.2h6v6h-6zM259.8 128.0h6v6h-6zM269.0 129.4h6v6h-6zM278.2 132.2h6v6h-6zM287.5 136.2h6v6h-6zM296.8 141.1h6v6h-6zM306.0 146.8h6v6h-6zM315.2 153.1h6v6h-6zM324.5 159.6h6v6h-6zM333.7 166.4h6v6h-6zM343.0 173.1h6v6h-6zM352.2 179.8h6v6h-6zM361.5 186.3h6v6h-6zM370.7 192.6h6v6h-6zM380.0 198.6h6v6h-6zM389.2 204.3h6v6h-6zM398.5 209.6h6v6h-6zM407.8 214.6h6v6h-6zM417.0 219.2h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M50.0 256.0L52.3 256.0L54.6 256.0L56.9 255.9L59.2 255.9L61.6 255.8L63.9 255.7L66.2 255.6L68.5 255.5L70.8 255.3L73.1 255.1L75.4 254.9L77.8 254.7L80.1 254.4L82.4 254.1L84.7 253.8L87.0 253.4L89.3 253.0L91.6 252.5L93.9 252.0L96.2 251.4L98.6 250.8L100.9 250.1L103.2 249.3L105.5 248.5L107.8 247.6L110.1 246.7L112.4 245.7L114.8 244.6L117.1 243.4L119.4 242.2L121.7 240.9L124.0 239.5L126.3 238.0L128.6 236.5L130.9 234.9L133.2 233.2L135.6 231.4L137.9 229.5L140.2 227.6L142.5 225.6L144.8 223.6L147.1 221.4L149.4 219.2L151.8 217.0L154.1 214.7L156.4 212.3L158.7 209.9L161.0 207.4L163.3 204.9L165.6 202.4L167.9 199.8L170.2 197.2L172.6 194.6L174.9 192.0L177.2 189.3L179.5 186.7L181.8 184.1L184.1 181.4L186.4 178.8L188.7 176.2L191.1 173.6L193.4 171.1L195.7 168.6L198.0 166.1L200.3 163.7L202.6 161.4L204.9 159.1L207.2 156.8L209.6 154.7L211.9 152.6L214.2 150.6L216.5 148.7L218.8 146.8L221.1 145.1L223.4 143.4L225.8 141.9L228.1 140.4L230.4 139.0L232.7 137.8L235.0 136.6L237.3 135.6L239.6 134.6L241.9 133.8L244.2 133.1L246.6 132.4L248.9 131.9L251.2 131.5L253.5 131.2L255.8 131.0L258.1 130.9L260.4 130.9L262.8 131.0L265.1 131.3L267.4 131.6L269.7 132.0L272.0 132.4L274.3 133.0L276.6 133.7L278.9 134.4L281.2 135.2L283.6 136.1L285.9 137.1L288.2 138.1L290.5 139.2L292.8 140.4L295.1 141.6L297.4 142.8L299.8 144.1L302.1 145.5L304.4 146.9L306.7 148.4L309.0 149.8L311.3 151.4L313.6 152.9L315.9 154.5L318.2 156.1L320.6 157.7L322.9 159.3L325.2 161.0L327.5 162.6L329.8 164.3L332.1 166.0L334.4 167.7L336.7 169.4L339.1 171.1L341.4 172.8L343.7 174.5L346.0 176.1L348.3 177.8L350.6 179.5L352.9 181.2L355.2 182.8L357.6 184.5L359.9 186.1L362.2 187.7L364.5 189.3L366.8 190.9L369.1 192.5L371.4 194.1L373.7 195.6L376.1 197.1L378.4 198.6L380.7 200.1L383.0 201.6L385.3 203.1L387.6 204.5L389.9 205.9L392.2 207.3L394.6 208.6L396.9 210.0L399.2 211.3L401.5 212.6L403.8 213.9L406.1 215.2L408.4 216.4L410.8 217.6L413.1 218.8L415.4 220.0L417.7 221.1L420.0 222.2"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Correlation of the first ion with every other one. (b) The correlation of the first and the sixth ion. The smaller the exponent <span class="kept"><math><mrow><mi>α</mi></mrow></math>,</span> the sooner distant ions are correlated. All estimated errors are smaller than 0.000001.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>Lasers couple all ions to each other. The coupling decreases with the distance as a power <span class="kept"><math><mrow><mi>α</mi></mrow></math>,</span> which the experiment can choose:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>H</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><msub><mi>J</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>X</mi><mi>i</mi></msub><msub><mi>X</mi><mi>j</mi></msub><mo>,</mo><mspace width="2em"/><msub><mi>J</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>J</mi></mrow><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>i</mi><mo>−</mo><mi>j</mi><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>α</mi></msup></mrow></mfrac></mrow></math></div>
+<p>All ions start in the lower state <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> along z. The measured value is the correlation of two ions:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>Z</mi><mi>i</mi></msub><msub><mi>Z</mi><mi>j</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>−</mo><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>Z</mi><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>Z</mi><mi>j</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math></div>
+<p>It is zero at the beginning, because the ions are independent of each other then.</p></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">The XY model</option><option value="2">A single excited ion</option></select></label>
+<a href="trapped_ions.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">IONS, COUPLING = <i class="n">11</i>, <i class="n">1.0</i>
+</span><span id="L5" data-n="5">EXPONENTS = (<i class="n">0.63</i>, <i class="n">0.83</i>, <i class="n">1.00</i>, <i class="n">1.19</i>)                    <i class="c"># the values of the experiment</i>
+</span><span id="L6" data-n="6">
+</span><span id="L7" data-n="7">qubits = pt.Qubits(IONS)
+</span><span id="L8" data-n="8">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="L9" data-n="9">start = qubits.computational_basis_state([<i class="n">1</i>] * IONS)
+</span><span id="L10" data-n="10">
+</span><span id="L11" data-n="11">
+</span><span id="L12" data-n="12"><i class="k">def</i> strength(i, j, exponent):
+</span><span id="L13" data-n="13">    <i class="k">return</i> COUPLING / abs(i - j) ** exponent <i class="k">if</i> i != j <i class="k">else</i> <i class="n">0.0</i>
+</span><span id="L14" data-n="14">
+</span><span id="L15" data-n="15">
+</span><span id="L16" data-n="16"><i class="k">def</i> hamiltonian(exponent):
+</span><span id="L17" data-n="17">    <i class="k">return</i> sum(strength(i, j, exponent) * x[i] * x[j] <i class="k">for</i> j <i class="k">in</i> range(IONS) <i class="k">for</i> i <i class="k">in</i> range(j))
+</span><span id="L18" data-n="18">
+</span><span id="L19" data-n="19">
+</span><span id="L20" data-n="20"><i class="k">def</i> correlation(i, j, exponent, time):
+</span><span id="L21" data-n="21">    evolution = pt.time_evolution(hamiltonian(exponent), time)
+</span><span id="L22" data-n="22">    values = [pt.expectation(observable, start, evolution).compute().value
+</span><span id="L23" data-n="23">              <i class="k">for</i> observable <i class="k">in</i> (z[i] * z[j], z[i], z[j])]
+</span><span id="L24" data-n="24">    <i class="k">return</i> values[<i class="n">0</i>] - values[<i class="n">1</i>] * values[<i class="n">2</i>]
+</span><span id="L25" data-n="25">
+</span><span id="L26" data-n="26">
+</span><span id="L27" data-n="27"><i class="k">def</i> exact(i, j, exponent, time):
+</span><span id="L28" data-n="28">    others = [k <i class="k">for</i> k <i class="k">in</i> range(IONS) <i class="k">if</i> k <i class="k">not</i> <i class="k">in</i> (i, j)]
+</span><span id="L29" data-n="29">    first = np.array([strength(i, k, exponent) <i class="k">for</i> k <i class="k">in</i> others])
+</span><span id="L30" data-n="30">    second = np.array([strength(j, k, exponent) <i class="k">for</i> k <i class="k">in</i> others])
+</span><span id="L31" data-n="31">    together = (np.prod(np.cos(<i class="n">2</i> * (first + second) * time))
+</span><span id="L32" data-n="32">                + np.prod(np.cos(<i class="n">2</i> * (first - second) * time))) / <i class="n">2</i>
+</span><span id="L33" data-n="33">    alone = np.prod(np.cos(<i class="n">2</i> * first * time)) * np.prod(np.cos(<i class="n">2</i> * second * time))
+</span><span id="L34" data-n="34">    <i class="k">return</i> together - alone * np.cos(<i class="n">2</i> * strength(i, j, exponent) * time) ** <i class="n">2</i>
+</span><span id="L35" data-n="35">
+</span><span id="L36" data-n="36">
+</span><span id="L37" data-n="37"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L38" data-n="38">    print(<i class="s">"exponent   ions     J t = 0.1   exact       J t = 0.3   exact"</i>)
+</span><span id="L39" data-n="39">    <i class="k">for</i> exponent <i class="k">in</i> EXPONENTS:
+</span><span id="L40" data-n="40">        <i class="k">for</i> other <i class="k">in</i> (<i class="n">1</i>, <i class="n">5</i>, <i class="n">10</i>):
+</span><span id="L41" data-n="41">            row = [function(<i class="n">0</i>, other, exponent, time) <i class="k">for</i> time <i class="k">in</i> (<i class="n">0.1</i>, <i class="n">0.3</i>)
+</span><span id="L42" data-n="42">                   <i class="k">for</i> function <i class="k">in</i> (correlation, exact)]
+</span><span id="L43" data-n="43">            print(<i class="s">f"</i>{exponent:<i class="s">.2f</i>}<i class="s">       1, </i>{other + <i class="n">1</i>:<i class="s">&lt;2</i>}<i class="s">"</i>
+</span><span id="L44" data-n="44">                  + <i class="s">""</i>.join(<i class="s">f"</i><i class="s">   </i>{value:<i class="s">+.6f</i>}<i class="s">"</i> <i class="k">for</i> value <i class="k">in</i> row))
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: The XY model" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><span id="c1L4" data-n="4">IONS, COUPLING = <i class="n">11</i>, <i class="n">1.0</i>
+</span><span id="c1L5" data-n="5">EXPONENTS = (<i class="n">0.63</i>, <i class="n">0.83</i>, <i class="n">1.00</i>, <i class="n">1.19</i>)                    <i class="c"># the values of the experiment</i>
+</span><span id="c1L6" data-n="6">
+</span><span id="c1L7" data-n="7">qubits = pt.Qubits(IONS)
+</span><span id="c1L8" data-n="8">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="c1L9" data-n="9">start = qubits.computational_basis_state([<i class="n">1</i>] * IONS)
+</span><span id="c1L10" data-n="10">
+</span><span id="c1L11" data-n="11">
+</span><span id="c1L12" data-n="12"><i class="k">def</i> strength(i, j, exponent):
+</span><span id="c1L13" data-n="13">    <i class="k">return</i> COUPLING / abs(i - j) ** exponent <i class="k">if</i> i != j <i class="k">else</i> <i class="n">0.0</i>
+</span><span id="c1L14" data-n="14">
+</span><span id="c1L15" data-n="15">
+</span><del><i class="k">def</i> hamiltonian(exponent):
+</del><del>    <i class="k">return</i> sum(strength(i, j, exponent) * x[i] * x[j] <i class="k">for</i> j <i class="k">in</i> range(IONS) <i class="k">for</i> i <i class="k">in</i> range(j))
+</del><ins id="c1L16" data-n="16"><i class="k">def</i> hamiltonian(exponent):
+</ins><ins id="c1L17" data-n="17">    <i class="k">return</i> sum(strength(i, j, exponent) * (x[i] * x[j] + z[i] * z[j]) / <i class="n">2</i>
+</ins><ins id="c1L18" data-n="18">               <i class="k">for</i> j <i class="k">in</i> range(IONS) <i class="k">for</i> i <i class="k">in</i> range(j))
+</ins><span id="c1L19" data-n="19">
+</span><span id="c1L20" data-n="20">
+</span><span id="c1L21" data-n="21"><i class="k">def</i> correlation(i, j, exponent, time):
+</span><span id="c1L22" data-n="22">    evolution = pt.time_evolution(hamiltonian(exponent), time)
+</span><span id="c1L23" data-n="23">    values = [pt.expectation(observable, start, evolution).compute().value
+</span><span id="c1L24" data-n="24">              <i class="k">for</i> observable <i class="k">in</i> (z[i] * z[j], z[i], z[j])]
+</span><span id="c1L25" data-n="25">    <i class="k">return</i> values[<i class="n">0</i>] - values[<i class="n">1</i>] * values[<i class="n">2</i>]
+</span><span id="c1L26" data-n="26">
+</span><span id="c1L27" data-n="27">
+</span><span id="c1L28" data-n="28"><i class="k">def</i> exact(i, j, exponent, time):
+</span><span id="c1L29" data-n="29">    others = [k <i class="k">for</i> k <i class="k">in</i> range(IONS) <i class="k">if</i> k <i class="k">not</i> <i class="k">in</i> (i, j)]
+</span><span id="c1L30" data-n="30">    first = np.array([strength(i, k, exponent) <i class="k">for</i> k <i class="k">in</i> others])
+</span><span id="c1L31" data-n="31">    second = np.array([strength(j, k, exponent) <i class="k">for</i> k <i class="k">in</i> others])
+</span><span id="c1L32" data-n="32">    together = (np.prod(np.cos(<i class="n">2</i> * (first + second) * time))
+</span><span id="c1L33" data-n="33">                + np.prod(np.cos(<i class="n">2</i> * (first - second) * time))) / <i class="n">2</i>
+</span><span id="c1L34" data-n="34">    alone = np.prod(np.cos(<i class="n">2</i> * first * time)) * np.prod(np.cos(<i class="n">2</i> * second * time))
+</span><span id="c1L35" data-n="35">    <i class="k">return</i> together - alone * np.cos(<i class="n">2</i> * strength(i, j, exponent) * time) ** <i class="n">2</i>
+</span><span id="c1L36" data-n="36">
+</span><span id="c1L37" data-n="37">
+</span><span id="c1L38" data-n="38"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L39" data-n="39">    print(<i class="s">"exponent   ions     J t = 0.1   exact       J t = 0.3   exact"</i>)
+</span><span id="c1L40" data-n="40">    <i class="k">for</i> exponent <i class="k">in</i> EXPONENTS:
+</span><span id="c1L41" data-n="41">        <i class="k">for</i> other <i class="k">in</i> (<i class="n">1</i>, <i class="n">5</i>, <i class="n">10</i>):
+</span><span id="c1L42" data-n="42">            row = [function(<i class="n">0</i>, other, exponent, time) <i class="k">for</i> time <i class="k">in</i> (<i class="n">0.1</i>, <i class="n">0.3</i>)
+</span><span id="c1L43" data-n="43">                   <i class="k">for</i> function <i class="k">in</i> (correlation, exact)]
+</span><span id="c1L44" data-n="44">            print(<i class="s">f"</i>{exponent:<i class="s">.2f</i>}<i class="s">       1, </i>{other + <i class="n">1</i>:<i class="s">&lt;2</i>}<i class="s">"</i>
+</span><span id="c1L45" data-n="45">                  + <i class="s">""</i>.join(<i class="s">f"</i><i class="s">   </i>{value:<i class="s">+.6f</i>}<i class="s">"</i> <i class="k">for</i> value <i class="k">in</i> row))
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: A single excited ion" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><del>IONS, COUPLING = <i class="n">11</i>, <i class="n">1.0</i>
+</del><del>EXPONENTS = (<i class="n">0.63</i>, <i class="n">0.83</i>, <i class="n">1.00</i>, <i class="n">1.19</i>)                    <i class="c"># the values of the experiment</i>
+</del><ins id="c2L4" data-n="4">IONS, COUPLING = <i class="n">15</i>, <i class="n">1.0</i>
+</ins><ins id="c2L5" data-n="5">EXPONENTS = (<i class="n">0.75</i>, <i class="n">1.07</i>, <i class="n">1.41</i>)
+</ins><span id="c2L6" data-n="6">
+</span><span id="c2L7" data-n="7">qubits = pt.Qubits(IONS)
+</span><del>x, z = qubits.pauli_x, qubits.pauli_z
+</del><del>start = qubits.computational_basis_state([<i class="n">1</i>] * IONS)
+</del><ins id="c2L8" data-n="8">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</ins><ins id="c2L9" data-n="9">start = qubits.computational_basis_state([int(ion == IONS // <i class="n">2</i>) <i class="k">for</i> ion <i class="k">in</i> range(IONS)])
+</ins><span id="c2L10" data-n="10">
+</span><span id="c2L11" data-n="11">
+</span><span id="c2L12" data-n="12"><i class="k">def</i> strength(i, j, exponent):
+</span><span id="c2L13" data-n="13">    <i class="k">return</i> COUPLING / abs(i - j) ** exponent <i class="k">if</i> i != j <i class="k">else</i> <i class="n">0.0</i>
+</span><span id="c2L14" data-n="14">
+</span><span id="c2L15" data-n="15">
+</span><span id="c2L16" data-n="16"><i class="k">def</i> hamiltonian(exponent):
+</span><del>    <i class="k">return</i> sum(strength(i, j, exponent) * x[i] * x[j] <i class="k">for</i> j <i class="k">in</i> range(IONS) <i class="k">for</i> i <i class="k">in</i> range(j))
+</del><ins id="c2L17" data-n="17">    <i class="k">return</i> sum(strength(i, j, exponent) * (x[i] * x[j] + y[i] * y[j]) / <i class="n">2</i>
+</ins><ins id="c2L18" data-n="18">               <i class="k">for</i> j <i class="k">in</i> range(IONS) <i class="k">for</i> i <i class="k">in</i> range(j))
+</ins><span id="c2L19" data-n="19">
+</span><span id="c2L20" data-n="20">
+</span><span id="c2L21" data-n="21"><i class="k">def</i> correlation(i, j, exponent, time):
+</span><span id="c2L22" data-n="22">    evolution = pt.time_evolution(hamiltonian(exponent), time)
+</span><span id="c2L23" data-n="23">    values = [pt.expectation(observable, start, evolution).compute().value
+</span><span id="c2L24" data-n="24">              <i class="k">for</i> observable <i class="k">in</i> (z[i] * z[j], z[i], z[j])]
+</span><span id="c2L25" data-n="25">    <i class="k">return</i> values[<i class="n">0</i>] - values[<i class="n">1</i>] * values[<i class="n">2</i>]
+</span><span id="c2L26" data-n="26">
+</span><span id="c2L27" data-n="27">
+</span><span id="c2L28" data-n="28"><i class="k">def</i> exact(i, j, exponent, time):
+</span><span id="c2L29" data-n="29">    others = [k <i class="k">for</i> k <i class="k">in</i> range(IONS) <i class="k">if</i> k <i class="k">not</i> <i class="k">in</i> (i, j)]
+</span><span id="c2L30" data-n="30">    first = np.array([strength(i, k, exponent) <i class="k">for</i> k <i class="k">in</i> others])
+</span><span id="c2L31" data-n="31">    second = np.array([strength(j, k, exponent) <i class="k">for</i> k <i class="k">in</i> others])
+</span><span id="c2L32" data-n="32">    together = (np.prod(np.cos(<i class="n">2</i> * (first + second) * time))
+</span><span id="c2L33" data-n="33">                + np.prod(np.cos(<i class="n">2</i> * (first - second) * time))) / <i class="n">2</i>
+</span><span id="c2L34" data-n="34">    alone = np.prod(np.cos(<i class="n">2</i> * first * time)) * np.prod(np.cos(<i class="n">2</i> * second * time))
+</span><span id="c2L35" data-n="35">    <i class="k">return</i> together - alone * np.cos(<i class="n">2</i> * strength(i, j, exponent) * time) ** <i class="n">2</i>
+</span><span id="c2L36" data-n="36">
+</span><span id="c2L37" data-n="37">
+</span><span id="c2L38" data-n="38"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><del>    print(<i class="s">"exponent   ions     J t = 0.1   exact       J t = 0.3   exact"</i>)
+</del><ins id="c2L39" data-n="39">    print(<i class="s">"exponent   ion   J t = 1    exact"</i>)
+</ins><span id="c2L40" data-n="40">    <i class="k">for</i> exponent <i class="k">in</i> EXPONENTS:
+</span><del>        <i class="k">for</i> other <i class="k">in</i> (<i class="n">1</i>, <i class="n">5</i>, <i class="n">10</i>):
+</del><del>            row = [function(<i class="n">0</i>, other, exponent, time) <i class="k">for</i> time <i class="k">in</i> (<i class="n">0.1</i>, <i class="n">0.3</i>)
+</del><del>                   <i class="k">for</i> function <i class="k">in</i> (correlation, exact)]
+</del><del>            print(<i class="s">f"</i>{exponent:<i class="s">.2f</i>}<i class="s">       1, </i>{other + <i class="n">1</i>:<i class="s">&lt;2</i>}<i class="s">"</i>
+</del><del>                  + <i class="s">""</i>.join(<i class="s">f"</i><i class="s">   </i>{value:<i class="s">+.6f</i>}<i class="s">"</i> <i class="k">for</i> value <i class="k">in</i> row))
+</del><ins id="c2L41" data-n="41">        evolution = pt.time_evolution(hamiltonian(exponent), <i class="n">1.0</i>)
+</ins><ins id="c2L42" data-n="42">        couplings = [[strength(i, j, exponent) <i class="k">for</i> j <i class="k">in</i> range(IONS)] <i class="k">for</i> i <i class="k">in</i> range(IONS)]
+</ins><ins id="c2L43" data-n="43">        levels, waves = np.linalg.eigh(couplings)
+</ins><ins id="c2L44" data-n="44">        wave = waves @ (np.exp(-<i class="n">1j</i> * levels) * waves[IONS // <i class="n">2</i>])
+</ins><ins id="c2L45" data-n="45">        <i class="k">for</i> ion <i class="k">in</i> (<i class="n">7</i>, <i class="n">8</i>, <i class="n">14</i>):
+</ins><ins id="c2L46" data-n="46">            result = pt.expectation((<i class="n">1</i> - z[ion]) / <i class="n">2</i>, start, evolution).compute()
+</ins><ins id="c2L47" data-n="47">            print(<i class="s">f"</i>{exponent:<i class="s">.2f</i>}<i class="s">       </i>{ion + <i class="n">1</i>:<i class="s">&lt;2</i>}<i class="s">    </i>{result.value:<i class="s">.4f</i>}<i class="s">"</i>
+</ins><ins id="c2L48" data-n="48">                  <i class="s">f"</i><i class="s">     </i>{abs(wave[ion]) ** <i class="n">2</i>:<i class="s">.4f</i>}<i class="s">"</i>)
+</ins></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">2 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>3 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">exponent   ions     J t = 0.1   exact       J t = 0.3   exact
+0.63       1, 2    +0.038518   +0.038518   +0.258411   +0.258411
+0.63       1, 6    +0.008022   +0.008022   +0.138764   +0.138764
+0.63       1, 11   +0.003562   +0.003562   +0.076342   +0.076342
+0.83       1, 2    +0.038241   +0.038241   +0.244204   +0.244204
+0.83       1, 6    +0.004077   +0.004077   +0.076419   +0.076419
+0.83       1, 11   +0.001343   +0.001343   +0.030523   +0.030523
+1.00       1, 2    +0.038254   +0.038254   +0.242623   +0.242623
+1.00       1, 6    +0.002308   +0.002308   +0.044985   +0.044985
+1.00       1, 11   +0.000588   +0.000588   +0.013453   +0.013453
+1.19       1, 2    +0.038330   +0.038330   +0.244926   +0.244926
+1.19       1, 6    +0.001230   +0.001230   +0.024599   +0.024599
+1.19       1, 11   +0.000234   +0.000234   +0.005272   +0.005272</pre><pre class="output" data-version="1" tabindex="0" hidden>exponent   ions     J t = 0.1   exact       J t = 0.3   exact
+0.63       1, 2    +0.009711   +0.038518   +0.071100   +0.258411
+0.63       1, 6    +0.001545   +0.008022   +0.029604   +0.138764
+0.63       1, 11   +0.000672   +0.003562   +0.015484   +0.076342
+0.83       1, 2    +0.009761   +0.038241   +0.073239   +0.244204
+0.83       1, 6    +0.000800   +0.004077   +0.014778   +0.076419
+0.83       1, 11   +0.000261   +0.001343   +0.005823   +0.030523
+1.00       1, 2    +0.009801   +0.038254   +0.075607   +0.242623
+1.00       1, 6    +0.000459   +0.002308   +0.008447   +0.044985
+1.00       1, 11   +0.000117   +0.000588   +0.002499   +0.013453
+1.19       1, 2    +0.009835   +0.038330   +0.077797   +0.244926
+1.19       1, 6    +0.000247   +0.001230   +0.004532   +0.024599
+1.19       1, 11   +0.000048   +0.000234   +0.000971   +0.005272</pre><pre class="output" data-version="2" tabindex="0" hidden>exponent   ion   J t = 1    exact
+0.75       8     <a href="#c2L46" data-to="46" title="Computed in line 46">0.5452</a>     <a href="#c2L44" data-to="44" title="Computed in line 44">0.5457</a>
+0.75       9     <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">0.1439</a>     <a href="#c2L44" data-to="44" title="Computed in line 44" tabindex="-1">0.1439</a>
+0.75       15    <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">0.0121</a>     <a href="#c2L44" data-to="44" title="Computed in line 44" tabindex="-1">0.0119</a>
+1.07       8     <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">0.3744</a>     <a href="#c2L44" data-to="44" title="Computed in line 44" tabindex="-1">0.3737</a>
+1.07       9     <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">0.1195</a>     <a href="#c2L44" data-to="44" title="Computed in line 44" tabindex="-1">0.1189</a>
+1.07       15    <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">0.0121</a>     <a href="#c2L44" data-to="44" title="Computed in line 44" tabindex="-1">0.0119</a>
+1.41       8     <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">0.2197</a>     <a href="#c2L44" data-to="44" title="Computed in line 44" tabindex="-1">0.2188</a>
+1.41       9     <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">0.1706</a>     <a href="#c2L44" data-to="44" title="Computed in line 44" tabindex="-1">0.1697</a>
+1.41       15    <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">0.0045</a>     <a href="#c2L44" data-to="44" title="Computed in line 44" tabindex="-1">0.0044</a></pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>The exact column is Eq. (4) of the paper. All terms of the Hamiltonian commute, so that every ion turns by an angle that depends only on the states of the others, and the correlation becomes a product of cosines. PathTube does not use this and follows the state of the 11 ions. The two share only the couplings.</p>
+<p>At <math><mrow><mi>J</mi><mi>t</mi><mo>=</mo><mn>0.1</mn></mrow></math> the correlation of the two ends is about 15 times larger for <math><mrow><mi>α</mi><mo>=</mo><mn>0.63</mn></mrow></math> than for <span class="kept"><math><mrow><mi>α</mi><mo>=</mo><mn>1.19</mn></mrow></math>.</span> The nearest neighbours hardly notice the difference.</p></section>
+<section><h2 id="changes">Changes</h2>
+<p>Every change was made to the program above and run.</p>
+<section class="change"><h3 id="the-xy-model">The XY model</h3>
+<p>The experiment also used couplings in two directions. Their terms do not commute, and the formula does not apply any more.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="16" style="--in: 2"><i class="k">def</i> hamiltonian(exponent):
+</span><span data-n="17" style="--in: 6">    <i class="k">return</i> sum(strength(i, j, exponent) * x[i] * x[j] <i class="k">for</i> j <i class="k">in</i> range(IONS) <i class="k">for</i> i <i class="k">in</i> range(j))
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="16" style="--in: 2"><i class="k">def</i> hamiltonian(exponent):
+</span><span data-n="17" style="--in: 6">    <i class="k">return</i> sum(strength(i, j, exponent) * (x[i] * x[j] + z[i] * z[j]) / <i class="n">2</i>
+</span><span data-n="18" style="--in: 17">               <i class="k">for</i> j <i class="k">in</i> range(IONS) <i class="k">for</i> i <i class="k">in</i> range(j))
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>3 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">exponent   ions     J t = 0.1   exact       J t = 0.3   exact
+0.63       1, 2    +0.009711   +0.038518   +0.071100   +0.258411
+0.63       1, 6    +0.001545   +0.008022   +0.029604   +0.138764
+0.63       1, 11   +0.000672   +0.003562   +0.015484   +0.076342
+0.83       1, 2    +0.009761   +0.038241   +0.073239   +0.244204
+0.83       1, 6    +0.000800   +0.004077   +0.014778   +0.076419
+0.83       1, 11   +0.000261   +0.001343   +0.005823   +0.030523
+1.00       1, 2    +0.009801   +0.038254   +0.075607   +0.242623
+1.00       1, 6    +0.000459   +0.002308   +0.008447   +0.044985
+1.00       1, 11   +0.000117   +0.000588   +0.002499   +0.013453
+1.19       1, 2    +0.009835   +0.038330   +0.077797   +0.244926
+1.19       1, 6    +0.000247   +0.001230   +0.004532   +0.024599
+1.19       1, 11   +0.000048   +0.000234   +0.000971   +0.005272</pre></section>
+<section class="change"><h3 id="a-single-excited-ion">A single excited ion</h3>
+<p>P. Jurcevic et al., Nature 511, 202 (2014), excited one ion in a chain of 15 and followed the excitation. It moves like one particle that can hop between all sites, so the exact value comes from a matrix with 15 rows. The last column is the probability of finding it on the ion itself, its neighbour, or the end of the chain.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="4" style="--in: 2">IONS, COUPLING = <i class="n">11</i>, <i class="n">1.0</i>
+</span><span data-n="5" style="--in: 2">EXPONENTS = (<i class="n">0.63</i>, <i class="n">0.83</i>, <i class="n">1.00</i>, <i class="n">1.19</i>)                    <i class="c"># the values of the experiment</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="4" style="--in: 2">IONS, COUPLING = <i class="n">15</i>, <i class="n">1.0</i>
+</span><span data-n="5" style="--in: 2">EXPONENTS = (<i class="n">0.75</i>, <i class="n">1.07</i>, <i class="n">1.41</i>)
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="8" style="--in: 2">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span data-n="9" style="--in: 2">start = qubits.computational_basis_state([<i class="n">1</i>] * IONS)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="8" style="--in: 2">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span data-n="9" style="--in: 2">start = qubits.computational_basis_state([int(ion == IONS // <i class="n">2</i>) <i class="k">for</i> ion <i class="k">in</i> range(IONS)])
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="17" style="--in: 6">    <i class="k">return</i> sum(strength(i, j, exponent) * x[i] * x[j] <i class="k">for</i> j <i class="k">in</i> range(IONS) <i class="k">for</i> i <i class="k">in</i> range(j))
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="17" style="--in: 6">    <i class="k">return</i> sum(strength(i, j, exponent) * (x[i] * x[j] + y[i] * y[j]) / <i class="n">2</i>
+</span><span data-n="18" style="--in: 17">               <i class="k">for</i> j <i class="k">in</i> range(IONS) <i class="k">for</i> i <i class="k">in</i> range(j))
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="38" style="--in: 6">    print(<i class="s">"exponent   ions     J t = 0.1   exact       J t = 0.3   exact"</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="39" style="--in: 6">    print(<i class="s">"exponent   ion   J t = 1    exact"</i>)
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="40" style="--in: 10">        <i class="k">for</i> other <i class="k">in</i> (<i class="n">1</i>, <i class="n">5</i>, <i class="n">10</i>):
+</span><span data-n="41" style="--in: 14">            row = [function(<i class="n">0</i>, other, exponent, time) <i class="k">for</i> time <i class="k">in</i> (<i class="n">0.1</i>, <i class="n">0.3</i>)
+</span><span data-n="42" style="--in: 21">                   <i class="k">for</i> function <i class="k">in</i> (correlation, exact)]
+</span><span data-n="43" style="--in: 14">            print(<i class="s">f"</i>{exponent:<i class="s">.2f</i>}<i class="s">       1, </i>{other + <i class="n">1</i>:<i class="s">&lt;2</i>}<i class="s">"</i>
+</span><span data-n="44" style="--in: 20">                  + <i class="s">""</i>.join(<i class="s">f"</i><i class="s">   </i>{value:<i class="s">+.6f</i>}<i class="s">"</i> <i class="k">for</i> value <i class="k">in</i> row))
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="41" style="--in: 10">        evolution = pt.time_evolution(hamiltonian(exponent), <i class="n">1.0</i>)
+</span><span data-n="42" style="--in: 10">        couplings = [[strength(i, j, exponent) <i class="k">for</i> j <i class="k">in</i> range(IONS)] <i class="k">for</i> i <i class="k">in</i> range(IONS)]
+</span><span data-n="43" style="--in: 10">        levels, waves = np.linalg.eigh(couplings)
+</span><span data-n="44" style="--in: 10">        wave = waves @ (np.exp(-<i class="n">1j</i> * levels) * waves[IONS // <i class="n">2</i>])
+</span><span data-n="45" style="--in: 10">        <i class="k">for</i> ion <i class="k">in</i> (<i class="n">7</i>, <i class="n">8</i>, <i class="n">14</i>):
+</span><span data-n="46" style="--in: 14">            result = pt.expectation((<i class="n">1</i> - z[ion]) / <i class="n">2</i>, start, evolution).compute()
+</span><span data-n="47" style="--in: 14">            print(<i class="s">f"</i>{exponent:<i class="s">.2f</i>}<i class="s">       </i>{ion + <i class="n">1</i>:<i class="s">&lt;2</i>}<i class="s">    </i>{result.value:<i class="s">.4f</i>}<i class="s">"</i>
+</span><span data-n="48" style="--in: 20">                  <i class="s">f"</i><i class="s">     </i>{abs(wave[ion]) ** <i class="n">2</i>:<i class="s">.4f</i>}<i class="s">"</i>)
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>less than 1 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">exponent   ion   J t = 1    exact
+0.75       8     0.5452     0.5457
+0.75       9     0.1439     0.1439
+0.75       15    0.0121     0.0119
+1.07       8     0.3744     0.3737
+1.07       9     0.1195     0.1189
+1.07       15    0.0121     0.0119
+1.41       8     0.2197     0.2188
+1.41       9     0.1706     0.1697
+1.41       15    0.0045     0.0044</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="kicked_ising_127.html"><span>Previous</span> Kicked Ising model on 127 qubits</a><a href="time_crystal.html"><span>Next</span> Discrete time crystal</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="trapped_ions.md">trapped_ions.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Long-range interacting ions
+
+If only neighbours interact, a signal travels through a quantum system with a limited speed, much like light. Ions in a trap interact over long distances, and in 2014 two experiments followed how correlations spread there. This program computes the correlations in a chain of 11 ions with the four power laws of one of these experiments.
+
+- System: trapped ions
+- Lattice: all pairs
+- Evolution: constant Hamiltonian
+- Observable: correlation
+- Size: 11 ions
+- Compared with: exact formula
+- Paper: [P. Richerme et al., Non-local propagation of correlations in quantum systems with long-range interactions, Nature 511, 198 (2014)](https://doi.org/10.1038/nature13450)
+
+## Model
+
+Lasers couple all ions to each other. The coupling decreases with the distance as a power $\alpha$, which the experiment can choose:
+
+$$
+H = \sum_{i&lt;j} J_{ij} X_i X_j, \qquad J_{ij} = \frac{J}{|i-j|^\alpha}
+$$
+
+All ions start in the lower state $|1\rangle$ along z. The measured value is the correlation of two ions:
+
+$$
+C_{ij}(t) = \langle Z_i Z_j \rangle - \langle Z_i \rangle \langle Z_j \rangle
+$$
+
+It is zero at the beginning, because the ions are independent of each other then.
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.3).
+
+```python
+import numpy as np
+import pathtube as pt
+
+IONS, COUPLING = 11, 1.0
+EXPONENTS = (0.63, 0.83, 1.00, 1.19)                    # the values of the experiment
+
+qubits = pt.Qubits(IONS)
+x, z = qubits.pauli_x, qubits.pauli_z
+start = qubits.computational_basis_state([1] * IONS)
+
+
+def strength(i, j, exponent):
+    return COUPLING / abs(i - j) ** exponent if i != j else 0.0
+
+
+def hamiltonian(exponent):
+    return sum(strength(i, j, exponent) * x[i] * x[j] for j in range(IONS) for i in range(j))
+
+
+def correlation(i, j, exponent, time):
+    evolution = pt.time_evolution(hamiltonian(exponent), time)
+    values = [pt.expectation(observable, start, evolution).compute().value
+              for observable in (z[i] * z[j], z[i], z[j])]
+    return values[0] - values[1] * values[2]
+
+
+def exact(i, j, exponent, time):
+    others = [k for k in range(IONS) if k not in (i, j)]
+    first = np.array([strength(i, k, exponent) for k in others])
+    second = np.array([strength(j, k, exponent) for k in others])
+    together = (np.prod(np.cos(2 * (first + second) * time))
+                + np.prod(np.cos(2 * (first - second) * time))) / 2
+    alone = np.prod(np.cos(2 * first * time)) * np.prod(np.cos(2 * second * time))
+    return together - alone * np.cos(2 * strength(i, j, exponent) * time) ** 2
+
+
+if __name__ == "__main__":
+    print("exponent   ions     J t = 0.1   exact       J t = 0.3   exact")
+    for exponent in EXPONENTS:
+        for other in (1, 5, 10):
+            row = [function(0, other, exponent, time) for time in (0.1, 0.3)
+                   for function in (correlation, exact)]
+            print(f"{exponent:.2f}       1, {other + 1:&lt;2}"
+                  + "".join(f"   {value:+.6f}" for value in row))
+```
+
+## Output
+
+Printed by this program in 2 s on a CPU.
+
+```text
+exponent   ions     J t = 0.1   exact       J t = 0.3   exact
+0.63       1, 2    +0.038518   +0.038518   +0.258411   +0.258411
+0.63       1, 6    +0.008022   +0.008022   +0.138764   +0.138764
+0.63       1, 11   +0.003562   +0.003562   +0.076342   +0.076342
+0.83       1, 2    +0.038241   +0.038241   +0.244204   +0.244204
+0.83       1, 6    +0.004077   +0.004077   +0.076419   +0.076419
+0.83       1, 11   +0.001343   +0.001343   +0.030523   +0.030523
+1.00       1, 2    +0.038254   +0.038254   +0.242623   +0.242623
+1.00       1, 6    +0.002308   +0.002308   +0.044985   +0.044985
+1.00       1, 11   +0.000588   +0.000588   +0.013453   +0.013453
+1.19       1, 2    +0.038330   +0.038330   +0.244926   +0.244926
+1.19       1, 6    +0.001230   +0.001230   +0.024599   +0.024599
+1.19       1, 11   +0.000234   +0.000234   +0.005272   +0.005272
+```
+
+## Why the result is right
+
+The exact column is Eq. (4) of the paper. All terms of the Hamiltonian commute, so that every ion turns by an angle that depends only on the states of the others, and the correlation becomes a product of cosines. PathTube does not use this and follows the state of the 11 ions. The two share only the couplings.
+
+At $Jt = 0.1$ the correlation of the two ends is about 15 times larger for $\alpha = 0.63$ than for $\alpha = 1.19$. The nearest neighbours hardly notice the difference.
+
+## Changes
+
+Every change is made to the program above, and was run.
+
+### The XY model
+
+The experiment also used couplings in two directions. Their terms do not commute, and the formula does not apply any more.
+
+```diff
+-def hamiltonian(exponent):
+-    return sum(strength(i, j, exponent) * x[i] * x[j] for j in range(IONS) for i in range(j))
++def hamiltonian(exponent):
++    return sum(strength(i, j, exponent) * (x[i] * x[j] + z[i] * z[j]) / 2
++               for j in range(IONS) for i in range(j))
+```
+
+Output (3 s):
+
+```text
+exponent   ions     J t = 0.1   exact       J t = 0.3   exact
+0.63       1, 2    +0.009711   +0.038518   +0.071100   +0.258411
+0.63       1, 6    +0.001545   +0.008022   +0.029604   +0.138764
+0.63       1, 11   +0.000672   +0.003562   +0.015484   +0.076342
+0.83       1, 2    +0.009761   +0.038241   +0.073239   +0.244204
+0.83       1, 6    +0.000800   +0.004077   +0.014778   +0.076419
+0.83       1, 11   +0.000261   +0.001343   +0.005823   +0.030523
+1.00       1, 2    +0.009801   +0.038254   +0.075607   +0.242623
+1.00       1, 6    +0.000459   +0.002308   +0.008447   +0.044985
+1.00       1, 11   +0.000117   +0.000588   +0.002499   +0.013453
+1.19       1, 2    +0.009835   +0.038330   +0.077797   +0.244926
+1.19       1, 6    +0.000247   +0.001230   +0.004532   +0.024599
+1.19       1, 11   +0.000048   +0.000234   +0.000971   +0.005272
+```
+
+### A single excited ion
+
+P. Jurcevic et al., Nature 511, 202 (2014), excited one ion in a chain of 15 and followed the excitation. It moves like one particle that can hop between all sites, so the exact value comes from a matrix with 15 rows. The last column is the probability of finding it on the ion itself, its neighbour, or the end of the chain.
+
+```diff
+-IONS, COUPLING = 11, 1.0
+-EXPONENTS = (0.63, 0.83, 1.00, 1.19)                    # the values of the experiment
++IONS, COUPLING = 15, 1.0
++EXPONENTS = (0.75, 1.07, 1.41)
+
+-x, z = qubits.pauli_x, qubits.pauli_z
+-start = qubits.computational_basis_state([1] * IONS)
++x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
++start = qubits.computational_basis_state([int(ion == IONS // 2) for ion in range(IONS)])
+
+-    return sum(strength(i, j, exponent) * x[i] * x[j] for j in range(IONS) for i in range(j))
++    return sum(strength(i, j, exponent) * (x[i] * x[j] + y[i] * y[j]) / 2
++               for j in range(IONS) for i in range(j))
+
+-    print("exponent   ions     J t = 0.1   exact       J t = 0.3   exact")
++    print("exponent   ion   J t = 1    exact")
+
+-        for other in (1, 5, 10):
+-            row = [function(0, other, exponent, time) for time in (0.1, 0.3)
+-                   for function in (correlation, exact)]
+-            print(f"{exponent:.2f}       1, {other + 1:&lt;2}"
+-                  + "".join(f"   {value:+.6f}" for value in row))
++        evolution = pt.time_evolution(hamiltonian(exponent), 1.0)
++        couplings = [[strength(i, j, exponent) for j in range(IONS)] for i in range(IONS)]
++        levels, waves = np.linalg.eigh(couplings)
++        wave = waves @ (np.exp(-1j * levels) * waves[IONS // 2])
++        for ion in (7, 8, 14):
++            result = pt.expectation((1 - z[ion]) / 2, start, evolution).compute()
++            print(f"{exponent:.2f}       {ion + 1:&lt;2}    {result.value:.4f}"
++                  f"     {abs(wave[ion]) ** 2:.4f}")
+```
+
+Output (less than 1 s):
+
+```text
+exponent   ion   J t = 1    exact
+0.75       8     0.5452     0.5457
+0.75       9     0.1439     0.1439
+0.75       15    0.0121     0.0119
+1.07       8     0.3744     0.3737
+1.07       9     0.1195     0.1189
+1.07       15    0.0121     0.0119
+1.41       8     0.2197     0.2188
+1.41       9     0.1706     0.1697
+1.41       15    0.0045     0.0044
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#the-xy-model">The XY model</a></li><li class="depth2"><a href="#a-single-excited-ion">A single excited ion</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/trapped_ions.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

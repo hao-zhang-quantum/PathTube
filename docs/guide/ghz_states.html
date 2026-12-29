@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bell and GHZ states | PathTube</title>
+<meta name="description" content="Twenty qubits that agree in every measurement along z, and react to a rotation twenty times as fast as one.">
+<link rel="alternate" type="text/markdown" href="ghz_states.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.3</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><ul><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="ghz_states.html" aria-current="page">Bell and GHZ states</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#a-bell-state">A Bell state</a></li><li class="depth2"><a href="#sixty-qubits">Sixty qubits</a></li><li class="depth2"><a href="#a-partial-superposition">A partial superposition</a></li></ul></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.3</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Basics</p><h1>Bell and GHZ states</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">One gate puts a qubit into a superposition of 0 and 1, and a row of controlled-NOT gates copies the bit to all other qubits. In the GHZ state that results, every single qubit looks random, and still all of them agree. This program builds the state on 20 qubits and measures one qubit, a pair, and all of them together.</p>
+<dl class="facts"><div><dt>Size</dt><dd>20 qubits</dd></div><div><dt>Run time</dt><dd>less than 1 s</dd></div><div><dt>Compared with</dt><dd>exact formula</dd></div><div><dt>Evolution</dt><dd>circuit</dd></div><div><dt>Observable</dt><dd>product of many sites</dd></div></dl>
+<figure id="figure" data-figure="ghz_states">
+<div class="control"><label for="setting">First gate</label><input type="range" id="setting" min="0" max="8" value="4" aria-valuetext="θ = π/2">
+<output for="setting"><math><mrow><mi>θ</mi><mo>=</mo><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math></output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the ⟨Z⟩, gates applied to the right and qubit upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAKCAMAAABVLlSxAAADAFBMVEUfQ4ogRYwgRo0gSI8gSZEhSpMhTJUhTZYhT5giUJoiUpwiU54iVaAiVqEjV6MjWaUjWqcjXKkjXaskX6wkYK4kYrAkY7IlZbQlZrUmaLcmabkma7snbL0nbr4ob8ApccIpcsMqdMUrdccrd8gsecoteswufM0vfc8xf9AygNEzgtM1hNQ2hdU4h9c5iNg7itk9i9o+jdtAj9xCkN1Ekt5Gk99HleBJluFLmOJNmeNPm+RRneVTnuVVoOZXoedZo+hbpOhdpulfp+piqepkqutmrOxorexqr+1ssO1vsu5xs+5zte91tu93t/B6ufB8uvF+vPGAvfKDv/KFwPOHwfOKw/SMxPSOxvWRx/WTyPWWyvaYy/abzPadzvegz/ei0Pel0ven0/iq1Pis1fiv1/ix2Pi02fi32vi53Pm83fm/3vnB3/nE4fnG4vnJ4/nM5PnO5fnR5/nU6PnW6fnZ6vnc6/ne7Pnh7fjj7/jm8Pjp8fjr8vju8/jx9Pjz9vj29/j39fL38+/38uz38On27+b27eP27OD26t316dr159f15tT05ND048304crz4Mfz3sTz3cHz277y2rvy2Ljx17Xx1bLx06/w0qzw0Knwz6bvzaPvy6Duyp3uyJruxpftxZTtw5HswY/swIzrvonrvIbqu4TquYHpt3/ptXzotHrosnfnsHXnrnLmrHDmqm7lqWvlp2nkpWfko2TjoWLjn2DinV7inFvhmlnhmFfgllXglFPfklHekE/ej03djUvci0nciUfbh0XahUPZg0HYgkDXgD7WfjzVfDrUejnTeTfSdzXRdTTQdDLOcjHNcC/Mby7KbSzJayvIairGaCnFZyjDZSfBZCbAYiW+YSW9YCS7XiO6XSK4WyK2WiG1WSGzVyCxViCwVR+uUx+sUh6rUR6pUB6nTh2mTR2kTB2iShyhSRyfSBydRxycRRuaRBuYQxuWQhuVQRuTPxqRPhqQPRqOPBqMOxqLORmJOBmHNxmGNhmENRiCMxiBMhh/MRfN0db75qjPAAAAIElEQVR42kXGsQ0AAAjAID/v58ZNmJh9jXqe53me598OUrtR3D3LypkAAAAASUVORK5CYII=" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAKCAMAAABVLlSxAAADAFBMVEWZ2/+Y2f+W1/+U1v+S1P6Q0/6O0f2Mz/2KzvyIzPyGy/uEyfqCx/qAxvl+xPh8w/h6wfd4v/d3vvZ1vPVzu/RxufRvt/NttvJrtPFps/FosfBmr+9kru5irO1gquxfqetdp+pbpulapOhYoudWoeZVn+VTneRSnONQmuFPmeBOl99Mld1LlNxKktpJkNhIj9dHjdVGjNRFitJEiNBDh89Chc1BhMtAgslAgMg/f8Y+fcQ9fMI9esA8eb87d707drs6dLk6crc5cbU4b7M4brE3bK83a602aqs2aKk1Z6c1ZaU0ZKM0YqE0YZ8zX5wzXpoyXZgyW5YxWpQxWZIxV5AwVo0wVYsvU4kvUocvUYQuUIIuToAuTX0tTHstS3gtSnYsSHQsR3EsRm8sRWwsRGorQ2grQmUrQGMrP2AqPl4qPVsqPFkqO1YpOlQpOVIpOE8pN00pNkooNUgoM0YoMkMoMUEnMD4nLzwnLjonLTcmLDUmKzMmKjAlKS4lKCwlJykrJyQtJyQvKCQxKSQzKSQ1KiQ4KyQ6KyQ8LCQ+LCRALSVCLiVELiVHLyVJMCVLMCVNMSVPMSVRMiRTMyRWMyRYNCRaNSRcNSReNiRgNiRiNyRlOCRnOCRpOSRrOiRtOyRvOyRxPCRzPSR1PiR3PiR6PyR8QCR+QSSAQiSCQyWERCWGRSWIRiWKRyWLSCWNSSaPSiaRSyaTTCaVTSeXTyeZUCebUSedUiifUyihVCiiVimkVymmWCmoWSqqWyqsXCutXSuvXyyxYCyzYS20Yy22ZC64ZS+6Zy+7aDC9ajG/azHAbTLCbjPEcDTFcTXHczbIdDfKdjjMeDnNeTrOezvQfD3Rfj7TgD/UgkHVg0LWhUTYh0XZiUfai0nbjErcjkzdkE7ekk/flFHgllPhl1XimVbjm1jknVrln1zmoV3mo1/npWHop2PpqWXqqmfqrGnrrmrssGztsm7ttHDutnLvuHTwunbwvHjxvnnywHvywn3zw3/0xYH0x4P1yYRcYmuiFPlAAAAAIElEQVR42kXGsQ0AAAjAID/v58ZNmJh9jXqe53me598OUrtR3D3LypkAAAAASUVORK5CYII=" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="50" y="26" width="300" height="230"/><text x="63.6" y="272" text-anchor="middle">0</text><text x="118.2" y="272" text-anchor="middle">2</text><text x="172.7" y="272" text-anchor="middle">4</text><text x="227.3" y="272" text-anchor="middle">6</text><text x="281.8" y="272" text-anchor="middle">8</text><text x="336.4" y="272" text-anchor="middle">10</text><text x="44" y="244.5" dy="0.35em" text-anchor="end">0</text><text x="44" y="175.5" dy="0.35em" text-anchor="end">3</text><text x="44" y="106.5" dy="0.35em" text-anchor="end">6</text><text x="44" y="37.5" dy="0.35em" text-anchor="end">9</text><path class="axis" d="M63.6 256v-5M63.6 26v5M118.2 256v-5M118.2 26v5M172.7 256v-5M172.7 26v5M227.3 256v-5M227.3 26v5M281.8 256v-5M281.8 26v5M336.4 256v-5M336.4 26v5M50 244.5h5M350 244.5h-5M50 175.5h5M350 175.5h-5M50 106.5h5M350 106.5h-5M50 37.5h5M350 37.5h-5"/><text class="label" x="200.0" y="291" text-anchor="middle">gates applied</text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">qubit</text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUfQ4ogRYwgRo0gSI8gSZEhSpMhTJUhTZYhT5giUJoiUpwiU54iVaAiVqEjV6MjWaUjWqcjXKkjXaskX6wkYK4kYrAkY7IlZbQlZrUmaLcmabkma7snbL0nbr4ob8ApccIpcsMqdMUrdccrd8gsecoteswufM0vfc8xf9AygNEzgtM1hNQ2hdU4h9c5iNg7itk9i9o+jdtAj9xCkN1Ekt5Gk99HleBJluFLmOJNmeNPm+RRneVTnuVVoOZXoedZo+hbpOhdpulfp+piqepkqutmrOxorexqr+1ssO1vsu5xs+5zte91tu93t/B6ufB8uvF+vPGAvfKDv/KFwPOHwfOKw/SMxPSOxvWRx/WTyPWWyvaYy/abzPadzvegz/ei0Pel0ven0/iq1Pis1fiv1/ix2Pi02fi32vi53Pm83fm/3vnB3/nE4fnG4vnJ4/nM5PnO5fnR5/nU6PnW6fnZ6vnc6/ne7Pnh7fjj7/jm8Pjp8fjr8vju8/jx9Pjz9vj29/j39fL38+/38uz38On27+b27eP27OD26t316dr159f15tT05ND048304crz4Mfz3sTz3cHz277y2rvy2Ljx17Xx1bLx06/w0qzw0Knwz6bvzaPvy6Duyp3uyJruxpftxZTtw5HswY/swIzrvonrvIbqu4TquYHpt3/ptXzotHrosnfnsHXnrnLmrHDmqm7lqWvlp2nkpWfko2TjoWLjn2DinV7inFvhmlnhmFfgllXglFPfklHekE/ej03djUvci0nciUfbh0XahUPZg0HYgkDXgD7WfjzVfDrUejnTeTfSdzXRdTTQdDLOcjHNcC/Mby7KbSzJayvIairGaCnFZyjDZSfBZCbAYiW+YSW9YCS7XiO6XSK4WyK2WiG1WSGzVyCxViCwVR+uUx+sUh6rUR6pUB6nTh2mTR2kTB2iShyhSRyfSBydRxycRRuaRBuYQxuWQhuVQRuTPxqRPhqQPRqOPBqMOxqLORmJOBmHNxmGNhmENRiCMxiBMhh/MRfN0db75qjPAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEWZ2/+Y2f+W1/+U1v+S1P6Q0/6O0f2Mz/2KzvyIzPyGy/uEyfqCx/qAxvl+xPh8w/h6wfd4v/d3vvZ1vPVzu/RxufRvt/NttvJrtPFps/FosfBmr+9kru5irO1gquxfqetdp+pbpulapOhYoudWoeZVn+VTneRSnONQmuFPmeBOl99Mld1LlNxKktpJkNhIj9dHjdVGjNRFitJEiNBDh89Chc1BhMtAgslAgMg/f8Y+fcQ9fMI9esA8eb87d707drs6dLk6crc5cbU4b7M4brE3bK83a602aqs2aKk1Z6c1ZaU0ZKM0YqE0YZ8zX5wzXpoyXZgyW5YxWpQxWZIxV5AwVo0wVYsvU4kvUocvUYQuUIIuToAuTX0tTHstS3gtSnYsSHQsR3EsRm8sRWwsRGorQ2grQmUrQGMrP2AqPl4qPVsqPFkqO1YpOlQpOVIpOE8pN00pNkooNUgoM0YoMkMoMUEnMD4nLzwnLjonLTcmLDUmKzMmKjAlKS4lKCwlJykrJyQtJyQvKCQxKSQzKSQ1KiQ4KyQ6KyQ8LCQ+LCRALSVCLiVELiVHLyVJMCVLMCVNMSVPMSVRMiRTMyRWMyRYNCRaNSRcNSReNiRgNiRiNyRlOCRnOCRpOSRrOiRtOyRvOyRxPCRzPSR1PiR3PiR6PyR8QCR+QSSAQiSCQyWERCWGRSWIRiWKRyWLSCWNSSaPSiaRSyaTTCaVTSeXTyeZUCebUSedUiifUyihVCiiVimkVymmWCmoWSqqWyqsXCutXSuvXyyxYCyzYS20Yy22ZC64ZS+6Zy+7aDC9ajG/azHAbTLCbjPEcDTFcTXHczbIdDfKdjjMeDnNeTrOezvQfD3Rfj7TgD/UgkHVg0LWhUTYh0XZiUfai0nbjErcjkzdkE7ekk/flFHgllPhl1XimVbjm1jknVrln1zmoV3mo1/npWHop2PpqWXqqmfqrGnrrmrssGztsm7ttHDutnLvuHTwunbwvHjxvnnywHvywn3zw3/0xYH0x4P1yYRcYmuiFPlAAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">−1</text><path class="axis" d="M373 198.0h-4"/><text x="378" y="198.0" dy="0.35em">−0.5</text><path class="axis" d="M373 141.0h-4"/><text x="378" y="141.0" dy="0.35em">0</text><path class="axis" d="M373 84.0h-4"/><text x="378" y="84.0" dy="0.35em">0.5</text><path class="axis" d="M373 26.0h-4"/><text x="378" y="26.0" dy="0.35em">1</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle">⟨<tspan font-style="italic">Z</tspan>⟩</text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="⟨X₁ X₂ ⋯X₁₀⟩ against angle φ: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="56.4" y="26" width="363.6" height="230"/><text x="56.4" y="272" text-anchor="middle">0</text><text x="114.3" y="272" text-anchor="middle">0.5</text><text x="172.1" y="272" text-anchor="middle">1</text><text x="230.0" y="272" text-anchor="middle">1.5</text><text x="287.9" y="272" text-anchor="middle">2</text><text x="345.7" y="272" text-anchor="middle">2.5</text><text x="403.6" y="272" text-anchor="middle">3</text><text x="50.4" y="250.5" dy="0.35em" text-anchor="end">−1</text><text x="50.4" y="195.8" dy="0.35em" text-anchor="end">−0.5</text><text x="50.4" y="141.0" dy="0.35em" text-anchor="end">0</text><text x="50.4" y="86.2" dy="0.35em" text-anchor="end">0.5</text><text x="50.4" y="31.5" dy="0.35em" text-anchor="end">1</text><path class="axis" d="M56.4 256v-5M56.4 26v5M114.3 256v-5M114.3 26v5M172.1 256v-5M172.1 26v5M230.0 256v-5M230.0 26v5M287.9 256v-5M287.9 26v5M345.7 256v-5M345.7 26v5M403.6 256v-5M403.6 26v5M56.4 250.5h5M420.0 250.5h-5M56.4 195.8h5M420.0 195.8h-5M56.4 141.0h5M420.0 141.0h-5M56.4 86.2h5M420.0 86.2h-5M56.4 31.5h5M420.0 31.5h-5"/><text class="label" x="238.20000000000002" y="291" text-anchor="middle">angle <tspan font-style="italic">φ</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">⟨<tspan font-style="italic">X</tspan><tspan font-size="75%" dy="3">1</tspan><tspan dy="-3" font-style="italic">X</tspan><tspan font-size="75%" dy="3">2</tspan><tspan dy="-3">⋯</tspan><tspan font-style="italic">X</tspan><tspan font-size="75%" dy="3">10</tspan><tspan dy="-3">⟩</tspan></text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M53.4 28.5h6v6h-6zM62.5 60.6h6v6h-6zM71.6 138.0h6v6h-6zM80.7 215.4h6v6h-6zM89.8 247.5h6v6h-6zM98.8 215.4h6v6h-6zM107.9 138.0h6v6h-6zM117.0 60.6h6v6h-6zM126.1 28.5h6v6h-6zM135.2 60.6h6v6h-6zM144.3 138.0h6v6h-6zM153.4 215.4h6v6h-6zM162.5 247.5h6v6h-6zM171.6 215.4h6v6h-6zM180.7 138.0h6v6h-6zM189.7 60.6h6v6h-6zM198.8 28.5h6v6h-6zM207.9 60.6h6v6h-6zM217.0 138.0h6v6h-6zM226.1 215.4h6v6h-6zM235.2 247.5h6v6h-6zM244.3 215.4h6v6h-6zM253.4 138.0h6v6h-6zM262.5 60.6h6v6h-6zM271.6 28.5h6v6h-6zM280.6 60.6h6v6h-6zM289.7 138.0h6v6h-6zM298.8 215.4h6v6h-6zM307.9 247.5h6v6h-6zM317.0 215.4h6v6h-6zM326.1 138.0h6v6h-6zM335.2 60.6h6v6h-6zM344.3 28.5h6v6h-6zM353.4 60.6h6v6h-6zM362.5 138.0h6v6h-6zM371.6 215.4h6v6h-6zM380.6 247.5h6v6h-6zM389.7 215.4h6v6h-6zM398.8 138.0h6v6h-6zM407.9 60.6h6v6h-6zM417.0 28.5h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M56.4 31.5L57.9 32.4L59.4 35.2L60.9 39.8L62.5 46.1L64.0 54.1L65.5 63.6L67.0 74.3L68.5 86.2L70.0 99.1L71.6 112.7L73.1 126.7L74.6 141.0L76.1 155.3L77.6 169.3L79.1 182.9L80.6 195.8L82.2 207.7L83.7 218.4L85.2 227.9L86.7 235.9L88.2 242.2L89.7 246.8L91.2 249.6L92.8 250.5L94.3 249.6L95.8 246.8L97.3 242.2L98.8 235.9L100.3 227.9L101.8 218.4L103.4 207.7L104.9 195.8L106.4 182.9L107.9 169.3L109.4 155.3L110.9 141.0L112.5 126.7L114.0 112.7L115.5 99.1L117.0 86.2L118.5 74.3L120.0 63.6L121.5 54.1L123.1 46.1L124.6 39.8L126.1 35.2L127.6 32.4L129.1 31.5L130.6 32.4L132.1 35.2L133.7 39.8L135.2 46.1L136.7 54.1L138.2 63.6L139.7 74.3L141.2 86.2L142.8 99.1L144.3 112.7L145.8 126.7L147.3 141.0L148.8 155.3L150.3 169.3L151.8 182.9L153.4 195.8L154.9 207.7L156.4 218.4L157.9 227.9L159.4 235.9L160.9 242.2L162.5 246.8L164.0 249.6L165.5 250.5L167.0 249.6L168.5 246.8L170.0 242.2L171.5 235.9L173.1 227.9L174.6 218.4L176.1 207.7L177.6 195.8L179.1 182.9L180.6 169.3L182.1 155.3L183.7 141.0L185.2 126.7L186.7 112.7L188.2 99.1L189.7 86.2L191.2 74.3L192.7 63.6L194.3 54.1L195.8 46.1L197.3 39.8L198.8 35.2L200.3 32.4L201.8 31.5L203.4 32.4L204.9 35.2L206.4 39.8L207.9 46.1L209.4 54.1L210.9 63.6L212.4 74.3L214.0 86.2L215.5 99.1L217.0 112.7L218.5 126.7L220.0 141.0L221.5 155.3L223.1 169.3L224.6 182.9L226.1 195.8L227.6 207.7L229.1 218.4L230.6 227.9L232.1 235.9L233.7 242.2L235.2 246.8L236.7 249.6L238.2 250.5L239.7 249.6L241.2 246.8L242.7 242.2L244.3 235.9L245.8 227.9L247.3 218.4L248.8 207.7L250.3 195.8L251.8 182.9L253.3 169.3L254.9 155.3L256.4 141.0L257.9 126.7L259.4 112.7L260.9 99.1L262.4 86.2L264.0 74.3L265.5 63.6L267.0 54.1L268.5 46.1L270.0 39.8L271.5 35.2L273.0 32.4L274.6 31.5L276.1 32.4L277.6 35.2L279.1 39.8L280.6 46.1L282.1 54.1L283.6 63.6L285.2 74.3L286.7 86.2L288.2 99.1L289.7 112.7L291.2 126.7L292.7 141.0L294.3 155.3L295.8 169.3L297.3 182.9L298.8 195.8L300.3 207.7L301.8 218.4L303.3 227.9L304.9 235.9L306.4 242.2L307.9 246.8L309.4 249.6L310.9 250.5L312.4 249.6L314.0 246.8L315.5 242.2L317.0 235.9L318.5 227.9L320.0 218.4L321.5 207.7L323.0 195.8L324.6 182.9L326.1 169.3L327.6 155.3L329.1 141.0L330.6 126.7L332.1 112.7L333.6 99.1L335.2 86.2L336.7 74.3L338.2 63.6L339.7 54.1L341.2 46.1L342.7 39.8L344.2 35.2L345.8 32.4L347.3 31.5L348.8 32.4L350.3 35.2L351.8 39.8L353.3 46.1L354.9 54.1L356.4 63.6L357.9 74.3L359.4 86.2L360.9 99.1L362.4 112.7L363.9 126.7L365.5 141.0L367.0 155.3L368.5 169.3L370.0 182.9L371.5 195.8L373.0 207.7L374.6 218.4L376.1 227.9L377.6 235.9L379.1 242.2L380.6 246.8L382.1 249.6L383.6 250.5L385.2 249.6L386.7 246.8L388.2 242.2L389.7 235.9L391.2 227.9L392.7 218.4L394.2 207.7L395.8 195.8L397.3 182.9L398.8 169.3L400.3 155.3L401.8 141.0L403.3 126.7L404.9 112.7L406.4 99.1L407.9 86.2L409.4 74.3L410.9 63.6L412.4 54.1L413.9 46.1L415.5 39.8L417.0 35.2L418.5 32.4L420.0 31.5"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Expectation value of <math><mrow><mi>Z</mi></mrow></math> for each of ten qubits after every gate, if the first gate turns qubit 0 by an angle <span class="kept"><math><mrow><mi>θ</mi></mrow></math>.</span> The Hadamard gate corresponds to <span class="kept"><math><mrow><mi>θ</mi><mo>=</mo><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>.</span> (b) The product of all ten <math><mrow><mi>X</mi></mrow></math> after every qubit was turned about z by the angle <span class="kept"><math><mrow><mi>φ</mi></mrow></math>.</span> All estimated errors are 0.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>The circuit has one Hadamard gate and then a controlled-NOT gate from every qubit to the next. It prepares</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mtext>GHZ</mtext><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mn>2</mn></msqrt></mrow></mfrac><mrow><mo stretchy="true">(</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>00</mn><mo lspace="0" rspace="0">…</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>+</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>11</mn><mo lspace="0" rspace="0">…</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo stretchy="true">)</mo></mrow></mrow></math></div>
+<p>For two qubits this is a Bell state. If every qubit is then turned about the z axis by an angle <span class="kept"><math><mrow><mi>φ</mi></mrow></math>,</span> the second part gains the phase <math><mrow><mi>N</mi><mi>φ</mi></mrow></math> relative to the first one. Only a product over all <math><mrow><mi>N</mi></mrow></math> qubits sees this phase:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>X</mi><mn>1</mn></msub><msub><mi>X</mi><mn>2</mn></msub><mo>⋯</mo><msub><mi>X</mi><mi>N</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><mi>cos</mi><mspace width="0.17em"/><mi>N</mi><mi>φ</mi></mrow></math></div>
+<p>Sensors that use entangled atoms rest on this formula, because the signal changes <math><mrow><mi>N</mi></mrow></math> times as fast as that of a single atom.</p></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">A Bell state</option><option value="2">Sixty qubits</option><option value="3">A partial superposition</option></select></label>
+<a href="ghz_states.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">from</i> math <i class="k">import</i> cos, prod
+</span><span id="L2" data-n="2">
+</span><span id="L3" data-n="3"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L4" data-n="4">
+</span><span id="L5" data-n="5">QUBITS = <i class="n">20</i>
+</span><span id="L6" data-n="6">
+</span><span id="L7" data-n="7">qubits = pt.Qubits(QUBITS)
+</span><span id="L8" data-n="8">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="L9" data-n="9">all_x = prod(x)                               <i class="c"># X on every qubit</i>
+</span><span id="L10" data-n="10">
+</span><span id="L11" data-n="11">prepare = [pt.gates.hadamard(<i class="n">0</i>)]
+</span><span id="L12" data-n="12">prepare += [pt.gates.controlled_not(qubit, qubit + <i class="n">1</i>) <i class="k">for</i> qubit <i class="k">in</i> range(QUBITS - <i class="n">1</i>)]
+</span><span id="L13" data-n="13">
+</span><span id="L14" data-n="14">
+</span><span id="L15" data-n="15"><i class="k">def</i> measure(observable, angle=<i class="n">0.0</i>):
+</span><span id="L16" data-n="16">    <i class="s">"""In the GHZ state, after every qubit was turned about z by this angle."""</i>
+</span><span id="L17" data-n="17">    turns = [pt.gates.rotation_z(qubit, angle) <i class="k">for</i> qubit <i class="k">in</i> range(QUBITS)]
+</span><span id="L18" data-n="18">    circuit = pt.Circuit(prepare + turns)
+</span><span id="L19" data-n="19">    <i class="k">return</i> pt.expectation(observable, qubits.all_zeros(), circuit).compute().value
+</span><span id="L20" data-n="20">
+</span><span id="L21" data-n="21">
+</span><span id="L22" data-n="22"><i class="k">def</i> exact(angle):
+</span><span id="L23" data-n="23">    <i class="s">"""The product of all X."""</i>
+</span><span id="L24" data-n="24">    <i class="k">return</i> cos(QUBITS * angle)
+</span><span id="L25" data-n="25">
+</span><span id="L26" data-n="26">
+</span><span id="L27" data-n="27"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L28" data-n="28">    first, last = <i class="n">0</i>, QUBITS - <i class="n">1</i>
+</span><span id="L29" data-n="29">    print(<i class="s">f"</i><i class="s">one qubit        &lt;Z&gt;   </i>{measure(z[first]):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span><span id="L30" data-n="30">    print(<i class="s">f"</i><i class="s">first and last   &lt;ZZ&gt;  </i>{measure(z[first] * z[last]):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span><span id="L31" data-n="31">    print(<i class="s">f"</i><i class="s">first and last   &lt;XX&gt;  </i>{measure(x[first] * x[last]):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span><span id="L32" data-n="32">    print(<i class="s">"angle            &lt;X...X&gt;    exact"</i>)
+</span><span id="L33" data-n="33">    <i class="k">for</i> angle <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.05</i>, <i class="n">0.1</i>, <i class="n">0.15</i>):
+</span><span id="L34" data-n="34">        print(<i class="s">f"</i>{angle:<i class="s">.2f</i>}<i class="s">             </i>{measure(all_x, angle):<i class="s">+.6f</i>}<i class="s">   </i>{exact(angle):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: A Bell state" hidden><code><span id="c1L1" data-n="1"><i class="k">from</i> math <i class="k">import</i> cos, prod
+</span><span id="c1L2" data-n="2">
+</span><span id="c1L3" data-n="3"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L4" data-n="4">
+</span><del>QUBITS = <i class="n">20</i>
+</del><ins id="c1L5" data-n="5">QUBITS = <i class="n">2</i>
+</ins><span id="c1L6" data-n="6">
+</span><span id="c1L7" data-n="7">qubits = pt.Qubits(QUBITS)
+</span><span id="c1L8" data-n="8">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="c1L9" data-n="9">all_x = prod(x)                               <i class="c"># X on every qubit</i>
+</span><span id="c1L10" data-n="10">
+</span><span id="c1L11" data-n="11">prepare = [pt.gates.hadamard(<i class="n">0</i>)]
+</span><span id="c1L12" data-n="12">prepare += [pt.gates.controlled_not(qubit, qubit + <i class="n">1</i>) <i class="k">for</i> qubit <i class="k">in</i> range(QUBITS - <i class="n">1</i>)]
+</span><span id="c1L13" data-n="13">
+</span><span id="c1L14" data-n="14">
+</span><span id="c1L15" data-n="15"><i class="k">def</i> measure(observable, angle=<i class="n">0.0</i>):
+</span><span id="c1L16" data-n="16">    <i class="s">"""In the GHZ state, after every qubit was turned about z by this angle."""</i>
+</span><span id="c1L17" data-n="17">    turns = [pt.gates.rotation_z(qubit, angle) <i class="k">for</i> qubit <i class="k">in</i> range(QUBITS)]
+</span><span id="c1L18" data-n="18">    circuit = pt.Circuit(prepare + turns)
+</span><span id="c1L19" data-n="19">    <i class="k">return</i> pt.expectation(observable, qubits.all_zeros(), circuit).compute().value
+</span><span id="c1L20" data-n="20">
+</span><span id="c1L21" data-n="21">
+</span><span id="c1L22" data-n="22"><i class="k">def</i> exact(angle):
+</span><span id="c1L23" data-n="23">    <i class="s">"""The product of all X."""</i>
+</span><span id="c1L24" data-n="24">    <i class="k">return</i> cos(QUBITS * angle)
+</span><span id="c1L25" data-n="25">
+</span><span id="c1L26" data-n="26">
+</span><span id="c1L27" data-n="27"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L28" data-n="28">    first, last = <i class="n">0</i>, QUBITS - <i class="n">1</i>
+</span><span id="c1L29" data-n="29">    print(<i class="s">f"</i><i class="s">one qubit        &lt;Z&gt;   </i>{measure(z[first]):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span><span id="c1L30" data-n="30">    print(<i class="s">f"</i><i class="s">first and last   &lt;ZZ&gt;  </i>{measure(z[first] * z[last]):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span><span id="c1L31" data-n="31">    print(<i class="s">f"</i><i class="s">first and last   &lt;XX&gt;  </i>{measure(x[first] * x[last]):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span><span id="c1L32" data-n="32">    print(<i class="s">"angle            &lt;X...X&gt;    exact"</i>)
+</span><span id="c1L33" data-n="33">    <i class="k">for</i> angle <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.05</i>, <i class="n">0.1</i>, <i class="n">0.15</i>):
+</span><span id="c1L34" data-n="34">        print(<i class="s">f"</i>{angle:<i class="s">.2f</i>}<i class="s">             </i>{measure(all_x, angle):<i class="s">+.6f</i>}<i class="s">   </i>{exact(angle):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: Sixty qubits" hidden><code><span id="c2L1" data-n="1"><i class="k">from</i> math <i class="k">import</i> cos, prod
+</span><span id="c2L2" data-n="2">
+</span><span id="c2L3" data-n="3"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L4" data-n="4">
+</span><del>QUBITS = <i class="n">20</i>
+</del><ins id="c2L5" data-n="5">QUBITS = <i class="n">60</i>
+</ins><span id="c2L6" data-n="6">
+</span><span id="c2L7" data-n="7">qubits = pt.Qubits(QUBITS)
+</span><span id="c2L8" data-n="8">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="c2L9" data-n="9">all_x = prod(x)                               <i class="c"># X on every qubit</i>
+</span><span id="c2L10" data-n="10">
+</span><span id="c2L11" data-n="11">prepare = [pt.gates.hadamard(<i class="n">0</i>)]
+</span><span id="c2L12" data-n="12">prepare += [pt.gates.controlled_not(qubit, qubit + <i class="n">1</i>) <i class="k">for</i> qubit <i class="k">in</i> range(QUBITS - <i class="n">1</i>)]
+</span><span id="c2L13" data-n="13">
+</span><span id="c2L14" data-n="14">
+</span><span id="c2L15" data-n="15"><i class="k">def</i> measure(observable, angle=<i class="n">0.0</i>):
+</span><span id="c2L16" data-n="16">    <i class="s">"""In the GHZ state, after every qubit was turned about z by this angle."""</i>
+</span><span id="c2L17" data-n="17">    turns = [pt.gates.rotation_z(qubit, angle) <i class="k">for</i> qubit <i class="k">in</i> range(QUBITS)]
+</span><span id="c2L18" data-n="18">    circuit = pt.Circuit(prepare + turns)
+</span><span id="c2L19" data-n="19">    <i class="k">return</i> pt.expectation(observable, qubits.all_zeros(), circuit).compute().value
+</span><span id="c2L20" data-n="20">
+</span><span id="c2L21" data-n="21">
+</span><span id="c2L22" data-n="22"><i class="k">def</i> exact(angle):
+</span><span id="c2L23" data-n="23">    <i class="s">"""The product of all X."""</i>
+</span><span id="c2L24" data-n="24">    <i class="k">return</i> cos(QUBITS * angle)
+</span><span id="c2L25" data-n="25">
+</span><span id="c2L26" data-n="26">
+</span><span id="c2L27" data-n="27"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c2L28" data-n="28">    first, last = <i class="n">0</i>, QUBITS - <i class="n">1</i>
+</span><span id="c2L29" data-n="29">    print(<i class="s">f"</i><i class="s">one qubit        &lt;Z&gt;   </i>{measure(z[first]):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span><span id="c2L30" data-n="30">    print(<i class="s">f"</i><i class="s">first and last   &lt;ZZ&gt;  </i>{measure(z[first] * z[last]):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span><span id="c2L31" data-n="31">    print(<i class="s">f"</i><i class="s">first and last   &lt;XX&gt;  </i>{measure(x[first] * x[last]):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span><span id="c2L32" data-n="32">    print(<i class="s">"angle            &lt;X...X&gt;    exact"</i>)
+</span><span id="c2L33" data-n="33">    <i class="k">for</i> angle <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.05</i>, <i class="n">0.1</i>, <i class="n">0.15</i>):
+</span><span id="c2L34" data-n="34">        print(<i class="s">f"</i>{angle:<i class="s">.2f</i>}<i class="s">             </i>{measure(all_x, angle):<i class="s">+.6f</i>}<i class="s">   </i>{exact(angle):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="3" tabindex="0" aria-label="Program with the change: A partial superposition" hidden><code><del><i class="k">from</i> math <i class="k">import</i> cos, prod
+</del><ins id="c3L1" data-n="1"><i class="k">from</i> math <i class="k">import</i> cos, prod, sin
+</ins><span id="c3L2" data-n="2">
+</span><span id="c3L3" data-n="3"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c3L4" data-n="4">
+</span><span id="c3L5" data-n="5">QUBITS = <i class="n">20</i>
+</span><span id="c3L6" data-n="6">
+</span><span id="c3L7" data-n="7">qubits = pt.Qubits(QUBITS)
+</span><span id="c3L8" data-n="8">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="c3L9" data-n="9">all_x = prod(x)                               <i class="c"># X on every qubit</i>
+</span><span id="c3L10" data-n="10">
+</span><del>prepare = [pt.gates.hadamard(<i class="n">0</i>)]
+</del><ins id="c3L11" data-n="11">THETA = <i class="n">3.141592653589793</i> / <i class="n">3</i>
+</ins><ins id="c3L12" data-n="12">prepare = [pt.gates.rotation_y(<i class="n">0</i>, THETA)]
+</ins><span id="c3L13" data-n="13">prepare += [pt.gates.controlled_not(qubit, qubit + <i class="n">1</i>) <i class="k">for</i> qubit <i class="k">in</i> range(QUBITS - <i class="n">1</i>)]
+</span><span id="c3L14" data-n="14">
+</span><span id="c3L15" data-n="15">
+</span><span id="c3L16" data-n="16"><i class="k">def</i> measure(observable, angle=<i class="n">0.0</i>):
+</span><span id="c3L17" data-n="17">    <i class="s">"""In the GHZ state, after every qubit was turned about z by this angle."""</i>
+</span><span id="c3L18" data-n="18">    turns = [pt.gates.rotation_z(qubit, angle) <i class="k">for</i> qubit <i class="k">in</i> range(QUBITS)]
+</span><span id="c3L19" data-n="19">    circuit = pt.Circuit(prepare + turns)
+</span><span id="c3L20" data-n="20">    <i class="k">return</i> pt.expectation(observable, qubits.all_zeros(), circuit).compute().value
+</span><span id="c3L21" data-n="21">
+</span><span id="c3L22" data-n="22">
+</span><span id="c3L23" data-n="23"><i class="k">def</i> exact(angle):
+</span><span id="c3L24" data-n="24">    <i class="s">"""The product of all X."""</i>
+</span><del>    <i class="k">return</i> cos(QUBITS * angle)
+</del><ins id="c3L25" data-n="25">    <i class="k">return</i> sin(THETA) * cos(QUBITS * angle)
+</ins><span id="c3L26" data-n="26">
+</span><span id="c3L27" data-n="27">
+</span><span id="c3L28" data-n="28"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c3L29" data-n="29">    first, last = <i class="n">0</i>, QUBITS - <i class="n">1</i>
+</span><span id="c3L30" data-n="30">    print(<i class="s">f"</i><i class="s">one qubit        &lt;Z&gt;   </i>{measure(z[first]):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span><span id="c3L31" data-n="31">    print(<i class="s">f"</i><i class="s">first and last   &lt;ZZ&gt;  </i>{measure(z[first] * z[last]):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span><span id="c3L32" data-n="32">    print(<i class="s">f"</i><i class="s">first and last   &lt;XX&gt;  </i>{measure(x[first] * x[last]):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span><span id="c3L33" data-n="33">    print(<i class="s">"angle            &lt;X...X&gt;    exact"</i>)
+</span><span id="c3L34" data-n="34">    <i class="k">for</i> angle <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.05</i>, <i class="n">0.1</i>, <i class="n">0.15</i>):
+</span><span id="c3L35" data-n="35">        print(<i class="s">f"</i>{angle:<i class="s">.2f</i>}<i class="s">             </i>{measure(all_x, angle):<i class="s">+.6f</i>}<i class="s">   </i>{exact(angle):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>1 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="3" hidden>less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">one qubit        &lt;Z&gt;   <a href="#L15" data-to="19" title="Computed in lines 15 to 19">+0.000000</a>
+first and last   &lt;ZZ&gt;  <a href="#L15" data-to="19" title="Computed in lines 15 to 19" tabindex="-1">+1.000000</a>
+first and last   &lt;XX&gt;  <a href="#L15" data-to="19" title="Computed in lines 15 to 19" tabindex="-1">+0.000000</a>
+angle            &lt;X...X&gt;    exact
+0.00             <a href="#L15" data-to="19" title="Computed in lines 15 to 19">+1.000000</a>   <a href="#L22" data-to="24" title="Computed in lines 22 to 24">+1.000000</a>
+0.05             <a href="#L15" data-to="19" title="Computed in lines 15 to 19" tabindex="-1">+0.540302</a>   <a href="#L22" data-to="24" title="Computed in lines 22 to 24" tabindex="-1">+0.540302</a>
+0.10             <a href="#L15" data-to="19" title="Computed in lines 15 to 19" tabindex="-1">-0.416147</a>   <a href="#L22" data-to="24" title="Computed in lines 22 to 24" tabindex="-1">-0.416147</a>
+0.15             <a href="#L15" data-to="19" title="Computed in lines 15 to 19" tabindex="-1">-0.989992</a>   <a href="#L22" data-to="24" title="Computed in lines 22 to 24" tabindex="-1">-0.989992</a></pre><pre class="output" data-version="1" tabindex="0" hidden>one qubit        &lt;Z&gt;   <a href="#c1L15" data-to="19" title="Computed in lines 15 to 19">+0.000000</a>
+first and last   &lt;ZZ&gt;  <a href="#c1L15" data-to="19" title="Computed in lines 15 to 19" tabindex="-1">+1.000000</a>
+first and last   &lt;XX&gt;  <a href="#c1L15" data-to="19" title="Computed in lines 15 to 19" tabindex="-1">+1.000000</a>
+angle            &lt;X...X&gt;    exact
+0.00             <a href="#c1L15" data-to="19" title="Computed in lines 15 to 19">+1.000000</a>   <a href="#c1L22" data-to="24" title="Computed in lines 22 to 24">+1.000000</a>
+0.05             <a href="#c1L15" data-to="19" title="Computed in lines 15 to 19" tabindex="-1">+0.995004</a>   <a href="#c1L22" data-to="24" title="Computed in lines 22 to 24" tabindex="-1">+0.995004</a>
+0.10             <a href="#c1L15" data-to="19" title="Computed in lines 15 to 19" tabindex="-1">+0.980067</a>   <a href="#c1L22" data-to="24" title="Computed in lines 22 to 24" tabindex="-1">+0.980067</a>
+0.15             <a href="#c1L15" data-to="19" title="Computed in lines 15 to 19" tabindex="-1">+0.955336</a>   <a href="#c1L22" data-to="24" title="Computed in lines 22 to 24" tabindex="-1">+0.955336</a></pre><pre class="output" data-version="2" tabindex="0" hidden>one qubit        &lt;Z&gt;   <a href="#c2L15" data-to="19" title="Computed in lines 15 to 19">+0.000000</a>
+first and last   &lt;ZZ&gt;  <a href="#c2L15" data-to="19" title="Computed in lines 15 to 19" tabindex="-1">+1.000000</a>
+first and last   &lt;XX&gt;  <a href="#c2L15" data-to="19" title="Computed in lines 15 to 19" tabindex="-1">+0.000000</a>
+angle            &lt;X...X&gt;    exact
+0.00             <a href="#c2L15" data-to="19" title="Computed in lines 15 to 19">+1.000000</a>   <a href="#c2L22" data-to="24" title="Computed in lines 22 to 24">+1.000000</a>
+0.05             <a href="#c2L15" data-to="19" title="Computed in lines 15 to 19" tabindex="-1">-0.989992</a>   <a href="#c2L22" data-to="24" title="Computed in lines 22 to 24" tabindex="-1">-0.989992</a>
+0.10             <a href="#c2L15" data-to="19" title="Computed in lines 15 to 19" tabindex="-1">+0.960170</a>   <a href="#c2L22" data-to="24" title="Computed in lines 22 to 24" tabindex="-1">+0.960170</a>
+0.15             <a href="#c2L15" data-to="19" title="Computed in lines 15 to 19" tabindex="-1">-0.911130</a>   <a href="#c2L22" data-to="24" title="Computed in lines 22 to 24" tabindex="-1">-0.911130</a></pre><pre class="output" data-version="3" tabindex="0" hidden>one qubit        &lt;Z&gt;   <a href="#c3L16" data-to="20" title="Computed in lines 16 to 20">+0.500000</a>
+first and last   &lt;ZZ&gt;  <a href="#c3L16" data-to="20" title="Computed in lines 16 to 20" tabindex="-1">+1.000000</a>
+first and last   &lt;XX&gt;  <a href="#c3L16" data-to="20" title="Computed in lines 16 to 20" tabindex="-1">+0.000000</a>
+angle            &lt;X...X&gt;    exact
+0.00             <a href="#c3L16" data-to="20" title="Computed in lines 16 to 20">+0.866025</a>   <a href="#c3L23" data-to="25" title="Computed in lines 23 to 25">+0.866025</a>
+0.05             <a href="#c3L16" data-to="20" title="Computed in lines 16 to 20" tabindex="-1">+0.467916</a>   <a href="#c3L23" data-to="25" title="Computed in lines 23 to 25" tabindex="-1">+0.467916</a>
+0.10             <a href="#c3L16" data-to="20" title="Computed in lines 16 to 20" tabindex="-1">-0.360394</a>   <a href="#c3L23" data-to="25" title="Computed in lines 23 to 25" tabindex="-1">-0.360394</a>
+0.15             <a href="#c3L16" data-to="20" title="Computed in lines 16 to 20" tabindex="-1">-0.857359</a>   <a href="#c3L23" data-to="25" title="Computed in lines 23 to 25" tabindex="-1">-0.857359</a></pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>The state can be written down by hand, and gives <span class="kept"><math><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>Z</mi><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><mn>0</mn></mrow></math>,</span> <span class="kept"><math><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>Z</mi><mi>Z</mi><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><mn>1</mn></mrow></math>,</span> and <math><mrow><mi>cos</mi><mspace width="0.17em"/><mi>N</mi><mi>φ</mi></mrow></math> for the product of all <span class="kept"><math><mrow><mi>X</mi></mrow></math>.</span> The formula shares the circuit with the program, but none of its matrices. PathTube keeps the complete state of 20 qubits here, and all values agree to six digits.</p>
+<p>The product <math><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>X</mi><mi>X</mi><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> of only two qubits vanishes. Without the other 18, a pair is an ordinary mixture of 00 and 11, with correlations but without entanglement. For a Bell state, which has no other qubits, the same product is 1.</p></section>
+<section><h2 id="changes">Changes</h2>
+<p>Every change was made to the program above and run.</p>
+<section class="change"><h3 id="a-bell-state">A Bell state</h3>
+<p>Two qubits are enough for the smallest case. Now <math><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>X</mi><mi>X</mi><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><mn>1</mn></mrow></math> as well, and the first and the last qubit are the two halves of an entangled pair.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="5" style="--in: 2">QUBITS = <i class="n">20</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="5" style="--in: 2">QUBITS = <i class="n">2</i>
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>less than 1 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">one qubit        &lt;Z&gt;   +0.000000
+first and last   &lt;ZZ&gt;  +1.000000
+first and last   &lt;XX&gt;  +1.000000
+angle            &lt;X...X&gt;    exact
+0.00             +1.000000   +1.000000
+0.05             +0.995004   +0.995004
+0.10             +0.980067   +0.980067
+0.15             +0.955336   +0.955336</pre></section>
+<section class="change"><h3 id="sixty-qubits">Sixty qubits</h3>
+<p>A complete state of 60 qubits does not fit into any memory. Only two configurations carry weight in this circuit, and the default method follows these without any change to the program.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="5" style="--in: 2">QUBITS = <i class="n">20</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="5" style="--in: 2">QUBITS = <i class="n">60</i>
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>1 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">one qubit        &lt;Z&gt;   +0.000000
+first and last   &lt;ZZ&gt;  +1.000000
+first and last   &lt;XX&gt;  +0.000000
+angle            &lt;X...X&gt;    exact
+0.00             +1.000000   +1.000000
+0.05             -0.989992   -0.989992
+0.10             +0.960170   +0.960170
+0.15             -0.911130   -0.911130</pre></section>
+<section class="change"><h3 id="a-partial-superposition">A partial superposition</h3>
+<p>If the first gate turns the qubit by <math><mrow><mi>θ</mi></mrow></math> and not by <span class="kept"><math><mrow><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>,</span> the two parts have different weights. One qubit then shows <span class="kept"><math><mrow><mi>cos</mi><mspace width="0.17em"/><mi>θ</mi></mrow></math>,</span> and the product of all <math><mrow><mi>X</mi></mrow></math> is <span class="kept"><math><mrow><mi>sin</mi><mspace width="0.17em"/><mi>θ</mi><mspace width="0.17em"/><mi>cos</mi><mspace width="0.17em"/><mi>N</mi><mi>φ</mi></mrow></math>.</span> For <math><mrow><mi>θ</mi><mo>=</mo><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>3</mn></mrow></math> these are 0.5 and <span class="kept"><math><mrow><mn>0.866</mn><mi>cos</mi><mspace width="0.17em"/><mi>N</mi><mi>φ</mi></mrow></math>.</span></p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="1" style="--in: 2"><i class="k">from</i> math <i class="k">import</i> cos, prod
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="1" style="--in: 2"><i class="k">from</i> math <i class="k">import</i> cos, prod, sin
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="11" style="--in: 2">prepare = [pt.gates.hadamard(<i class="n">0</i>)]
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="11" style="--in: 2">THETA = <i class="n">3.141592653589793</i> / <i class="n">3</i>
+</span><span data-n="12" style="--in: 2">prepare = [pt.gates.rotation_y(<i class="n">0</i>, THETA)]
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="24" style="--in: 6">    <i class="k">return</i> cos(QUBITS * angle)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="25" style="--in: 6">    <i class="k">return</i> sin(THETA) * cos(QUBITS * angle)
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>less than 1 s</span><button type="button" class="small" data-show="3">Show in the program</button></div><pre class="output" tabindex="0">one qubit        &lt;Z&gt;   +0.500000
+first and last   &lt;ZZ&gt;  +1.000000
+first and last   &lt;XX&gt;  +0.000000
+angle            &lt;X...X&gt;    exact
+0.00             +0.866025   +0.866025
+0.05             +0.467916   +0.467916
+0.10             -0.360394   -0.360394
+0.15             -0.857359   -0.857359</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="rabi_oscillation.html"><span>Previous</span> Spin precession and Rabi oscillation</a><a href="spin_echo.html"><span>Next</span> Spin echo</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="ghz_states.md">ghz_states.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Bell and GHZ states
+
+One gate puts a qubit into a superposition of 0 and 1, and a row of controlled-NOT gates copies the bit to all other qubits. In the GHZ state that results, every single qubit looks random, and still all of them agree. This program builds the state on 20 qubits and measures one qubit, a pair, and all of them together.
+
+- System: qubits of a processor
+- Lattice: chain
+- Evolution: circuit
+- Observable: product of many sites
+- Size: 20 qubits
+- Compared with: exact formula
+
+## Model
+
+The circuit has one Hadamard gate and then a controlled-NOT gate from every qubit to the next. It prepares
+
+$$
+|\mathrm{GHZ}\rangle = \frac{1}{\sqrt 2} \left( |00\ldots0\rangle + |11\ldots1\rangle \right)
+$$
+
+For two qubits this is a Bell state. If every qubit is then turned about the z axis by an angle $\varphi$, the second part gains the phase $N\varphi$ relative to the first one. Only a product over all $N$ qubits sees this phase:
+
+$$
+\langle X_1 X_2 \cdots X_N \rangle = \cos N\varphi
+$$
+
+Sensors that use entangled atoms rest on this formula, because the signal changes $N$ times as fast as that of a single atom.
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.3).
+
+```python
+from math import cos, prod
+
+import pathtube as pt
+
+QUBITS = 20
+
+qubits = pt.Qubits(QUBITS)
+x, z = qubits.pauli_x, qubits.pauli_z
+all_x = prod(x)                               # X on every qubit
+
+prepare = [pt.gates.hadamard(0)]
+prepare += [pt.gates.controlled_not(qubit, qubit + 1) for qubit in range(QUBITS - 1)]
+
+
+def measure(observable, angle=0.0):
+    """In the GHZ state, after every qubit was turned about z by this angle."""
+    turns = [pt.gates.rotation_z(qubit, angle) for qubit in range(QUBITS)]
+    circuit = pt.Circuit(prepare + turns)
+    return pt.expectation(observable, qubits.all_zeros(), circuit).compute().value
+
+
+def exact(angle):
+    """The product of all X."""
+    return cos(QUBITS * angle)
+
+
+if __name__ == "__main__":
+    first, last = 0, QUBITS - 1
+    print(f"one qubit        &lt;Z&gt;   {measure(z[first]):+.6f}")
+    print(f"first and last   &lt;ZZ&gt;  {measure(z[first] * z[last]):+.6f}")
+    print(f"first and last   &lt;XX&gt;  {measure(x[first] * x[last]):+.6f}")
+    print("angle            &lt;X...X&gt;    exact")
+    for angle in (0.0, 0.05, 0.1, 0.15):
+        print(f"{angle:.2f}             {measure(all_x, angle):+.6f}   {exact(angle):+.6f}")
+```
+
+## Output
+
+Printed by this program in less than 1 s on a CPU.
+
+```text
+one qubit        &lt;Z&gt;   +0.000000
+first and last   &lt;ZZ&gt;  +1.000000
+first and last   &lt;XX&gt;  +0.000000
+angle            &lt;X...X&gt;    exact
+0.00             +1.000000   +1.000000
+0.05             +0.540302   +0.540302
+0.10             -0.416147   -0.416147
+0.15             -0.989992   -0.989992
+```
+
+## Why the result is right
+
+The state can be written down by hand, and gives $\langle Z \rangle = 0$, $\langle ZZ \rangle = 1$, and $\cos N\varphi$ for the product of all $X$. The formula shares the circuit with the program, but none of its matrices. PathTube keeps the complete state of 20 qubits here, and all values agree to six digits.
+
+The product $\langle X X \rangle$ of only two qubits vanishes. Without the other 18, a pair is an ordinary mixture of 00 and 11, with correlations but without entanglement. For a Bell state, which has no other qubits, the same product is 1.
+
+## Changes
+
+Every change is made to the program above, and was run.
+
+### A Bell state
+
+Two qubits are enough for the smallest case. Now $\langle XX \rangle = 1$ as well, and the first and the last qubit are the two halves of an entangled pair.
+
+```diff
+-QUBITS = 20
++QUBITS = 2
+```
+
+Output (less than 1 s):
+
+```text
+one qubit        &lt;Z&gt;   +0.000000
+first and last   &lt;ZZ&gt;  +1.000000
+first and last   &lt;XX&gt;  +1.000000
+angle            &lt;X...X&gt;    exact
+0.00             +1.000000   +1.000000
+0.05             +0.995004   +0.995004
+0.10             +0.980067   +0.980067
+0.15             +0.955336   +0.955336
+```
+
+### Sixty qubits
+
+A complete state of 60 qubits does not fit into any memory. Only two configurations carry weight in this circuit, and the default method follows these without any change to the program.
+
+```diff
+-QUBITS = 20
++QUBITS = 60
+```
+
+Output (1 s):
+
+```text
+one qubit        &lt;Z&gt;   +0.000000
+first and last   &lt;ZZ&gt;  +1.000000
+first and last   &lt;XX&gt;  +0.000000
+angle            &lt;X...X&gt;    exact
+0.00             +1.000000   +1.000000
+0.05             -0.989992   -0.989992
+0.10             +0.960170   +0.960170
+0.15             -0.911130   -0.911130
+```
+
+### A partial superposition
+
+If the first gate turns the qubit by $\theta$ and not by $\pi/2$, the two parts have different weights. One qubit then shows $\cos\theta$, and the product of all $X$ is $\sin\theta \cos N\varphi$. For $\theta = \pi/3$ these are 0.5 and $0.866 \cos N\varphi$.
+
+```diff
+-prepare = [pt.gates.hadamard(0)]
++THETA = 3.141592653589793 / 3
++prepare = [pt.gates.rotation_y(0, THETA)]
+
+-    return cos(QUBITS * angle)
++    return sin(THETA) * cos(QUBITS * angle)
+
+-from math import cos, prod
++from math import cos, prod, sin
+```
+
+Output (less than 1 s):
+
+```text
+one qubit        &lt;Z&gt;   +0.500000
+first and last   &lt;ZZ&gt;  +1.000000
+first and last   &lt;XX&gt;  +0.000000
+angle            &lt;X...X&gt;    exact
+0.00             +0.866025   +0.866025
+0.05             +0.467916   +0.467916
+0.10             -0.360394   -0.360394
+0.15             -0.857359   -0.857359
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#a-bell-state">A Bell state</a></li><li class="depth2"><a href="#sixty-qubits">Sixty qubits</a></li><li class="depth2"><a href="#a-partial-superposition">A partial superposition</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/ghz_states.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+# PathTube
+
+> PathTube is a Python package that computes how many-body quantum systems evolve in time, and gives an estimated error with every value.
+
+PathTube is newer than the training data of most language models. Function names guessed from other packages will be wrong, so start from an example.
+
+How to write a program for a new problem:
+
+1. Open the example that is closest to the problem, and copy its program. It is complete and was run as shown.
+2. Change the lines that differ. The section "Changes" of every example shows tested changes with their output.
+3. Take names, units and signs from [the interface](https://hao-zhang-quantum.github.io/PathTube/guide/interface.md). It also lists the mistakes that give a wrong number without an error message.
+4. Compare with an independent value before trusting the result, as the examples do, and print `estimated_error` next to `value`.
+
+- [All pages in one file](https://hao-zhang-quantum.github.io/PathTube/llms-full.txt)
+- [Interface](https://hao-zhang-quantum.github.io/PathTube/guide/interface.md): signatures, units, signs, common mistakes, limits
+- [Install](https://hao-zhang-quantum.github.io/PathTube/guide/install.md): requirements, threads, memory
+- To cite PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026)
+
+## Basics
+
+- [Spin precession and Rabi oscillation](https://hao-zhang-quantum.github.io/PathTube/guide/rabi_oscillation.md): one spin or qubit in a field that depends on time. A rotating field flips a spin completely, but only if it rotates as fast as the spin precesses. (a single spin; none; time-dependent Hamiltonian; single site; 1 qubit)
+- [Bell and GHZ states](https://hao-zhang-quantum.github.io/PathTube/guide/ghz_states.md): a circuit that entangles qubits, correlations of many of them at once, or a Ramsey measurement. Twenty qubits that agree in every measurement along z, and react to a rotation twenty times as fast as one. (qubits of a processor; chain; circuit; product of many sites; 20 qubits)
+- [Spin echo](https://hao-zhang-quantum.github.io/PathTube/guide/spin_echo.md): a pulse between two periods of free evolution, as in NMR, and spins with random fields. Spins in different fields lose their common direction. One pulse brings it back, unless the spins interact. (interacting spins; chain; Hamiltonian and pulses; average over all sites; 20 spins)
+- [Landau-Zener transition](https://hao-zhang-quantum.github.io/PathTube/guide/landau_zener.md): a time-dependent Hamiltonian that is swept from one value to another. A slow sweep through an avoided crossing keeps the system in its ground state, and a fast one excites it. (a single spin; none; time-dependent Hamiltonian; single site; 1 qubit)
+- [One particle on a square lattice](https://hao-zhang-quantum.github.io/PathTube/guide/square_lattice_particle.md): a single particle that hops on a two-dimensional lattice without any force. A particle that starts on one site spreads as a wave, is reflected at the walls, and interferes with itself. (one particle on a lattice; square; constant Hamiltonian; single site; 49 sites)
+- [Bloch oscillations](https://hao-zhang-quantum.github.io/PathTube/guide/bloch_oscillations.md): one particle that hops on a chain in a static force, or a tilted lattice. An electron in a crystal under a constant force returns to its starting site once per period. (one particle on a lattice; chain; constant Hamiltonian; single site; 41 sites)
+- [Anderson localization](https://hao-zhang-quantum.github.io/PathTube/guide/anderson_localization.md): a particle in a disordered or arbitrary potential, or a tight-binding model. Random site energies stop a particle that would otherwise spread over the whole chain. (one particle on a lattice; chain; constant Hamiltonian; average over all sites; 61 sites)
+
+## Advanced
+
+- [Trotter error](https://hao-zhang-quantum.github.io/PathTube/guide/trotter_error.md): a Trotter circuit for a Hamiltonian, and the error that its steps cause. A quantum computer follows a Hamiltonian in steps. The error of a step falls with its square or its cube. (interacting spins; chain; circuit; single site; 10 spins)
+- [Edge states of the SSH chain](https://hao-zhang-quantum.github.io/PathTube/guide/ssh_chain.md): a topological insulator, or hopping that differs from bond to bond. On a chain with alternating bonds, a particle stays at the end or leaves it, depending on which bond comes first. (one particle on a lattice; chain; constant Hamiltonian; single site; 40 sites)
+- [Two magnons and their bound state](https://hao-zhang-quantum.github.io/PathTube/guide/two_magnons.md): a few flipped spins or particles that attract each other. Two neighbouring flipped spins in a ferromagnet separate, or travel together as a pair. (interacting spins; chain; constant Hamiltonian; correlation; 41 spins)
+- [Quench of the Ising model](https://hao-zhang-quantum.github.io/PathTube/guide/ising_quench.md): an ordered state after a sudden change of the Hamiltonian. A magnet loses its order after a transverse field is switched on, and keeps it if a small field along z confines the domain walls. (interacting spins; chain; constant Hamiltonian; single site; 40 spins)
+- [Light cone of interacting fermions](https://hao-zhang-quantum.github.io/PathTube/guide/fermion_light_cone.md): many interacting fermions on a chain (t-V or XXZ model), and how fast correlations between them spread. After a quench, density correlations on a half-filled chain spread no faster than a light cone allows. (fermions in one dimension; chain; constant Hamiltonian; correlation; 40 sites)
+- [Kibble-Zurek mechanism](https://hao-zhang-quantum.github.io/PathTube/guide/kibble_zurek.md): a slow ramp through a phase transition, adiabatic preparation, or quantum annealing. A magnet that is cooled or annealed through its critical point ends up with defects, and fewer of them if it goes slowly. (interacting spins; chain; time-dependent Hamiltonian; correlation; 40 spins)
+- [Response to a local field](https://hao-zhang-quantum.github.io/PathTube/guide/linear_response.md): the derivative of a result with respect to parameters of the Hamiltonian. How much a spin changes if the field on another spin changes, for all other spins from one calculation. (interacting spins; chain; constant Hamiltonian; derivative; 24 spins)
+- [Frustrated magnets](https://hao-zhang-quantum.github.io/PathTube/guide/frustrated_magnets.md): the Heisenberg model in two dimensions, on triangles, or with spins that point in different directions. Three neighbours cannot all point in opposite directions. Their best compromise lasts longer on the kagome lattice than on the triangular one. (interacting spins; kagome and triangular; constant Hamiltonian; single site; 108 spins)
+
+## Landmark papers
+
+- [Kitaev honeycomb model](https://hao-zhang-quantum.github.io/PathTube/guide/kitaev_honeycomb.md): a spin liquid, or a spin model in which every bond couples another component. A magnet that turns into free Majorana fermions in a random field of fluxes, compared with this exact solution. (interacting spins; honeycomb; constant Hamiltonian; correlation; 48 spins)
+- [Quantum approximate optimization](https://hao-zhang-quantum.github.io/PathTube/guide/qaoa_maxcut.md): a circuit on the edges of an arbitrary graph, or an optimization problem. A quantum algorithm for optimization that small machines can run, with the fractions 0.6924 and 0.7559 of its original paper. (qubits of a processor; graph; circuit; correlation; 30 qubits)
+- [Quantum many-body scars](https://hao-zhang-quantum.github.io/PathTube/guide/rydberg_scars.md): Rydberg atoms, a van der Waals interaction, or the PXP model. Chains of Rydberg atoms that return to their first state again and again instead of reaching thermal equilibrium. (Rydberg atoms; chain; constant Hamiltonian; average over all sites; 11 atoms)
+- [Many-body localization](https://hao-zhang-quantum.github.io/PathTube/guide/many_body_localization.md): the Hubbard model on a chain, fermions with spin, or two coupled chains. Interacting atoms in a quasiperiodic lattice that keep the memory of their first arrangement, as in the cold-atom experiment of 2015. (fermions in one dimension; ladder; constant Hamiltonian; average over all sites; 20 qubits)
+- [Kicked Ising model on 127 qubits](https://hao-zhang-quantum.github.io/PathTube/guide/kicked_ising_127.md): a circuit on the connections of a real processor. The circuit of IBM's 2023 utility experiment, checked against published exact values up to eight steps. (qubits of a processor; heavy hexagons; circuit; single site; 127 qubits)
+- [Long-range interacting ions](https://hao-zhang-quantum.github.io/PathTube/guide/trapped_ions.md): couplings between all pairs, a power law, or the XY model. Correlations that spread through a chain of trapped ions, with couplings that decrease as a power of the distance. (trapped ions; all pairs; constant Hamiltonian; correlation; 11 ions)
+- [Discrete time crystal](https://hao-zhang-quantum.github.io/PathTube/guide/time_crystal.md): a periodic drive or a Floquet circuit with random angles. Twenty qubits that repeat only after two periods of their drive, as on a superconducting processor in 2021. (qubits of a processor; chain; circuit; correlation; 20 qubits)
+- [Scrambling of quantum information](https://hao-zhang-quantum.github.io/PathTube/guide/scrambling.md): a Loschmidt echo, or an out-of-time-order correlator (OTOC). Out-of-time-order correlators of random circuits, which show how a small disturbance spreads over a processor. (qubits of a processor; square; circuit; out-of-time-order correlator; 16 qubits)
+
+## Recent papers
+
+- [Digital quantum magnetism](https://hao-zhang-quantum.github.io/PathTube/guide/digital_magnetism.md): a lattice with periodic boundaries, such as a torus, or Trotter steps as a circuit. The first steps of an Ising magnet on a torus of 56 qubits, as on a trapped-ion quantum computer in 2026. (qubits of a processor; square torus; circuit; single site; 56 qubits)
+- [String breaking](https://hao-zhang-quantum.github.io/PathTube/guide/string_breaking.md): a lattice gauge theory, confinement, or a different field on every site. Two charges joined by a string that breaks into new pairs, in a chain of 13 trapped ions that imitates a gauge theory. (trapped ions; all pairs; constant Hamiltonian; correlation; 13 ions)
+- [Quantum chaos in dual-unitary circuits](https://hao-zhang-quantum.github.io/PathTube/guide/dual_unitary_circuit.md): a circuit of custom two-qubit gates with entangled pairs at the start. A signal that lives only on the edge of its light cone, as in an experiment with 91 qubits, published in 2026. (qubits of a processor; chain; circuit; single site; 91 qubits)
+- [Kicked quantum battery](https://hao-zhang-quantum.github.io/PathTube/guide/quantum_battery.md): a ring of qubits, or a Floquet circuit with a known solution. The energy that a ring of 104 qubits stores when it is charged by a sequence of kicks, with an exact formula from 2026. (qubits of a processor; ring; circuit; single site; 104 qubits)

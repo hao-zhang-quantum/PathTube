@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two magnons and their bound state | PathTube</title>
+<meta name="description" content="Two neighbouring flipped spins in a ferromagnet separate, or travel together as a pair.">
+<link rel="alternate" type="text/markdown" href="two_magnons.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.3</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><ul><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html" aria-current="page">Two magnons and their bound state</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#two-dimensions">Two dimensions</a></li><li class="depth2"><a href="#three-magnons">Three magnons</a></li></ul></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.3</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Advanced</p><h1>Two magnons and their bound state</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">A flipped spin in a ferromagnet does not stay where it is. It moves through the crystal as a wave, a magnon. Two flipped spins next to each other have a lower energy than two separate ones, so they attract each other, and a part of the wave remains together as a bound pair that moves more slowly. This program follows two magnons and computes the probability that they are still neighbours.</p>
+<dl class="facts"><div><dt>Size</dt><dd>41 spins</dd></div><div><dt>Run time</dt><dd>2 s</dd></div><div><dt>Compared with</dt><dd>matrix diagonalization</dd></div><div><dt>Evolution</dt><dd>constant Hamiltonian</dd></div><div><dt>Observable</dt><dd>correlation</dd></div></dl>
+<figure id="figure" data-figure="two_magnons">
+<div class="control"><label for="setting">Anisotropy</label><input type="range" id="setting" min="0" max="5" value="2" aria-valuetext="Δ = 1">
+<output for="setting"><math><mrow><mi>Δ</mi><mo>=</mo><mn>1</mn></mrow></math></output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the probability of a flip, time Jt to the right and distance from the start (sites) upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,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" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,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" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="50" y="26" width="300" height="230"/><text x="52.0" y="272" text-anchor="middle">0</text><text x="111.2" y="272" text-anchor="middle">3</text><text x="170.4" y="272" text-anchor="middle">6</text><text x="229.6" y="272" text-anchor="middle">9</text><text x="288.8" y="272" text-anchor="middle">12</text><text x="348.0" y="272" text-anchor="middle">15</text><text x="44" y="245.9" dy="0.35em" text-anchor="end">−15</text><text x="44" y="212.0" dy="0.35em" text-anchor="end">−10</text><text x="44" y="178.2" dy="0.35em" text-anchor="end">−5</text><text x="44" y="144.4" dy="0.35em" text-anchor="end">0</text><text x="44" y="110.6" dy="0.35em" text-anchor="end">5</text><text x="44" y="76.7" dy="0.35em" text-anchor="end">10</text><text x="44" y="42.9" dy="0.35em" text-anchor="end">15</text><path class="axis" d="M52.0 256v-5M52.0 26v5M111.2 256v-5M111.2 26v5M170.4 256v-5M170.4 26v5M229.6 256v-5M229.6 26v5M288.8 256v-5M288.8 26v5M348.0 256v-5M348.0 26v5M50 245.9h5M350 245.9h-5M50 212.0h5M350 212.0h-5M50 178.2h5M350 178.2h-5M50 144.4h5M350 144.4h-5M50 110.6h5M350 110.6h-5M50 76.7h5M350 76.7h-5M50 42.9h5M350 42.9h-5"/><text class="label" x="200.0" y="291" text-anchor="middle">time <tspan font-style="italic">J</tspan><tspan font-style="italic">t</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">distance from the start (sites)</text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">0</text><path class="axis" d="M373 204.4h-4"/><text x="378" y="204.4" dy="0.35em">0.05</text><path class="axis" d="M373 152.8h-4"/><text x="378" y="152.8" dy="0.35em">0.2</text><path class="axis" d="M373 93.0h-4"/><text x="378" y="93.0" dy="0.35em">0.5</text><path class="axis" d="M373 26.0h-4"/><text x="378" y="26.0" dy="0.35em">1</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle">probability of a flip</text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="probability of neighbours against time Jt: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="50" y="26" width="370" height="230"/><text x="50.0" y="272" text-anchor="middle">0</text><text x="124.0" y="272" text-anchor="middle">3</text><text x="198.0" y="272" text-anchor="middle">6</text><text x="272.0" y="272" text-anchor="middle">9</text><text x="346.0" y="272" text-anchor="middle">12</text><text x="420.0" y="272" text-anchor="middle">15</text><text x="44" y="256.0" dy="0.35em" text-anchor="end">0</text><text x="44" y="210.9" dy="0.35em" text-anchor="end">0.2</text><text x="44" y="165.8" dy="0.35em" text-anchor="end">0.4</text><text x="44" y="120.7" dy="0.35em" text-anchor="end">0.6</text><text x="44" y="75.6" dy="0.35em" text-anchor="end">0.8</text><text x="44" y="30.5" dy="0.35em" text-anchor="end">1</text><path class="axis" d="M50.0 256v-5M50.0 26v5M124.0 256v-5M124.0 26v5M198.0 256v-5M198.0 26v5M272.0 256v-5M272.0 26v5M346.0 256v-5M346.0 26v5M420.0 256v-5M420.0 26v5M50 256.0h5M420 256.0h-5M50 210.9h5M420 210.9h-5M50 165.8h5M420 165.8h-5M50 120.7h5M420 120.7h-5M50 75.6h5M420 75.6h-5M50 30.5h5M420 30.5h-5"/><text class="label" x="235.0" y="291" text-anchor="middle">time <tspan font-style="italic">J</tspan><tspan font-style="italic">t</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">probability of neighbours</text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M47.0 27.5h6v6h-6zM61.8 62.8h6v6h-6zM76.6 122.6h6v6h-6zM91.4 151.6h6v6h-6zM106.2 158.5h6v6h-6zM121.0 163.0h6v6h-6zM135.8 164.8h6v6h-6zM150.6 165.0h6v6h-6zM165.4 165.6h6v6h-6zM180.2 165.7h6v6h-6zM195.0 165.9h6v6h-6zM209.8 166.3h6v6h-6zM224.6 166.4h6v6h-6zM239.4 166.8h6v6h-6zM254.2 167.0h6v6h-6zM269.0 167.2h6v6h-6zM283.8 167.3h6v6h-6zM298.6 167.4h6v6h-6zM313.4 167.5h6v6h-6zM328.2 167.5h6v6h-6zM343.0 167.5h6v6h-6zM357.8 167.6h6v6h-6zM372.6 167.6h6v6h-6zM387.4 167.7h6v6h-6zM402.2 167.8h6v6h-6zM417.0 167.8h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M50.0 30.5L56.2 37.4L62.3 56.1L68.5 81.5L74.7 107.6L80.8 129.5L87.0 144.6L93.2 153.4L99.3 157.9L105.5 160.3L111.7 162.3L117.8 164.3L124.0 166.0L130.2 167.2L136.3 167.7L142.5 167.8L148.7 167.9L154.8 168.1L161.0 168.3L167.2 168.6L173.3 168.7L179.5 168.7L185.7 168.6L191.8 168.7L198.0 168.9L204.2 169.1L210.3 169.2L216.5 169.3L222.7 169.4L228.8 169.5L235.0 169.6L241.2 169.8L247.3 169.9L253.5 170.0L259.7 170.0L265.8 170.1L272.0 170.2L278.2 170.2L284.3 170.3L290.5 170.4L296.7 170.4L302.8 170.4L309.0 170.4L315.2 170.4L321.3 170.5L327.5 170.5L333.7 170.5L339.8 170.5L346.0 170.5L352.2 170.5L358.3 170.6L364.5 170.6L370.7 170.6L376.8 170.6L383.0 170.7L389.2 170.7L395.3 170.7L401.5 170.7L407.7 170.8L413.8 170.8L420.0 170.8"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Probability that a spin is flipped, for an anisotropy <span class="kept"><math><mrow><mi>Δ</mi></mrow></math>.</span> The two flipped spins start next to each other in the middle. The colours follow the square root. (b) The probability that the two flipped spins are still neighbours. The estimated errors are at most 0.002.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>The spins form a ferromagnetic chain with an anisotropy <span class="kept"><math><mrow><mi>Δ</mi></mrow></math>:</span></p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>H</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>J</mi><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo stretchy="true">(</mo><msubsup><mi>S</mi><mi>i</mi><mi>x</mi></msubsup><msubsup><mi>S</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mi>x</mi></msubsup><mo>+</mo><msubsup><mi>S</mi><mi>i</mi><mi>y</mi></msubsup><msubsup><mi>S</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mi>y</mi></msubsup><mo>+</mo><mi>Δ</mi><mspace width="0.17em"/><msubsup><mi>S</mi><mi>i</mi><mi>z</mi></msubsup><msubsup><mi>S</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mi>z</mi></msubsup><mo stretchy="true">)</mo></mrow></mrow></math></div>
+<p>The spin operators are half of the Pauli matrices, which gives the factor <math><mrow><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>4</mn></mrow></math> in the program. All spins point up except for two in the middle. The number of flipped spins does not change. The first two terms let each of them hop with amplitude <span class="kept"><math><mrow><mi>J</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>,</span> and the last one attracts neighbours with the energy <span class="kept"><math><mrow><mi>J</mi><mi>Δ</mi></mrow></math>.</span></p>
+<p>A spin is flipped with probability <span class="kept"><math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><mn>1</mn><mo>−</mo><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>Z</mi><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>,</span> and the flipped spins are neighbours with the probability</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>P</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mfrac><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mo stretchy="false" lspace="0" rspace="0">(</mo><mn>1</mn><mo>−</mo><msub><mi>Z</mi><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">)</mo><mo stretchy="false" lspace="0" rspace="0">(</mo><mn>1</mn><mo>−</mo><msub><mi>Z</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" lspace="0" rspace="0">)</mo><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math></div></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">Two dimensions</option><option value="2">Three magnons</option></select></label>
+<a href="two_magnons.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">SPINS, COUPLING = <i class="n">41</i>, <i class="n">1.0</i>
+</span><span id="L5" data-n="5">FIRST = SPINS // <i class="n">2</i>                          <i class="c"># the flipped spins are FIRST and FIRST + 1</i>
+</span><span id="L6" data-n="6">
+</span><span id="L7" data-n="7">qubits = pt.Qubits(pt.Chain(SPINS))
+</span><span id="L8" data-n="8">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="L9" data-n="9">bonds = qubits.lattice.bonds
+</span><span id="L10" data-n="10">two_flipped = qubits.computational_basis_state(
+</span><span id="L11" data-n="11">    [int(spin <i class="k">in</i> (FIRST, FIRST + <i class="n">1</i>)) <i class="k">for</i> spin <i class="k">in</i> range(SPINS)])
+</span><span id="L12" data-n="12">
+</span><span id="L13" data-n="13">
+</span><span id="L14" data-n="14"><i class="k">def</i> hamiltonian(anisotropy):
+</span><span id="L15" data-n="15">    <i class="k">return</i> -COUPLING / <i class="n">4</i> * sum(x[i] * x[j] + y[i] * y[j] + anisotropy * z[i] * z[j] <i class="k">for</i> i, j <i class="k">in</i> bonds)
+</span><span id="L16" data-n="16">
+</span><span id="L17" data-n="17">
+</span><span id="L18" data-n="18"><i class="k">def</i> together(anisotropy, time):
+</span><span id="L19" data-n="19">    <i class="s">"""The probability that the flipped spins are neighbours."""</i>
+</span><span id="L20" data-n="20">    neighbours = sum((<i class="n">1</i> - z[i]) * (<i class="n">1</i> - z[j]) <i class="k">for</i> i, j <i class="k">in</i> bonds) / <i class="n">4</i>
+</span><span id="L21" data-n="21">    evolution = pt.time_evolution(hamiltonian(anisotropy), time)
+</span><span id="L22" data-n="22">    <i class="k">return</i> pt.expectation(neighbours, two_flipped, evolution).compute(target_error=<i class="n">1e-3</i>)
+</span><span id="L23" data-n="23">
+</span><span id="L24" data-n="24">
+</span><span id="L25" data-n="25"><i class="k">def</i> exact(anisotropy, time):
+</span><span id="L26" data-n="26">    <i class="s">"""The same from a matrix with one row for every pair of places i &lt; j."""</i>
+</span><span id="L27" data-n="27">    pairs = [(i, j) <i class="k">for</i> i <i class="k">in</i> range(SPINS) <i class="k">for</i> j <i class="k">in</i> range(i + <i class="n">1</i>, SPINS)]
+</span><span id="L28" data-n="28">    number = {pair: row <i class="k">for</i> row, pair <i class="k">in</i> enumerate(pairs)}
+</span><span id="L29" data-n="29">    matrix = np.zeros((len(pairs), len(pairs)))
+</span><span id="L30" data-n="30">    <i class="k">for</i> (i, j), row <i class="k">in</i> number.items():
+</span><span id="L31" data-n="31">        <i class="c"># A bond with two unequal spins costs J Δ / 2</i>
+</span><span id="L32" data-n="32">        unequal = sum((left <i class="k">in</i> (i, j)) != (left + <i class="n">1</i> <i class="k">in</i> (i, j)) <i class="k">for</i> left <i class="k">in</i> range(SPINS - <i class="n">1</i>))
+</span><span id="L33" data-n="33">        matrix[row, row] = COUPLING * anisotropy * unequal / <i class="n">2</i>
+</span><span id="L34" data-n="34">        <i class="k">for</i> moved <i class="k">in</i> ((i + <i class="n">1</i>, j), (i, j + <i class="n">1</i>)):
+</span><span id="L35" data-n="35">            <i class="k">if</i> moved <i class="k">in</i> number:
+</span><span id="L36" data-n="36">                matrix[row, number[moved]] = matrix[number[moved], row] = -COUPLING / <i class="n">2</i>
+</span><span id="L37" data-n="37">    energies, vectors = np.linalg.eigh(matrix)
+</span><span id="L38" data-n="38">    state = vectors @ (np.exp(-<i class="n">1j</i> * energies * time) * vectors[number[FIRST, FIRST + <i class="n">1</i>]])
+</span><span id="L39" data-n="39">    <i class="k">return</i> sum(abs(state[row]) ** <i class="n">2</i> <i class="k">for</i> (i, j), row <i class="k">in</i> number.items() <i class="k">if</i> j == i + <i class="n">1</i>)
+</span><span id="L40" data-n="40">
+</span><span id="L41" data-n="41">
+</span><span id="L42" data-n="42"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L43" data-n="43">    print(<i class="s">"anisotropy   time     together   estimated error   exact"</i>)
+</span><span id="L44" data-n="44">    <i class="k">for</i> anisotropy <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">1.0</i>, <i class="n">2.0</i>):
+</span><span id="L45" data-n="45">        <i class="k">for</i> time <i class="k">in</i> (<i class="n">2.0</i>, <i class="n">5.0</i>, <i class="n">10.0</i>):
+</span><span id="L46" data-n="46">            result = together(anisotropy, time)
+</span><span id="L47" data-n="47">            print(<i class="s">f"</i><i class="s">Δ = </i>{anisotropy:<i class="s">g</i>}<i class="s">        </i>{time:<i class="s">4.0f</i>}<i class="s">/J   </i>{result.value:<i class="s">.5f</i>}<i class="s">    </i><i class="s">"</i>
+</span><span id="L48" data-n="48">                  <i class="s">f"</i>{result.estimated_error:<i class="s">.0e</i>}<i class="s">             </i>{exact(anisotropy, time):<i class="s">.5f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: Two dimensions" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><del>SPINS, COUPLING = <i class="n">41</i>, <i class="n">1.0</i>
+</del><del>FIRST = SPINS // <i class="n">2</i>                          <i class="c"># the flipped spins are FIRST and FIRST + 1</i>
+</del><ins id="c1L4" data-n="4">SPINS, COUPLING = <i class="n">49</i>, <i class="n">1.0</i>
+</ins><ins id="c1L5" data-n="5">FIRST = <i class="n">3</i> * <i class="n">7</i> + <i class="n">3</i>                           <i class="c"># the flipped spins are FIRST and FIRST + 1</i>
+</ins><span id="c1L6" data-n="6">
+</span><del>qubits = pt.Qubits(pt.Chain(SPINS))
+</del><ins id="c1L7" data-n="7">qubits = pt.Qubits(pt.SquareLattice(<i class="n">7</i>, <i class="n">7</i>))
+</ins><span id="c1L8" data-n="8">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c1L9" data-n="9">bonds = qubits.lattice.bonds
+</span><span id="c1L10" data-n="10">two_flipped = qubits.computational_basis_state(
+</span><span id="c1L11" data-n="11">    [int(spin <i class="k">in</i> (FIRST, FIRST + <i class="n">1</i>)) <i class="k">for</i> spin <i class="k">in</i> range(SPINS)])
+</span><span id="c1L12" data-n="12">
+</span><span id="c1L13" data-n="13">
+</span><span id="c1L14" data-n="14"><i class="k">def</i> hamiltonian(anisotropy):
+</span><span id="c1L15" data-n="15">    <i class="k">return</i> -COUPLING / <i class="n">4</i> * sum(x[i] * x[j] + y[i] * y[j] + anisotropy * z[i] * z[j] <i class="k">for</i> i, j <i class="k">in</i> bonds)
+</span><span id="c1L16" data-n="16">
+</span><span id="c1L17" data-n="17">
+</span><span id="c1L18" data-n="18"><i class="k">def</i> together(anisotropy, time):
+</span><span id="c1L19" data-n="19">    <i class="s">"""The probability that the flipped spins are neighbours."""</i>
+</span><span id="c1L20" data-n="20">    neighbours = sum((<i class="n">1</i> - z[i]) * (<i class="n">1</i> - z[j]) <i class="k">for</i> i, j <i class="k">in</i> bonds) / <i class="n">4</i>
+</span><span id="c1L21" data-n="21">    evolution = pt.time_evolution(hamiltonian(anisotropy), time)
+</span><span id="c1L22" data-n="22">    <i class="k">return</i> pt.expectation(neighbours, two_flipped, evolution).compute(target_error=<i class="n">1e-3</i>)
+</span><span id="c1L23" data-n="23">
+</span><span id="c1L24" data-n="24">
+</span><span id="c1L25" data-n="25"><i class="k">def</i> exact(anisotropy, time):
+</span><span id="c1L26" data-n="26">    <i class="s">"""The same from a matrix with one row for every pair of places i &lt; j."""</i>
+</span><span id="c1L27" data-n="27">    pairs = [(i, j) <i class="k">for</i> i <i class="k">in</i> range(SPINS) <i class="k">for</i> j <i class="k">in</i> range(i + <i class="n">1</i>, SPINS)]
+</span><span id="c1L28" data-n="28">    number = {pair: row <i class="k">for</i> row, pair <i class="k">in</i> enumerate(pairs)}
+</span><span id="c1L29" data-n="29">    matrix = np.zeros((len(pairs), len(pairs)))
+</span><span id="c1L30" data-n="30">    <i class="k">for</i> (i, j), row <i class="k">in</i> number.items():
+</span><span id="c1L31" data-n="31">        <i class="c"># A bond with two unequal spins costs J Δ / 2</i>
+</span><span id="c1L32" data-n="32">        unequal = sum((left <i class="k">in</i> (i, j)) != (left + <i class="n">1</i> <i class="k">in</i> (i, j)) <i class="k">for</i> left <i class="k">in</i> range(SPINS - <i class="n">1</i>))
+</span><span id="c1L33" data-n="33">        matrix[row, row] = COUPLING * anisotropy * unequal / <i class="n">2</i>
+</span><span id="c1L34" data-n="34">        <i class="k">for</i> moved <i class="k">in</i> ((i + <i class="n">1</i>, j), (i, j + <i class="n">1</i>)):
+</span><span id="c1L35" data-n="35">            <i class="k">if</i> moved <i class="k">in</i> number:
+</span><span id="c1L36" data-n="36">                matrix[row, number[moved]] = matrix[number[moved], row] = -COUPLING / <i class="n">2</i>
+</span><span id="c1L37" data-n="37">    energies, vectors = np.linalg.eigh(matrix)
+</span><span id="c1L38" data-n="38">    state = vectors @ (np.exp(-<i class="n">1j</i> * energies * time) * vectors[number[FIRST, FIRST + <i class="n">1</i>]])
+</span><del>    <i class="k">return</i> sum(abs(state[row]) ** <i class="n">2</i> <i class="k">for</i> (i, j), row <i class="k">in</i> number.items() <i class="k">if</i> j == i + <i class="n">1</i>)
+</del><ins id="c1L39" data-n="39">    <i class="k">return</i> float(<i class="s">"nan"</i>)
+</ins><span id="c1L40" data-n="40">
+</span><span id="c1L41" data-n="41">
+</span><span id="c1L42" data-n="42"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L43" data-n="43">    print(<i class="s">"anisotropy   time     together   estimated error   exact"</i>)
+</span><span id="c1L44" data-n="44">    <i class="k">for</i> anisotropy <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">1.0</i>, <i class="n">2.0</i>):
+</span><del>        <i class="k">for</i> time <i class="k">in</i> (<i class="n">2.0</i>, <i class="n">5.0</i>, <i class="n">10.0</i>):
+</del><ins id="c1L45" data-n="45">        <i class="k">for</i> time <i class="k">in</i> (<i class="n">1.0</i>, <i class="n">2.0</i>, <i class="n">5.0</i>):
+</ins><span id="c1L46" data-n="46">            result = together(anisotropy, time)
+</span><span id="c1L47" data-n="47">            print(<i class="s">f"</i><i class="s">Δ = </i>{anisotropy:<i class="s">g</i>}<i class="s">        </i>{time:<i class="s">4.0f</i>}<i class="s">/J   </i>{result.value:<i class="s">.5f</i>}<i class="s">    </i><i class="s">"</i>
+</span><span id="c1L48" data-n="48">                  <i class="s">f"</i>{result.estimated_error:<i class="s">.0e</i>}<i class="s">             </i>{exact(anisotropy, time):<i class="s">.5f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: Three magnons" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><span id="c2L4" data-n="4">SPINS, COUPLING = <i class="n">41</i>, <i class="n">1.0</i>
+</span><span id="c2L5" data-n="5">FIRST = SPINS // <i class="n">2</i>                          <i class="c"># the flipped spins are FIRST and FIRST + 1</i>
+</span><span id="c2L6" data-n="6">
+</span><span id="c2L7" data-n="7">qubits = pt.Qubits(pt.Chain(SPINS))
+</span><span id="c2L8" data-n="8">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c2L9" data-n="9">bonds = qubits.lattice.bonds
+</span><span id="c2L10" data-n="10">two_flipped = qubits.computational_basis_state(
+</span><del>    [int(spin <i class="k">in</i> (FIRST, FIRST + <i class="n">1</i>)) <i class="k">for</i> spin <i class="k">in</i> range(SPINS)])
+</del><ins id="c2L11" data-n="11">    [int(spin <i class="k">in</i> (FIRST - <i class="n">1</i>, FIRST, FIRST + <i class="n">1</i>)) <i class="k">for</i> spin <i class="k">in</i> range(SPINS)])
+</ins><span id="c2L12" data-n="12">
+</span><span id="c2L13" data-n="13">
+</span><span id="c2L14" data-n="14"><i class="k">def</i> hamiltonian(anisotropy):
+</span><span id="c2L15" data-n="15">    <i class="k">return</i> -COUPLING / <i class="n">4</i> * sum(x[i] * x[j] + y[i] * y[j] + anisotropy * z[i] * z[j] <i class="k">for</i> i, j <i class="k">in</i> bonds)
+</span><span id="c2L16" data-n="16">
+</span><span id="c2L17" data-n="17">
+</span><span id="c2L18" data-n="18"><i class="k">def</i> together(anisotropy, time):
+</span><span id="c2L19" data-n="19">    <i class="s">"""The probability that the flipped spins are neighbours."""</i>
+</span><span id="c2L20" data-n="20">    neighbours = sum((<i class="n">1</i> - z[i]) * (<i class="n">1</i> - z[j]) <i class="k">for</i> i, j <i class="k">in</i> bonds) / <i class="n">4</i>
+</span><span id="c2L21" data-n="21">    evolution = pt.time_evolution(hamiltonian(anisotropy), time)
+</span><span id="c2L22" data-n="22">    <i class="k">return</i> pt.expectation(neighbours, two_flipped, evolution).compute(target_error=<i class="n">1e-3</i>)
+</span><span id="c2L23" data-n="23">
+</span><span id="c2L24" data-n="24">
+</span><span id="c2L25" data-n="25"><i class="k">def</i> exact(anisotropy, time):
+</span><span id="c2L26" data-n="26">    <i class="s">"""The same from a matrix with one row for every pair of places i &lt; j."""</i>
+</span><span id="c2L27" data-n="27">    pairs = [(i, j) <i class="k">for</i> i <i class="k">in</i> range(SPINS) <i class="k">for</i> j <i class="k">in</i> range(i + <i class="n">1</i>, SPINS)]
+</span><span id="c2L28" data-n="28">    number = {pair: row <i class="k">for</i> row, pair <i class="k">in</i> enumerate(pairs)}
+</span><span id="c2L29" data-n="29">    matrix = np.zeros((len(pairs), len(pairs)))
+</span><span id="c2L30" data-n="30">    <i class="k">for</i> (i, j), row <i class="k">in</i> number.items():
+</span><span id="c2L31" data-n="31">        <i class="c"># A bond with two unequal spins costs J Δ / 2</i>
+</span><span id="c2L32" data-n="32">        unequal = sum((left <i class="k">in</i> (i, j)) != (left + <i class="n">1</i> <i class="k">in</i> (i, j)) <i class="k">for</i> left <i class="k">in</i> range(SPINS - <i class="n">1</i>))
+</span><span id="c2L33" data-n="33">        matrix[row, row] = COUPLING * anisotropy * unequal / <i class="n">2</i>
+</span><span id="c2L34" data-n="34">        <i class="k">for</i> moved <i class="k">in</i> ((i + <i class="n">1</i>, j), (i, j + <i class="n">1</i>)):
+</span><span id="c2L35" data-n="35">            <i class="k">if</i> moved <i class="k">in</i> number:
+</span><span id="c2L36" data-n="36">                matrix[row, number[moved]] = matrix[number[moved], row] = -COUPLING / <i class="n">2</i>
+</span><span id="c2L37" data-n="37">    energies, vectors = np.linalg.eigh(matrix)
+</span><span id="c2L38" data-n="38">    state = vectors @ (np.exp(-<i class="n">1j</i> * energies * time) * vectors[number[FIRST, FIRST + <i class="n">1</i>]])
+</span><span id="c2L39" data-n="39">    <i class="k">return</i> sum(abs(state[row]) ** <i class="n">2</i> <i class="k">for</i> (i, j), row <i class="k">in</i> number.items() <i class="k">if</i> j == i + <i class="n">1</i>)
+</span><span id="c2L40" data-n="40">
+</span><span id="c2L41" data-n="41">
+</span><span id="c2L42" data-n="42"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c2L43" data-n="43">    print(<i class="s">"anisotropy   time     together   estimated error   exact"</i>)
+</span><span id="c2L44" data-n="44">    <i class="k">for</i> anisotropy <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">1.0</i>, <i class="n">2.0</i>):
+</span><span id="c2L45" data-n="45">        <i class="k">for</i> time <i class="k">in</i> (<i class="n">2.0</i>, <i class="n">5.0</i>, <i class="n">10.0</i>):
+</span><span id="c2L46" data-n="46">            result = together(anisotropy, time)
+</span><span id="c2L47" data-n="47">            print(<i class="s">f"</i><i class="s">Δ = </i>{anisotropy:<i class="s">g</i>}<i class="s">        </i>{time:<i class="s">4.0f</i>}<i class="s">/J   </i>{result.value:<i class="s">.5f</i>}<i class="s">    </i><i class="s">"</i>
+</span><span id="c2L48" data-n="48">                  <i class="s">f"</i>{result.estimated_error:<i class="s">.0e</i>}<i class="s">             </i>{exact(anisotropy, time):<i class="s">.5f</i>}<i class="s">"</i>)
+</span></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">2 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>4 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>2 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">anisotropy   time     together   estimated error   exact
+Δ = 0           2/J   <a href="#L46" data-to="46" title="Computed in line 46">0.28002</a>    <a href="#L46" data-to="46" title="Computed in line 46">3e-04</a>             <a href="#L25" data-to="39" title="Computed in lines 25 to 39">0.28020</a>
+Δ = 0           5/J   <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">0.10907</a>    <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">4e-04</a>             <a href="#L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.10928</a>
+Δ = 0          10/J   <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">0.05376</a>    <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">9e-04</a>             <a href="#L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.05421</a>
+Δ = 1           2/J   <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">0.43490</a>    <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">5e-04</a>             <a href="#L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.43526</a>
+Δ = 1           5/J   <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">0.38707</a>    <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">3e-04</a>             <a href="#L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.38724</a>
+Δ = 1          10/J   <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">0.37952</a>    <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">4e-04</a>             <a href="#L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.37975</a>
+Δ = 2           2/J   <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">0.72885</a>    <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">4e-04</a>             <a href="#L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.72903</a>
+Δ = 2           5/J   <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">0.77682</a>    <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">7e-04</a>             <a href="#L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.77713</a>
+Δ = 2          10/J   <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">0.77337</a>    <a href="#L46" data-to="46" title="Computed in line 46" tabindex="-1">4e-04</a>             <a href="#L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.77363</a></pre><pre class="output" data-version="1" tabindex="0" hidden>anisotropy   time     together   estimated error   exact
+Δ = 0           1/J   <a href="#c1L46" data-to="46" title="Computed in line 46">0.35062</a>    <a href="#c1L46" data-to="46" title="Computed in line 46">6e-04</a>             <a href="#c1L25" data-to="39" title="Computed in lines 25 to 39">nan</a>
+Δ = 0           2/J   <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">0.12029</a>    <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">4e-04</a>             <a href="#c1L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">nan</a>
+Δ = 0           5/J   <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">0.07089</a>    <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">4e-04</a>             <a href="#c1L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">nan</a>
+Δ = 1           1/J   <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">0.39508</a>    <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">5e-04</a>             <a href="#c1L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">nan</a>
+Δ = 1           2/J   <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">0.22676</a>    <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">5e-04</a>             <a href="#c1L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">nan</a>
+Δ = 1           5/J   <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">0.16014</a>    <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">4e-04</a>             <a href="#c1L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">nan</a>
+Δ = 2           1/J   <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">0.51263</a>    <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">7e-04</a>             <a href="#c1L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">nan</a>
+Δ = 2           2/J   <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">0.46734</a>    <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">6e-04</a>             <a href="#c1L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">nan</a>
+Δ = 2           5/J   <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">0.37114</a>    <a href="#c1L46" data-to="46" title="Computed in line 46" tabindex="-1">1e-03</a>             <a href="#c1L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">nan</a></pre><pre class="output" data-version="2" tabindex="0" hidden>anisotropy   time     together   estimated error   exact
+Δ = 0           2/J   <a href="#c2L46" data-to="46" title="Computed in line 46">0.84408</a>    <a href="#c2L46" data-to="46" title="Computed in line 46">1e-04</a>             <a href="#c2L25" data-to="39" title="Computed in lines 25 to 39">0.28020</a>
+Δ = 0           5/J   <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">0.30967</a>    <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">5e-04</a>             <a href="#c2L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.10928</a>
+Δ = 0          10/J   <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">0.15263</a>    <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">5e-04</a>             <a href="#c2L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.05421</a>
+Δ = 1           2/J   <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">1.12038</a>    <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">5e-04</a>             <a href="#c2L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.43526</a>
+Δ = 1           5/J   <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">0.86719</a>    <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">1e-03</a>             <a href="#c2L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.38724</a>
+Δ = 1          10/J   <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">0.77977</a>    <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">6e-04</a>             <a href="#c2L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.37975</a>
+Δ = 2           2/J   <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">1.62690</a>    <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">7e-04</a>             <a href="#c2L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.72903</a>
+Δ = 2           5/J   <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">1.76134</a>    <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">8e-04</a>             <a href="#c2L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.77713</a>
+Δ = 2          10/J   <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">1.69121</a>    <a href="#c2L46" data-to="46" title="Computed in line 46" tabindex="-1">4e-04</a>             <a href="#c2L25" data-to="39" title="Computed in lines 25 to 39" tabindex="-1">0.77363</a></pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>Two flipped spins on 41 sites have 820 arrangements, and NumPy diagonalizes the matrix. It shares the Hamiltonian with the program, but not the qubits or the time steps. All nine values agree with it to within the estimated error.</p>
+<p>A limit is known in closed form. Two magnons with total momentum <math><mrow><mi>K</mi></mrow></math> have a bound state if <span class="kept"><math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>cos</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>K</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo stretchy="false" lspace="0" rspace="0">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>&lt;</mo><mi>Δ</mi></mrow></math>,</span> and the pair at the beginning overlaps with it with the weight <span class="kept"><math><mrow><mn>1</mn><mo>−</mo><msup><mi>cos</mi><mn>2</mn></msup><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>K</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><msup><mi>Δ</mi><mn>2</mn></msup></mrow></math>.</span> In an infinite chain only the bound part stays together, which leaves</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>P</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo>→</mo><mi>∞</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><mo>∫</mo><mfrac><mrow><mi>d</mi><mi>K</mi></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msup><mrow><mo stretchy="true">(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msup><mi>cos</mi><mn>2</mn></msup><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>K</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow><mrow><msup><mi>Δ</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>Δ</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>8</mn><msup><mi>Δ</mi><mn>4</mn></msup></mrow></mfrac><mspace width="2em"/><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>Δ</mi><mo>≥</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></math></div>
+<p>This is <math><mrow><mn>3</mn><mo lspace="0" rspace="0">/</mo><mn>8</mn></mrow></math> at <math><mrow><mi>Δ</mi><mo>=</mo><mn>1</mn></mrow></math> and 0.773 at <span class="kept"><math><mrow><mi>Δ</mi><mo>=</mo><mn>2</mn></mrow></math>.</span> In 2013 an experiment with cold atoms observed the bound pairs at <math><mrow><mi>Δ</mi><mo>≈</mo><mn>1</mn></mrow></math> and their slower motion.</p></section>
+<section><h2 id="changes">Changes</h2>
+<p>Every change was made to the program above and run.</p>
+<section class="change"><h3 id="two-dimensions">Two dimensions</h3>
+<p>On a square lattice the same Hamiltonian keeps the pair together with other probabilities, because every spin has four neighbours. The matrix is built from the places on a chain, so the exact column shows nan.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="4" style="--in: 2">SPINS, COUPLING = <i class="n">41</i>, <i class="n">1.0</i>
+</span><span data-n="5" style="--in: 2">FIRST = SPINS // <i class="n">2</i>                          <i class="c"># the flipped spins are FIRST and FIRST + 1</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="4" style="--in: 2">SPINS, COUPLING = <i class="n">49</i>, <i class="n">1.0</i>
+</span><span data-n="5" style="--in: 2">FIRST = <i class="n">3</i> * <i class="n">7</i> + <i class="n">3</i>                           <i class="c"># the flipped spins are FIRST and FIRST + 1</i>
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="7" style="--in: 2">qubits = pt.Qubits(pt.Chain(SPINS))
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="7" style="--in: 2">qubits = pt.Qubits(pt.SquareLattice(<i class="n">7</i>, <i class="n">7</i>))
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="39" style="--in: 6">    <i class="k">return</i> sum(abs(state[row]) ** <i class="n">2</i> <i class="k">for</i> (i, j), row <i class="k">in</i> number.items() <i class="k">if</i> j == i + <i class="n">1</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="39" style="--in: 6">    <i class="k">return</i> float(<i class="s">"nan"</i>)
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="45" style="--in: 10">        <i class="k">for</i> time <i class="k">in</i> (<i class="n">2.0</i>, <i class="n">5.0</i>, <i class="n">10.0</i>):
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="45" style="--in: 10">        <i class="k">for</i> time <i class="k">in</i> (<i class="n">1.0</i>, <i class="n">2.0</i>, <i class="n">5.0</i>):
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>4 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">anisotropy   time     together   estimated error   exact
+Δ = 0           1/J   0.35062    6e-04             nan
+Δ = 0           2/J   0.12029    4e-04             nan
+Δ = 0           5/J   0.07089    4e-04             nan
+Δ = 1           1/J   0.39508    5e-04             nan
+Δ = 1           2/J   0.22676    5e-04             nan
+Δ = 1           5/J   0.16014    4e-04             nan
+Δ = 2           1/J   0.51263    7e-04             nan
+Δ = 2           2/J   0.46734    6e-04             nan
+Δ = 2           5/J   0.37114    1e-03             nan</pre></section>
+<section class="change"><h3 id="three-magnons">Three magnons</h3>
+<p>A third flipped spin joins the pair. The sum over bonds now counts two pairs of neighbours at the beginning, and an attraction that is strong enough keeps all three together. The exact column is for two.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="11" style="--in: 6">    [int(spin <i class="k">in</i> (FIRST, FIRST + <i class="n">1</i>)) <i class="k">for</i> spin <i class="k">in</i> range(SPINS)])
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="11" style="--in: 6">    [int(spin <i class="k">in</i> (FIRST - <i class="n">1</i>, FIRST, FIRST + <i class="n">1</i>)) <i class="k">for</i> spin <i class="k">in</i> range(SPINS)])
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>2 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">anisotropy   time     together   estimated error   exact
+Δ = 0           2/J   0.84408    1e-04             0.28020
+Δ = 0           5/J   0.30967    5e-04             0.10928
+Δ = 0          10/J   0.15263    5e-04             0.05421
+Δ = 1           2/J   1.12038    5e-04             0.43526
+Δ = 1           5/J   0.86719    1e-03             0.38724
+Δ = 1          10/J   0.77977    6e-04             0.37975
+Δ = 2           2/J   1.62690    7e-04             0.72903
+Δ = 2           5/J   1.76134    8e-04             0.77713
+Δ = 2          10/J   1.69121    4e-04             0.77363</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="ssh_chain.html"><span>Previous</span> Edge states of the SSH chain</a><a href="ising_quench.html"><span>Next</span> Quench of the Ising model</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="two_magnons.md">two_magnons.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Two magnons and their bound state
+
+A flipped spin in a ferromagnet does not stay where it is. It moves through the crystal as a wave, a magnon. Two flipped spins next to each other have a lower energy than two separate ones, so they attract each other, and a part of the wave remains together as a bound pair that moves more slowly. This program follows two magnons and computes the probability that they are still neighbours.
+
+- System: interacting spins
+- Lattice: chain
+- Evolution: constant Hamiltonian
+- Observable: correlation
+- Size: 41 spins
+- Compared with: matrix diagonalization
+
+## Model
+
+The spins form a ferromagnetic chain with an anisotropy $\Delta$:
+
+$$
+H = -J \sum_i \left( S^x_i S^x_{i+1} + S^y_i S^y_{i+1} + \Delta \, S^z_i S^z_{i+1} \right)
+$$
+
+The spin operators are half of the Pauli matrices, which gives the factor $1/4$ in the program. All spins point up except for two in the middle. The number of flipped spins does not change. The first two terms let each of them hop with amplitude $J/2$, and the last one attracts neighbours with the energy $J\Delta$.
+
+A spin is flipped with probability $(1 - \langle Z_i \rangle)/2$, and the flipped spins are neighbours with the probability
+
+$$
+P = \sum_i \frac{\langle (1 - Z_i)(1 - Z_{i+1}) \rangle}{4}
+$$
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.3).
+
+```python
+import numpy as np
+import pathtube as pt
+
+SPINS, COUPLING = 41, 1.0
+FIRST = SPINS // 2                          # the flipped spins are FIRST and FIRST + 1
+
+qubits = pt.Qubits(pt.Chain(SPINS))
+x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+bonds = qubits.lattice.bonds
+two_flipped = qubits.computational_basis_state(
+    [int(spin in (FIRST, FIRST + 1)) for spin in range(SPINS)])
+
+
+def hamiltonian(anisotropy):
+    return -COUPLING / 4 * sum(x[i] * x[j] + y[i] * y[j] + anisotropy * z[i] * z[j] for i, j in bonds)
+
+
+def together(anisotropy, time):
+    """The probability that the flipped spins are neighbours."""
+    neighbours = sum((1 - z[i]) * (1 - z[j]) for i, j in bonds) / 4
+    evolution = pt.time_evolution(hamiltonian(anisotropy), time)
+    return pt.expectation(neighbours, two_flipped, evolution).compute(target_error=1e-3)
+
+
+def exact(anisotropy, time):
+    """The same from a matrix with one row for every pair of places i &lt; j."""
+    pairs = [(i, j) for i in range(SPINS) for j in range(i + 1, SPINS)]
+    number = {pair: row for row, pair in enumerate(pairs)}
+    matrix = np.zeros((len(pairs), len(pairs)))
+    for (i, j), row in number.items():
+        # A bond with two unequal spins costs J Δ / 2
+        unequal = sum((left in (i, j)) != (left + 1 in (i, j)) for left in range(SPINS - 1))
+        matrix[row, row] = COUPLING * anisotropy * unequal / 2
+        for moved in ((i + 1, j), (i, j + 1)):
+            if moved in number:
+                matrix[row, number[moved]] = matrix[number[moved], row] = -COUPLING / 2
+    energies, vectors = np.linalg.eigh(matrix)
+    state = vectors @ (np.exp(-1j * energies * time) * vectors[number[FIRST, FIRST + 1]])
+    return sum(abs(state[row]) ** 2 for (i, j), row in number.items() if j == i + 1)
+
+
+if __name__ == "__main__":
+    print("anisotropy   time     together   estimated error   exact")
+    for anisotropy in (0.0, 1.0, 2.0):
+        for time in (2.0, 5.0, 10.0):
+            result = together(anisotropy, time)
+            print(f"Δ = {anisotropy:g}        {time:4.0f}/J   {result.value:.5f}    "
+                  f"{result.estimated_error:.0e}             {exact(anisotropy, time):.5f}")
+```
+
+## Output
+
+Printed by this program in 2 s on a CPU.
+
+```text
+anisotropy   time     together   estimated error   exact
+Δ = 0           2/J   0.28002    3e-04             0.28020
+Δ = 0           5/J   0.10907    4e-04             0.10928
+Δ = 0          10/J   0.05376    9e-04             0.05421
+Δ = 1           2/J   0.43490    5e-04             0.43526
+Δ = 1           5/J   0.38707    3e-04             0.38724
+Δ = 1          10/J   0.37952    4e-04             0.37975
+Δ = 2           2/J   0.72885    4e-04             0.72903
+Δ = 2           5/J   0.77682    7e-04             0.77713
+Δ = 2          10/J   0.77337    4e-04             0.77363
+```
+
+## Why the result is right
+
+Two flipped spins on 41 sites have 820 arrangements, and NumPy diagonalizes the matrix. It shares the Hamiltonian with the program, but not the qubits or the time steps. All nine values agree with it to within the estimated error.
+
+A limit is known in closed form. Two magnons with total momentum $K$ have a bound state if $|\cos(K/2)| &lt; \Delta$, and the pair at the beginning overlaps with it with the weight $1 - \cos^2(K/2)/\Delta^2$. In an infinite chain only the bound part stays together, which leaves
+
+$$
+P(t \to \infty) = \int \frac{dK}{2\pi} \left( 1 - \frac{\cos^2(K/2)}{\Delta^2} \right)^2 = 1 - \frac{1}{\Delta^2} + \frac{3}{8 \Delta^4} \qquad (\Delta \ge 1)
+$$
+
+This is $3/8$ at $\Delta = 1$ and 0.773 at $\Delta = 2$. In 2013 an experiment with cold atoms observed the bound pairs at $\Delta \approx 1$ and their slower motion.
+
+## Changes
+
+Every change is made to the program above, and was run.
+
+### Two dimensions
+
+On a square lattice the same Hamiltonian keeps the pair together with other probabilities, because every spin has four neighbours. The matrix is built from the places on a chain, so the exact column shows nan.
+
+```diff
+-SPINS, COUPLING = 41, 1.0
+-FIRST = SPINS // 2                          # the flipped spins are FIRST and FIRST + 1
++SPINS, COUPLING = 49, 1.0
++FIRST = 3 * 7 + 3                           # the flipped spins are FIRST and FIRST + 1
+
+-qubits = pt.Qubits(pt.Chain(SPINS))
++qubits = pt.Qubits(pt.SquareLattice(7, 7))
+
+-    return sum(abs(state[row]) ** 2 for (i, j), row in number.items() if j == i + 1)
++    return float("nan")
+
+-        for time in (2.0, 5.0, 10.0):
++        for time in (1.0, 2.0, 5.0):
+```
+
+Output (4 s):
+
+```text
+anisotropy   time     together   estimated error   exact
+Δ = 0           1/J   0.35062    6e-04             nan
+Δ = 0           2/J   0.12029    4e-04             nan
+Δ = 0           5/J   0.07089    4e-04             nan
+Δ = 1           1/J   0.39508    5e-04             nan
+Δ = 1           2/J   0.22676    5e-04             nan
+Δ = 1           5/J   0.16014    4e-04             nan
+Δ = 2           1/J   0.51263    7e-04             nan
+Δ = 2           2/J   0.46734    6e-04             nan
+Δ = 2           5/J   0.37114    1e-03             nan
+```
+
+### Three magnons
+
+A third flipped spin joins the pair. The sum over bonds now counts two pairs of neighbours at the beginning, and an attraction that is strong enough keeps all three together. The exact column is for two.
+
+```diff
+-    [int(spin in (FIRST, FIRST + 1)) for spin in range(SPINS)])
++    [int(spin in (FIRST - 1, FIRST, FIRST + 1)) for spin in range(SPINS)])
+```
+
+Output (2 s):
+
+```text
+anisotropy   time     together   estimated error   exact
+Δ = 0           2/J   0.84408    1e-04             0.28020
+Δ = 0           5/J   0.30967    5e-04             0.10928
+Δ = 0          10/J   0.15263    5e-04             0.05421
+Δ = 1           2/J   1.12038    5e-04             0.43526
+Δ = 1           5/J   0.86719    1e-03             0.38724
+Δ = 1          10/J   0.77977    6e-04             0.37975
+Δ = 2           2/J   1.62690    7e-04             0.72903
+Δ = 2           5/J   1.76134    8e-04             0.77713
+Δ = 2          10/J   1.69121    4e-04             0.77363
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#two-dimensions">Two dimensions</a></li><li class="depth2"><a href="#three-magnons">Three magnons</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/two_magnons.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloch oscillations | PathTube</title>
+<meta name="description" content="An electron in a crystal under a constant force returns to its starting site once per period.">
+<link rel="alternate" type="text/markdown" href="bloch_oscillations.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.3</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><ul><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="bloch_oscillations.html" aria-current="page">Bloch oscillations</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#stronger-force">Stronger force</a></li><li class="depth2"><a href="#disorder-in-place-of-the-force">Disorder in place of the force</a></li><li class="depth2"><a href="#whole-curve-from-one-calculation">Whole curve from one calculation</a></li></ul></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.3</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Basics</p><h1>Bloch oscillations</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">A constant force does not carry an electron through a perfect crystal. The electron spreads over a few sites, turns around, and is back where it started after one period. This program computes the probability of finding it on each site, for one electron on a chain of 41 sites.</p>
+<dl class="facts"><div><dt>Size</dt><dd>41 sites</dd></div><div><dt>Run time</dt><dd>5 s</dd></div><div><dt>Compared with</dt><dd>exact formula</dd></div><div><dt>Evolution</dt><dd>constant Hamiltonian</dd></div><div><dt>Observable</dt><dd>single site</dd></div></dl>
+<figure id="figure" data-figure="bloch_oscillations">
+<div class="control"><label for="setting">Force</label><input type="range" id="setting" min="0" max="6" value="2" aria-valuetext="F = 1 J">
+<output for="setting"><math><mrow><mi>F</mi><mo>=</mo><mn>1</mn><mspace width="0.17em"/><mi>J</mi></mrow></math></output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the probability, time Jt to the right and distance from the start (sites) upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGEAAAAZCAMAAAAWqbA9AAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAABbUlEQVR42mNgGAWDGTAyMtJIPSMjExMzMzMLCABpJiYCOklTz8jEzMLKxs7Jxc3NAwLc3Fyc7GysLMxMjFRQD1LNxsnNJygiJikjJ6+oqKSoKC8nIykmIsjHzcmGoYtk9cxsnLyCYjJKGrrG5jb2Ti5u7u7ubi5O9jbmxroaSjJigrycbMyMZKtnYuUSkFDUMrFz9w+LSUzNyMrOyQWBnOysjNTEmDB/dzsTLUUJAS5WJvLUcwjJ69n6RKXml1VVV1eWFeZmpibGx8bExiemZuYWllVWV1eV5adG+djqyQtxMJGsnoFB0SGmuKV/yqSeptK0UFdTdSk+FmZOXgFBAV5OZhY+KXVT19C00qaeSVP6W4pjHBSxqGfFq57h36+3N/fNr4u2lGSRNXIOiIxPTk1LS0sFARCdHB8Z4GwkyyJpGV03f9/Nt79IVo/fD6xE+QG/enrEA+3TEj3yAz3yND3KJfqUrfSpH0bBwAAAlrTyEHHdr20AAAAASUVORK5CYII=" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGEAAAAZCAMAAAAWqbA9AAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAABbUlEQVR42mNgGAWDGTAyMtJIPSMjExMzMzMLCABpJiYCOklTz8jEzMLKxs7Jxc3NAwLc3Fyc7GysLMxMjFRQD1LNxsnNJygiJikjJ6+oqKSoKC8nIykmIsjHzcmGoYtk9cxsnLyCYjJKGrrG5jb2Ti5u7u7ubi5O9jbmxroaSjJigrycbMyMZKtnYuUSkFDUMrFz9w+LSUzNyMrOyQWBnOysjNTEmDB/dzsTLUUJAS5WJvLUcwjJ69n6RKXml1VVV1eWFeZmpibGx8bExiemZuYWllVWV1eV5adG+djqyQtxMJGsnoFB0SGmuKV/yqSeptK0UFdTdSk+FmZOXgFBAV5OZhY+KXVT19C00qaeSVP6W4pjHBSxqGfFq57h36+3N/fNr4u2lGSRNXIOiIxPTk1LS0sFARCdHB8Z4GwkyyJpGV03f9/Nt79IVo/fD6xE+QG/enrEA+3TEj3yAz3yND3KJfqUrfSpH0bBwAAAlrTyEHHdr20AAAAASUVORK5CYII=" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="50" y="26" width="300" height="230"/><text x="51.5" y="272" text-anchor="middle">0</text><text x="98.8" y="272" text-anchor="middle">2</text><text x="146.1" y="272" text-anchor="middle">4</text><text x="193.3" y="272" text-anchor="middle">6</text><text x="240.6" y="272" text-anchor="middle">8</text><text x="287.8" y="272" text-anchor="middle">10</text><text x="335.1" y="272" text-anchor="middle">12</text><text x="44" y="233.0" dy="0.35em" text-anchor="end">−10</text><text x="44" y="187.0" dy="0.35em" text-anchor="end">−5</text><text x="44" y="141.0" dy="0.35em" text-anchor="end">0</text><text x="44" y="95.0" dy="0.35em" text-anchor="end">5</text><text x="44" y="49.0" dy="0.35em" text-anchor="end">10</text><path class="axis" d="M51.5 256v-5M51.5 26v5M98.8 256v-5M98.8 26v5M146.1 256v-5M146.1 26v5M193.3 256v-5M193.3 26v5M240.6 256v-5M240.6 26v5M287.8 256v-5M287.8 26v5M335.1 256v-5M335.1 26v5M50 233.0h5M350 233.0h-5M50 187.0h5M350 187.0h-5M50 141.0h5M350 141.0h-5M50 95.0h5M350 95.0h-5M50 49.0h5M350 49.0h-5"/><text class="label" x="200.0" y="291" text-anchor="middle">time <tspan font-style="italic">J</tspan><tspan font-style="italic">t</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">distance from the start (sites)</text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">0</text><path class="axis" d="M373 204.4h-4"/><text x="378" y="204.4" dy="0.35em">0.05</text><path class="axis" d="M373 152.8h-4"/><text x="378" y="152.8" dy="0.35em">0.2</text><path class="axis" d="M373 93.0h-4"/><text x="378" y="93.0" dy="0.35em">0.5</text><path class="axis" d="M373 26.0h-4"/><text x="378" y="26.0" dy="0.35em">1</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle">probability</text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="probability at the start against time Jt: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="50" y="26" width="370" height="230"/><text x="50.0" y="272" text-anchor="middle">0</text><text x="108.9" y="272" text-anchor="middle">2</text><text x="167.8" y="272" text-anchor="middle">4</text><text x="226.7" y="272" text-anchor="middle">6</text><text x="285.5" y="272" text-anchor="middle">8</text><text x="344.4" y="272" text-anchor="middle">10</text><text x="403.3" y="272" text-anchor="middle">12</text><text x="44" y="256.0" dy="0.35em" text-anchor="end">0</text><text x="44" y="210.0" dy="0.35em" text-anchor="end">0.2</text><text x="44" y="164.0" dy="0.35em" text-anchor="end">0.4</text><text x="44" y="118.0" dy="0.35em" text-anchor="end">0.6</text><text x="44" y="72.0" dy="0.35em" text-anchor="end">0.8</text><text x="44" y="26.0" dy="0.35em" text-anchor="end">1</text><path class="axis" d="M50.0 256v-5M50.0 26v5M108.9 256v-5M108.9 26v5M167.8 256v-5M167.8 26v5M226.7 256v-5M226.7 26v5M285.5 256v-5M285.5 26v5M344.4 256v-5M344.4 26v5M403.3 256v-5M403.3 26v5M50 256.0h5M420 256.0h-5M50 210.0h5M420 210.0h-5M50 164.0h5M420 164.0h-5M50 118.0h5M420 118.0h-5M50 72.0h5M420 72.0h-5M50 26.0h5M420 26.0h-5"/><text class="label" x="235.0" y="291" text-anchor="middle">time <tspan font-style="italic">J</tspan><tspan font-style="italic">t</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">probability at the start</text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M47.0 23.0h6v6h-6zM62.4 123.8h6v6h-6zM77.8 241.5h6v6h-6zM93.2 244.1h6v6h-6zM108.7 220.7h6v6h-6zM124.1 215.7h6v6h-6zM139.5 216.7h6v6h-6zM154.9 215.7h6v6h-6zM170.3 220.7h6v6h-6zM185.8 244.1h6v6h-6zM201.2 241.5h6v6h-6zM216.6 123.8h6v6h-6zM232.0 23.0h6v6h-6zM247.4 123.8h6v6h-6zM262.8 241.5h6v6h-6zM278.3 244.1h6v6h-6zM293.7 220.7h6v6h-6zM309.1 215.7h6v6h-6zM324.5 216.7h6v6h-6zM339.9 215.7h6v6h-6zM355.3 220.7h6v6h-6zM370.7 244.1h6v6h-6zM386.2 241.5h6v6h-6zM401.6 123.8h6v6h-6zM417.0 23.0h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M50.0 26.0L51.5 27.3L53.1 31.0L54.6 37.1L56.2 45.5L57.7 55.8L59.2 67.8L60.8 81.3L62.3 95.9L63.9 111.1L65.4 126.8L67.0 142.5L68.5 157.9L70.0 172.8L71.6 186.8L73.1 199.7L74.7 211.5L76.2 221.9L77.8 230.8L79.3 238.4L80.8 244.5L82.4 249.2L83.9 252.6L85.5 254.7L87.0 255.8L88.5 255.9L90.1 255.3L91.6 253.9L93.2 252.0L94.7 249.7L96.2 247.1L97.8 244.4L99.3 241.6L100.9 238.8L102.4 236.0L104.0 233.5L105.5 231.1L107.0 228.9L108.6 226.9L110.1 225.2L111.7 223.7L113.2 222.4L114.8 221.4L116.3 220.5L117.8 219.9L119.4 219.4L120.9 219.0L122.5 218.8L124.0 218.7L125.5 218.7L127.1 218.7L128.6 218.8L130.2 218.9L131.7 219.1L133.2 219.2L134.8 219.3L136.3 219.5L137.9 219.6L139.4 219.7L141.0 219.7L142.5 219.7L144.0 219.7L145.6 219.7L147.1 219.6L148.7 219.5L150.2 219.3L151.8 219.2L153.3 219.1L154.8 218.9L156.4 218.8L157.9 218.7L159.5 218.7L161.0 218.7L162.5 218.8L164.1 219.0L165.6 219.4L167.2 219.9L168.7 220.5L170.2 221.4L171.8 222.4L173.3 223.7L174.9 225.2L176.4 226.9L178.0 228.9L179.5 231.1L181.0 233.5L182.6 236.0L184.1 238.8L185.7 241.6L187.2 244.4L188.8 247.1L190.3 249.7L191.8 252.0L193.4 253.9L194.9 255.3L196.5 255.9L198.0 255.8L199.5 254.7L201.1 252.6L202.6 249.2L204.2 244.5L205.7 238.4L207.3 230.8L208.8 221.9L210.3 211.5L211.9 199.7L213.4 186.8L215.0 172.8L216.5 157.9L218.0 142.5L219.6 126.8L221.1 111.1L222.7 95.9L224.2 81.3L225.7 67.8L227.3 55.8L228.8 45.5L230.4 37.1L231.9 31.0L233.5 27.3L235.0 26.0L236.5 27.3L238.1 31.0L239.6 37.1L241.2 45.5L242.7 55.8L244.3 67.8L245.8 81.3L247.3 95.9L248.9 111.1L250.4 126.8L252.0 142.5L253.5 157.9L255.0 172.8L256.6 186.8L258.1 199.7L259.7 211.5L261.2 221.9L262.7 230.8L264.3 238.4L265.8 244.5L267.4 249.2L268.9 252.6L270.5 254.7L272.0 255.8L273.5 255.9L275.1 255.3L276.6 253.9L278.2 252.0L279.7 249.7L281.3 247.1L282.8 244.4L284.3 241.6L285.9 238.8L287.4 236.0L289.0 233.5L290.5 231.1L292.0 228.9L293.6 226.9L295.1 225.2L296.7 223.7L298.2 222.4L299.7 221.4L301.3 220.5L302.8 219.9L304.4 219.4L305.9 219.0L307.5 218.8L309.0 218.7L310.5 218.7L312.1 218.7L313.6 218.8L315.2 218.9L316.7 219.1L318.3 219.2L319.8 219.3L321.3 219.5L322.9 219.6L324.4 219.7L326.0 219.7L327.5 219.7L329.0 219.7L330.6 219.7L332.1 219.6L333.7 219.5L335.2 219.3L336.7 219.2L338.3 219.1L339.8 218.9L341.4 218.8L342.9 218.7L344.5 218.7L346.0 218.7L347.5 218.8L349.1 219.0L350.6 219.4L352.2 219.9L353.7 220.5L355.3 221.4L356.8 222.4L358.3 223.7L359.9 225.2L361.4 226.9L363.0 228.9L364.5 231.1L366.0 233.5L367.6 236.0L369.1 238.8L370.7 241.6L372.2 244.4L373.7 247.1L375.3 249.7L376.8 252.0L378.4 253.9L379.9 255.3L381.5 255.9L383.0 255.8L384.5 254.7L386.1 252.6L387.6 249.2L389.2 244.5L390.7 238.4L392.3 230.8L393.8 221.9L395.3 211.5L396.9 199.7L398.4 186.8L400.0 172.8L401.5 157.9L403.0 142.5L404.6 126.8L406.1 111.1L407.7 95.9L409.2 81.3L410.7 67.8L412.3 55.8L413.8 45.5L415.4 37.1L416.9 31.0L418.5 27.3L420.0 26.0"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Probability of finding the electron on each site, for a force <span class="kept"><math><mrow><mi>F</mi></mrow></math>.</span> The colours follow the square root of the probability. (b) Probability of finding it on the site where it started. The estimated errors are at most 0.0006.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>The electron hops between neighbouring sites with amplitude <span class="kept"><math><mrow><mi>J</mi></mrow></math>,</span> and the force <math><mrow><mi>F</mi></mrow></math> adds an energy that grows linearly along the chain:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>H</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>J</mi><munder><mo>∑</mo><mi>n</mi></munder><mrow><mo stretchy="true">(</mo><msubsup><mi>c</mi><mi>n</mi><mo lspace="0" rspace="0">†</mo></msubsup><msub><mi>c</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mtext>h.c.</mtext><mo stretchy="true">)</mo></mrow><mo>+</mo><mi>F</mi><munder><mo>∑</mo><mi>n</mi></munder><mi>n</mi><mspace width="0.17em"/><msubsup><mi>c</mi><mi>n</mi><mo lspace="0" rspace="0">†</mo></msubsup><msub><mi>c</mi><mi>n</mi></msub></mrow></math></div>
+<p>The lattice spacing, the charge and <math><mrow><mi>ħ</mi></mrow></math> are 1. The period is <span class="kept"><math><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><mo lspace="0" rspace="0">/</mo><mi>F</mi></mrow></math>.</span></p>
+<p>Every site becomes one qubit, <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> with the electron and <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> without. The occupation is then <span class="kept"><math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><mn>1</mn><mo>−</mo><mi>Z</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>,</span> and hopping between two sites is <span class="kept"><math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>X</mi><mi>X</mi><mo>+</mo><mi>Y</mi><mi>Y</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>.</span> The number of electrons does not change, so PathTube follows 41 configurations and not <span class="kept"><math><mrow><msup><mn>2</mn><mrow><mn>41</mn></mrow></msup></mrow></math>.</span></p></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">Stronger force</option><option value="2">Disorder in place of the force</option><option value="3">Whole curve from one calculation</option></select></label>
+<a href="bloch_oscillations.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">SITES, HOPPING, FORCE = <i class="n">41</i>, <i class="n">1.0</i>, <i class="n">1.0</i>
+</span><span id="L5" data-n="5">START = SITES // <i class="n">2</i>
+</span><span id="L6" data-n="6">PERIOD = <i class="n">2</i> * np.pi / FORCE
+</span><span id="L7" data-n="7">
+</span><span id="L8" data-n="8">qubits = pt.Qubits(pt.Chain(SITES))
+</span><span id="L9" data-n="9">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="L10" data-n="10">occupation = [(<i class="n">1</i> - z[site]) / <i class="n">2</i> <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="L11" data-n="11">
+</span><span id="L12" data-n="12">hopping = -HOPPING / <i class="n">2</i> * sum(x[i] * x[j] + y[i] * y[j] <i class="k">for</i> i, j <i class="k">in</i> qubits.lattice.bonds)
+</span><span id="L13" data-n="13">force = FORCE * sum((site - START) * occupation[site] <i class="k">for</i> site <i class="k">in</i> range(SITES))
+</span><span id="L14" data-n="14">one_electron = qubits.computational_basis_state(
+</span><span id="L15" data-n="15">    [int(site == START) <i class="k">for</i> site <i class="k">in</i> range(SITES)])
+</span><span id="L16" data-n="16">
+</span><span id="L17" data-n="17">
+</span><span id="L18" data-n="18"><i class="k">def</i> probability(site, time):
+</span><span id="L19" data-n="19">    <i class="s">"""Of finding the electron on this site."""</i>
+</span><span id="L20" data-n="20">    evolution = pt.time_evolution(hopping + force, time)
+</span><span id="L21" data-n="21">    <i class="k">return</i> pt.expectation(occupation[site], one_electron, evolution).compute(target_error=<i class="n">1e-4</i>)
+</span><span id="L22" data-n="22">
+</span><span id="L23" data-n="23">
+</span><span id="L24" data-n="24"><i class="k">def</i> exact(site, time):
+</span><span id="L25" data-n="25">    <i class="s">"""The square of the Bessel function J_n(4 J/F sin(F t / 2)), n sites from the start."""</i>
+</span><span id="L26" data-n="26">    angles = <i class="n">2</i> * np.pi * np.arange(<i class="n">200</i>) / <i class="n">200</i>
+</span><span id="L27" data-n="27">    argument = <i class="n">4</i> * HOPPING / FORCE * np.sin(FORCE * time / <i class="n">2</i>)
+</span><span id="L28" data-n="28">    <i class="k">return</i> np.mean(np.cos((site - START) * angles - argument * np.sin(angles))) ** <i class="n">2</i>
+</span><span id="L29" data-n="29">
+</span><span id="L30" data-n="30">
+</span><span id="L31" data-n="31"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L32" data-n="32">    print(<i class="s">"time   site    PathTube   estimated error   exact"</i>)
+</span><span id="L33" data-n="33">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1.0</i>):
+</span><span id="L34" data-n="34">        <i class="k">for</i> distance <i class="k">in</i> (<i class="n">0</i>, <i class="n">2</i>, <i class="n">4</i>):
+</span><span id="L35" data-n="35">            site, time = START + distance, fraction * PERIOD
+</span><span id="L36" data-n="36">            result = probability(site, time)
+</span><span id="L37" data-n="37">            print(<i class="s">f"</i>{fraction:<i class="s">.2f</i>}<i class="s"> T  </i>{distance:<i class="s">+d</i>}<i class="s">   </i>{result.value:<i class="s">9.6f</i>}<i class="s">   </i><i class="s">"</i>
+</span><span id="L38" data-n="38">                  <i class="s">f"</i>{result.estimated_error:<i class="s">.0e</i>}<i class="s">            </i>{exact(site, time):<i class="s">9.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: Stronger force" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><del>SITES, HOPPING, FORCE = <i class="n">41</i>, <i class="n">1.0</i>, <i class="n">1.0</i>
+</del><ins id="c1L4" data-n="4">SITES, HOPPING, FORCE = <i class="n">41</i>, <i class="n">1.0</i>, <i class="n">2.0</i>
+</ins><span id="c1L5" data-n="5">START = SITES // <i class="n">2</i>
+</span><span id="c1L6" data-n="6">PERIOD = <i class="n">2</i> * np.pi / FORCE
+</span><span id="c1L7" data-n="7">
+</span><span id="c1L8" data-n="8">qubits = pt.Qubits(pt.Chain(SITES))
+</span><span id="c1L9" data-n="9">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c1L10" data-n="10">occupation = [(<i class="n">1</i> - z[site]) / <i class="n">2</i> <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="c1L11" data-n="11">
+</span><span id="c1L12" data-n="12">hopping = -HOPPING / <i class="n">2</i> * sum(x[i] * x[j] + y[i] * y[j] <i class="k">for</i> i, j <i class="k">in</i> qubits.lattice.bonds)
+</span><span id="c1L13" data-n="13">force = FORCE * sum((site - START) * occupation[site] <i class="k">for</i> site <i class="k">in</i> range(SITES))
+</span><span id="c1L14" data-n="14">one_electron = qubits.computational_basis_state(
+</span><span id="c1L15" data-n="15">    [int(site == START) <i class="k">for</i> site <i class="k">in</i> range(SITES)])
+</span><span id="c1L16" data-n="16">
+</span><span id="c1L17" data-n="17">
+</span><span id="c1L18" data-n="18"><i class="k">def</i> probability(site, time):
+</span><span id="c1L19" data-n="19">    <i class="s">"""Of finding the electron on this site."""</i>
+</span><span id="c1L20" data-n="20">    evolution = pt.time_evolution(hopping + force, time)
+</span><span id="c1L21" data-n="21">    <i class="k">return</i> pt.expectation(occupation[site], one_electron, evolution).compute(target_error=<i class="n">1e-4</i>)
+</span><span id="c1L22" data-n="22">
+</span><span id="c1L23" data-n="23">
+</span><span id="c1L24" data-n="24"><i class="k">def</i> exact(site, time):
+</span><span id="c1L25" data-n="25">    <i class="s">"""The square of the Bessel function J_n(4 J/F sin(F t / 2)), n sites from the start."""</i>
+</span><span id="c1L26" data-n="26">    angles = <i class="n">2</i> * np.pi * np.arange(<i class="n">200</i>) / <i class="n">200</i>
+</span><span id="c1L27" data-n="27">    argument = <i class="n">4</i> * HOPPING / FORCE * np.sin(FORCE * time / <i class="n">2</i>)
+</span><span id="c1L28" data-n="28">    <i class="k">return</i> np.mean(np.cos((site - START) * angles - argument * np.sin(angles))) ** <i class="n">2</i>
+</span><span id="c1L29" data-n="29">
+</span><span id="c1L30" data-n="30">
+</span><span id="c1L31" data-n="31"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L32" data-n="32">    print(<i class="s">"time   site    PathTube   estimated error   exact"</i>)
+</span><span id="c1L33" data-n="33">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1.0</i>):
+</span><span id="c1L34" data-n="34">        <i class="k">for</i> distance <i class="k">in</i> (<i class="n">0</i>, <i class="n">2</i>, <i class="n">4</i>):
+</span><span id="c1L35" data-n="35">            site, time = START + distance, fraction * PERIOD
+</span><span id="c1L36" data-n="36">            result = probability(site, time)
+</span><span id="c1L37" data-n="37">            print(<i class="s">f"</i>{fraction:<i class="s">.2f</i>}<i class="s"> T  </i>{distance:<i class="s">+d</i>}<i class="s">   </i>{result.value:<i class="s">9.6f</i>}<i class="s">   </i><i class="s">"</i>
+</span><span id="c1L38" data-n="38">                  <i class="s">f"</i>{result.estimated_error:<i class="s">.0e</i>}<i class="s">            </i>{exact(site, time):<i class="s">9.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: Disorder in place of the force" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><span id="c2L4" data-n="4">SITES, HOPPING, FORCE = <i class="n">41</i>, <i class="n">1.0</i>, <i class="n">1.0</i>
+</span><span id="c2L5" data-n="5">START = SITES // <i class="n">2</i>
+</span><span id="c2L6" data-n="6">PERIOD = <i class="n">2</i> * np.pi / FORCE
+</span><span id="c2L7" data-n="7">
+</span><span id="c2L8" data-n="8">qubits = pt.Qubits(pt.Chain(SITES))
+</span><span id="c2L9" data-n="9">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c2L10" data-n="10">occupation = [(<i class="n">1</i> - z[site]) / <i class="n">2</i> <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="c2L11" data-n="11">
+</span><span id="c2L12" data-n="12">hopping = -HOPPING / <i class="n">2</i> * sum(x[i] * x[j] + y[i] * y[j] <i class="k">for</i> i, j <i class="k">in</i> qubits.lattice.bonds)
+</span><del>force = FORCE * sum((site - START) * occupation[site] <i class="k">for</i> site <i class="k">in</i> range(SITES))
+</del><ins id="c2L13" data-n="13">energies = np.random.default_rng(<i class="n">1</i>).uniform(-<i class="n">3</i>, <i class="n">3</i>, SITES)
+</ins><ins id="c2L14" data-n="14">force = sum(energies[site] * occupation[site] <i class="k">for</i> site <i class="k">in</i> range(SITES))
+</ins><span id="c2L15" data-n="15">one_electron = qubits.computational_basis_state(
+</span><span id="c2L16" data-n="16">    [int(site == START) <i class="k">for</i> site <i class="k">in</i> range(SITES)])
+</span><span id="c2L17" data-n="17">
+</span><span id="c2L18" data-n="18">
+</span><span id="c2L19" data-n="19"><i class="k">def</i> probability(site, time):
+</span><span id="c2L20" data-n="20">    <i class="s">"""Of finding the electron on this site."""</i>
+</span><span id="c2L21" data-n="21">    evolution = pt.time_evolution(hopping + force, time)
+</span><span id="c2L22" data-n="22">    <i class="k">return</i> pt.expectation(occupation[site], one_electron, evolution).compute(target_error=<i class="n">1e-4</i>)
+</span><span id="c2L23" data-n="23">
+</span><span id="c2L24" data-n="24">
+</span><span id="c2L25" data-n="25"><i class="k">def</i> exact(site, time):
+</span><del>    <i class="s">"""The square of the Bessel function J_n(4 J/F sin(F t / 2)), n sites from the start."""</i>
+</del><del>    angles = <i class="n">2</i> * np.pi * np.arange(<i class="n">200</i>) / <i class="n">200</i>
+</del><del>    argument = <i class="n">4</i> * HOPPING / FORCE * np.sin(FORCE * time / <i class="n">2</i>)
+</del><del>    <i class="k">return</i> np.mean(np.cos((site - START) * angles - argument * np.sin(angles))) ** <i class="n">2</i>
+</del><ins id="c2L26" data-n="26">    <i class="s">"""From the eigenvectors of the Hamiltonian of one particle."""</i>
+</ins><ins id="c2L27" data-n="27">    hops = np.eye(SITES, k=<i class="n">1</i>) + np.eye(SITES, k=-<i class="n">1</i>)
+</ins><ins id="c2L28" data-n="28">    levels, waves = np.linalg.eigh(np.diag(energies) - HOPPING * hops)
+</ins><ins id="c2L29" data-n="29">    <i class="k">return</i> abs(waves[site] @ (np.exp(-<i class="n">1j</i> * levels * time) * waves[START])) ** <i class="n">2</i>
+</ins><span id="c2L30" data-n="30">
+</span><span id="c2L31" data-n="31">
+</span><span id="c2L32" data-n="32"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c2L33" data-n="33">    print(<i class="s">"time   site    PathTube   estimated error   exact"</i>)
+</span><span id="c2L34" data-n="34">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1.0</i>):
+</span><span id="c2L35" data-n="35">        <i class="k">for</i> distance <i class="k">in</i> (<i class="n">0</i>, <i class="n">2</i>, <i class="n">4</i>):
+</span><span id="c2L36" data-n="36">            site, time = START + distance, fraction * PERIOD
+</span><span id="c2L37" data-n="37">            result = probability(site, time)
+</span><span id="c2L38" data-n="38">            print(<i class="s">f"</i>{fraction:<i class="s">.2f</i>}<i class="s"> T  </i>{distance:<i class="s">+d</i>}<i class="s">   </i>{result.value:<i class="s">9.6f</i>}<i class="s">   </i><i class="s">"</i>
+</span><span id="c2L39" data-n="39">                  <i class="s">f"</i>{result.estimated_error:<i class="s">.0e</i>}<i class="s">            </i>{exact(site, time):<i class="s">9.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="3" tabindex="0" aria-label="Program with the change: Whole curve from one calculation" hidden><code><span id="c3L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c3L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c3L3" data-n="3">
+</span><span id="c3L4" data-n="4">SITES, HOPPING, FORCE = <i class="n">41</i>, <i class="n">1.0</i>, <i class="n">1.0</i>
+</span><span id="c3L5" data-n="5">START = SITES // <i class="n">2</i>
+</span><span id="c3L6" data-n="6">PERIOD = <i class="n">2</i> * np.pi / FORCE
+</span><span id="c3L7" data-n="7">
+</span><span id="c3L8" data-n="8">qubits = pt.Qubits(pt.Chain(SITES))
+</span><span id="c3L9" data-n="9">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c3L10" data-n="10">occupation = [(<i class="n">1</i> - z[site]) / <i class="n">2</i> <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="c3L11" data-n="11">
+</span><span id="c3L12" data-n="12">hopping = -HOPPING / <i class="n">2</i> * sum(x[i] * x[j] + y[i] * y[j] <i class="k">for</i> i, j <i class="k">in</i> qubits.lattice.bonds)
+</span><span id="c3L13" data-n="13">force = FORCE * sum((site - START) * occupation[site] <i class="k">for</i> site <i class="k">in</i> range(SITES))
+</span><span id="c3L14" data-n="14">one_electron = qubits.computational_basis_state(
+</span><span id="c3L15" data-n="15">    [int(site == START) <i class="k">for</i> site <i class="k">in</i> range(SITES)])
+</span><span id="c3L16" data-n="16">
+</span><span id="c3L17" data-n="17">
+</span><span id="c3L18" data-n="18"><i class="k">def</i> probability(site, time):
+</span><span id="c3L19" data-n="19">    <i class="s">"""Of finding the electron on this site."""</i>
+</span><span id="c3L20" data-n="20">    evolution = pt.time_evolution(hopping + force, time)
+</span><span id="c3L21" data-n="21">    <i class="k">return</i> pt.expectation(occupation[site], one_electron, evolution).compute(target_error=<i class="n">1e-4</i>)
+</span><span id="c3L22" data-n="22">
+</span><span id="c3L23" data-n="23">
+</span><span id="c3L24" data-n="24"><i class="k">def</i> exact(site, time):
+</span><span id="c3L25" data-n="25">    <i class="s">"""The square of the Bessel function J_n(4 J/F sin(F t / 2)), n sites from the start."""</i>
+</span><span id="c3L26" data-n="26">    angles = <i class="n">2</i> * np.pi * np.arange(<i class="n">200</i>) / <i class="n">200</i>
+</span><span id="c3L27" data-n="27">    argument = <i class="n">4</i> * HOPPING / FORCE * np.sin(FORCE * time / <i class="n">2</i>)
+</span><span id="c3L28" data-n="28">    <i class="k">return</i> np.mean(np.cos((site - START) * angles - argument * np.sin(angles))) ** <i class="n">2</i>
+</span><span id="c3L29" data-n="29">
+</span><span id="c3L30" data-n="30">
+</span><del><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</del><ins id="c3L31" data-n="31"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</ins><ins id="c3L32" data-n="32">    evolution = pt.time_evolution(hopping + force, PERIOD, time_step=PERIOD / <i class="n">200</i>)
+</ins><ins id="c3L33" data-n="33">    series = pt.expectation(occupation[START], one_electron, evolution).time_series()
+</ins><ins id="c3L34" data-n="34">    <i class="k">for</i> time, value, error <i class="k">in</i> list(zip(series.times, series.values, series.estimated_errors))[::<i class="n">25</i>]:
+</ins><ins id="c3L35" data-n="35">        print(<i class="s">f"</i>{time / PERIOD:<i class="s">.3f</i>}<i class="s"> T   </i>{value:<i class="s">.4f</i>}<i class="s"> ± </i>{error:<i class="s">.4f</i>}<i class="s">"</i>)
+</ins><ins id="c3L36" data-n="36">    print()
+</ins><span id="c3L37" data-n="37">    print(<i class="s">"time   site    PathTube   estimated error   exact"</i>)
+</span><span id="c3L38" data-n="38">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1.0</i>):
+</span><span id="c3L39" data-n="39">        <i class="k">for</i> distance <i class="k">in</i> (<i class="n">0</i>, <i class="n">2</i>, <i class="n">4</i>):
+</span><span id="c3L40" data-n="40">            site, time = START + distance, fraction * PERIOD
+</span><span id="c3L41" data-n="41">            result = probability(site, time)
+</span><span id="c3L42" data-n="42">            print(<i class="s">f"</i>{fraction:<i class="s">.2f</i>}<i class="s"> T  </i>{distance:<i class="s">+d</i>}<i class="s">   </i>{result.value:<i class="s">9.6f</i>}<i class="s">   </i><i class="s">"</i>
+</span><span id="c3L43" data-n="43">                  <i class="s">f"</i>{result.estimated_error:<i class="s">.0e</i>}<i class="s">            </i>{exact(site, time):<i class="s">9.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">5 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>5 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>3 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="3" hidden>5 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">time   site    PathTube   estimated error   exact
+0.25 T  +0    <a href="#L36" data-to="36" title="Computed in line 36">0.038625</a>   <a href="#L36" data-to="36" title="Computed in line 36">9e-06</a>             <a href="#L24" data-to="28" title="Computed in lines 24 to 28">0.038631</a>
+0.25 T  +2    <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">0.229946</a>   <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">5e-06</a>             <a href="#L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.229947</a>
+0.25 T  +4    <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">0.012124</a>   <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">2e-06</a>             <a href="#L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.012126</a>
+0.50 T  +0    <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">0.157732</a>   <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">7e-06</a>             <a href="#L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.157728</a>
+0.50 T  +2    <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">0.132598</a>   <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">1e-05</a>             <a href="#L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.132589</a>
+0.50 T  +4    <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">0.079029</a>   <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">6e-06</a>             <a href="#L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.079034</a>
+1.00 T  +0    <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">1.000000</a>   <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">2e-05</a>             <a href="#L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">1.000000</a>
+1.00 T  +2    <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">0.000000</a>   <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">5e-06</a>             <a href="#L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.000000</a>
+1.00 T  +4    <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">0.000000</a>   <a href="#L36" data-to="36" title="Computed in line 36" tabindex="-1">3e-06</a>             <a href="#L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.000000</a></pre><pre class="output" data-version="1" tabindex="0" hidden>time   site    PathTube   estimated error   exact
+0.25 T  +0    <a href="#c1L36" data-to="36" title="Computed in line 36">0.312639</a>   <a href="#c1L36" data-to="36" title="Computed in line 36">1e-05</a>             <a href="#c1L24" data-to="28" title="Computed in lines 24 to 28">0.312631</a>
+0.25 T  +2    <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">0.044457</a>   <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">2e-06</a>             <a href="#c1L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.044459</a>
+0.25 T  +4    <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">0.000089</a>   <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">1e-08</a>             <a href="#c1L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.000089</a>
+0.50 T  +0    <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">0.050132</a>   <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">1e-05</a>             <a href="#c1L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.050127</a>
+0.50 T  +2    <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">0.124489</a>   <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">5e-06</a>             <a href="#c1L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.124492</a>
+0.50 T  +4    <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">0.001156</a>   <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">1e-07</a>             <a href="#c1L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.001156</a>
+1.00 T  +0    <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">1.000000</a>   <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">1e-05</a>             <a href="#c1L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">1.000000</a>
+1.00 T  +2    <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">0.000000</a>   <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">3e-06</a>             <a href="#c1L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.000000</a>
+1.00 T  +4    <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">0.000000</a>   <a href="#c1L36" data-to="36" title="Computed in line 36" tabindex="-1">3e-08</a>             <a href="#c1L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.000000</a></pre><pre class="output" data-version="2" tabindex="0" hidden>time   site    PathTube   estimated error   exact
+0.25 T  +0    <a href="#c2L37" data-to="37" title="Computed in line 37">0.685731</a>   <a href="#c2L37" data-to="37" title="Computed in line 37">7e-05</a>             <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29">0.685693</a>
+0.25 T  +2    <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">0.102207</a>   <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">9e-05</a>             <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">0.102149</a>
+0.25 T  +4    <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">0.007481</a>   <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">6e-05</a>             <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">0.007444</a>
+0.50 T  +0    <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">0.672795</a>   <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">4e-05</a>             <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">0.672766</a>
+0.50 T  +2    <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">0.000507</a>   <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">5e-05</a>             <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">0.000505</a>
+0.50 T  +4    <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">0.005394</a>   <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">4e-05</a>             <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">0.005382</a>
+1.00 T  +0    <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">0.718728</a>   <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">1e-04</a>             <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">0.718664</a>
+1.00 T  +2    <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">0.008006</a>   <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">6e-05</a>             <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">0.008021</a>
+1.00 T  +4    <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">0.006069</a>   <a href="#c2L37" data-to="37" title="Computed in line 37" tabindex="-1">3e-05</a>             <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">0.006078</a></pre><pre class="output" data-version="3" tabindex="0" hidden>0.000 T   <a href="#c3L33" data-to="33" title="Computed in line 33">1.0000</a> ± <a href="#c3L33" data-to="33" title="Computed in line 33">0.0000</a>
+0.125 T   <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">0.2448</a> ± <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">0.0002</a>
+0.250 T   <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">0.0386</a> ± <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">0.0002</a>
+0.375 T   <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">0.1592</a> ± <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">0.0002</a>
+0.500 T   <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">0.1578</a> ± <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">0.0002</a>
+0.625 T   <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">0.1592</a> ± <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">0.0002</a>
+0.750 T   <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">0.0386</a> ± <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">0.0002</a>
+0.875 T   <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">0.2448</a> ± <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">0.0002</a>
+1.000 T   <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">1.0000</a> ± <a href="#c3L33" data-to="33" title="Computed in line 33" tabindex="-1">0.0002</a>
+
+time   site    PathTube   estimated error   exact
+0.25 T  +0    <a href="#c3L41" data-to="41" title="Computed in line 41">0.038625</a>   <a href="#c3L41" data-to="41" title="Computed in line 41">9e-06</a>             <a href="#c3L24" data-to="28" title="Computed in lines 24 to 28">0.038631</a>
+0.25 T  +2    <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">0.229946</a>   <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">5e-06</a>             <a href="#c3L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.229947</a>
+0.25 T  +4    <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">0.012124</a>   <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">2e-06</a>             <a href="#c3L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.012126</a>
+0.50 T  +0    <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">0.157732</a>   <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">7e-06</a>             <a href="#c3L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.157728</a>
+0.50 T  +2    <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">0.132598</a>   <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">1e-05</a>             <a href="#c3L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.132589</a>
+0.50 T  +4    <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">0.079029</a>   <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">6e-06</a>             <a href="#c3L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.079034</a>
+1.00 T  +0    <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">1.000000</a>   <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">2e-05</a>             <a href="#c3L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">1.000000</a>
+1.00 T  +2    <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">0.000000</a>   <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">5e-06</a>             <a href="#c3L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.000000</a>
+1.00 T  +4    <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">0.000000</a>   <a href="#c3L41" data-to="41" title="Computed in line 41" tabindex="-1">3e-06</a>             <a href="#c3L24" data-to="28" title="Computed in lines 24 to 28" tabindex="-1">0.000000</a></pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>The last column is the textbook solution on an infinite chain, with the Bessel function <math><mrow><msub><mi>J</mi><mi>n</mi></msub></mrow></math> for a site that is <math><mrow><mi>n</mi></mrow></math> sites from the start:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><msub><mi>P</mi><mi>n</mi></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><msubsup><mi>J</mi><mi>n</mi><mn>2</mn></msubsup><mrow><mo stretchy="true">(</mo><mfrac><mrow><mn>4</mn><mi>J</mi></mrow><mrow><mi>F</mi></mrow></mfrac><mspace width="0.17em"/><mi>sin</mi><mspace width="0.17em"/><mfrac><mrow><mi>F</mi><mi>t</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="true">)</mo></mrow></mrow></math></div>
+<p>It shares the Hamiltonian with the program and nothing else: no qubits, no time steps, no truncation. All nine values agree with it to within the estimated error.</p>
+<p>The formula also says when the chain is long enough. The electron never gets much further than <math><mrow><mn>4</mn><mi>J</mi><mo lspace="0" rspace="0">/</mo><mi>F</mi></mrow></math> sites from its start, and the ends of this chain are 20 sites away.</p></section>
+<section><h2 id="changes">Changes</h2>
+<p>Every change was made to the program above and run.</p>
+<section class="change"><h3 id="stronger-force">Stronger force</h3>
+<p>Doubling the force halves both the period and the distance that the electron covers.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="4" style="--in: 2">SITES, HOPPING, FORCE = <i class="n">41</i>, <i class="n">1.0</i>, <i class="n">1.0</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="4" style="--in: 2">SITES, HOPPING, FORCE = <i class="n">41</i>, <i class="n">1.0</i>, <i class="n">2.0</i>
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>5 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">time   site    PathTube   estimated error   exact
+0.25 T  +0    0.312639   1e-05             0.312631
+0.25 T  +2    0.044457   2e-06             0.044459
+0.25 T  +4    0.000089   1e-08             0.000089
+0.50 T  +0    0.050132   1e-05             0.050127
+0.50 T  +2    0.124489   5e-06             0.124492
+0.50 T  +4    0.001156   1e-07             0.001156
+1.00 T  +0    1.000000   1e-05             1.000000
+1.00 T  +2    0.000000   3e-06             0.000000
+1.00 T  +4    0.000000   3e-08             0.000000</pre></section>
+<section class="change"><h3 id="disorder-in-place-of-the-force">Disorder in place of the force</h3>
+<p>Random energies on the sites keep the electron near its start as well, which is known as Anderson localization. In place of the formula, the exact column now uses the matrix of the Hamiltonian on 41 sites, which works for one particle in any potential.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="13" style="--in: 2">force = FORCE * sum((site - START) * occupation[site] <i class="k">for</i> site <i class="k">in</i> range(SITES))
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="13" style="--in: 2">energies = np.random.default_rng(<i class="n">1</i>).uniform(-<i class="n">3</i>, <i class="n">3</i>, SITES)
+</span><span data-n="14" style="--in: 2">force = sum(energies[site] * occupation[site] <i class="k">for</i> site <i class="k">in</i> range(SITES))
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="25" style="--in: 6">    <i class="s">"""The square of the Bessel function J_n(4 J/F sin(F t / 2)), n sites from the start."""</i>
+</span><span data-n="26" style="--in: 6">    angles = <i class="n">2</i> * np.pi * np.arange(<i class="n">200</i>) / <i class="n">200</i>
+</span><span data-n="27" style="--in: 6">    argument = <i class="n">4</i> * HOPPING / FORCE * np.sin(FORCE * time / <i class="n">2</i>)
+</span><span data-n="28" style="--in: 6">    <i class="k">return</i> np.mean(np.cos((site - START) * angles - argument * np.sin(angles))) ** <i class="n">2</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="26" style="--in: 6">    <i class="s">"""From the eigenvectors of the Hamiltonian of one particle."""</i>
+</span><span data-n="27" style="--in: 6">    hops = np.eye(SITES, k=<i class="n">1</i>) + np.eye(SITES, k=-<i class="n">1</i>)
+</span><span data-n="28" style="--in: 6">    levels, waves = np.linalg.eigh(np.diag(energies) - HOPPING * hops)
+</span><span data-n="29" style="--in: 6">    <i class="k">return</i> abs(waves[site] @ (np.exp(-<i class="n">1j</i> * levels * time) * waves[START])) ** <i class="n">2</i>
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>3 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">time   site    PathTube   estimated error   exact
+0.25 T  +0    0.685731   7e-05             0.685693
+0.25 T  +2    0.102207   9e-05             0.102149
+0.25 T  +4    0.007481   6e-05             0.007444
+0.50 T  +0    0.672795   4e-05             0.672766
+0.50 T  +2    0.000507   5e-05             0.000505
+0.50 T  +4    0.005394   4e-05             0.005382
+1.00 T  +0    0.718728   1e-04             0.718664
+1.00 T  +2    0.008006   6e-05             0.008021
+1.00 T  +4    0.006069   3e-05             0.006078</pre></section>
+<section class="change"><h3 id="whole-curve-from-one-calculation">Whole curve from one calculation</h3>
+<p><code>time_series</code> returns the value after every time step, together with its estimated error.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="31" style="--in: 2"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="31" style="--in: 2"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span data-n="32" style="--in: 6">    evolution = pt.time_evolution(hopping + force, PERIOD, time_step=PERIOD / <i class="n">200</i>)
+</span><span data-n="33" style="--in: 6">    series = pt.expectation(occupation[START], one_electron, evolution).time_series()
+</span><span data-n="34" style="--in: 6">    <i class="k">for</i> time, value, error <i class="k">in</i> list(zip(series.times, series.values, series.estimated_errors))[::<i class="n">25</i>]:
+</span><span data-n="35" style="--in: 10">        print(<i class="s">f"</i>{time / PERIOD:<i class="s">.3f</i>}<i class="s"> T   </i>{value:<i class="s">.4f</i>}<i class="s"> ± </i>{error:<i class="s">.4f</i>}<i class="s">"</i>)
+</span><span data-n="36" style="--in: 6">    print()
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>5 s</span><button type="button" class="small" data-show="3">Show in the program</button></div><pre class="output" tabindex="0">0.000 T   1.0000 ± 0.0000
+0.125 T   0.2448 ± 0.0002
+0.250 T   0.0386 ± 0.0002
+0.375 T   0.1592 ± 0.0002
+0.500 T   0.1578 ± 0.0002
+0.625 T   0.1592 ± 0.0002
+0.750 T   0.0386 ± 0.0002
+0.875 T   0.2448 ± 0.0002
+1.000 T   1.0000 ± 0.0002
+
+time   site    PathTube   estimated error   exact
+0.25 T  +0    0.038625   9e-06             0.038631
+0.25 T  +2    0.229946   5e-06             0.229947
+0.25 T  +4    0.012124   2e-06             0.012126
+0.50 T  +0    0.157732   7e-06             0.157728
+0.50 T  +2    0.132598   1e-05             0.132589
+0.50 T  +4    0.079029   6e-06             0.079034
+1.00 T  +0    1.000000   2e-05             1.000000
+1.00 T  +2    0.000000   5e-06             0.000000
+1.00 T  +4    0.000000   3e-06             0.000000</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="square_lattice_particle.html"><span>Previous</span> One particle on a square lattice</a><a href="anderson_localization.html"><span>Next</span> Anderson localization</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="bloch_oscillations.md">bloch_oscillations.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Bloch oscillations
+
+A constant force does not carry an electron through a perfect crystal. The electron spreads over a few sites, turns around, and is back where it started after one period. This program computes the probability of finding it on each site, for one electron on a chain of 41 sites.
+
+- System: one particle on a lattice
+- Lattice: chain
+- Evolution: constant Hamiltonian
+- Observable: single site
+- Size: 41 sites
+- Compared with: exact formula
+
+## Model
+
+The electron hops between neighbouring sites with amplitude $J$, and the force $F$ adds an energy that grows linearly along the chain:
+
+$$
+H = -J \sum_n \left( c^\dagger_n c_{n+1} + \mathrm{h.c.} \right) + F \sum_n n \, c^\dagger_n c_n
+$$
+
+The lattice spacing, the charge and $\hbar$ are 1. The period is $T = 2\pi / F$.
+
+Every site becomes one qubit, $|1\rangle$ with the electron and $|0\rangle$ without. The occupation is then $(1 - Z)/2$, and hopping between two sites is $(XX + YY)/2$. The number of electrons does not change, so PathTube follows 41 configurations and not $2^{41}$.
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.3).
+
+```python
+import numpy as np
+import pathtube as pt
+
+SITES, HOPPING, FORCE = 41, 1.0, 1.0
+START = SITES // 2
+PERIOD = 2 * np.pi / FORCE
+
+qubits = pt.Qubits(pt.Chain(SITES))
+x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+occupation = [(1 - z[site]) / 2 for site in range(SITES)]
+
+hopping = -HOPPING / 2 * sum(x[i] * x[j] + y[i] * y[j] for i, j in qubits.lattice.bonds)
+force = FORCE * sum((site - START) * occupation[site] for site in range(SITES))
+one_electron = qubits.computational_basis_state(
+    [int(site == START) for site in range(SITES)])
+
+
+def probability(site, time):
+    """Of finding the electron on this site."""
+    evolution = pt.time_evolution(hopping + force, time)
+    return pt.expectation(occupation[site], one_electron, evolution).compute(target_error=1e-4)
+
+
+def exact(site, time):
+    """The square of the Bessel function J_n(4 J/F sin(F t / 2)), n sites from the start."""
+    angles = 2 * np.pi * np.arange(200) / 200
+    argument = 4 * HOPPING / FORCE * np.sin(FORCE * time / 2)
+    return np.mean(np.cos((site - START) * angles - argument * np.sin(angles))) ** 2
+
+
+if __name__ == "__main__":
+    print("time   site    PathTube   estimated error   exact")
+    for fraction in (0.25, 0.5, 1.0):
+        for distance in (0, 2, 4):
+            site, time = START + distance, fraction * PERIOD
+            result = probability(site, time)
+            print(f"{fraction:.2f} T  {distance:+d}   {result.value:9.6f}   "
+                  f"{result.estimated_error:.0e}            {exact(site, time):9.6f}")
+```
+
+## Output
+
+Printed by this program in 5 s on a CPU.
+
+```text
+time   site    PathTube   estimated error   exact
+0.25 T  +0    0.038625   9e-06             0.038631
+0.25 T  +2    0.229946   5e-06             0.229947
+0.25 T  +4    0.012124   2e-06             0.012126
+0.50 T  +0    0.157732   7e-06             0.157728
+0.50 T  +2    0.132598   1e-05             0.132589
+0.50 T  +4    0.079029   6e-06             0.079034
+1.00 T  +0    1.000000   2e-05             1.000000
+1.00 T  +2    0.000000   5e-06             0.000000
+1.00 T  +4    0.000000   3e-06             0.000000
+```
+
+## Why the result is right
+
+The last column is the textbook solution on an infinite chain, with the Bessel function $J_n$ for a site that is $n$ sites from the start:
+
+$$
+P_n(t) = J_n^2 \left( \frac{4J}{F} \sin \frac{Ft}{2} \right)
+$$
+
+It shares the Hamiltonian with the program and nothing else: no qubits, no time steps, no truncation. All nine values agree with it to within the estimated error.
+
+The formula also says when the chain is long enough. The electron never gets much further than $4J/F$ sites from its start, and the ends of this chain are 20 sites away.
+
+## Changes
+
+Every change is made to the program above, and was run.
+
+### Stronger force
+
+Doubling the force halves both the period and the distance that the electron covers.
+
+```diff
+-SITES, HOPPING, FORCE = 41, 1.0, 1.0
++SITES, HOPPING, FORCE = 41, 1.0, 2.0
+```
+
+Output (5 s):
+
+```text
+time   site    PathTube   estimated error   exact
+0.25 T  +0    0.312639   1e-05             0.312631
+0.25 T  +2    0.044457   2e-06             0.044459
+0.25 T  +4    0.000089   1e-08             0.000089
+0.50 T  +0    0.050132   1e-05             0.050127
+0.50 T  +2    0.124489   5e-06             0.124492
+0.50 T  +4    0.001156   1e-07             0.001156
+1.00 T  +0    1.000000   1e-05             1.000000
+1.00 T  +2    0.000000   3e-06             0.000000
+1.00 T  +4    0.000000   3e-08             0.000000
+```
+
+### Disorder in place of the force
+
+Random energies on the sites keep the electron near its start as well, which is known as Anderson localization. In place of the formula, the exact column now uses the matrix of the Hamiltonian on 41 sites, which works for one particle in any potential.
+
+```diff
+-force = FORCE * sum((site - START) * occupation[site] for site in range(SITES))
++energies = np.random.default_rng(1).uniform(-3, 3, SITES)
++force = sum(energies[site] * occupation[site] for site in range(SITES))
+
+-    """The square of the Bessel function J_n(4 J/F sin(F t / 2)), n sites from the start."""
+-    angles = 2 * np.pi * np.arange(200) / 200
+-    argument = 4 * HOPPING / FORCE * np.sin(FORCE * time / 2)
+-    return np.mean(np.cos((site - START) * angles - argument * np.sin(angles))) ** 2
++    """From the eigenvectors of the Hamiltonian of one particle."""
++    hops = np.eye(SITES, k=1) + np.eye(SITES, k=-1)
++    levels, waves = np.linalg.eigh(np.diag(energies) - HOPPING * hops)
++    return abs(waves[site] @ (np.exp(-1j * levels * time) * waves[START])) ** 2
+```
+
+Output (3 s):
+
+```text
+time   site    PathTube   estimated error   exact
+0.25 T  +0    0.685731   7e-05             0.685693
+0.25 T  +2    0.102207   9e-05             0.102149
+0.25 T  +4    0.007481   6e-05             0.007444
+0.50 T  +0    0.672795   4e-05             0.672766
+0.50 T  +2    0.000507   5e-05             0.000505
+0.50 T  +4    0.005394   4e-05             0.005382
+1.00 T  +0    0.718728   1e-04             0.718664
+1.00 T  +2    0.008006   6e-05             0.008021
+1.00 T  +4    0.006069   3e-05             0.006078
+```
+
+### Whole curve from one calculation
+
+`time_series` returns the value after every time step, together with its estimated error.
+
+```diff
+-if __name__ == "__main__":
++if __name__ == "__main__":
++    evolution = pt.time_evolution(hopping + force, PERIOD, time_step=PERIOD / 200)
++    series = pt.expectation(occupation[START], one_electron, evolution).time_series()
++    for time, value, error in list(zip(series.times, series.values, series.estimated_errors))[::25]:
++        print(f"{time / PERIOD:.3f} T   {value:.4f} ± {error:.4f}")
++    print()
+```
+
+Output (5 s):
+
+```text
+0.000 T   1.0000 ± 0.0000
+0.125 T   0.2448 ± 0.0002
+0.250 T   0.0386 ± 0.0002
+0.375 T   0.1592 ± 0.0002
+0.500 T   0.1578 ± 0.0002
+0.625 T   0.1592 ± 0.0002
+0.750 T   0.0386 ± 0.0002
+0.875 T   0.2448 ± 0.0002
+1.000 T   1.0000 ± 0.0002
+
+time   site    PathTube   estimated error   exact
+0.25 T  +0    0.038625   9e-06             0.038631
+0.25 T  +2    0.229946   5e-06             0.229947
+0.25 T  +4    0.012124   2e-06             0.012126
+0.50 T  +0    0.157732   7e-06             0.157728
+0.50 T  +2    0.132598   1e-05             0.132589
+0.50 T  +4    0.079029   6e-06             0.079034
+1.00 T  +0    1.000000   2e-05             1.000000
+1.00 T  +2    0.000000   5e-06             0.000000
+1.00 T  +4    0.000000   3e-06             0.000000
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#stronger-force">Stronger force</a></li><li class="depth2"><a href="#disorder-in-place-of-the-force">Disorder in place of the force</a></li><li class="depth2"><a href="#whole-curve-from-one-calculation">Whole curve from one calculation</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/bloch_oscillations.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

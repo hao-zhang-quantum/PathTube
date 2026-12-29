@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin echo | PathTube</title>
+<meta name="description" content="Spins in different fields lose their common direction. One pulse brings it back, unless the spins interact.">
+<link rel="alternate" type="text/markdown" href="spin_echo.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.3</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><ul><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li><li><a href="spin_echo.html" aria-current="page">Spin echo</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#interacting-spins">Interacting spins</a></li><li class="depth2"><a href="#no-pulse">No pulse</a></li><li class="depth2"><a href="#an-imperfect-pulse">An imperfect pulse</a></li></ul></li><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.3</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Basics</p><h1>Spin echo</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">Spins that precess in slightly different fields soon point in all directions, and their common signal is gone. It can be recovered: after a pulse that turns every spin by half a turn, the fast ones are behind the slow ones, and all of them meet again after the same time. The echo is the basis of magnetic resonance imaging and of most coherence times that are quoted for qubits. This program computes the signal before, at and after the echo.</p>
+<dl class="facts"><div><dt>Size</dt><dd>20 spins</dd></div><div><dt>Run time</dt><dd>2 s</dd></div><div><dt>Compared with</dt><dd>exact formula</dd></div><div><dt>Evolution</dt><dd>Hamiltonian and pulses</dd></div><div><dt>Observable</dt><dd>average over all sites</dd></div></dl>
+<figure id="figure" data-figure="spin_echo">
+<div class="control"><label for="setting">Coupling</label><input type="range" id="setting" min="0" max="5" value="0" aria-valuetext="J = 0">
+<output for="setting"><math><mrow><mi>J</mi><mo>=</mo><mn>0</mn></mrow></math></output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the ⟨Xᵢ(t)⟩, time t to the right and spin upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEwAAAAUCAMAAAAQlCuDAAADAFBMVEUfQ4ogRYwgRo0gSI8gSZEhSpMhTJUhTZYhT5giUJoiUpwiU54iVaAiVqEjV6MjWaUjWqcjXKkjXaskX6wkYK4kYrAkY7IlZbQlZrUmaLcmabkma7snbL0nbr4ob8ApccIpcsMqdMUrdccrd8gsecoteswufM0vfc8xf9AygNEzgtM1hNQ2hdU4h9c5iNg7itk9i9o+jdtAj9xCkN1Ekt5Gk99HleBJluFLmOJNmeNPm+RRneVTnuVVoOZXoedZo+hbpOhdpulfp+piqepkqutmrOxorexqr+1ssO1vsu5xs+5zte91tu93t/B6ufB8uvF+vPGAvfKDv/KFwPOHwfOKw/SMxPSOxvWRx/WTyPWWyvaYy/abzPadzvegz/ei0Pel0ven0/iq1Pis1fiv1/ix2Pi02fi32vi53Pm83fm/3vnB3/nE4fnG4vnJ4/nM5PnO5fnR5/nU6PnW6fnZ6vnc6/ne7Pnh7fjj7/jm8Pjp8fjr8vju8/jx9Pjz9vj29/j39fL38+/38uz38On27+b27eP27OD26t316dr159f15tT05ND048304crz4Mfz3sTz3cHz277y2rvy2Ljx17Xx1bLx06/w0qzw0Knwz6bvzaPvy6Duyp3uyJruxpftxZTtw5HswY/swIzrvonrvIbqu4TquYHpt3/ptXzotHrosnfnsHXnrnLmrHDmqm7lqWvlp2nkpWfko2TjoWLjn2DinV7inFvhmlnhmFfgllXglFPfklHekE/ej03djUvci0nciUfbh0XahUPZg0HYgkDXgD7WfjzVfDrUejnTeTfSdzXRdTTQdDLOcjHNcC/Mby7KbSzJayvIairGaCnFZyjDZSfBZCbAYiW+YSW9YCS7XiO6XSK4WyK2WiG1WSGzVyCxViCwVR+uUx+sUh6rUR6pUB6nTh2mTR2kTB2iShyhSRyfSBydRxycRRuaRBuYQxuWQhuVQRuTPxqRPhqQPRqOPBqMOxqLORmJOBmHNxmGNhmENRiCMxiBMhh/MRfN0db75qjPAAAExklEQVR42l2TfUhTaxzHn3Pc5jTdZOVb06X5ls1CXTIKm6ZDaYH5kjrqSgqiFsuW/lNojcQVZqX+kUm5K5VTUvE91C7CWOFSC60tFN/Q5mxzpTmdez2He2Z5uZ6/Duc5z+fh+X0/3wNQxGYy6NUzE+8H2yW1FaUF/HMc1hGGF9WFAAEAAwARXKhejCMszjl+QWlFraR98P3EjFpvMNkQPAtQ26ZGOdxcVXwhNszTBQYEin9kcm5Zfbdi7ocJQRDTjzlFd31ZbnKkP4UAYBfPsNgLxVXNw0rNpg3PAhSxbOoXVSMDrU8qS/JS46OCfalkJwCcnCk+QZGcyCAfirPjlUz1DY6KT80rqXzSOjCiWtRvWhA8C1Dr2qy8WZyfxPRyBvA+P9b54prOsSWDHTXplEPPhpQ6E2o3LI111hSfZ/ntg4GzFzMpX9wsn12z4lmA2o2rs6P9EvG1rPgIOoUIQUQKnRmXKahs7Pswo5v50NdYKciMY+5+iojPuiaW9I/OrhrteBa72fr8SFu1IIXl7wYDIi2Ec/FWw5tJzRYWl1b1j0qLBbelmXzTcOsiJ4RGBLCbPytFUN02Mr9uxbNYZtbtde2CUvG2Q/JYJMxL57KZAd5UMuYSIpApf55U7wAmm5ueJxQ9lnS8VSgXtOvbVgTPYmOa1tSqdz2N90tyeOwwXwoJwtKmMY5x0grKaqW1ZQVpnGMMGuYEIlF8w9i8nJL7jT3vVOo1kx3P7hz2TSnvei4WXkqOCfZ2I0KA4HrgcFRituDu0/andwXZiVGHD7gSAER08w6OSb4kFD/vkiu//Tns/yxAzdqJzqr8M0HuMOQWcDr3XtvHFRNqWf3S+6iIG0oN5RY96v2yakFNKx/b7uWeDnCDYPegM/lVnRNaM5519MygW/gs731RU36Vn8wO96O5YjnBjppFxafFRzmKBmO5udL8wtnJ/KvlNS965Z8XdIadnu1hsT9gY+lTf0P5ZW6EryumxCOQnSqoksqmdNuYTz3mcls3JZNWCVLZgR6YTFffCO7l8ob+T0sbNjwLUIv+62B9aVr0QTI2QGBsjuilfH7DjhiXxzseFCYVPugYXzYi9o15+UtRTmwgNhD5YHRaaf3gV70Fz+7a7HYYOcsO9XHHBDi50A4dj0svLK9rqSsvTI87fojmgtkkuvuEss86bHbvsfkfiwlYGWsR8U/4kADJJ4Yvah1bwYLVjErvZP9eO5F9RzqqMTv2tYr4Mb/X+KKWnX17WYAaZ/vFWREUiEiPEzQqdDa7fqzpeoI/Cbgfzajoqcg46g5I/gnXm8b0dptO0SiIoxMhSkSWuH/WiGcBiqKI3WY1b28Z1n+uflcvzk2rJscV8uHBvs7Xr/5+9bqzb3BYrhifVE3PLaq/r/5cN2xtm602O4KieBbLzPxLMz06IK27fSUzMTrIy9FamOxBDz/Jy7khvpHDOxlO9yDDjs56BUUnZl65XScdGJ3W/DLb8SzWM7NBOz8h65JU3yzISGCF7NZqP4N5ivcX7xSTsX+3eCGshIyCm9WSLtnEvNZgRvAs1jPD8uRQU2VRSkygBwlAZM/Q2Ezhw1bZlNaIoBYUMWqnZK0PhZmxoZ5kCJA8AmNSiiqbhiaXDTY8+y9SFf0tNZ2UygAAAABJRU5ErkJggg==" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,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" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="50" y="26" width="300" height="230"/><text x="52.0" y="272" text-anchor="middle">0</text><text x="111.2" y="272" text-anchor="middle">3</text><text x="170.4" y="272" text-anchor="middle">6</text><text x="229.6" y="272" text-anchor="middle">9</text><text x="288.8" y="272" text-anchor="middle">12</text><text x="348.0" y="272" text-anchor="middle">15</text><text x="44" y="250.2" dy="0.35em" text-anchor="end">0</text><text x="44" y="192.8" dy="0.35em" text-anchor="end">5</text><text x="44" y="135.2" dy="0.35em" text-anchor="end">10</text><text x="44" y="77.8" dy="0.35em" text-anchor="end">15</text><path class="axis" d="M52.0 256v-5M52.0 26v5M111.2 256v-5M111.2 26v5M170.4 256v-5M170.4 26v5M229.6 256v-5M229.6 26v5M288.8 256v-5M288.8 26v5M348.0 256v-5M348.0 26v5M50 250.2h5M350 250.2h-5M50 192.8h5M350 192.8h-5M50 135.2h5M350 135.2h-5M50 77.8h5M350 77.8h-5"/><text class="label" x="200.0" y="291" text-anchor="middle">time <tspan font-style="italic">t</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">spin</text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUfQ4ogRYwgRo0gSI8gSZEhSpMhTJUhTZYhT5giUJoiUpwiU54iVaAiVqEjV6MjWaUjWqcjXKkjXaskX6wkYK4kYrAkY7IlZbQlZrUmaLcmabkma7snbL0nbr4ob8ApccIpcsMqdMUrdccrd8gsecoteswufM0vfc8xf9AygNEzgtM1hNQ2hdU4h9c5iNg7itk9i9o+jdtAj9xCkN1Ekt5Gk99HleBJluFLmOJNmeNPm+RRneVTnuVVoOZXoedZo+hbpOhdpulfp+piqepkqutmrOxorexqr+1ssO1vsu5xs+5zte91tu93t/B6ufB8uvF+vPGAvfKDv/KFwPOHwfOKw/SMxPSOxvWRx/WTyPWWyvaYy/abzPadzvegz/ei0Pel0ven0/iq1Pis1fiv1/ix2Pi02fi32vi53Pm83fm/3vnB3/nE4fnG4vnJ4/nM5PnO5fnR5/nU6PnW6fnZ6vnc6/ne7Pnh7fjj7/jm8Pjp8fjr8vju8/jx9Pjz9vj29/j39fL38+/38uz38On27+b27eP27OD26t316dr159f15tT05ND048304crz4Mfz3sTz3cHz277y2rvy2Ljx17Xx1bLx06/w0qzw0Knwz6bvzaPvy6Duyp3uyJruxpftxZTtw5HswY/swIzrvonrvIbqu4TquYHpt3/ptXzotHrosnfnsHXnrnLmrHDmqm7lqWvlp2nkpWfko2TjoWLjn2DinV7inFvhmlnhmFfgllXglFPfklHekE/ej03djUvci0nciUfbh0XahUPZg0HYgkDXgD7WfjzVfDrUejnTeTfSdzXRdTTQdDLOcjHNcC/Mby7KbSzJayvIairGaCnFZyjDZSfBZCbAYiW+YSW9YCS7XiO6XSK4WyK2WiG1WSGzVyCxViCwVR+uUx+sUh6rUR6pUB6nTh2mTR2kTB2iShyhSRyfSBydRxycRRuaRBuYQxuWQhuVQRuTPxqRPhqQPRqOPBqMOxqLORmJOBmHNxmGNhmENRiCMxiBMhh/MRfN0db75qjPAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEWZ2/+Y2f+W1/+U1v+S1P6Q0/6O0f2Mz/2KzvyIzPyGy/uEyfqCx/qAxvl+xPh8w/h6wfd4v/d3vvZ1vPVzu/RxufRvt/NttvJrtPFps/FosfBmr+9kru5irO1gquxfqetdp+pbpulapOhYoudWoeZVn+VTneRSnONQmuFPmeBOl99Mld1LlNxKktpJkNhIj9dHjdVGjNRFitJEiNBDh89Chc1BhMtAgslAgMg/f8Y+fcQ9fMI9esA8eb87d707drs6dLk6crc5cbU4b7M4brE3bK83a602aqs2aKk1Z6c1ZaU0ZKM0YqE0YZ8zX5wzXpoyXZgyW5YxWpQxWZIxV5AwVo0wVYsvU4kvUocvUYQuUIIuToAuTX0tTHstS3gtSnYsSHQsR3EsRm8sRWwsRGorQ2grQmUrQGMrP2AqPl4qPVsqPFkqO1YpOlQpOVIpOE8pN00pNkooNUgoM0YoMkMoMUEnMD4nLzwnLjonLTcmLDUmKzMmKjAlKS4lKCwlJykrJyQtJyQvKCQxKSQzKSQ1KiQ4KyQ6KyQ8LCQ+LCRALSVCLiVELiVHLyVJMCVLMCVNMSVPMSVRMiRTMyRWMyRYNCRaNSRcNSReNiRgNiRiNyRlOCRnOCRpOSRrOiRtOyRvOyRxPCRzPSR1PiR3PiR6PyR8QCR+QSSAQiSCQyWERCWGRSWIRiWKRyWLSCWNSSaPSiaRSyaTTCaVTSeXTyeZUCebUSedUiifUyihVCiiVimkVymmWCmoWSqqWyqsXCutXSuvXyyxYCyzYS20Yy22ZC64ZS+6Zy+7aDC9ajG/azHAbTLCbjPEcDTFcTXHczbIdDfKdjjMeDnNeTrOezvQfD3Rfj7TgD/UgkHVg0LWhUTYh0XZiUfai0nbjErcjkzdkE7ekk/flFHgllPhl1XimVbjm1jknVrln1zmoV3mo1/npWHop2PpqWXqqmfqrGnrrmrssGztsm7ttHDutnLvuHTwunbwvHjxvnnywHvywn3zw3/0xYH0x4P1yYRcYmuiFPlAAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">−1</text><path class="axis" d="M373 198.0h-4"/><text x="378" y="198.0" dy="0.35em">−0.5</text><path class="axis" d="M373 141.0h-4"/><text x="378" y="141.0" dy="0.35em">0</text><path class="axis" d="M373 84.0h-4"/><text x="378" y="84.0" dy="0.35em">0.5</text><path class="axis" d="M373 26.0h-4"/><text x="378" y="26.0" dy="0.35em">1</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle">⟨<tspan font-style="italic">X</tspan><tspan font-size="75%" dy="3"><tspan font-style="italic">i</tspan></tspan><tspan dy="-3">(</tspan><tspan font-style="italic">t</tspan>)⟩</text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="average of ⟨Xᵢ(t)⟩ against time t: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="56.4" y="26" width="363.6" height="230"/><text x="56.4" y="272" text-anchor="middle">0</text><text x="129.1" y="272" text-anchor="middle">3</text><text x="201.8" y="272" text-anchor="middle">6</text><text x="274.6" y="272" text-anchor="middle">9</text><text x="347.3" y="272" text-anchor="middle">12</text><text x="420.0" y="272" text-anchor="middle">15</text><text x="50.4" y="256.0" dy="0.35em" text-anchor="end">−0.5</text><text x="50.4" y="181.8" dy="0.35em" text-anchor="end">0</text><text x="50.4" y="107.6" dy="0.35em" text-anchor="end">0.5</text><text x="50.4" y="33.4" dy="0.35em" text-anchor="end">1</text><path class="axis" d="M56.4 256v-5M56.4 26v5M129.1 256v-5M129.1 26v5M201.8 256v-5M201.8 26v5M274.6 256v-5M274.6 26v5M347.3 256v-5M347.3 26v5M420.0 256v-5M420.0 26v5M56.4 256.0h5M420.0 256.0h-5M56.4 181.8h5M420.0 181.8h-5M56.4 107.6h5M420.0 107.6h-5M56.4 33.4h5M420.0 33.4h-5"/><text class="label" x="238.20000000000002" y="291" text-anchor="middle">time <tspan font-style="italic">t</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">average of ⟨<tspan font-style="italic">X</tspan><tspan font-size="75%" dy="3"><tspan font-style="italic">i</tspan></tspan><tspan dy="-3">(</tspan><tspan font-style="italic">t</tspan>)⟩</text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M53.4 30.4h6v6h-6zM58.2 33.8h6v6h-6zM63.1 43.7h6v6h-6zM67.9 59.4h6v6h-6zM72.8 79.9h6v6h-6zM77.6 103.7h6v6h-6zM82.5 129.3h6v6h-6zM87.3 155.2h6v6h-6zM92.2 179.9h6v6h-6zM97.0 202.0h6v6h-6zM101.9 220.6h6v6h-6zM106.7 235.1h6v6h-6zM111.6 245.3h6v6h-6zM116.4 251.1h6v6h-6zM121.3 253.1h6v6h-6zM126.1 251.8h6v6h-6zM131.0 247.9h6v6h-6zM135.8 242.2h6v6h-6zM140.7 235.5h6v6h-6zM145.5 228.4h6v6h-6zM150.4 221.4h6v6h-6zM155.2 214.7h6v6h-6zM160.1 208.6h6v6h-6zM164.9 203.2h6v6h-6zM169.8 198.2h6v6h-6zM174.6 193.7h6v6h-6zM179.4 189.5h6v6h-6zM184.3 185.5h6v6h-6zM189.1 181.6h6v6h-6zM194.0 177.9h6v6h-6zM198.8 174.3h6v6h-6zM203.7 177.9h6v6h-6zM208.5 181.6h6v6h-6zM213.4 185.5h6v6h-6zM218.2 189.5h6v6h-6zM223.1 193.7h6v6h-6zM227.9 198.2h6v6h-6zM232.8 203.2h6v6h-6zM237.6 208.6h6v6h-6zM242.5 214.7h6v6h-6zM247.3 221.4h6v6h-6zM252.2 228.4h6v6h-6zM257.0 235.5h6v6h-6zM261.9 242.2h6v6h-6zM266.7 247.9h6v6h-6zM271.6 251.8h6v6h-6zM276.4 253.1h6v6h-6zM281.3 251.1h6v6h-6zM286.1 245.3h6v6h-6zM291.0 235.1h6v6h-6zM295.8 220.6h6v6h-6zM300.6 202.0h6v6h-6zM305.5 179.9h6v6h-6zM310.3 155.2h6v6h-6zM315.2 129.3h6v6h-6zM320.0 103.7h6v6h-6zM324.9 79.9h6v6h-6zM329.7 59.4h6v6h-6zM334.6 43.7h6v6h-6zM339.4 33.8h6v6h-6zM344.3 30.4h6v6h-6zM349.1 33.8h6v6h-6zM354.0 43.7h6v6h-6zM358.8 59.4h6v6h-6zM363.7 79.9h6v6h-6zM368.5 103.7h6v6h-6zM373.4 129.3h6v6h-6zM378.2 155.2h6v6h-6zM383.1 179.9h6v6h-6zM387.9 202.0h6v6h-6zM392.8 220.6h6v6h-6zM397.6 235.1h6v6h-6zM402.5 245.3h6v6h-6zM407.3 251.1h6v6h-6zM412.2 253.1h6v6h-6zM417.0 251.8h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M56.4 33.4L57.6 33.6L58.8 34.3L60.0 35.3L61.2 36.8L62.5 38.7L63.7 41.0L64.9 43.6L66.1 46.7L67.3 50.1L68.5 53.9L69.7 58.0L70.9 62.4L72.2 67.1L73.4 72.1L74.6 77.4L75.8 82.9L77.0 88.6L78.2 94.5L79.4 100.5L80.6 106.7L81.9 113.0L83.1 119.4L84.3 125.8L85.5 132.3L86.7 138.8L87.9 145.3L89.1 151.8L90.3 158.2L91.5 164.5L92.8 170.8L94.0 176.9L95.2 182.9L96.4 188.7L97.6 194.3L98.8 199.7L100.0 205.0L101.2 210.0L102.5 214.8L103.7 219.3L104.9 223.6L106.1 227.6L107.3 231.4L108.5 234.9L109.7 238.1L110.9 241.1L112.2 243.7L113.4 246.1L114.6 248.3L115.8 250.1L117.0 251.7L118.2 253.0L119.4 254.1L120.6 255.0L121.8 255.6L123.1 255.9L124.3 256.1L125.5 256.0L126.7 255.8L127.9 255.4L129.1 254.8L130.3 254.0L131.5 253.1L132.8 252.1L134.0 250.9L135.2 249.6L136.4 248.2L137.6 246.8L138.8 245.2L140.0 243.6L141.2 242.0L142.5 240.3L143.7 238.5L144.9 236.8L146.1 235.0L147.3 233.2L148.5 231.4L149.7 229.6L150.9 227.9L152.1 226.1L153.4 224.4L154.6 222.7L155.8 221.0L157.0 219.3L158.2 217.7L159.4 216.2L160.6 214.6L161.8 213.1L163.1 211.6L164.3 210.2L165.5 208.8L166.7 207.5L167.9 206.2L169.1 204.9L170.3 203.6L171.5 202.4L172.8 201.2L174.0 200.1L175.2 198.9L176.4 197.8L177.6 196.7L178.8 195.6L180.0 194.6L181.2 193.5L182.4 192.5L183.7 191.5L184.9 190.4L186.1 189.4L187.3 188.5L188.5 187.5L189.7 186.5L190.9 185.5L192.1 184.6L193.4 183.6L194.6 182.7L195.8 181.8L197.0 180.9L198.2 179.9L199.4 179.0L200.6 178.2L201.8 177.3L203.1 178.2L204.3 179.0L205.5 179.9L206.7 180.9L207.9 181.8L209.1 182.7L210.3 183.6L211.5 184.6L212.7 185.5L214.0 186.5L215.2 187.5L216.4 188.5L217.6 189.4L218.8 190.4L220.0 191.5L221.2 192.5L222.4 193.5L223.7 194.6L224.9 195.6L226.1 196.7L227.3 197.8L228.5 198.9L229.7 200.1L230.9 201.2L232.1 202.4L233.4 203.6L234.6 204.9L235.8 206.2L237.0 207.5L238.2 208.8L239.4 210.2L240.6 211.6L241.8 213.1L243.0 214.6L244.3 216.2L245.5 217.7L246.7 219.3L247.9 221.0L249.1 222.7L250.3 224.4L251.5 226.1L252.7 227.9L254.0 229.6L255.2 231.4L256.4 233.2L257.6 235.0L258.8 236.8L260.0 238.5L261.2 240.3L262.4 242.0L263.7 243.6L264.9 245.2L266.1 246.8L267.3 248.2L268.5 249.6L269.7 250.9L270.9 252.1L272.1 253.1L273.3 254.0L274.6 254.8L275.8 255.4L277.0 255.8L278.2 256.0L279.4 256.1L280.6 255.9L281.8 255.6L283.0 255.0L284.3 254.1L285.5 253.0L286.7 251.7L287.9 250.1L289.1 248.3L290.3 246.1L291.5 243.7L292.7 241.1L294.0 238.1L295.2 234.9L296.4 231.4L297.6 227.6L298.8 223.6L300.0 219.3L301.2 214.8L302.4 210.0L303.6 205.0L304.9 199.7L306.1 194.3L307.3 188.7L308.5 182.9L309.7 176.9L310.9 170.8L312.1 164.5L313.3 158.2L314.6 151.8L315.8 145.3L317.0 138.8L318.2 132.3L319.4 125.8L320.6 119.4L321.8 113.0L323.0 106.7L324.3 100.5L325.5 94.5L326.7 88.6L327.9 82.9L329.1 77.4L330.3 72.1L331.5 67.1L332.7 62.4L333.9 58.0L335.2 53.9L336.4 50.1L337.6 46.7L338.8 43.6L340.0 41.0L341.2 38.7L342.4 36.8L343.6 35.3L344.9 34.3L346.1 33.6L347.3 33.4L348.5 33.6L349.7 34.3L350.9 35.3L352.1 36.8L353.3 38.7L354.6 41.0L355.8 43.6L357.0 46.7L358.2 50.1L359.4 53.9L360.6 58.0L361.8 62.4L363.0 67.1L364.2 72.1L365.5 77.4L366.7 82.9L367.9 88.6L369.1 94.5L370.3 100.5L371.5 106.7L372.7 113.0L373.9 119.4L375.2 125.8L376.4 132.3L377.6 138.8L378.8 145.3L380.0 151.8L381.2 158.2L382.4 164.5L383.6 170.8L384.9 176.9L386.1 182.9L387.3 188.7L388.5 194.3L389.7 199.7L390.9 205.0L392.1 210.0L393.3 214.8L394.5 219.3L395.8 223.6L397.0 227.6L398.2 231.4L399.4 234.9L400.6 238.1L401.8 241.1L403.0 243.7L404.2 246.1L405.5 248.3L406.7 250.1L407.9 251.7L409.1 253.0L410.3 254.1L411.5 255.0L412.7 255.6L413.9 255.9L415.2 256.1L416.4 256.0L417.6 255.8L418.8 255.4L420.0 254.8"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Component along x of each of the 20 spins, for a coupling <math><mrow><mi>J</mi></mrow></math> between neighbours. The pulse comes at <span class="kept"><math><mrow><mi>τ</mi><mo>=</mo><mn>6</mn></mrow></math>.</span> (b) The average over all spins. All estimated errors are smaller than 0.000001.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>Every spin has its own precession frequency <span class="kept"><math><mrow><msub><mi>h</mi><mi>i</mi></msub></mrow></math>,</span> drawn from a normal distribution, and neighbours may be coupled with a strength <span class="kept"><math><mrow><mi>J</mi></mrow></math>:</span></p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>H</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>h</mi><mi>i</mi></msub><msub><mi>Z</mi><mi>i</mi></msub><mo>+</mo><mfrac><mrow><mi>J</mi></mrow><mrow><mn>4</mn></mrow></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>Z</mi><mi>i</mi></msub><msub><mi>Z</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></math></div>
+<p>All spins start along x. The signal is the average <span class="kept"><math><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math>.</span> At the time <math><mrow><mi>τ</mi></mrow></math> a pulse <math><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>i</mi><mi>π</mi><mi>X</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></msup></mrow></math> on every spin reverses the angle that it has turned so far. Without couplings the angles of all spins have returned to zero at <span class="kept"><math><mrow><mn>2</mn><mi>τ</mi></mrow></math>,</span> whatever their frequencies are.</p></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">Interacting spins</option><option value="2">No pulse</option><option value="3">An imperfect pulse</option></select></label>
+<a href="spin_echo.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">SPINS, COUPLING, PULSE_TIME = <i class="n">20</i>, <i class="n">0.0</i>, <i class="n">6.0</i>
+</span><span id="L5" data-n="5">FREQUENCIES = <i class="n">1</i> + <i class="n">0.5</i> * np.random.default_rng(<i class="n">2</i>).normal(size=SPINS)
+</span><span id="L6" data-n="6">
+</span><span id="L7" data-n="7">qubits = pt.Qubits(SPINS)
+</span><span id="L8" data-n="8">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="L9" data-n="9">
+</span><span id="L10" data-n="10">hamiltonian = sum(FREQUENCIES[i] / <i class="n">2</i> * z[i] <i class="k">for</i> i <i class="k">in</i> range(SPINS))
+</span><span id="L11" data-n="11">hamiltonian += COUPLING / <i class="n">4</i> * sum(z[i] * z[i + <i class="n">1</i>] <i class="k">for</i> i <i class="k">in</i> range(SPINS - <i class="n">1</i>))
+</span><span id="L12" data-n="12">pulse = pt.Circuit([pt.gates.rotation_x(i, np.pi) <i class="k">for</i> i <i class="k">in</i> range(SPINS)])
+</span><span id="L13" data-n="13">
+</span><span id="L14" data-n="14">
+</span><span id="L15" data-n="15"><i class="k">def</i> signal(time):
+</span><span id="L16" data-n="16">    <i class="s">"""The average of X over all spins. The pulse is applied if the time has come."""</i>
+</span><span id="L17" data-n="17">    evolution = pt.time_evolution(hamiltonian, min(time, PULSE_TIME))
+</span><span id="L18" data-n="18">    <i class="k">if</i> time &gt; PULSE_TIME:
+</span><span id="L19" data-n="19">        evolution = evolution.then(pulse).then(
+</span><span id="L20" data-n="20">            pt.time_evolution(hamiltonian, time - PULSE_TIME))
+</span><span id="L21" data-n="21">    along_x = qubits.product_state([[<i class="n">1</i>, <i class="n">1</i>]] * SPINS)
+</span><span id="L22" data-n="22">    <i class="k">return</i> pt.expectation(sum(x) / SPINS, along_x, evolution).compute()
+</span><span id="L23" data-n="23">
+</span><span id="L24" data-n="24">
+</span><span id="L25" data-n="25"><i class="k">def</i> exact(time):
+</span><span id="L26" data-n="26">    <i class="s">"""Every spin turns with its own frequency, and its neighbours shrink the signal."""</i>
+</span><span id="L27" data-n="27">    turned = time <i class="k">if</i> time &lt;= PULSE_TIME <i class="k">else</i> time - <i class="n">2</i> * PULSE_TIME
+</span><span id="L28" data-n="28">    neighbours = np.array([<i class="n">1</i>] + [<i class="n">2</i>] * (SPINS - <i class="n">2</i>) + [<i class="n">1</i>])
+</span><span id="L29" data-n="29">    <i class="k">return</i> np.mean(np.cos(FREQUENCIES * turned) * np.cos(COUPLING * time / <i class="n">2</i>) ** neighbours)
+</span><span id="L30" data-n="30">
+</span><span id="L31" data-n="31">
+</span><span id="L32" data-n="32"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L33" data-n="33">    print(<i class="s">"time   PathTube    exact"</i>)
+</span><span id="L34" data-n="34">    <i class="k">for</i> time <i class="k">in</i> (<i class="n">0.5</i>, <i class="n">3.0</i>, <i class="n">6.0</i>, <i class="n">9.0</i>, <i class="n">11.5</i>, <i class="n">12.0</i>, <i class="n">12.5</i>):
+</span><span id="L35" data-n="35">        print(<i class="s">f"</i>{time:<i class="s">4.1f</i>}<i class="s">   </i>{signal(time).value:<i class="s">+.6f</i>}<i class="s">   </i>{exact(time):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: Interacting spins" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><del>SPINS, COUPLING, PULSE_TIME = <i class="n">20</i>, <i class="n">0.0</i>, <i class="n">6.0</i>
+</del><ins id="c1L4" data-n="4">SPINS, COUPLING, PULSE_TIME = <i class="n">20</i>, <i class="n">0.1</i>, <i class="n">6.0</i>
+</ins><span id="c1L5" data-n="5">FREQUENCIES = <i class="n">1</i> + <i class="n">0.5</i> * np.random.default_rng(<i class="n">2</i>).normal(size=SPINS)
+</span><span id="c1L6" data-n="6">
+</span><span id="c1L7" data-n="7">qubits = pt.Qubits(SPINS)
+</span><span id="c1L8" data-n="8">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="c1L9" data-n="9">
+</span><span id="c1L10" data-n="10">hamiltonian = sum(FREQUENCIES[i] / <i class="n">2</i> * z[i] <i class="k">for</i> i <i class="k">in</i> range(SPINS))
+</span><span id="c1L11" data-n="11">hamiltonian += COUPLING / <i class="n">4</i> * sum(z[i] * z[i + <i class="n">1</i>] <i class="k">for</i> i <i class="k">in</i> range(SPINS - <i class="n">1</i>))
+</span><span id="c1L12" data-n="12">pulse = pt.Circuit([pt.gates.rotation_x(i, np.pi) <i class="k">for</i> i <i class="k">in</i> range(SPINS)])
+</span><span id="c1L13" data-n="13">
+</span><span id="c1L14" data-n="14">
+</span><span id="c1L15" data-n="15"><i class="k">def</i> signal(time):
+</span><span id="c1L16" data-n="16">    <i class="s">"""The average of X over all spins. The pulse is applied if the time has come."""</i>
+</span><span id="c1L17" data-n="17">    evolution = pt.time_evolution(hamiltonian, min(time, PULSE_TIME))
+</span><span id="c1L18" data-n="18">    <i class="k">if</i> time &gt; PULSE_TIME:
+</span><span id="c1L19" data-n="19">        evolution = evolution.then(pulse).then(
+</span><span id="c1L20" data-n="20">            pt.time_evolution(hamiltonian, time - PULSE_TIME))
+</span><span id="c1L21" data-n="21">    along_x = qubits.product_state([[<i class="n">1</i>, <i class="n">1</i>]] * SPINS)
+</span><span id="c1L22" data-n="22">    <i class="k">return</i> pt.expectation(sum(x) / SPINS, along_x, evolution).compute()
+</span><span id="c1L23" data-n="23">
+</span><span id="c1L24" data-n="24">
+</span><span id="c1L25" data-n="25"><i class="k">def</i> exact(time):
+</span><span id="c1L26" data-n="26">    <i class="s">"""Every spin turns with its own frequency, and its neighbours shrink the signal."""</i>
+</span><span id="c1L27" data-n="27">    turned = time <i class="k">if</i> time &lt;= PULSE_TIME <i class="k">else</i> time - <i class="n">2</i> * PULSE_TIME
+</span><span id="c1L28" data-n="28">    neighbours = np.array([<i class="n">1</i>] + [<i class="n">2</i>] * (SPINS - <i class="n">2</i>) + [<i class="n">1</i>])
+</span><span id="c1L29" data-n="29">    <i class="k">return</i> np.mean(np.cos(FREQUENCIES * turned) * np.cos(COUPLING * time / <i class="n">2</i>) ** neighbours)
+</span><span id="c1L30" data-n="30">
+</span><span id="c1L31" data-n="31">
+</span><span id="c1L32" data-n="32"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L33" data-n="33">    print(<i class="s">"time   PathTube    exact"</i>)
+</span><span id="c1L34" data-n="34">    <i class="k">for</i> time <i class="k">in</i> (<i class="n">0.5</i>, <i class="n">3.0</i>, <i class="n">6.0</i>, <i class="n">9.0</i>, <i class="n">11.5</i>, <i class="n">12.0</i>, <i class="n">12.5</i>):
+</span><span id="c1L35" data-n="35">        print(<i class="s">f"</i>{time:<i class="s">4.1f</i>}<i class="s">   </i>{signal(time).value:<i class="s">+.6f</i>}<i class="s">   </i>{exact(time):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: No pulse" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><span id="c2L4" data-n="4">SPINS, COUPLING, PULSE_TIME = <i class="n">20</i>, <i class="n">0.0</i>, <i class="n">6.0</i>
+</span><span id="c2L5" data-n="5">FREQUENCIES = <i class="n">1</i> + <i class="n">0.5</i> * np.random.default_rng(<i class="n">2</i>).normal(size=SPINS)
+</span><span id="c2L6" data-n="6">
+</span><span id="c2L7" data-n="7">qubits = pt.Qubits(SPINS)
+</span><span id="c2L8" data-n="8">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="c2L9" data-n="9">
+</span><span id="c2L10" data-n="10">hamiltonian = sum(FREQUENCIES[i] / <i class="n">2</i> * z[i] <i class="k">for</i> i <i class="k">in</i> range(SPINS))
+</span><span id="c2L11" data-n="11">hamiltonian += COUPLING / <i class="n">4</i> * sum(z[i] * z[i + <i class="n">1</i>] <i class="k">for</i> i <i class="k">in</i> range(SPINS - <i class="n">1</i>))
+</span><del>pulse = pt.Circuit([pt.gates.rotation_x(i, np.pi) <i class="k">for</i> i <i class="k">in</i> range(SPINS)])
+</del><ins id="c2L12" data-n="12">pulse = pt.Circuit([pt.gates.rotation_x(i, <i class="n">0.0</i>) <i class="k">for</i> i <i class="k">in</i> range(SPINS)])
+</ins><span id="c2L13" data-n="13">
+</span><span id="c2L14" data-n="14">
+</span><span id="c2L15" data-n="15"><i class="k">def</i> signal(time):
+</span><span id="c2L16" data-n="16">    <i class="s">"""The average of X over all spins. The pulse is applied if the time has come."""</i>
+</span><span id="c2L17" data-n="17">    evolution = pt.time_evolution(hamiltonian, min(time, PULSE_TIME))
+</span><span id="c2L18" data-n="18">    <i class="k">if</i> time &gt; PULSE_TIME:
+</span><span id="c2L19" data-n="19">        evolution = evolution.then(pulse).then(
+</span><span id="c2L20" data-n="20">            pt.time_evolution(hamiltonian, time - PULSE_TIME))
+</span><span id="c2L21" data-n="21">    along_x = qubits.product_state([[<i class="n">1</i>, <i class="n">1</i>]] * SPINS)
+</span><span id="c2L22" data-n="22">    <i class="k">return</i> pt.expectation(sum(x) / SPINS, along_x, evolution).compute()
+</span><span id="c2L23" data-n="23">
+</span><span id="c2L24" data-n="24">
+</span><span id="c2L25" data-n="25"><i class="k">def</i> exact(time):
+</span><span id="c2L26" data-n="26">    <i class="s">"""Every spin turns with its own frequency, and its neighbours shrink the signal."""</i>
+</span><del>    turned = time <i class="k">if</i> time &lt;= PULSE_TIME <i class="k">else</i> time - <i class="n">2</i> * PULSE_TIME
+</del><ins id="c2L27" data-n="27">    turned = time
+</ins><span id="c2L28" data-n="28">    neighbours = np.array([<i class="n">1</i>] + [<i class="n">2</i>] * (SPINS - <i class="n">2</i>) + [<i class="n">1</i>])
+</span><span id="c2L29" data-n="29">    <i class="k">return</i> np.mean(np.cos(FREQUENCIES * turned) * np.cos(COUPLING * time / <i class="n">2</i>) ** neighbours)
+</span><span id="c2L30" data-n="30">
+</span><span id="c2L31" data-n="31">
+</span><span id="c2L32" data-n="32"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c2L33" data-n="33">    print(<i class="s">"time   PathTube    exact"</i>)
+</span><span id="c2L34" data-n="34">    <i class="k">for</i> time <i class="k">in</i> (<i class="n">0.5</i>, <i class="n">3.0</i>, <i class="n">6.0</i>, <i class="n">9.0</i>, <i class="n">11.5</i>, <i class="n">12.0</i>, <i class="n">12.5</i>):
+</span><span id="c2L35" data-n="35">        print(<i class="s">f"</i>{time:<i class="s">4.1f</i>}<i class="s">   </i>{signal(time).value:<i class="s">+.6f</i>}<i class="s">   </i>{exact(time):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="3" tabindex="0" aria-label="Program with the change: An imperfect pulse" hidden><code><span id="c3L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c3L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c3L3" data-n="3">
+</span><span id="c3L4" data-n="4">SPINS, COUPLING, PULSE_TIME = <i class="n">20</i>, <i class="n">0.0</i>, <i class="n">6.0</i>
+</span><span id="c3L5" data-n="5">FREQUENCIES = <i class="n">1</i> + <i class="n">0.5</i> * np.random.default_rng(<i class="n">2</i>).normal(size=SPINS)
+</span><span id="c3L6" data-n="6">
+</span><span id="c3L7" data-n="7">qubits = pt.Qubits(SPINS)
+</span><span id="c3L8" data-n="8">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="c3L9" data-n="9">
+</span><span id="c3L10" data-n="10">hamiltonian = sum(FREQUENCIES[i] / <i class="n">2</i> * z[i] <i class="k">for</i> i <i class="k">in</i> range(SPINS))
+</span><span id="c3L11" data-n="11">hamiltonian += COUPLING / <i class="n">4</i> * sum(z[i] * z[i + <i class="n">1</i>] <i class="k">for</i> i <i class="k">in</i> range(SPINS - <i class="n">1</i>))
+</span><del>pulse = pt.Circuit([pt.gates.rotation_x(i, np.pi) <i class="k">for</i> i <i class="k">in</i> range(SPINS)])
+</del><ins id="c3L12" data-n="12">pulse = pt.Circuit([pt.gates.rotation_x(i, <i class="n">0.9</i> * np.pi) <i class="k">for</i> i <i class="k">in</i> range(SPINS)])
+</ins><span id="c3L13" data-n="13">
+</span><span id="c3L14" data-n="14">
+</span><span id="c3L15" data-n="15"><i class="k">def</i> signal(time):
+</span><span id="c3L16" data-n="16">    <i class="s">"""The average of X over all spins. The pulse is applied if the time has come."""</i>
+</span><span id="c3L17" data-n="17">    evolution = pt.time_evolution(hamiltonian, min(time, PULSE_TIME))
+</span><span id="c3L18" data-n="18">    <i class="k">if</i> time &gt; PULSE_TIME:
+</span><span id="c3L19" data-n="19">        evolution = evolution.then(pulse).then(
+</span><span id="c3L20" data-n="20">            pt.time_evolution(hamiltonian, time - PULSE_TIME))
+</span><span id="c3L21" data-n="21">    along_x = qubits.product_state([[<i class="n">1</i>, <i class="n">1</i>]] * SPINS)
+</span><span id="c3L22" data-n="22">    <i class="k">return</i> pt.expectation(sum(x) / SPINS, along_x, evolution).compute()
+</span><span id="c3L23" data-n="23">
+</span><span id="c3L24" data-n="24">
+</span><span id="c3L25" data-n="25"><i class="k">def</i> exact(time):
+</span><span id="c3L26" data-n="26">    <i class="s">"""Every spin turns with its own frequency, and its neighbours shrink the signal."""</i>
+</span><span id="c3L27" data-n="27">    turned = time <i class="k">if</i> time &lt;= PULSE_TIME <i class="k">else</i> time - <i class="n">2</i> * PULSE_TIME
+</span><span id="c3L28" data-n="28">    neighbours = np.array([<i class="n">1</i>] + [<i class="n">2</i>] * (SPINS - <i class="n">2</i>) + [<i class="n">1</i>])
+</span><span id="c3L29" data-n="29">    <i class="k">return</i> np.mean(np.cos(FREQUENCIES * turned) * np.cos(COUPLING * time / <i class="n">2</i>) ** neighbours)
+</span><span id="c3L30" data-n="30">
+</span><span id="c3L31" data-n="31">
+</span><span id="c3L32" data-n="32"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c3L33" data-n="33">    print(<i class="s">"time   PathTube    exact"</i>)
+</span><span id="c3L34" data-n="34">    <i class="k">for</i> time <i class="k">in</i> (<i class="n">0.5</i>, <i class="n">3.0</i>, <i class="n">6.0</i>, <i class="n">9.0</i>, <i class="n">11.5</i>, <i class="n">12.0</i>, <i class="n">12.5</i>):
+</span><span id="c3L35" data-n="35">        print(<i class="s">f"</i>{time:<i class="s">4.1f</i>}<i class="s">   </i>{signal(time).value:<i class="s">+.6f</i>}<i class="s">   </i>{exact(time):<i class="s">+.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">2 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>25 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>2 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="3" hidden>3 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">time   PathTube    exact
+ 0.5   <a href="#L15" data-to="22" title="Computed in lines 15 to 22">+0.862106</a>   <a href="#L25" data-to="29" title="Computed in lines 25 to 29">+0.862106</a>
+ 3.0   <a href="#L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">-0.491686</a>   <a href="#L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">-0.491686</a>
+ 6.0   <a href="#L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">+0.030412</a>   <a href="#L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">+0.030412</a>
+ 9.0   <a href="#L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">-0.491686</a>   <a href="#L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">-0.491686</a>
+11.5   <a href="#L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">+0.862106</a>   <a href="#L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">+0.862106</a>
+12.0   <a href="#L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">+1.000000</a>   <a href="#L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">+1.000000</a>
+12.5   <a href="#L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">+0.862106</a>   <a href="#L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">+0.862106</a></pre><pre class="output" data-version="1" tabindex="0" hidden>time   PathTube    exact
+ 0.5   <a href="#c1L15" data-to="22" title="Computed in lines 15 to 22">+0.861596</a>   <a href="#c1L25" data-to="29" title="Computed in lines 25 to 29">+0.861596</a>
+ 3.0   <a href="#c1L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">-0.481305</a>   <a href="#c1L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">-0.481305</a>
+ 6.0   <a href="#c1L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">+0.027705</a>   <a href="#c1L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">+0.027705</a>
+ 9.0   <a href="#c1L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">-0.403504</a>   <a href="#c1L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">-0.403504</a>
+11.5   <a href="#c1L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">+0.619385</a>   <a href="#c1L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">+0.619385</a>
+12.0   <a href="#c1L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">+0.695595</a>   <a href="#c1L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">+0.695595</a>
+12.5   <a href="#c1L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">+0.580892</a>   <a href="#c1L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">+0.580892</a></pre><pre class="output" data-version="2" tabindex="0" hidden>time   PathTube    exact
+ 0.5   <a href="#c2L15" data-to="22" title="Computed in lines 15 to 22">+0.862106</a>   <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29">+0.862106</a>
+ 3.0   <a href="#c2L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">-0.491686</a>   <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">-0.491686</a>
+ 6.0   <a href="#c2L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">+0.030412</a>   <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">+0.030412</a>
+ 9.0   <a href="#c2L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">+0.187047</a>   <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">+0.187047</a>
+11.5   <a href="#c2L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">-0.161932</a>   <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">-0.161932</a>
+12.0   <a href="#c2L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">-0.168328</a>   <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">-0.168328</a>
+12.5   <a href="#c2L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">-0.149049</a>   <a href="#c2L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">-0.149049</a></pre><pre class="output" data-version="3" tabindex="0" hidden>time   PathTube    exact
+ 0.5   <a href="#c3L15" data-to="22" title="Computed in lines 15 to 22">+0.862106</a>   <a href="#c3L25" data-to="29" title="Computed in lines 25 to 29">+0.862106</a>
+ 3.0   <a href="#c3L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">-0.491686</a>   <a href="#c3L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">-0.491686</a>
+ 6.0   <a href="#c3L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">+0.030412</a>   <a href="#c3L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">+0.030412</a>
+ 9.0   <a href="#c3L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">-0.475076</a>   <a href="#c3L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">-0.491686</a>
+11.5   <a href="#c3L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">+0.837046</a>   <a href="#c3L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">+0.862106</a>
+12.0   <a href="#c3L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">+0.971409</a>   <a href="#c3L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">+1.000000</a>
+12.5   <a href="#c3L15" data-to="22" title="Computed in lines 15 to 22" tabindex="-1">+0.837361</a>   <a href="#c3L25" data-to="29" title="Computed in lines 25 to 29" tabindex="-1">+0.862106</a></pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>Without coupling, the angle of spin <math><mrow><mi>i</mi></mrow></math> is <math><mrow><msub><mi>h</mi><mi>i</mi></msub><mi>t</mi></mrow></math> before the pulse and <math><mrow><msub><mi>h</mi><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mi>τ</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></math> after it, and the signal is the average of the cosines. All terms with <math><mrow><mi>Z</mi></mrow></math> commute, so a coupling can be included as well. Each neighbour multiplies the signal of a spin by <span class="kept"><math><mrow><mi>cos</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>J</mi><mi>t</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></math>:</span></p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><mi>cos</mi><mrow><mo stretchy="true">(</mo><msub><mi>h</mi><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mi>τ</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo stretchy="true">)</mo></mrow><munder><mo>∏</mo><mrow><mi>j</mi><mtext> next to </mtext><mi>i</mi></mrow></munder><mspace width="0.17em"/><mi>cos</mi><mspace width="0.17em"/><mfrac><mrow><mi>J</mi><mi>t</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mspace width="2em"/><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo>&gt;</mo><mi>τ</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></math></div>
+<p>The formula shares the frequencies and the pulse with the program. No time step enters, because PathTube applies commuting terms exactly, and all values agree to six digits.</p></section>
+<section><h2 id="changes">Changes</h2>
+<p>Every change was made to the program above and run.</p>
+<section class="change"><h3 id="interacting-spins">Interacting spins</h3>
+<p>The pulse turns both spins of a pair, so that <math><mrow><msub><mi>Z</mi><mi>i</mi></msub><msub><mi>Z</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></math> stays the same and its effect is not undone. The echo at <math><mrow><mi>t</mi><mo>=</mo><mn>12</mn></mrow></math> becomes smaller, and its size measures the interaction. This is how a decay by random fields is told apart from a decay by couplings.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="4" style="--in: 2">SPINS, COUPLING, PULSE_TIME = <i class="n">20</i>, <i class="n">0.0</i>, <i class="n">6.0</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="4" style="--in: 2">SPINS, COUPLING, PULSE_TIME = <i class="n">20</i>, <i class="n">0.1</i>, <i class="n">6.0</i>
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>25 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">time   PathTube    exact
+ 0.5   +0.861596   +0.861596
+ 3.0   -0.481305   -0.481305
+ 6.0   +0.027705   +0.027705
+ 9.0   -0.403504   -0.403504
+11.5   +0.619385   +0.619385
+12.0   +0.695595   +0.695595
+12.5   +0.580892   +0.580892</pre></section>
+<section class="change"><h3 id="no-pulse">No pulse</h3>
+<p>Without the pulse the signal does not come back.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="12" style="--in: 2">pulse = pt.Circuit([pt.gates.rotation_x(i, np.pi) <i class="k">for</i> i <i class="k">in</i> range(SPINS)])
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="12" style="--in: 2">pulse = pt.Circuit([pt.gates.rotation_x(i, <i class="n">0.0</i>) <i class="k">for</i> i <i class="k">in</i> range(SPINS)])
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="27" style="--in: 6">    turned = time <i class="k">if</i> time &lt;= PULSE_TIME <i class="k">else</i> time - <i class="n">2</i> * PULSE_TIME
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="27" style="--in: 6">    turned = time
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>2 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">time   PathTube    exact
+ 0.5   +0.862106   +0.862106
+ 3.0   -0.491686   -0.491686
+ 6.0   +0.030412   +0.030412
+ 9.0   +0.187047   +0.187047
+11.5   -0.161932   -0.161932
+12.0   -0.168328   -0.168328
+12.5   -0.149049   -0.149049</pre></section>
+<section class="change"><h3 id="an-imperfect-pulse">An imperfect pulse</h3>
+<p>A pulse that turns the spins by <math><mrow><mn>0.9</mn><mi>π</mi></mrow></math> leaves a part of every spin behind. For this case the exact column still shows the perfect pulse, and the difference is the error of the pulse.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="12" style="--in: 2">pulse = pt.Circuit([pt.gates.rotation_x(i, np.pi) <i class="k">for</i> i <i class="k">in</i> range(SPINS)])
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="12" style="--in: 2">pulse = pt.Circuit([pt.gates.rotation_x(i, <i class="n">0.9</i> * np.pi) <i class="k">for</i> i <i class="k">in</i> range(SPINS)])
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>3 s</span><button type="button" class="small" data-show="3">Show in the program</button></div><pre class="output" tabindex="0">time   PathTube    exact
+ 0.5   +0.862106   +0.862106
+ 3.0   -0.491686   -0.491686
+ 6.0   +0.030412   +0.030412
+ 9.0   -0.475076   -0.491686
+11.5   +0.837046   +0.862106
+12.0   +0.971409   +1.000000
+12.5   +0.837361   +0.862106</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="ghz_states.html"><span>Previous</span> Bell and GHZ states</a><a href="landau_zener.html"><span>Next</span> Landau-Zener transition</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="spin_echo.md">spin_echo.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Spin echo
+
+Spins that precess in slightly different fields soon point in all directions, and their common signal is gone. It can be recovered: after a pulse that turns every spin by half a turn, the fast ones are behind the slow ones, and all of them meet again after the same time. The echo is the basis of magnetic resonance imaging and of most coherence times that are quoted for qubits. This program computes the signal before, at and after the echo.
+
+- System: interacting spins
+- Lattice: chain
+- Evolution: Hamiltonian and pulses
+- Observable: average over all sites
+- Size: 20 spins
+- Compared with: exact formula
+
+## Model
+
+Every spin has its own precession frequency $h_i$, drawn from a normal distribution, and neighbours may be coupled with a strength $J$:
+
+$$
+H = \frac{1}{2} \sum_i h_i Z_i + \frac{J}{4} \sum_i Z_i Z_{i+1}
+$$
+
+All spins start along x. The signal is the average $\frac{1}{N} \sum_i \langle X_i \rangle$. At the time $\tau$ a pulse $e^{-i \pi X / 2}$ on every spin reverses the angle that it has turned so far. Without couplings the angles of all spins have returned to zero at $2\tau$, whatever their frequencies are.
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.3).
+
+```python
+import numpy as np
+import pathtube as pt
+
+SPINS, COUPLING, PULSE_TIME = 20, 0.0, 6.0
+FREQUENCIES = 1 + 0.5 * np.random.default_rng(2).normal(size=SPINS)
+
+qubits = pt.Qubits(SPINS)
+x, z = qubits.pauli_x, qubits.pauli_z
+
+hamiltonian = sum(FREQUENCIES[i] / 2 * z[i] for i in range(SPINS))
+hamiltonian += COUPLING / 4 * sum(z[i] * z[i + 1] for i in range(SPINS - 1))
+pulse = pt.Circuit([pt.gates.rotation_x(i, np.pi) for i in range(SPINS)])
+
+
+def signal(time):
+    """The average of X over all spins. The pulse is applied if the time has come."""
+    evolution = pt.time_evolution(hamiltonian, min(time, PULSE_TIME))
+    if time &gt; PULSE_TIME:
+        evolution = evolution.then(pulse).then(
+            pt.time_evolution(hamiltonian, time - PULSE_TIME))
+    along_x = qubits.product_state([[1, 1]] * SPINS)
+    return pt.expectation(sum(x) / SPINS, along_x, evolution).compute()
+
+
+def exact(time):
+    """Every spin turns with its own frequency, and its neighbours shrink the signal."""
+    turned = time if time &lt;= PULSE_TIME else time - 2 * PULSE_TIME
+    neighbours = np.array([1] + [2] * (SPINS - 2) + [1])
+    return np.mean(np.cos(FREQUENCIES * turned) * np.cos(COUPLING * time / 2) ** neighbours)
+
+
+if __name__ == "__main__":
+    print("time   PathTube    exact")
+    for time in (0.5, 3.0, 6.0, 9.0, 11.5, 12.0, 12.5):
+        print(f"{time:4.1f}   {signal(time).value:+.6f}   {exact(time):+.6f}")
+```
+
+## Output
+
+Printed by this program in 2 s on a CPU.
+
+```text
+time   PathTube    exact
+ 0.5   +0.862106   +0.862106
+ 3.0   -0.491686   -0.491686
+ 6.0   +0.030412   +0.030412
+ 9.0   -0.491686   -0.491686
+11.5   +0.862106   +0.862106
+12.0   +1.000000   +1.000000
+12.5   +0.862106   +0.862106
+```
+
+## Why the result is right
+
+Without coupling, the angle of spin $i$ is $h_i t$ before the pulse and $h_i (t - 2\tau)$ after it, and the signal is the average of the cosines. All terms with $Z$ commute, so a coupling can be included as well. Each neighbour multiplies the signal of a spin by $\cos(Jt/2)$:
+
+$$
+\langle X_i(t) \rangle = \cos\left( h_i (t - 2\tau) \right) \prod_{j \text{ next to } i} \cos \frac{Jt}{2} \qquad (t &gt; \tau)
+$$
+
+The formula shares the frequencies and the pulse with the program. No time step enters, because PathTube applies commuting terms exactly, and all values agree to six digits.
+
+## Changes
+
+Every change is made to the program above, and was run.
+
+### Interacting spins
+
+The pulse turns both spins of a pair, so that $Z_i Z_{i+1}$ stays the same and its effect is not undone. The echo at $t = 12$ becomes smaller, and its size measures the interaction. This is how a decay by random fields is told apart from a decay by couplings.
+
+```diff
+-SPINS, COUPLING, PULSE_TIME = 20, 0.0, 6.0
++SPINS, COUPLING, PULSE_TIME = 20, 0.1, 6.0
+```
+
+Output (25 s):
+
+```text
+time   PathTube    exact
+ 0.5   +0.861596   +0.861596
+ 3.0   -0.481305   -0.481305
+ 6.0   +0.027705   +0.027705
+ 9.0   -0.403504   -0.403504
+11.5   +0.619385   +0.619385
+12.0   +0.695595   +0.695595
+12.5   +0.580892   +0.580892
+```
+
+### No pulse
+
+Without the pulse the signal does not come back.
+
+```diff
+-pulse = pt.Circuit([pt.gates.rotation_x(i, np.pi) for i in range(SPINS)])
++pulse = pt.Circuit([pt.gates.rotation_x(i, 0.0) for i in range(SPINS)])
+
+-    turned = time if time &lt;= PULSE_TIME else time - 2 * PULSE_TIME
++    turned = time
+```
+
+Output (2 s):
+
+```text
+time   PathTube    exact
+ 0.5   +0.862106   +0.862106
+ 3.0   -0.491686   -0.491686
+ 6.0   +0.030412   +0.030412
+ 9.0   +0.187047   +0.187047
+11.5   -0.161932   -0.161932
+12.0   -0.168328   -0.168328
+12.5   -0.149049   -0.149049
+```
+
+### An imperfect pulse
+
+A pulse that turns the spins by $0.9\pi$ leaves a part of every spin behind. For this case the exact column still shows the perfect pulse, and the difference is the error of the pulse.
+
+```diff
+-pulse = pt.Circuit([pt.gates.rotation_x(i, np.pi) for i in range(SPINS)])
++pulse = pt.Circuit([pt.gates.rotation_x(i, 0.9 * np.pi) for i in range(SPINS)])
+```
+
+Output (3 s):
+
+```text
+time   PathTube    exact
+ 0.5   +0.862106   +0.862106
+ 3.0   -0.491686   -0.491686
+ 6.0   +0.030412   +0.030412
+ 9.0   -0.475076   -0.491686
+11.5   +0.837046   +0.862106
+12.0   +0.971409   +1.000000
+12.5   +0.837361   +0.862106
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#interacting-spins">Interacting spins</a></li><li class="depth2"><a href="#no-pulse">No pulse</a></li><li class="depth2"><a href="#an-imperfect-pulse">An imperfect pulse</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/spin_echo.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital quantum magnetism | PathTube</title>
+<meta name="description" content="The first steps of an Ising magnet on a torus of 56 qubits, as on a trapped-ion quantum computer in 2026.">
+<link rel="alternate" type="text/markdown" href="digital_magnetism.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.3</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><ul><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html" aria-current="page">Digital quantum magnetism</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#four-steps">Four steps</a></li><li class="depth2"><a href="#order-between-neighbours">Order between neighbours</a></li></ul></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.3</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Recent papers</p><h1>Digital quantum magnetism</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">Quantum computers imitate the continuous evolution of a magnet by many short steps. In 2026 a processor with 56 trapped ions took steps short enough to see how an Ising magnet in two dimensions comes to thermal equilibrium. Its first steps can be computed exactly, and they are the natural test before the longer circuits. This program does it on the same lattice with the same angles.</p><p class="paper">Paper: <a href="https://doi.org/10.1038/s41586-026-10445-3">R. Haghshenas et al., Digital quantum magnetism on a trapped-ion quantum computer, Nature 653, 56 (2026)</a></p>
+<dl class="facts"><div><dt>Size</dt><dd>56 qubits</dd></div><div><dt>Run time</dt><dd>36 s</dd></div><div><dt>Compared with</dt><dd>separate NumPy program</dd></div><div><dt>Evolution</dt><dd>circuit</dd></div><div><dt>Observable</dt><dd>single site</dd></div></dl>
+<figure id="figure" data-figure="digital_magnetism">
+<div class="control"><label for="setting">Steps</label><input type="range" id="setting" min="0" max="2" value="2" aria-valuetext="3">
+<output for="setting">3</output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the ⟨Z⟩, first angle θ to the right and field h/|J| upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAANCAMAAABxTNVSAAADAFBMVEUfQ4ogRYwgRo0gSI8gSZEhSpMhTJUhTZYhT5giUJoiUpwiU54iVaAiVqEjV6MjWaUjWqcjXKkjXaskX6wkYK4kYrAkY7IlZbQlZrUmaLcmabkma7snbL0nbr4ob8ApccIpcsMqdMUrdccrd8gsecoteswufM0vfc8xf9AygNEzgtM1hNQ2hdU4h9c5iNg7itk9i9o+jdtAj9xCkN1Ekt5Gk99HleBJluFLmOJNmeNPm+RRneVTnuVVoOZXoedZo+hbpOhdpulfp+piqepkqutmrOxorexqr+1ssO1vsu5xs+5zte91tu93t/B6ufB8uvF+vPGAvfKDv/KFwPOHwfOKw/SMxPSOxvWRx/WTyPWWyvaYy/abzPadzvegz/ei0Pel0ven0/iq1Pis1fiv1/ix2Pi02fi32vi53Pm83fm/3vnB3/nE4fnG4vnJ4/nM5PnO5fnR5/nU6PnW6fnZ6vnc6/ne7Pnh7fjj7/jm8Pjp8fjr8vju8/jx9Pjz9vj29/j39fL38+/38uz38On27+b27eP27OD26t316dr159f15tT05ND048304crz4Mfz3sTz3cHz277y2rvy2Ljx17Xx1bLx06/w0qzw0Knwz6bvzaPvy6Duyp3uyJruxpftxZTtw5HswY/swIzrvonrvIbqu4TquYHpt3/ptXzotHrosnfnsHXnrnLmrHDmqm7lqWvlp2nkpWfko2TjoWLjn2DinV7inFvhmlnhmFfgllXglFPfklHekE/ej03djUvci0nciUfbh0XahUPZg0HYgkDXgD7WfjzVfDrUejnTeTfSdzXRdTTQdDLOcjHNcC/Mby7KbSzJayvIairGaCnFZyjDZSfBZCbAYiW+YSW9YCS7XiO6XSK4WyK2WiG1WSGzVyCxViCwVR+uUx+sUh6rUR6pUB6nTh2mTR2kTB2iShyhSRyfSBydRxycRRuaRBuYQxuWQhuVQRuTPxqRPhqQPRqOPBqMOxqLORmJOBmHNxmGNhmENRiCMxiBMhh/MRfN0db75qjPAAABIklEQVR42mOoL0qN9HNzdHQPzWqeu3Hvno3ze5vqGeoLU8LcrfTUVHXto6tnbdixaWEfSLQ8PyXcw0JDVkrZMrJm1urVCya0AEWbmhtrChN9zNUUNOzjG2YsnDupHSjaO3Ph0sUz23MDrQzMfTKaJk2b2AkUnbpy55FTJw+s6csNcvOMym/o6m4Dis7adPTSnUdPbh9f3poZHZ1aWNPYCBSdu+3ktQcvP3x6dXX7tJrczJziyhqQ6PZT1x68+Pjj5/vb+xd1V5eUlFcDReeA1L748OPPrw93j6yZ3tFQWwsyd/Pxqw9efvzx5+/Pt3dObFk0pQvk3hnrDl26//LTjz///nx9dfv0zpWzeoCik5ftPHXz2QeQ6I8Pz26e2rlscj0ANcujWxwi24oAAAAASUVORK5CYII=" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAANCAMAAABxTNVSAAADAFBMVEWZ2/+Y2f+W1/+U1v+S1P6Q0/6O0f2Mz/2KzvyIzPyGy/uEyfqCx/qAxvl+xPh8w/h6wfd4v/d3vvZ1vPVzu/RxufRvt/NttvJrtPFps/FosfBmr+9kru5irO1gquxfqetdp+pbpulapOhYoudWoeZVn+VTneRSnONQmuFPmeBOl99Mld1LlNxKktpJkNhIj9dHjdVGjNRFitJEiNBDh89Chc1BhMtAgslAgMg/f8Y+fcQ9fMI9esA8eb87d707drs6dLk6crc5cbU4b7M4brE3bK83a602aqs2aKk1Z6c1ZaU0ZKM0YqE0YZ8zX5wzXpoyXZgyW5YxWpQxWZIxV5AwVo0wVYsvU4kvUocvUYQuUIIuToAuTX0tTHstS3gtSnYsSHQsR3EsRm8sRWwsRGorQ2grQmUrQGMrP2AqPl4qPVsqPFkqO1YpOlQpOVIpOE8pN00pNkooNUgoM0YoMkMoMUEnMD4nLzwnLjonLTcmLDUmKzMmKjAlKS4lKCwlJykrJyQtJyQvKCQxKSQzKSQ1KiQ4KyQ6KyQ8LCQ+LCRALSVCLiVELiVHLyVJMCVLMCVNMSVPMSVRMiRTMyRWMyRYNCRaNSRcNSReNiRgNiRiNyRlOCRnOCRpOSRrOiRtOyRvOyRxPCRzPSR1PiR3PiR6PyR8QCR+QSSAQiSCQyWERCWGRSWIRiWKRyWLSCWNSSaPSiaRSyaTTCaVTSeXTyeZUCebUSedUiifUyihVCiiVimkVymmWCmoWSqqWyqsXCutXSuvXyyxYCyzYS20Yy22ZC64ZS+6Zy+7aDC9ajG/azHAbTLCbjPEcDTFcTXHczbIdDfKdjjMeDnNeTrOezvQfD3Rfj7TgD/UgkHVg0LWhUTYh0XZiUfai0nbjErcjkzdkE7ekk/flFHgllPhl1XimVbjm1jknVrln1zmoV3mo1/npWHop2PpqWXqqmfqrGnrrmrssGztsm7ttHDutnLvuHTwunbwvHjxvnnywHvywn3zw3/0xYH0x4P1yYRcYmuiFPlAAAABIklEQVR42mOoL0qN9HNzdHQPzWqeu3Hvno3ze5vqGeoLU8LcrfTUVHXto6tnbdixaWEfSLQ8PyXcw0JDVkrZMrJm1urVCya0AEWbmhtrChN9zNUUNOzjG2YsnDupHSjaO3Ph0sUz23MDrQzMfTKaJk2b2AkUnbpy55FTJw+s6csNcvOMym/o6m4Dis7adPTSnUdPbh9f3poZHZ1aWNPYCBSdu+3ktQcvP3x6dXX7tJrczJziyhqQ6PZT1x68+Pjj5/vb+xd1V5eUlFcDReeA1L748OPPrw93j6yZ3tFQWwsyd/Pxqw9efvzx5+/Pt3dObFk0pQvk3hnrDl26//LTjz///nx9dfv0zpWzeoCik5ftPHXz2QeQ6I8Pz26e2rlscj0ANcujWxwi24oAAAAASUVORK5CYII=" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><path class="guide" data-position="" d="M50 141.0h300"/><rect class="axis" x="50" y="26" width="300" height="230"/><text x="63.6" y="272" text-anchor="middle">−1.5</text><text x="109.1" y="272" text-anchor="middle">−1</text><text x="154.5" y="272" text-anchor="middle">−0.5</text><text x="200.0" y="272" text-anchor="middle">0</text><text x="245.5" y="272" text-anchor="middle">0.5</text><text x="290.9" y="272" text-anchor="middle">1</text><text x="336.4" y="272" text-anchor="middle">1.5</text><text x="44" y="247.2" dy="0.35em" text-anchor="end">0</text><text x="44" y="194.1" dy="0.35em" text-anchor="end">1</text><text x="44" y="141.0" dy="0.35em" text-anchor="end">2</text><text x="44" y="87.9" dy="0.35em" text-anchor="end">3</text><text x="44" y="34.8" dy="0.35em" text-anchor="end">4</text><path class="axis" d="M63.6 256v-5M63.6 26v5M109.1 256v-5M109.1 26v5M154.5 256v-5M154.5 26v5M200.0 256v-5M200.0 26v5M245.5 256v-5M245.5 26v5M290.9 256v-5M290.9 26v5M336.4 256v-5M336.4 26v5M50 247.2h5M350 247.2h-5M50 194.1h5M350 194.1h-5M50 141.0h5M350 141.0h-5M50 87.9h5M350 87.9h-5M50 34.8h5M350 34.8h-5"/><text class="label" x="200.0" y="291" text-anchor="middle">first angle <tspan font-style="italic">θ</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">field <tspan font-style="italic">h</tspan>/|<tspan font-style="italic">J</tspan>|</text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUfQ4ogRYwgRo0gSI8gSZEhSpMhTJUhTZYhT5giUJoiUpwiU54iVaAiVqEjV6MjWaUjWqcjXKkjXaskX6wkYK4kYrAkY7IlZbQlZrUmaLcmabkma7snbL0nbr4ob8ApccIpcsMqdMUrdccrd8gsecoteswufM0vfc8xf9AygNEzgtM1hNQ2hdU4h9c5iNg7itk9i9o+jdtAj9xCkN1Ekt5Gk99HleBJluFLmOJNmeNPm+RRneVTnuVVoOZXoedZo+hbpOhdpulfp+piqepkqutmrOxorexqr+1ssO1vsu5xs+5zte91tu93t/B6ufB8uvF+vPGAvfKDv/KFwPOHwfOKw/SMxPSOxvWRx/WTyPWWyvaYy/abzPadzvegz/ei0Pel0ven0/iq1Pis1fiv1/ix2Pi02fi32vi53Pm83fm/3vnB3/nE4fnG4vnJ4/nM5PnO5fnR5/nU6PnW6fnZ6vnc6/ne7Pnh7fjj7/jm8Pjp8fjr8vju8/jx9Pjz9vj29/j39fL38+/38uz38On27+b27eP27OD26t316dr159f15tT05ND048304crz4Mfz3sTz3cHz277y2rvy2Ljx17Xx1bLx06/w0qzw0Knwz6bvzaPvy6Duyp3uyJruxpftxZTtw5HswY/swIzrvonrvIbqu4TquYHpt3/ptXzotHrosnfnsHXnrnLmrHDmqm7lqWvlp2nkpWfko2TjoWLjn2DinV7inFvhmlnhmFfgllXglFPfklHekE/ej03djUvci0nciUfbh0XahUPZg0HYgkDXgD7WfjzVfDrUejnTeTfSdzXRdTTQdDLOcjHNcC/Mby7KbSzJayvIairGaCnFZyjDZSfBZCbAYiW+YSW9YCS7XiO6XSK4WyK2WiG1WSGzVyCxViCwVR+uUx+sUh6rUR6pUB6nTh2mTR2kTB2iShyhSRyfSBydRxycRRuaRBuYQxuWQhuVQRuTPxqRPhqQPRqOPBqMOxqLORmJOBmHNxmGNhmENRiCMxiBMhh/MRfN0db75qjPAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEWZ2/+Y2f+W1/+U1v+S1P6Q0/6O0f2Mz/2KzvyIzPyGy/uEyfqCx/qAxvl+xPh8w/h6wfd4v/d3vvZ1vPVzu/RxufRvt/NttvJrtPFps/FosfBmr+9kru5irO1gquxfqetdp+pbpulapOhYoudWoeZVn+VTneRSnONQmuFPmeBOl99Mld1LlNxKktpJkNhIj9dHjdVGjNRFitJEiNBDh89Chc1BhMtAgslAgMg/f8Y+fcQ9fMI9esA8eb87d707drs6dLk6crc5cbU4b7M4brE3bK83a602aqs2aKk1Z6c1ZaU0ZKM0YqE0YZ8zX5wzXpoyXZgyW5YxWpQxWZIxV5AwVo0wVYsvU4kvUocvUYQuUIIuToAuTX0tTHstS3gtSnYsSHQsR3EsRm8sRWwsRGorQ2grQmUrQGMrP2AqPl4qPVsqPFkqO1YpOlQpOVIpOE8pN00pNkooNUgoM0YoMkMoMUEnMD4nLzwnLjonLTcmLDUmKzMmKjAlKS4lKCwlJykrJyQtJyQvKCQxKSQzKSQ1KiQ4KyQ6KyQ8LCQ+LCRALSVCLiVELiVHLyVJMCVLMCVNMSVPMSVRMiRTMyRWMyRYNCRaNSRcNSReNiRgNiRiNyRlOCRnOCRpOSRrOiRtOyRvOyRxPCRzPSR1PiR3PiR6PyR8QCR+QSSAQiSCQyWERCWGRSWIRiWKRyWLSCWNSSaPSiaRSyaTTCaVTSeXTyeZUCebUSedUiifUyihVCiiVimkVymmWCmoWSqqWyqsXCutXSuvXyyxYCyzYS20Yy22ZC64ZS+6Zy+7aDC9ajG/azHAbTLCbjPEcDTFcTXHczbIdDfKdjjMeDnNeTrOezvQfD3Rfj7TgD/UgkHVg0LWhUTYh0XZiUfai0nbjErcjkzdkE7ekk/flFHgllPhl1XimVbjm1jknVrln1zmoV3mo1/npWHop2PpqWXqqmfqrGnrrmrssGztsm7ttHDutnLvuHTwunbwvHjxvnnywHvywn3zw3/0xYH0x4P1yYRcYmuiFPlAAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">−1</text><path class="axis" d="M373 198.0h-4"/><text x="378" y="198.0" dy="0.35em">−0.5</text><path class="axis" d="M373 141.0h-4"/><text x="378" y="141.0" dy="0.35em">0</text><path class="axis" d="M373 84.0h-4"/><text x="378" y="84.0" dy="0.35em">0.5</text><path class="axis" d="M373 26.0h-4"/><text x="378" y="26.0" dy="0.35em">1</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle">⟨<tspan font-style="italic">Z</tspan>⟩</text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="⟨Z⟩at h = 2|J| against first angle θ: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="56.4" y="26" width="363.6" height="230"/><text x="64.6" y="272" text-anchor="middle">−1.5</text><text x="122.5" y="272" text-anchor="middle">−1</text><text x="180.3" y="272" text-anchor="middle">−0.5</text><text x="238.2" y="272" text-anchor="middle">0</text><text x="296.1" y="272" text-anchor="middle">0.5</text><text x="353.9" y="272" text-anchor="middle">1</text><text x="411.8" y="272" text-anchor="middle">1.5</text><text x="50.4" y="256.0" dy="0.35em" text-anchor="end">−0.5</text><text x="50.4" y="180.3" dy="0.35em" text-anchor="end">0</text><text x="50.4" y="104.7" dy="0.35em" text-anchor="end">0.5</text><text x="50.4" y="29.0" dy="0.35em" text-anchor="end">1</text><path class="axis" d="M64.6 256v-5M64.6 26v5M122.5 256v-5M122.5 26v5M180.3 256v-5M180.3 26v5M238.2 256v-5M238.2 26v5M296.1 256v-5M296.1 26v5M353.9 256v-5M353.9 26v5M411.8 256v-5M411.8 26v5M56.4 256.0h5M420.0 256.0h-5M56.4 180.3h5M420.0 180.3h-5M56.4 104.7h5M420.0 104.7h-5M56.4 29.0h5M420.0 29.0h-5"/><text class="label" x="238.20000000000002" y="291" text-anchor="middle">first angle <tspan font-style="italic">θ</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">⟨<tspan font-style="italic">Z</tspan>⟩ at <tspan font-style="italic">h</tspan> = 2|<tspan font-style="italic">J</tspan>|</text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M53.4 177.3h6v6h-6zM71.6 144.6h6v6h-6zM89.8 116.2h6v6h-6zM107.9 94.3h6v6h-6zM126.1 78.4h6v6h-6zM144.3 66.8h6v6h-6zM162.5 58.9h6v6h-6zM180.7 57.5h6v6h-6zM198.8 67.4h6v6h-6zM217.0 92.0h6v6h-6zM235.2 129.3h6v6h-6zM253.4 170.3h6v6h-6zM271.6 203.6h6v6h-6zM289.7 220.8h6v6h-6zM307.9 220.7h6v6h-6zM326.1 208.9h6v6h-6zM344.3 193.5h6v6h-6zM362.5 181.1h6v6h-6zM380.6 175.0h6v6h-6zM398.8 174.5h6v6h-6zM417.0 177.3h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M56.4 180.3L74.6 147.6L92.8 119.2L110.9 97.3L129.1 81.4L147.3 69.8L165.5 61.9L183.7 60.5L201.8 70.4L220.0 95.0L238.2 132.3L256.4 173.3L274.6 206.6L292.7 223.8L310.9 223.7L329.1 211.9L347.3 196.5L365.5 184.1L383.6 178.0L401.8 177.5L420.0 180.3"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Magnetization for every field <math><mrow><mi>h</mi></mrow></math> and first angle of the spins. The dashed line is the field of (b). (b) The magnetization at <span class="kept"><math><mrow><mi>h</mi><mo>=</mo><mn>2</mn><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>J</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow></math>.</span> All estimated errors are 0.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>The spins sit on a square lattice with 7 rows and 8 columns that is closed to a torus:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>H</mi><mo>=</mo><mi>J</mi><munder><mo>∑</mo><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>i</mi><mi>j</mi><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></munder><msub><mi>Z</mi><mi>i</mi></msub><msub><mi>Z</mi><mi>j</mi></msub><mo>+</mo><mi>h</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>X</mi><mi>i</mi></msub></mrow></math></div>
+<p>with <math><mrow><mi>J</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></math> and <span class="kept"><math><mrow><mi>h</mi><mo>=</mo><mn>2</mn></mrow></math>.</span> One step of length <math><mrow><mi>δ</mi><mo>=</mo><mn>0.25</mn></mrow></math> is the second-order formula</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>U</mi><mo>=</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>i</mi><mi>δ</mi><msub><mi>H</mi><mi>X</mi></msub><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></msup><mspace width="0.17em"/><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>i</mi><mi>δ</mi><msub><mi>H</mi><mrow><mi>Z</mi><mi>Z</mi></mrow></msub></mrow></msup><mspace width="0.17em"/><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>i</mi><mi>δ</mi><msub><mi>H</mi><mi>X</mi></msub><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></msup></mrow></math></div>
+<p>All spins start in <span class="kept"><math><mrow><mi>cos</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>θ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo stretchy="false" lspace="0" rspace="0">)</mo><mspace width="0.17em"/><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>+</mo><mi>sin</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>θ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo stretchy="false" lspace="0" rspace="0">)</mo><mspace width="0.17em"/><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math>.</span> The angle <math><mrow><mi>θ</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>6</mn></mrow></math> has the lowest energy of these states, and the experiment also starts from an angle that is larger by <math><mrow><mn>2</mn><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>9</mn></mrow></math> and has more energy. Every site is equivalent, so the magnetization is <math><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>Z</mi><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> on any one of them.</p></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">Four steps</option><option value="2">Order between neighbours</option></select></label>
+<a href="digital_magnetism.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">ROWS, COLUMNS = <i class="n">7</i>, <i class="n">8</i>
+</span><span id="L5" data-n="5">COUPLING, FIELD, STEP = -<i class="n">1.0</i>, <i class="n">2.0</i>, <i class="n">0.25</i>
+</span><span id="L6" data-n="6">COLD, WARM = -np.pi / <i class="n">6</i>, -np.pi / <i class="n">6</i> + <i class="n">2</i> * np.pi / <i class="n">9</i>
+</span><span id="L7" data-n="7">
+</span><span id="L8" data-n="8">
+</span><span id="L9" data-n="9"><i class="k">def</i> site(row, column):
+</span><span id="L10" data-n="10">    <i class="k">return</i> row % ROWS * COLUMNS + column % COLUMNS
+</span><span id="L11" data-n="11">
+</span><span id="L12" data-n="12">
+</span><span id="L13" data-n="13">places = [(row, column) <i class="k">for</i> row <i class="k">in</i> range(ROWS) <i class="k">for</i> column <i class="k">in</i> range(COLUMNS)]
+</span><span id="L14" data-n="14">torus = pt.Lattice([(site(row, column), site(row, column + <i class="n">1</i>)) <i class="k">for</i> row, column <i class="k">in</i> places]
+</span><span id="L15" data-n="15">                   + [(site(row, column), site(row + <i class="n">1</i>, column)) <i class="k">for</i> row, column <i class="k">in</i> places])
+</span><span id="L16" data-n="16">qubits = pt.Qubits(torus)
+</span><span id="L17" data-n="17">MEASURED = site(<i class="n">0</i>, <i class="n">0</i>)                                   <i class="c"># all spins of a torus are alike</i>
+</span><span id="L18" data-n="18">
+</span><span id="L19" data-n="19">
+</span><span id="L20" data-n="20"><i class="k">def</i> magnetization(steps, angle):
+</span><span id="L21" data-n="21">    half = [pt.gates.rotation_x(spin, STEP * FIELD) <i class="k">for</i> spin <i class="k">in</i> range(len(torus))]
+</span><span id="L22" data-n="22">    couplings = [pt.gates.rotation_zz(i, j, <i class="n">2</i> * STEP * COUPLING) <i class="k">for</i> i, j <i class="k">in</i> torus.bonds]
+</span><span id="L23" data-n="23">    circuit = pt.Circuit(steps * (half + couplings + half))
+</span><span id="L24" data-n="24">    start = qubits.product_state([[np.cos(angle / <i class="n">2</i>), np.sin(angle / <i class="n">2</i>)]] * len(torus))
+</span><span id="L25" data-n="25">    <i class="k">return</i> pt.expectation(qubits.pauli_z[MEASURED], start, circuit)
+</span><span id="L26" data-n="26">
+</span><span id="L27" data-n="27">
+</span><span id="L28" data-n="28"><i class="k">def</i> exact(steps, angle):
+</span><span id="L29" data-n="29">    <i class="s">"""The same from a state vector for all spins up to `steps` bonds away."""</i>
+</span><span id="L30" data-n="30">    near = {MEASURED}
+</span><span id="L31" data-n="31">    <i class="k">for</i> _ <i class="k">in</i> range(steps):
+</span><span id="L32" data-n="32">        near |= {spin <i class="k">for</i> bond <i class="k">in</i> torus.bonds <i class="k">if</i> near &amp; set(bond) <i class="k">for</i> spin <i class="k">in</i> bond}
+</span><span id="L33" data-n="33">    near = sorted(near)
+</span><span id="L34" data-n="34">    states, energy = np.arange(<i class="n">2</i> ** len(near)), <i class="n">0</i>
+</span><span id="L35" data-n="35">    spin = <i class="k">lambda</i> i: <i class="n">1</i> - <i class="n">2</i> * (states &gt;&gt; near.index(i) &amp; <i class="n">1</i>).astype(<i class="s">"f4"</i>)
+</span><span id="L36" data-n="36">    <i class="k">for</i> i, j <i class="k">in</i> torus.bonds:
+</span><span id="L37" data-n="37">        <i class="k">if</i> i <i class="k">in</i> near <i class="k">and</i> j <i class="k">in</i> near:
+</span><span id="L38" data-n="38">            energy = energy + spin(i) * spin(j)
+</span><span id="L39" data-n="39">    phases = np.exp(-<i class="n">1j</i> * STEP * COUPLING * energy).astype(<i class="s">"c8"</i>)
+</span><span id="L40" data-n="40">
+</span><span id="L41" data-n="41">    <i class="k">def</i> turned(state, matrix):                          <i class="c"># the same matrix for every spin, five at once</i>
+</span><span id="L42" data-n="42">        <i class="k">for</i> first <i class="k">in</i> range(<i class="n">0</i>, len(near), <i class="n">5</i>):
+</span><span id="L43" data-n="43">            several = np.eye(<i class="n">1</i>)
+</span><span id="L44" data-n="44">            <i class="k">for</i> _ <i class="k">in</i> near[first:first + <i class="n">5</i>]:
+</span><span id="L45" data-n="45">                several = np.kron(several, matrix)
+</span><span id="L46" data-n="46">            state = (several.astype(<i class="s">"c8"</i>) @ state.reshape(len(several), -<i class="n">1</i>)).T.ravel()
+</span><span id="L47" data-n="47">        <i class="k">return</i> state
+</span><span id="L48" data-n="48">
+</span><span id="L49" data-n="49">    cos, sin = np.cos(STEP * FIELD / <i class="n">2</i>), np.sin(STEP * FIELD / <i class="n">2</i>)
+</span><span id="L50" data-n="50">    half = np.array([[cos, -<i class="n">1j</i> * sin], [-<i class="n">1j</i> * sin, cos]])
+</span><span id="L51" data-n="51">    state = turned(np.eye(<i class="n">1</i>, len(states), dtype=<i class="s">"c8"</i>)[<i class="n">0</i>],
+</span><span id="L52" data-n="52">                   np.array([[np.cos(angle / <i class="n">2</i>), <i class="n">0</i>], [np.sin(angle / <i class="n">2</i>), <i class="n">1</i>]]))
+</span><span id="L53" data-n="53">    <i class="k">for</i> _ <i class="k">in</i> range(steps):
+</span><span id="L54" data-n="54">        state = turned(phases * turned(state, half), half)
+</span><span id="L55" data-n="55">    <i class="k">return</i> float(np.sum(np.abs(state) ** <i class="n">2</i> * spin(MEASURED)))
+</span><span id="L56" data-n="56">
+</span><span id="L57" data-n="57">
+</span><span id="L58" data-n="58"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L59" data-n="59">    print(<i class="s">"steps   qubits that matter   first angle   &lt;Z&gt;        exact"</i>)
+</span><span id="L60" data-n="60">    <i class="k">for</i> steps <i class="k">in</i> (<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>):
+</span><span id="L61" data-n="61">        <i class="k">for</i> name, angle <i class="k">in</i> ((<i class="s">"cold"</i>, COLD), (<i class="s">"warm"</i>, WARM)):
+</span><span id="L62" data-n="62">            problem = magnetization(steps, angle)
+</span><span id="L63" data-n="63">            needed = problem.simulation_plan().active_qubits
+</span><span id="L64" data-n="64">            print(<i class="s">f"</i>{steps}<i class="s">       </i>{needed:<i class="s">&lt;20</i>}<i class="s"> </i>{name}<i class="s">          </i>{problem.compute().value:<i class="s">.5f</i>}<i class="s">    </i><i class="s">"</i>
+</span><span id="L65" data-n="65">                  <i class="s">f"</i>{exact(steps, angle):<i class="s">.5f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: Four steps" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><span id="c1L4" data-n="4">ROWS, COLUMNS = <i class="n">7</i>, <i class="n">8</i>
+</span><span id="c1L5" data-n="5">COUPLING, FIELD, STEP = -<i class="n">1.0</i>, <i class="n">2.0</i>, <i class="n">0.25</i>
+</span><span id="c1L6" data-n="6">COLD, WARM = -np.pi / <i class="n">6</i>, -np.pi / <i class="n">6</i> + <i class="n">2</i> * np.pi / <i class="n">9</i>
+</span><span id="c1L7" data-n="7">
+</span><span id="c1L8" data-n="8">
+</span><span id="c1L9" data-n="9"><i class="k">def</i> site(row, column):
+</span><span id="c1L10" data-n="10">    <i class="k">return</i> row % ROWS * COLUMNS + column % COLUMNS
+</span><span id="c1L11" data-n="11">
+</span><span id="c1L12" data-n="12">
+</span><span id="c1L13" data-n="13">places = [(row, column) <i class="k">for</i> row <i class="k">in</i> range(ROWS) <i class="k">for</i> column <i class="k">in</i> range(COLUMNS)]
+</span><span id="c1L14" data-n="14">torus = pt.Lattice([(site(row, column), site(row, column + <i class="n">1</i>)) <i class="k">for</i> row, column <i class="k">in</i> places]
+</span><span id="c1L15" data-n="15">                   + [(site(row, column), site(row + <i class="n">1</i>, column)) <i class="k">for</i> row, column <i class="k">in</i> places])
+</span><span id="c1L16" data-n="16">qubits = pt.Qubits(torus)
+</span><span id="c1L17" data-n="17">MEASURED = site(<i class="n">0</i>, <i class="n">0</i>)                                   <i class="c"># all spins of a torus are alike</i>
+</span><span id="c1L18" data-n="18">
+</span><span id="c1L19" data-n="19">
+</span><span id="c1L20" data-n="20"><i class="k">def</i> magnetization(steps, angle):
+</span><span id="c1L21" data-n="21">    half = [pt.gates.rotation_x(spin, STEP * FIELD) <i class="k">for</i> spin <i class="k">in</i> range(len(torus))]
+</span><span id="c1L22" data-n="22">    couplings = [pt.gates.rotation_zz(i, j, <i class="n">2</i> * STEP * COUPLING) <i class="k">for</i> i, j <i class="k">in</i> torus.bonds]
+</span><span id="c1L23" data-n="23">    circuit = pt.Circuit(steps * (half + couplings + half))
+</span><span id="c1L24" data-n="24">    start = qubits.product_state([[np.cos(angle / <i class="n">2</i>), np.sin(angle / <i class="n">2</i>)]] * len(torus))
+</span><span id="c1L25" data-n="25">    <i class="k">return</i> pt.expectation(qubits.pauli_z[MEASURED], start, circuit)
+</span><span id="c1L26" data-n="26">
+</span><span id="c1L27" data-n="27">
+</span><span id="c1L28" data-n="28"><i class="k">def</i> exact(steps, angle):
+</span><span id="c1L29" data-n="29">    <i class="s">"""The same from a state vector for all spins up to `steps` bonds away."""</i>
+</span><span id="c1L30" data-n="30">    near = {MEASURED}
+</span><span id="c1L31" data-n="31">    <i class="k">for</i> _ <i class="k">in</i> range(steps):
+</span><span id="c1L32" data-n="32">        near |= {spin <i class="k">for</i> bond <i class="k">in</i> torus.bonds <i class="k">if</i> near &amp; set(bond) <i class="k">for</i> spin <i class="k">in</i> bond}
+</span><span id="c1L33" data-n="33">    near = sorted(near)
+</span><span id="c1L34" data-n="34">    states, energy = np.arange(<i class="n">2</i> ** len(near)), <i class="n">0</i>
+</span><span id="c1L35" data-n="35">    spin = <i class="k">lambda</i> i: <i class="n">1</i> - <i class="n">2</i> * (states &gt;&gt; near.index(i) &amp; <i class="n">1</i>).astype(<i class="s">"f4"</i>)
+</span><span id="c1L36" data-n="36">    <i class="k">for</i> i, j <i class="k">in</i> torus.bonds:
+</span><span id="c1L37" data-n="37">        <i class="k">if</i> i <i class="k">in</i> near <i class="k">and</i> j <i class="k">in</i> near:
+</span><span id="c1L38" data-n="38">            energy = energy + spin(i) * spin(j)
+</span><span id="c1L39" data-n="39">    phases = np.exp(-<i class="n">1j</i> * STEP * COUPLING * energy).astype(<i class="s">"c8"</i>)
+</span><span id="c1L40" data-n="40">
+</span><span id="c1L41" data-n="41">    <i class="k">def</i> turned(state, matrix):                          <i class="c"># the same matrix for every spin, five at once</i>
+</span><span id="c1L42" data-n="42">        <i class="k">for</i> first <i class="k">in</i> range(<i class="n">0</i>, len(near), <i class="n">5</i>):
+</span><span id="c1L43" data-n="43">            several = np.eye(<i class="n">1</i>)
+</span><span id="c1L44" data-n="44">            <i class="k">for</i> _ <i class="k">in</i> near[first:first + <i class="n">5</i>]:
+</span><span id="c1L45" data-n="45">                several = np.kron(several, matrix)
+</span><span id="c1L46" data-n="46">            state = (several.astype(<i class="s">"c8"</i>) @ state.reshape(len(several), -<i class="n">1</i>)).T.ravel()
+</span><span id="c1L47" data-n="47">        <i class="k">return</i> state
+</span><span id="c1L48" data-n="48">
+</span><span id="c1L49" data-n="49">    cos, sin = np.cos(STEP * FIELD / <i class="n">2</i>), np.sin(STEP * FIELD / <i class="n">2</i>)
+</span><span id="c1L50" data-n="50">    half = np.array([[cos, -<i class="n">1j</i> * sin], [-<i class="n">1j</i> * sin, cos]])
+</span><span id="c1L51" data-n="51">    state = turned(np.eye(<i class="n">1</i>, len(states), dtype=<i class="s">"c8"</i>)[<i class="n">0</i>],
+</span><span id="c1L52" data-n="52">                   np.array([[np.cos(angle / <i class="n">2</i>), <i class="n">0</i>], [np.sin(angle / <i class="n">2</i>), <i class="n">1</i>]]))
+</span><span id="c1L53" data-n="53">    <i class="k">for</i> _ <i class="k">in</i> range(steps):
+</span><span id="c1L54" data-n="54">        state = turned(phases * turned(state, half), half)
+</span><span id="c1L55" data-n="55">    <i class="k">return</i> float(np.sum(np.abs(state) ** <i class="n">2</i> * spin(MEASURED)))
+</span><span id="c1L56" data-n="56">
+</span><span id="c1L57" data-n="57">
+</span><span id="c1L58" data-n="58"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><del>    print(<i class="s">"steps   qubits that matter   first angle   &lt;Z&gt;        exact"</i>)
+</del><del>    <i class="k">for</i> steps <i class="k">in</i> (<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>):
+</del><del>        <i class="k">for</i> name, angle <i class="k">in</i> ((<i class="s">"cold"</i>, COLD), (<i class="s">"warm"</i>, WARM)):
+</del><del>            problem = magnetization(steps, angle)
+</del><del>            needed = problem.simulation_plan().active_qubits
+</del><del>            print(<i class="s">f"</i>{steps}<i class="s">       </i>{needed:<i class="s">&lt;20</i>}<i class="s"> </i>{name}<i class="s">          </i>{problem.compute().value:<i class="s">.5f</i>}<i class="s">    </i><i class="s">"</i>
+</del><del>                  <i class="s">f"</i>{exact(steps, angle):<i class="s">.5f</i>}<i class="s">"</i>)
+</del><ins id="c1L59" data-n="59">    result = magnetization(<i class="n">4</i>, COLD).compute(target_error=<i class="n">0.02</i>)
+</ins><ins id="c1L60" data-n="60">    print(<i class="s">f"</i><i class="s">after 4 steps from the cold state: </i>{result.value:<i class="s">.3f</i>}<i class="s"> ± </i>{result.estimated_error:<i class="s">.3f</i>}<i class="s">"</i>)
+</ins></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: Order between neighbours" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><span id="c2L4" data-n="4">ROWS, COLUMNS = <i class="n">7</i>, <i class="n">8</i>
+</span><span id="c2L5" data-n="5">COUPLING, FIELD, STEP = -<i class="n">1.0</i>, <i class="n">2.0</i>, <i class="n">0.25</i>
+</span><span id="c2L6" data-n="6">COLD, WARM = -np.pi / <i class="n">6</i>, -np.pi / <i class="n">6</i> + <i class="n">2</i> * np.pi / <i class="n">9</i>
+</span><span id="c2L7" data-n="7">
+</span><span id="c2L8" data-n="8">
+</span><span id="c2L9" data-n="9"><i class="k">def</i> site(row, column):
+</span><span id="c2L10" data-n="10">    <i class="k">return</i> row % ROWS * COLUMNS + column % COLUMNS
+</span><span id="c2L11" data-n="11">
+</span><span id="c2L12" data-n="12">
+</span><span id="c2L13" data-n="13">places = [(row, column) <i class="k">for</i> row <i class="k">in</i> range(ROWS) <i class="k">for</i> column <i class="k">in</i> range(COLUMNS)]
+</span><span id="c2L14" data-n="14">torus = pt.Lattice([(site(row, column), site(row, column + <i class="n">1</i>)) <i class="k">for</i> row, column <i class="k">in</i> places]
+</span><span id="c2L15" data-n="15">                   + [(site(row, column), site(row + <i class="n">1</i>, column)) <i class="k">for</i> row, column <i class="k">in</i> places])
+</span><span id="c2L16" data-n="16">qubits = pt.Qubits(torus)
+</span><span id="c2L17" data-n="17">MEASURED = site(<i class="n">0</i>, <i class="n">0</i>)                                   <i class="c"># all spins of a torus are alike</i>
+</span><span id="c2L18" data-n="18">
+</span><span id="c2L19" data-n="19">
+</span><span id="c2L20" data-n="20"><i class="k">def</i> magnetization(steps, angle):
+</span><span id="c2L21" data-n="21">    half = [pt.gates.rotation_x(spin, STEP * FIELD) <i class="k">for</i> spin <i class="k">in</i> range(len(torus))]
+</span><span id="c2L22" data-n="22">    couplings = [pt.gates.rotation_zz(i, j, <i class="n">2</i> * STEP * COUPLING) <i class="k">for</i> i, j <i class="k">in</i> torus.bonds]
+</span><span id="c2L23" data-n="23">    circuit = pt.Circuit(steps * (half + couplings + half))
+</span><span id="c2L24" data-n="24">    start = qubits.product_state([[np.cos(angle / <i class="n">2</i>), np.sin(angle / <i class="n">2</i>)]] * len(torus))
+</span><del>    <i class="k">return</i> pt.expectation(qubits.pauli_z[MEASURED], start, circuit)
+</del><ins id="c2L25" data-n="25">    z = qubits.pauli_z
+</ins><ins id="c2L26" data-n="26">    <i class="k">return</i> pt.expectation(z[MEASURED] * z[MEASURED + <i class="n">1</i>], start, circuit)
+</ins><span id="c2L27" data-n="27">
+</span><span id="c2L28" data-n="28">
+</span><span id="c2L29" data-n="29"><i class="k">def</i> exact(steps, angle):
+</span><span id="c2L30" data-n="30">    <i class="s">"""The same from a state vector for all spins up to `steps` bonds away."""</i>
+</span><span id="c2L31" data-n="31">    near = {MEASURED}
+</span><span id="c2L32" data-n="32">    <i class="k">for</i> _ <i class="k">in</i> range(steps):
+</span><span id="c2L33" data-n="33">        near |= {spin <i class="k">for</i> bond <i class="k">in</i> torus.bonds <i class="k">if</i> near &amp; set(bond) <i class="k">for</i> spin <i class="k">in</i> bond}
+</span><span id="c2L34" data-n="34">    near = sorted(near)
+</span><span id="c2L35" data-n="35">    states, energy = np.arange(<i class="n">2</i> ** len(near)), <i class="n">0</i>
+</span><span id="c2L36" data-n="36">    spin = <i class="k">lambda</i> i: <i class="n">1</i> - <i class="n">2</i> * (states &gt;&gt; near.index(i) &amp; <i class="n">1</i>).astype(<i class="s">"f4"</i>)
+</span><span id="c2L37" data-n="37">    <i class="k">for</i> i, j <i class="k">in</i> torus.bonds:
+</span><span id="c2L38" data-n="38">        <i class="k">if</i> i <i class="k">in</i> near <i class="k">and</i> j <i class="k">in</i> near:
+</span><span id="c2L39" data-n="39">            energy = energy + spin(i) * spin(j)
+</span><span id="c2L40" data-n="40">    phases = np.exp(-<i class="n">1j</i> * STEP * COUPLING * energy).astype(<i class="s">"c8"</i>)
+</span><span id="c2L41" data-n="41">
+</span><span id="c2L42" data-n="42">    <i class="k">def</i> turned(state, matrix):                          <i class="c"># the same matrix for every spin, five at once</i>
+</span><span id="c2L43" data-n="43">        <i class="k">for</i> first <i class="k">in</i> range(<i class="n">0</i>, len(near), <i class="n">5</i>):
+</span><span id="c2L44" data-n="44">            several = np.eye(<i class="n">1</i>)
+</span><span id="c2L45" data-n="45">            <i class="k">for</i> _ <i class="k">in</i> near[first:first + <i class="n">5</i>]:
+</span><span id="c2L46" data-n="46">                several = np.kron(several, matrix)
+</span><span id="c2L47" data-n="47">            state = (several.astype(<i class="s">"c8"</i>) @ state.reshape(len(several), -<i class="n">1</i>)).T.ravel()
+</span><span id="c2L48" data-n="48">        <i class="k">return</i> state
+</span><span id="c2L49" data-n="49">
+</span><span id="c2L50" data-n="50">    cos, sin = np.cos(STEP * FIELD / <i class="n">2</i>), np.sin(STEP * FIELD / <i class="n">2</i>)
+</span><span id="c2L51" data-n="51">    half = np.array([[cos, -<i class="n">1j</i> * sin], [-<i class="n">1j</i> * sin, cos]])
+</span><span id="c2L52" data-n="52">    state = turned(np.eye(<i class="n">1</i>, len(states), dtype=<i class="s">"c8"</i>)[<i class="n">0</i>],
+</span><span id="c2L53" data-n="53">                   np.array([[np.cos(angle / <i class="n">2</i>), <i class="n">0</i>], [np.sin(angle / <i class="n">2</i>), <i class="n">1</i>]]))
+</span><span id="c2L54" data-n="54">    <i class="k">for</i> _ <i class="k">in</i> range(steps):
+</span><span id="c2L55" data-n="55">        state = turned(phases * turned(state, half), half)
+</span><span id="c2L56" data-n="56">    <i class="k">return</i> float(np.sum(np.abs(state) ** <i class="n">2</i> * spin(MEASURED)))
+</span><span id="c2L57" data-n="57">
+</span><span id="c2L58" data-n="58">
+</span><span id="c2L59" data-n="59"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><del>    print(<i class="s">"steps   qubits that matter   first angle   &lt;Z&gt;        exact"</i>)
+</del><del>    <i class="k">for</i> steps <i class="k">in</i> (<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>):
+</del><ins id="c2L60" data-n="60">    print(<i class="s">"steps   qubits that matter   first angle   &lt;Z Z&gt;"</i>)
+</ins><ins id="c2L61" data-n="61">    <i class="k">for</i> steps <i class="k">in</i> (<i class="n">0</i>, <i class="n">1</i>, <i class="n">2</i>):
+</ins><span id="c2L62" data-n="62">        <i class="k">for</i> name, angle <i class="k">in</i> ((<i class="s">"cold"</i>, COLD), (<i class="s">"warm"</i>, WARM)):
+</span><span id="c2L63" data-n="63">            problem = magnetization(steps, angle)
+</span><span id="c2L64" data-n="64">            needed = problem.simulation_plan().active_qubits
+</span><del>            print(<i class="s">f"</i>{steps}<i class="s">       </i>{needed:<i class="s">&lt;20</i>}<i class="s"> </i>{name}<i class="s">          </i>{problem.compute().value:<i class="s">.5f</i>}<i class="s">    </i><i class="s">"</i>
+</del><del>                  <i class="s">f"</i>{exact(steps, angle):<i class="s">.5f</i>}<i class="s">"</i>)
+</del><ins id="c2L65" data-n="65">            print(<i class="s">f"</i>{steps}<i class="s">       </i>{needed:<i class="s">&lt;20</i>}<i class="s"> </i>{name}<i class="s">          </i>{problem.compute().value:<i class="s">.5f</i>}<i class="s">"</i>)
+</ins></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">36 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>70 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">steps   qubits that matter   first angle   &lt;Z&gt;        exact
+1       <a href="#L63" data-to="63" title="Computed in line 63">5</a>                    cold          <a href="#L62" data-to="62" title="Computed in line 62">0.86294</a>    <a href="#L28" data-to="55" title="Computed in lines 28 to 55">0.86294</a>
+1       <a href="#L63" data-to="63" title="Computed in line 63" tabindex="-1">5</a>                    warm          <a href="#L62" data-to="62" title="Computed in line 62" tabindex="-1">0.72463</a>    <a href="#L28" data-to="55" title="Computed in lines 28 to 55" tabindex="-1">0.72463</a>
+2       <a href="#L63" data-to="63" title="Computed in line 63" tabindex="-1">13</a>                   cold          <a href="#L62" data-to="62" title="Computed in line 62" tabindex="-1">0.83629</a>    <a href="#L28" data-to="55" title="Computed in lines 28 to 55" tabindex="-1">0.83629</a>
+2       <a href="#L63" data-to="63" title="Computed in line 63" tabindex="-1">13</a>                   warm          <a href="#L62" data-to="62" title="Computed in line 62" tabindex="-1">0.29028</a>    <a href="#L28" data-to="55" title="Computed in lines 28 to 55" tabindex="-1">0.29028</a>
+3       <a href="#L63" data-to="63" title="Computed in line 63" tabindex="-1">25</a>                   cold          <a href="#L62" data-to="62" title="Computed in line 62" tabindex="-1">0.79524</a>    <a href="#L28" data-to="55" title="Computed in lines 28 to 55" tabindex="-1">0.79524</a>
+3       <a href="#L63" data-to="63" title="Computed in line 63" tabindex="-1">25</a>                   warm          <a href="#L62" data-to="62" title="Computed in line 62" tabindex="-1">0.01829</a>    <a href="#L28" data-to="55" title="Computed in lines 28 to 55" tabindex="-1">0.01829</a></pre><pre class="output" data-version="1" tabindex="0" hidden>after 4 steps from the cold state: <a href="#c1L59" data-to="59" title="Computed in line 59">0.780</a> ± <a href="#c1L59" data-to="59" title="Computed in line 59">0.008</a></pre><pre class="output" data-version="2" tabindex="0" hidden>steps   qubits that matter   first angle   &lt;Z Z&gt;
+0       <a href="#c2L64" data-to="64" title="Computed in line 64">2</a>                    cold          <a href="#c2L63" data-to="63" title="Computed in line 63">0.75000</a>
+0       <a href="#c2L64" data-to="64" title="Computed in line 64" tabindex="-1">2</a>                    warm          <a href="#c2L63" data-to="63" title="Computed in line 63" tabindex="-1">0.96985</a>
+1       <a href="#c2L64" data-to="64" title="Computed in line 64" tabindex="-1">8</a>                    cold          <a href="#c2L63" data-to="63" title="Computed in line 63" tabindex="-1">0.80589</a>
+1       <a href="#c2L64" data-to="64" title="Computed in line 64" tabindex="-1">8</a>                    warm          <a href="#c2L63" data-to="63" title="Computed in line 63" tabindex="-1">0.57817</a>
+2       <a href="#c2L64" data-to="64" title="Computed in line 64" tabindex="-1">18</a>                   cold          <a href="#c2L63" data-to="63" title="Computed in line 63" tabindex="-1">0.75841</a>
+2       <a href="#c2L64" data-to="64" title="Computed in line 64" tabindex="-1">18</a>                   warm          <a href="#c2L63" data-to="63" title="Computed in line 63" tabindex="-1">0.35722</a></pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>In each step a spin is influenced by its neighbours only. After three steps the magnetization therefore depends on 25 of the 56 spins, and PathTube follows their complete state. The exact column is a separate NumPy program for the same 25 spins. It shares the list of bonds and the angles with PathTube.</p>
+<p>The paper reports that the magnet stays ordered from the cold state, and that the warm one is close to the transition and difficult for all classical methods. Its longest circuits have 20 steps. This version of PathTube does not follow them with a small error.</p></section>
+<section><h2 id="changes">Changes</h2>
+<p>Every change was made to the program above and run.</p>
+<section class="change"><h3 id="four-steps">Four steps</h3>
+<p>One more step needs 38 spins, too many for a complete state. PathTube then averages over random signs or keeps only the important configurations and states an estimated error.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="59" style="--in: 6">    print(<i class="s">"steps   qubits that matter   first angle   &lt;Z&gt;        exact"</i>)
+</span><span data-n="60" style="--in: 6">    <i class="k">for</i> steps <i class="k">in</i> (<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>):
+</span><span data-n="61" style="--in: 10">        <i class="k">for</i> name, angle <i class="k">in</i> ((<i class="s">"cold"</i>, COLD), (<i class="s">"warm"</i>, WARM)):
+</span><span data-n="62" style="--in: 14">            problem = magnetization(steps, angle)
+</span><span data-n="63" style="--in: 14">            needed = problem.simulation_plan().active_qubits
+</span><span data-n="64" style="--in: 14">            print(<i class="s">f"</i>{steps}<i class="s">       </i>{needed:<i class="s">&lt;20</i>}<i class="s"> </i>{name}<i class="s">          </i>{problem.compute().value:<i class="s">.5f</i>}<i class="s">    </i><i class="s">"</i>
+</span><span data-n="65" style="--in: 20">                  <i class="s">f"</i>{exact(steps, angle):<i class="s">.5f</i>}<i class="s">"</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="59" style="--in: 6">    result = magnetization(<i class="n">4</i>, COLD).compute(target_error=<i class="n">0.02</i>)
+</span><span data-n="60" style="--in: 6">    print(<i class="s">f"</i><i class="s">after 4 steps from the cold state: </i>{result.value:<i class="s">.3f</i>}<i class="s"> ± </i>{result.estimated_error:<i class="s">.3f</i>}<i class="s">"</i>)
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>70 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">after 4 steps from the cold state: 0.780 ± 0.008</pre></section>
+<section class="change"><h3 id="order-between-neighbours">Order between neighbours</h3>
+<p>The energy of the couplings follows from the correlation of two neighbours. It touches more spins than a single site, so two steps are shown.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="25" style="--in: 6">    <i class="k">return</i> pt.expectation(qubits.pauli_z[MEASURED], start, circuit)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="25" style="--in: 6">    z = qubits.pauli_z
+</span><span data-n="26" style="--in: 6">    <i class="k">return</i> pt.expectation(z[MEASURED] * z[MEASURED + <i class="n">1</i>], start, circuit)
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="59" style="--in: 6">    print(<i class="s">"steps   qubits that matter   first angle   &lt;Z&gt;        exact"</i>)
+</span><span data-n="60" style="--in: 6">    <i class="k">for</i> steps <i class="k">in</i> (<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>):
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="60" style="--in: 6">    print(<i class="s">"steps   qubits that matter   first angle   &lt;Z Z&gt;"</i>)
+</span><span data-n="61" style="--in: 6">    <i class="k">for</i> steps <i class="k">in</i> (<i class="n">0</i>, <i class="n">1</i>, <i class="n">2</i>):
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="64" style="--in: 14">            print(<i class="s">f"</i>{steps}<i class="s">       </i>{needed:<i class="s">&lt;20</i>}<i class="s"> </i>{name}<i class="s">          </i>{problem.compute().value:<i class="s">.5f</i>}<i class="s">    </i><i class="s">"</i>
+</span><span data-n="65" style="--in: 20">                  <i class="s">f"</i>{exact(steps, angle):<i class="s">.5f</i>}<i class="s">"</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="65" style="--in: 14">            print(<i class="s">f"</i>{steps}<i class="s">       </i>{needed:<i class="s">&lt;20</i>}<i class="s"> </i>{name}<i class="s">          </i>{problem.compute().value:<i class="s">.5f</i>}<i class="s">"</i>)
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>less than 1 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">steps   qubits that matter   first angle   &lt;Z Z&gt;
+0       2                    cold          0.75000
+0       2                    warm          0.96985
+1       8                    cold          0.80589
+1       8                    warm          0.57817
+2       18                   cold          0.75841
+2       18                   warm          0.35722</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="scrambling.html"><span>Previous</span> Scrambling of quantum information</a><a href="string_breaking.html"><span>Next</span> String breaking</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="digital_magnetism.md">digital_magnetism.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Digital quantum magnetism
+
+Quantum computers imitate the continuous evolution of a magnet by many short steps. In 2026 a processor with 56 trapped ions took steps short enough to see how an Ising magnet in two dimensions comes to thermal equilibrium. Its first steps can be computed exactly, and they are the natural test before the longer circuits. This program does it on the same lattice with the same angles.
+
+- System: qubits of a processor
+- Lattice: square torus
+- Evolution: circuit
+- Observable: single site
+- Size: 56 qubits
+- Compared with: separate NumPy program
+- Paper: [R. Haghshenas et al., Digital quantum magnetism on a trapped-ion quantum computer, Nature 653, 56 (2026)](https://doi.org/10.1038/s41586-026-10445-3)
+
+## Model
+
+The spins sit on a square lattice with 7 rows and 8 columns that is closed to a torus:
+
+$$
+H = J \sum_{\langle ij \rangle} Z_i Z_j + h \sum_i X_i
+$$
+
+with $J = -1$ and $h = 2$. One step of length $\delta = 0.25$ is the second-order formula
+
+$$
+U = e^{-i \delta H_X / 2} \, e^{-i \delta H_{ZZ}} \, e^{-i \delta H_X / 2}
+$$
+
+All spins start in $\cos(\theta/2) \, |0\rangle + \sin(\theta/2) \, |1\rangle$. The angle $\theta = -\pi/6$ has the lowest energy of these states, and the experiment also starts from an angle that is larger by $2\pi/9$ and has more energy. Every site is equivalent, so the magnetization is $\langle Z \rangle$ on any one of them.
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.3).
+
+```python
+import numpy as np
+import pathtube as pt
+
+ROWS, COLUMNS = 7, 8
+COUPLING, FIELD, STEP = -1.0, 2.0, 0.25
+COLD, WARM = -np.pi / 6, -np.pi / 6 + 2 * np.pi / 9
+
+
+def site(row, column):
+    return row % ROWS * COLUMNS + column % COLUMNS
+
+
+places = [(row, column) for row in range(ROWS) for column in range(COLUMNS)]
+torus = pt.Lattice([(site(row, column), site(row, column + 1)) for row, column in places]
+                   + [(site(row, column), site(row + 1, column)) for row, column in places])
+qubits = pt.Qubits(torus)
+MEASURED = site(0, 0)                                   # all spins of a torus are alike
+
+
+def magnetization(steps, angle):
+    half = [pt.gates.rotation_x(spin, STEP * FIELD) for spin in range(len(torus))]
+    couplings = [pt.gates.rotation_zz(i, j, 2 * STEP * COUPLING) for i, j in torus.bonds]
+    circuit = pt.Circuit(steps * (half + couplings + half))
+    start = qubits.product_state([[np.cos(angle / 2), np.sin(angle / 2)]] * len(torus))
+    return pt.expectation(qubits.pauli_z[MEASURED], start, circuit)
+
+
+def exact(steps, angle):
+    """The same from a state vector for all spins up to `steps` bonds away."""
+    near = {MEASURED}
+    for _ in range(steps):
+        near |= {spin for bond in torus.bonds if near &amp; set(bond) for spin in bond}
+    near = sorted(near)
+    states, energy = np.arange(2 ** len(near)), 0
+    spin = lambda i: 1 - 2 * (states &gt;&gt; near.index(i) &amp; 1).astype("f4")
+    for i, j in torus.bonds:
+        if i in near and j in near:
+            energy = energy + spin(i) * spin(j)
+    phases = np.exp(-1j * STEP * COUPLING * energy).astype("c8")
+
+    def turned(state, matrix):                          # the same matrix for every spin, five at once
+        for first in range(0, len(near), 5):
+            several = np.eye(1)
+            for _ in near[first:first + 5]:
+                several = np.kron(several, matrix)
+            state = (several.astype("c8") @ state.reshape(len(several), -1)).T.ravel()
+        return state
+
+    cos, sin = np.cos(STEP * FIELD / 2), np.sin(STEP * FIELD / 2)
+    half = np.array([[cos, -1j * sin], [-1j * sin, cos]])
+    state = turned(np.eye(1, len(states), dtype="c8")[0],
+                   np.array([[np.cos(angle / 2), 0], [np.sin(angle / 2), 1]]))
+    for _ in range(steps):
+        state = turned(phases * turned(state, half), half)
+    return float(np.sum(np.abs(state) ** 2 * spin(MEASURED)))
+
+
+if __name__ == "__main__":
+    print("steps   qubits that matter   first angle   &lt;Z&gt;        exact")
+    for steps in (1, 2, 3):
+        for name, angle in (("cold", COLD), ("warm", WARM)):
+            problem = magnetization(steps, angle)
+            needed = problem.simulation_plan().active_qubits
+            print(f"{steps}       {needed:&lt;20} {name}          {problem.compute().value:.5f}    "
+                  f"{exact(steps, angle):.5f}")
+```
+
+## Output
+
+Printed by this program in 36 s on a CPU.
+
+```text
+steps   qubits that matter   first angle   &lt;Z&gt;        exact
+1       5                    cold          0.86294    0.86294
+1       5                    warm          0.72463    0.72463
+2       13                   cold          0.83629    0.83629
+2       13                   warm          0.29028    0.29028
+3       25                   cold          0.79524    0.79524
+3       25                   warm          0.01829    0.01829
+```
+
+## Why the result is right
+
+In each step a spin is influenced by its neighbours only. After three steps the magnetization therefore depends on 25 of the 56 spins, and PathTube follows their complete state. The exact column is a separate NumPy program for the same 25 spins. It shares the list of bonds and the angles with PathTube.
+
+The paper reports that the magnet stays ordered from the cold state, and that the warm one is close to the transition and difficult for all classical methods. Its longest circuits have 20 steps. This version of PathTube does not follow them with a small error.
+
+## Changes
+
+Every change is made to the program above, and was run.
+
+### Four steps
+
+One more step needs 38 spins, too many for a complete state. PathTube then averages over random signs or keeps only the important configurations and states an estimated error.
+
+```diff
+-    print("steps   qubits that matter   first angle   &lt;Z&gt;        exact")
+-    for steps in (1, 2, 3):
+-        for name, angle in (("cold", COLD), ("warm", WARM)):
+-            problem = magnetization(steps, angle)
+-            needed = problem.simulation_plan().active_qubits
+-            print(f"{steps}       {needed:&lt;20} {name}          {problem.compute().value:.5f}    "
+-                  f"{exact(steps, angle):.5f}")
++    result = magnetization(4, COLD).compute(target_error=0.02)
++    print(f"after 4 steps from the cold state: {result.value:.3f} ± {result.estimated_error:.3f}")
+```
+
+Output (70 s):
+
+```text
+after 4 steps from the cold state: 0.780 ± 0.008
+```
+
+### Order between neighbours
+
+The energy of the couplings follows from the correlation of two neighbours. It touches more spins than a single site, so two steps are shown.
+
+```diff
+-    return pt.expectation(qubits.pauli_z[MEASURED], start, circuit)
++    z = qubits.pauli_z
++    return pt.expectation(z[MEASURED] * z[MEASURED + 1], start, circuit)
+
+-    print("steps   qubits that matter   first angle   &lt;Z&gt;        exact")
+-    for steps in (1, 2, 3):
++    print("steps   qubits that matter   first angle   &lt;Z Z&gt;")
++    for steps in (0, 1, 2):
+
+-            print(f"{steps}       {needed:&lt;20} {name}          {problem.compute().value:.5f}    "
+-                  f"{exact(steps, angle):.5f}")
++            print(f"{steps}       {needed:&lt;20} {name}          {problem.compute().value:.5f}")
+```
+
+Output (less than 1 s):
+
+```text
+steps   qubits that matter   first angle   &lt;Z Z&gt;
+0       2                    cold          0.75000
+0       2                    warm          0.96985
+1       8                    cold          0.80589
+1       8                    warm          0.57817
+2       18                   cold          0.75841
+2       18                   warm          0.35722
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#four-steps">Four steps</a></li><li class="depth2"><a href="#order-between-neighbours">Order between neighbours</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/digital_magnetism.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

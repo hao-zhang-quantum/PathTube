@@ -1,0 +1,109 @@
+# /// script
+# dependencies = ["pathtube"]
+#
+# [tool.guide]
+# title = "Quantum many-body scars"
+# level = "landmark"
+# summary = "Chains of Rydberg atoms that return to their first state again and again instead of reaching thermal equilibrium."
+# find = "Rydberg atoms, a van der Waals interaction, or the PXP model"
+# system = "Rydberg atoms"
+# lattice = "chain"
+# evolution = "constant Hamiltonian"
+# observable = "average over all sites"
+# reference = "matrix diagonalization"
+# size = "11 atoms"
+# caption = '(a) Probability of the Rydberg state for every atom of the chain. (b) The share of neighbours in the same state. The revivals appear if every second atom is excited at the beginning.'
+# paper = "H. Bernien et al., Probing many-body dynamics on a 51-atom quantum simulator, Nature 551, 579 (2017)"
+# paper_url = "https://doi.org/10.1038/nature24622"
+# ///
+"""A chain of atoms in optical tweezers, excited by a laser to Rydberg states, was expected to reach thermal equilibrium after a short time. In 2017 an
+experiment with 51 atoms found lasting oscillations when every second atom was excited at the beginning, and none for most other states. The effect was named a quantum
+many-body scar. This program follows the chain through two returns."""
+
+# %% Model
+# The laser drives every atom between the ground state $|0\rangle$ and the Rydberg state $|1\rangle$ with the Rabi frequency $\Omega$, and atoms in the Rydberg state repel each other:
+#
+#     H = \frac{\Omega}{2} \sum_i X_i + \sum_{i<j} \frac{V}{|i-j|^6} \, n_i n_j, \qquad n_i = \frac{1 - Z_i}{2}
+#
+# In the experiment $V = 2\pi \times 24$ MHz between neighbours and $\Omega = 2\pi \times 2$ MHz, so that $V = 12\,\Omega$. The program keeps the couplings up to the third neighbour, and the next one is only $0.003\,\Omega$. Two neighbours can then hardly be excited together, which is called
+# the blockade.
+#
+# The measured value is the share of neighbours in the same state. It is 0 if every second atom is excited, and time is given in Rabi periods $2\pi/\Omega$.
+
+# %% Program
+import numpy as np
+import pathtube as pt
+
+ATOMS, REPULSION, REACH = 11, 12.0, 3                   # energies in units of the Rabi frequency
+PERIOD = 2 * np.pi
+TIMES = (0.375, 0.75, 1.125, 1.5, 2.25, 3.0)            # in Rabi periods
+
+qubits = pt.Qubits(pt.Chain(ATOMS))
+x, z = qubits.pauli_x, qubits.pauli_z
+excited = [(1 - z[atom]) / 2 for atom in range(ATOMS)]
+pairs = [(i, j) for i in range(ATOMS) for j in range(i + 1, min(i + REACH + 1, ATOMS))]
+hamiltonian = sum(x) / 2 + sum(REPULSION / (j - i) ** 6 * excited[i] * excited[j] for i, j in pairs)
+
+first_state = [(atom + 1) % 2 for atom in range(ATOMS)]                        # 1, 0, 1, 0, ...
+same = sum((1 + z[atom] * z[atom + 1]) / 2 for atom in range(ATOMS - 1)) / (ATOMS - 1)
+
+
+def share_of_equal_neighbours(time):
+    evolution = pt.time_evolution(hamiltonian, time * PERIOD, time_step=0.01)
+    problem = pt.expectation(same, qubits.computational_basis_state(first_state), evolution)
+    return problem.compute(target_error=0.01)
+
+
+def exact(times):
+    """The same from a matrix for all 2048 states of the atoms."""
+    states = np.arange(2 ** ATOMS)
+    occupied = (states[:, None] >> np.arange(ATOMS)) & 1
+    energies = sum(REPULSION / (j - i) ** 6 * occupied[:, i] * occupied[:, j] for i, j in pairs)
+    matrix = np.diag(energies.astype(float))
+    for atom in range(ATOMS):
+        matrix[states, states ^ (1 << atom)] = 1 / 2
+    levels, waves = np.linalg.eigh(matrix)
+    start = waves[sum(state << atom for atom, state in enumerate(first_state))]
+    equal = np.mean(occupied[:, 1:] == occupied[:, :-1], axis=1)
+    return [np.abs(waves @ (np.exp(-1j * levels * time * PERIOD) * start)) ** 2 @ equal
+            for time in times]
+
+
+if __name__ == "__main__":
+    print("Rabi periods   equal neighbours   estimated error   exact")
+    for time, reference in zip(TIMES, exact(TIMES)):
+        result = share_of_equal_neighbours(time)
+        print(f"{time:.3f}          {result.value:.4f}"
+              f"             {result.estimated_error:.4f}            {reference:.4f}")
+
+# %% Check
+# The exact column diagonalizes the Hamiltonian as a matrix with 2048 rows. It shares the Hamiltonian and the first state with the program, and has no time step.
+#
+# The share of equal neighbours is small after 0.75 and 1.5 Rabi periods. At 0.75 the excited and the other atoms have exchanged their places, and at 1.5 the first state has
+# returned in part. C. Turner et al., Nature Physics 14, 745 (2018), found the same time in the limit of a perfect blockade: 2.35 for $\Omega = 2$, which is 0.75 Rabi periods. The
+# experiment itself reports a return after 1.38 Rabi periods.
+
+# %% Change: All atoms in the ground state
+# The same chain from a state without excited atoms. The share of equal neighbours oscillates here too, but less with every
+# period: between 0.27 and 0.55 from one to two Rabi periods, and between 0.36 and 0.50 from two to three. The program prints more times to show it.
+# - first_state = [(atom + 1) % 2 for atom in range(ATOMS)]                        # 1, 0, 1, 0, ...
+# + first_state = [0] * ATOMS
+# - TIMES = (0.375, 0.75, 1.125, 1.5, 2.25, 3.0)            # in Rabi periods
+# + TIMES = (0.6875, 1.0, 1.375, 1.6875, 2.0, 2.375, 2.6875, 3.0)
+
+# %% Change: 51 atoms
+# The length of the chain in the experiment. A pair in the middle is measured here, up to the time at which the atoms have exchanged their places. The program does not need the whole chain
+# for it, because a pair depends only on the atoms around it. The exact column is not possible for this size.
+# - ATOMS, REPULSION, REACH = 11, 12.0, 3                   # energies in units of the Rabi frequency
+# + ATOMS, REPULSION, REACH = 51, 12.0, 3
+# - TIMES = (0.375, 0.75, 1.125, 1.5, 2.25, 3.0)            # in Rabi periods
+# + TIMES = (0.25, 0.5, 0.75)
+# - same = sum((1 + z[atom] * z[atom + 1]) / 2 for atom in range(ATOMS - 1)) / (ATOMS - 1)
+# + same = (1 + z[25] * z[26]) / 2
+# -     for time, reference in zip(TIMES, exact(TIMES)):
+# +     for time, reference in zip(TIMES, [np.nan] * 3):
+
+# %% Test
+for time, reference in zip((0.6, 1.0, 2.0), exact((0.6, 1.0, 2.0))):
+    result = share_of_equal_neighbours(time)
+    assert abs(result.value - reference) <= result.estimated_error

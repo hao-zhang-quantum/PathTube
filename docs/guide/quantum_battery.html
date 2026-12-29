@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kicked quantum battery | PathTube</title>
+<meta name="description" content="The energy that a ring of 104 qubits stores when it is charged by a sequence of kicks, with an exact formula from 2026.">
+<link rel="alternate" type="text/markdown" href="quantum_battery.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.3</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><ul><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html" aria-current="page">Kicked quantum battery</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#the-self-dual-point">The self-dual point</a></li><li class="depth2"><a href="#additional-fields">Additional fields</a></li></ul></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.3</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Recent papers</p><h1>Kicked quantum battery</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">A quantum battery stores energy in many qubits that are charged together. A paper of 2026 charges a ring of 104 qubits by kicks, gives an exact formula for the energy, and runs the circuit on a quantum processor. This program computes the energy of the same ring after each kick.</p><p class="paper">Paper: <a href="https://doi.org/10.1103/j35s-xv5k">S. V. Romero, X. Chen, Y. Ban, Kicked-Ising Quantum Battery, Phys. Rev. Lett. 137, 050404 (2026)</a></p>
+<dl class="facts"><div><dt>Size</dt><dd>104 qubits</dd></div><div><dt>Run time</dt><dd>2 s</dd></div><div><dt>Compared with</dt><dd>exact formula</dd></div><div><dt>Evolution</dt><dd>circuit</dd></div><div><dt>Observable</dt><dd>single site</dd></div></dl>
+<figure id="figure" data-figure="quantum_battery">
+<div class="control"><label for="setting">Cycles</label><input type="range" id="setting" min="0" max="11" value="3" aria-valuetext="4">
+<output for="setting">4</output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the stored energy E/N, coupling J to the right and cycles upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAMCAMAAADbCCS1AAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAABWklEQVR42j3OSc/BUBSA4VIXraFoLpJWQ9K0Ni1BQgmhhoWxVoja0IoYFoKawv3rnynf2Z43zzkYhuGACMCYICn1vm4e0MHU+3VFEmIwQAAce43NDkgKcrysqIOpcURHYzpQFZnnIEUCu+2d2J0EFWb5dEHVpsYJnYypphbSPBumCKf9Y+CADEBWSOXr2uRTTLR6PiWwMEAC/GeQfsgJUr6pjU0LWeZYa+YlgYN+8t9wUxGOl4qt/mh5RuflqN8qSjwXodw/wwY8Qcjw6VKjM1pd0GU16jRKaZ6BQQ/4Bg4X4aNjyYxSbU/WV3RdT9pVJZOM0T7C5fgmuJuKJpJyrtLRdzd02+mdSk5OJqKU+3fEQfhDYSYuZmrD+f6O7vv5sJYR40w45Ce+xgtxemFcKvdmG+uBHtZm1itLceh14r898NCsmK12x4vt8fZEz9txuxh3q1mRpd+v/gGae0gD3T2bVAAAAABJRU5ErkJggg==" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAMCAMAAADbCCS1AAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAABWklEQVR42j3OSc/BUBSA4VIXraFoLpJWQ9K0Ni1BQgmhhoWxVoja0IoYFoKawv3rnynf2Z43zzkYhuGACMCYICn1vm4e0MHU+3VFEmIwQAAce43NDkgKcrysqIOpcURHYzpQFZnnIEUCu+2d2J0EFWb5dEHVpsYJnYypphbSPBumCKf9Y+CADEBWSOXr2uRTTLR6PiWwMEAC/GeQfsgJUr6pjU0LWeZYa+YlgYN+8t9wUxGOl4qt/mh5RuflqN8qSjwXodw/wwY8Qcjw6VKjM1pd0GU16jRKaZ6BQQ/4Bg4X4aNjyYxSbU/WV3RdT9pVJZOM0T7C5fgmuJuKJpJyrtLRdzd02+mdSk5OJqKU+3fEQfhDYSYuZmrD+f6O7vv5sJYR40w45Ce+xgtxemFcKvdmG+uBHtZm1itLceh14r898NCsmK12x4vt8fZEz9txuxh3q1mRpd+v/gGae0gD3T2bVAAAAABJRU5ErkJggg==" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><path class="guide" data-position="" d="M50 188.9h300"/><rect class="axis" x="50" y="26" width="300" height="230"/><text x="54.5" y="272" text-anchor="middle">0</text><text x="128.6" y="272" text-anchor="middle">0.4</text><text x="202.7" y="272" text-anchor="middle">0.8</text><text x="276.8" y="272" text-anchor="middle">1.2</text><text x="44" y="227.2" dy="0.35em" text-anchor="end">2</text><text x="44" y="188.9" dy="0.35em" text-anchor="end">4</text><text x="44" y="150.6" dy="0.35em" text-anchor="end">6</text><text x="44" y="112.2" dy="0.35em" text-anchor="end">8</text><text x="44" y="73.9" dy="0.35em" text-anchor="end">10</text><text x="44" y="35.6" dy="0.35em" text-anchor="end">12</text><path class="axis" d="M54.5 256v-5M54.5 26v5M128.6 256v-5M128.6 26v5M202.7 256v-5M202.7 26v5M276.8 256v-5M276.8 26v5M50 227.2h5M350 227.2h-5M50 188.9h5M350 188.9h-5M50 150.6h5M350 150.6h-5M50 112.2h5M350 112.2h-5M50 73.9h5M350 73.9h-5M50 35.6h5M350 35.6h-5"/><text class="label" x="200.0" y="291" text-anchor="middle">coupling <tspan font-style="italic">J</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">cycles</text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">0</text><path class="axis" d="M373 198.0h-4"/><text x="378" y="198.0" dy="0.35em">0.25</text><path class="axis" d="M373 141.0h-4"/><text x="378" y="141.0" dy="0.35em">0.5</text><path class="axis" d="M373 84.0h-4"/><text x="378" y="84.0" dy="0.35em">0.75</text><path class="axis" d="M373 26.0h-4"/><text x="378" y="26.0" dy="0.35em">1</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle">stored energy <tspan font-style="italic">E</tspan>/<tspan font-style="italic">N</tspan></text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="stored energy E/N against coupling J: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="50" y="26" width="370" height="230"/><text x="50.0" y="272" text-anchor="middle">0</text><text x="144.2" y="272" text-anchor="middle">0.4</text><text x="238.4" y="272" text-anchor="middle">0.8</text><text x="332.7" y="272" text-anchor="middle">1.2</text><text x="44" y="256.0" dy="0.35em" text-anchor="end">0</text><text x="44" y="210.9" dy="0.35em" text-anchor="end">0.2</text><text x="44" y="165.8" dy="0.35em" text-anchor="end">0.4</text><text x="44" y="120.7" dy="0.35em" text-anchor="end">0.6</text><text x="44" y="75.6" dy="0.35em" text-anchor="end">0.8</text><text x="44" y="30.5" dy="0.35em" text-anchor="end">1</text><path class="axis" d="M50.0 256v-5M50.0 26v5M144.2 256v-5M144.2 26v5M238.4 256v-5M238.4 26v5M332.7 256v-5M332.7 26v5M50 256.0h5M420 256.0h-5M50 210.9h5M420 210.9h-5M50 165.8h5M420 165.8h-5M50 120.7h5M420 120.7h-5M50 75.6h5M420 75.6h-5M50 30.5h5M420 30.5h-5"/><text class="label" x="235.0" y="291" text-anchor="middle">coupling <tspan font-style="italic">J</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">stored energy <tspan font-style="italic">E</tspan>/<tspan font-style="italic">N</tspan></text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M47.0 253.0h6v6h-6zM58.6 253.0h6v6h-6zM70.1 252.4h6v6h-6zM81.7 250.3h6v6h-6zM93.3 245.9h6v6h-6zM104.8 239.3h6v6h-6zM116.4 231.4h6v6h-6zM127.9 224.0h6v6h-6zM139.5 217.8h6v6h-6zM151.1 212.5h6v6h-6zM162.6 206.7h6v6h-6zM174.2 198.3h6v6h-6zM185.8 186.1h6v6h-6zM197.3 171.0h6v6h-6zM208.9 155.9h6v6h-6zM220.4 144.5h6v6h-6zM232.0 140.3h6v6h-6zM243.6 144.5h6v6h-6zM255.1 155.9h6v6h-6zM266.7 171.0h6v6h-6zM278.3 186.1h6v6h-6zM289.8 198.3h6v6h-6zM301.4 206.7h6v6h-6zM312.9 212.5h6v6h-6zM324.5 217.8h6v6h-6zM336.1 224.0h6v6h-6zM347.6 231.4h6v6h-6zM359.2 239.3h6v6h-6zM370.8 245.9h6v6h-6zM382.3 250.3h6v6h-6zM393.9 252.4h6v6h-6zM405.4 253.0h6v6h-6zM417.0 253.0h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M50.0 256.0L51.2 256.0L52.3 256.0L53.5 256.0L54.6 256.0L55.8 256.0L56.9 256.0L58.1 256.0L59.3 256.0L60.4 256.0L61.6 256.0L62.7 255.9L63.9 255.9L65.0 255.9L66.2 255.8L67.3 255.8L68.5 255.7L69.7 255.7L70.8 255.6L72.0 255.5L73.1 255.4L74.3 255.3L75.4 255.1L76.6 255.0L77.8 254.8L78.9 254.6L80.1 254.4L81.2 254.2L82.4 253.9L83.5 253.6L84.7 253.3L85.8 253.0L87.0 252.6L88.2 252.2L89.3 251.8L90.5 251.4L91.6 251.0L92.8 250.5L93.9 250.0L95.1 249.5L96.3 248.9L97.4 248.3L98.6 247.7L99.7 247.1L100.9 246.5L102.0 245.8L103.2 245.1L104.3 244.4L105.5 243.7L106.7 243.0L107.8 242.3L109.0 241.5L110.1 240.7L111.3 240.0L112.4 239.2L113.6 238.4L114.8 237.6L115.9 236.8L117.1 236.0L118.2 235.2L119.4 234.4L120.5 233.7L121.7 232.9L122.8 232.1L124.0 231.3L125.2 230.6L126.3 229.8L127.5 229.1L128.6 228.4L129.8 227.7L130.9 227.0L132.1 226.3L133.3 225.6L134.4 225.0L135.6 224.3L136.7 223.7L137.9 223.1L139.0 222.5L140.2 221.9L141.3 221.3L142.5 220.8L143.7 220.2L144.8 219.7L146.0 219.2L147.1 218.6L148.3 218.1L149.4 217.6L150.6 217.1L151.8 216.6L152.9 216.1L154.1 215.5L155.2 215.0L156.4 214.5L157.5 214.0L158.7 213.4L159.8 212.8L161.0 212.2L162.2 211.6L163.3 211.0L164.5 210.4L165.6 209.7L166.8 209.0L167.9 208.3L169.1 207.5L170.3 206.7L171.4 205.9L172.6 205.1L173.7 204.2L174.9 203.2L176.0 202.3L177.2 201.3L178.3 200.2L179.5 199.1L180.7 198.0L181.8 196.9L183.0 195.7L184.1 194.4L185.3 193.1L186.4 191.8L187.6 190.5L188.8 189.1L189.9 187.7L191.1 186.3L192.2 184.8L193.4 183.3L194.5 181.8L195.7 180.3L196.8 178.7L198.0 177.2L199.2 175.6L200.3 174.0L201.5 172.5L202.6 170.9L203.8 169.3L204.9 167.8L206.1 166.2L207.3 164.7L208.4 163.2L209.6 161.7L210.7 160.3L211.9 158.9L213.0 157.5L214.2 156.2L215.3 154.9L216.5 153.6L217.7 152.5L218.8 151.3L220.0 150.3L221.1 149.3L222.3 148.3L223.4 147.5L224.6 146.7L225.7 146.0L226.9 145.4L228.1 144.8L229.2 144.3L230.4 143.9L231.5 143.6L232.7 143.4L233.8 143.3L235.0 143.3L236.2 143.3L237.3 143.4L238.5 143.6L239.6 143.9L240.8 144.3L241.9 144.8L243.1 145.4L244.2 146.0L245.4 146.7L246.6 147.5L247.7 148.3L248.9 149.3L250.0 150.3L251.2 151.3L252.3 152.5L253.5 153.6L254.7 154.9L255.8 156.2L257.0 157.5L258.1 158.9L259.3 160.3L260.4 161.7L261.6 163.2L262.8 164.7L263.9 166.2L265.1 167.8L266.2 169.3L267.4 170.9L268.5 172.5L269.7 174.0L270.8 175.6L272.0 177.2L273.2 178.7L274.3 180.3L275.5 181.8L276.6 183.3L277.8 184.8L278.9 186.3L280.1 187.7L281.2 189.1L282.4 190.5L283.6 191.8L284.7 193.1L285.9 194.4L287.0 195.7L288.2 196.9L289.3 198.0L290.5 199.1L291.7 200.2L292.8 201.3L294.0 202.3L295.1 203.2L296.3 204.2L297.4 205.1L298.6 205.9L299.7 206.7L300.9 207.5L302.1 208.3L303.2 209.0L304.4 209.7L305.5 210.4L306.7 211.0L307.8 211.6L309.0 212.2L310.2 212.8L311.3 213.4L312.5 214.0L313.6 214.5L314.8 215.0L315.9 215.5L317.1 216.1L318.2 216.6L319.4 217.1L320.6 217.6L321.7 218.1L322.9 218.6L324.0 219.2L325.2 219.7L326.3 220.2L327.5 220.8L328.7 221.3L329.8 221.9L331.0 222.5L332.1 223.1L333.3 223.7L334.4 224.3L335.6 225.0L336.7 225.6L337.9 226.3L339.1 227.0L340.2 227.7L341.4 228.4L342.5 229.1L343.7 229.8L344.8 230.6L346.0 231.3L347.2 232.1L348.3 232.9L349.5 233.7L350.6 234.4L351.8 235.2L352.9 236.0L354.1 236.8L355.2 237.6L356.4 238.4L357.6 239.2L358.7 240.0L359.9 240.7L361.0 241.5L362.2 242.3L363.3 243.0L364.5 243.7L365.7 244.4L366.8 245.1L368.0 245.8L369.1 246.5L370.3 247.1L371.4 247.7L372.6 248.3L373.7 248.9L374.9 249.5L376.1 250.0L377.2 250.5L378.4 251.0L379.5 251.4L380.7 251.8L381.8 252.2L383.0 252.6L384.2 253.0L385.3 253.3L386.5 253.6L387.6 253.9L388.8 254.2L389.9 254.4L391.1 254.6L392.2 254.8L393.4 255.0L394.6 255.1L395.7 255.3L396.9 255.4L398.0 255.5L399.2 255.6L400.3 255.7L401.5 255.7L402.7 255.8L403.8 255.8L405.0 255.9L406.1 255.9L407.3 255.9L408.4 256.0L409.6 256.0L410.7 256.0L411.9 256.0L413.1 256.0L414.2 256.0L415.4 256.0L416.5 256.0L417.7 256.0L418.8 256.0L420.0 256.0"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Stored energy per qubit after every cycle, for all strengths <math><mrow><mi>J</mi></mrow></math> of the coupling and <span class="kept"><math><mrow><mi>b</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>4</mn></mrow></math>.</span> The dashed line marks the cycle of (b). (b) The energy after this cycle. At <math><mrow><mi>J</mi><mo>=</mo><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>4</mn></mrow></math> the battery is half full after each of the cycles shown. The estimated errors are at most 0.003.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>One cycle couples all neighbours on the ring and then turns every qubit:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>U</mi><mo>=</mo><mi>exp</mi><mrow><mo stretchy="true">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>i</mi><mi>b</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="true">)</mo></mrow><mspace width="0.17em"/><mi>exp</mi><mrow><mo stretchy="true">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>i</mi><mi>J</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>Z</mi><mi>i</mi></msub><msub><mi>Z</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true">)</mo></mrow></mrow></math></div>
+<p>The energy of the battery is that of the turning field, and the battery is empty if all qubits are in the lowest state of <span class="kept"><math><mrow><mi>X</mi></mrow></math>.</span> The stored energy per qubit is</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mfrac><mrow><mi>E</mi></mrow><mrow><mi>N</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>X</mi><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+<p>so that it is 0 for the empty and 1 for the full battery. The paper writes the same model with X and Z exchanged.</p></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">The self-dual point</option><option value="2">Additional fields</option></select></label>
+<a href="quantum_battery.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">QUBITS = <i class="n">104</i>
+</span><span id="L5" data-n="5">KICK = -<i class="n">0.7</i>
+</span><span id="L6" data-n="6">CYCLES = (<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>, <i class="n">8</i>, <i class="n">12</i>)
+</span><span id="L7" data-n="7">
+</span><span id="L8" data-n="8">ring = pt.Lattice([(i, (i + <i class="n">1</i>) % QUBITS) <i class="k">for</i> i <i class="k">in</i> range(QUBITS)])
+</span><span id="L9" data-n="9">qubits = pt.Qubits(ring)
+</span><span id="L10" data-n="10">empty = qubits.product_state([[<i class="n">1</i>, -<i class="n">1</i>]] * QUBITS)        <i class="c"># the lowest state of X on every qubit</i>
+</span><span id="L11" data-n="11">
+</span><span id="L12" data-n="12">
+</span><span id="L13" data-n="13"><i class="k">def</i> stored_energy(cycles, coupling):
+</span><span id="L14" data-n="14">    cycle = [pt.gates.rotation_zz(i, j, <i class="n">2</i> * coupling) <i class="k">for</i> i, j <i class="k">in</i> ring.bonds]
+</span><span id="L15" data-n="15">    cycle += [pt.gates.rotation_x(i, <i class="n">2</i> * KICK) <i class="k">for</i> i <i class="k">in</i> range(QUBITS)]
+</span><span id="L16" data-n="16">    energy = (<i class="n">1</i> + qubits.pauli_x[<i class="n">0</i>]) / <i class="n">2</i>                <i class="c"># the same on every qubit</i>
+</span><span id="L17" data-n="17">    <i class="k">return</i> pt.expectation(energy, empty, pt.Circuit(cycles * cycle))
+</span><span id="L18" data-n="18">
+</span><span id="L19" data-n="19">
+</span><span id="L20" data-n="20"><i class="k">def</i> exact(cycles, coupling):
+</span><span id="L21" data-n="21">    momenta = np.pi / QUBITS * np.arange(<i class="n">1</i>, QUBITS, <i class="n">2</i>)
+</span><span id="L22" data-n="22">    cosine = (np.cos(<i class="n">2</i> * KICK) * np.cos(<i class="n">2</i> * coupling)
+</span><span id="L23" data-n="23">              + np.sin(<i class="n">2</i> * KICK) * np.sin(<i class="n">2</i> * coupling) * np.cos(momenta))
+</span><span id="L24" data-n="24">    angle = np.arccos(cosine)
+</span><span id="L25" data-n="25">    waves = np.sin(momenta) ** <i class="n">2</i> * np.sin(cycles * angle) ** <i class="n">2</i> / np.sin(angle) ** <i class="n">2</i>
+</span><span id="L26" data-n="26">    <i class="k">return</i> np.sin(<i class="n">2</i> * coupling) ** <i class="n">2</i> * np.mean(waves)
+</span><span id="L27" data-n="27">
+</span><span id="L28" data-n="28">
+</span><span id="L29" data-n="29"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L30" data-n="30">    print(<i class="s">"cycles   qubits that matter   E/N at J = 0.5   exact"</i>)
+</span><span id="L31" data-n="31">    <i class="k">for</i> cycles <i class="k">in</i> CYCLES:
+</span><span id="L32" data-n="32">        problem = stored_energy(cycles, <i class="n">0.5</i>)
+</span><span id="L33" data-n="33">        needed = problem.simulation_plan().active_qubits
+</span><span id="L34" data-n="34">        print(<i class="s">f"</i>{cycles:<i class="s">2d</i>}<i class="s">       </i>{needed:<i class="s">&lt;20</i>}<i class="s"> </i>{problem.compute().value:<i class="s">.6f</i>}<i class="s">"</i>
+</span><span id="L35" data-n="35">              <i class="s">f"</i><i class="s">         </i>{exact(cycles, <i class="n">0.5</i>):<i class="s">.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: The self-dual point" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><span id="c1L4" data-n="4">QUBITS = <i class="n">104</i>
+</span><del>KICK = -<i class="n">0.7</i>
+</del><ins id="c1L5" data-n="5">KICK = -np.pi / <i class="n">4</i>
+</ins><span id="c1L6" data-n="6">CYCLES = (<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>, <i class="n">8</i>, <i class="n">12</i>)
+</span><span id="c1L7" data-n="7">
+</span><span id="c1L8" data-n="8">ring = pt.Lattice([(i, (i + <i class="n">1</i>) % QUBITS) <i class="k">for</i> i <i class="k">in</i> range(QUBITS)])
+</span><span id="c1L9" data-n="9">qubits = pt.Qubits(ring)
+</span><span id="c1L10" data-n="10">empty = qubits.product_state([[<i class="n">1</i>, -<i class="n">1</i>]] * QUBITS)        <i class="c"># the lowest state of X on every qubit</i>
+</span><span id="c1L11" data-n="11">
+</span><span id="c1L12" data-n="12">
+</span><span id="c1L13" data-n="13"><i class="k">def</i> stored_energy(cycles, coupling):
+</span><span id="c1L14" data-n="14">    cycle = [pt.gates.rotation_zz(i, j, <i class="n">2</i> * coupling) <i class="k">for</i> i, j <i class="k">in</i> ring.bonds]
+</span><span id="c1L15" data-n="15">    cycle += [pt.gates.rotation_x(i, <i class="n">2</i> * KICK) <i class="k">for</i> i <i class="k">in</i> range(QUBITS)]
+</span><span id="c1L16" data-n="16">    energy = (<i class="n">1</i> + qubits.pauli_x[<i class="n">0</i>]) / <i class="n">2</i>                <i class="c"># the same on every qubit</i>
+</span><span id="c1L17" data-n="17">    <i class="k">return</i> pt.expectation(energy, empty, pt.Circuit(cycles * cycle))
+</span><span id="c1L18" data-n="18">
+</span><span id="c1L19" data-n="19">
+</span><span id="c1L20" data-n="20"><i class="k">def</i> exact(cycles, coupling):
+</span><span id="c1L21" data-n="21">    momenta = np.pi / QUBITS * np.arange(<i class="n">1</i>, QUBITS, <i class="n">2</i>)
+</span><span id="c1L22" data-n="22">    cosine = (np.cos(<i class="n">2</i> * KICK) * np.cos(<i class="n">2</i> * coupling)
+</span><span id="c1L23" data-n="23">              + np.sin(<i class="n">2</i> * KICK) * np.sin(<i class="n">2</i> * coupling) * np.cos(momenta))
+</span><span id="c1L24" data-n="24">    angle = np.arccos(cosine)
+</span><span id="c1L25" data-n="25">    waves = np.sin(momenta) ** <i class="n">2</i> * np.sin(cycles * angle) ** <i class="n">2</i> / np.sin(angle) ** <i class="n">2</i>
+</span><span id="c1L26" data-n="26">    <i class="k">return</i> np.sin(<i class="n">2</i> * coupling) ** <i class="n">2</i> * np.mean(waves)
+</span><span id="c1L27" data-n="27">
+</span><span id="c1L28" data-n="28">
+</span><span id="c1L29" data-n="29"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><del>    print(<i class="s">"cycles   qubits that matter   E/N at J = 0.5   exact"</i>)
+</del><ins id="c1L30" data-n="30">    print(<i class="s">"cycles   qubits that matter   E/N at J = π/4   exact"</i>)
+</ins><span id="c1L31" data-n="31">    <i class="k">for</i> cycles <i class="k">in</i> CYCLES:
+</span><del>        problem = stored_energy(cycles, <i class="n">0.5</i>)
+</del><ins id="c1L32" data-n="32">        problem = stored_energy(cycles, np.pi / <i class="n">4</i>)
+</ins><span id="c1L33" data-n="33">        needed = problem.simulation_plan().active_qubits
+</span><del>        print(<i class="s">f"</i>{cycles:<i class="s">2d</i>}<i class="s">       </i>{needed:<i class="s">&lt;20</i>}<i class="s"> </i>{problem.compute().value:<i class="s">.6f</i>}<i class="s">"</i>
+</del><del>              <i class="s">f"</i><i class="s">         </i>{exact(cycles, <i class="n">0.5</i>):<i class="s">.6f</i>}<i class="s">"</i>)
+</del><ins id="c1L34" data-n="34">        print(<i class="s">f"</i>{cycles:<i class="s">2d</i>}<i class="s">       </i>{needed:<i class="s">&lt;20</i>}<i class="s"> </i>{problem.compute().value:<i class="s">.6f</i>}<i class="s">"</i>
+</ins><ins id="c1L35" data-n="35">              <i class="s">f"</i><i class="s">         </i>{exact(cycles, np.pi / <i class="n">4</i>):<i class="s">.6f</i>}<i class="s">"</i>)
+</ins></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: Additional fields" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><span id="c2L4" data-n="4">QUBITS = <i class="n">104</i>
+</span><span id="c2L5" data-n="5">KICK = -<i class="n">0.7</i>
+</span><span id="c2L6" data-n="6">CYCLES = (<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>, <i class="n">8</i>, <i class="n">12</i>)
+</span><span id="c2L7" data-n="7">
+</span><span id="c2L8" data-n="8">ring = pt.Lattice([(i, (i + <i class="n">1</i>) % QUBITS) <i class="k">for</i> i <i class="k">in</i> range(QUBITS)])
+</span><span id="c2L9" data-n="9">qubits = pt.Qubits(ring)
+</span><span id="c2L10" data-n="10">empty = qubits.product_state([[<i class="n">1</i>, -<i class="n">1</i>]] * QUBITS)        <i class="c"># the lowest state of X on every qubit</i>
+</span><span id="c2L11" data-n="11">
+</span><span id="c2L12" data-n="12">
+</span><span id="c2L13" data-n="13"><i class="k">def</i> stored_energy(cycles, coupling):
+</span><span id="c2L14" data-n="14">    cycle = [pt.gates.rotation_zz(i, j, <i class="n">2</i> * coupling) <i class="k">for</i> i, j <i class="k">in</i> ring.bonds]
+</span><span id="c2L15" data-n="15">    cycle += [pt.gates.rotation_x(i, <i class="n">2</i> * KICK) <i class="k">for</i> i <i class="k">in</i> range(QUBITS)]
+</span><del>    energy = (<i class="n">1</i> + qubits.pauli_x[<i class="n">0</i>]) / <i class="n">2</i>                <i class="c"># the same on every qubit</i>
+</del><ins id="c2L16" data-n="16">    cycle += [pt.gates.rotation_z(i, <i class="n">0.4</i>) <i class="k">for</i> i <i class="k">in</i> range(QUBITS)]
+</ins><ins id="c2L17" data-n="17">    energy = (<i class="n">1</i> + qubits.pauli_x[<i class="n">0</i>]) / <i class="n">2</i>
+</ins><span id="c2L18" data-n="18">    <i class="k">return</i> pt.expectation(energy, empty, pt.Circuit(cycles * cycle))
+</span><span id="c2L19" data-n="19">
+</span><span id="c2L20" data-n="20">
+</span><span id="c2L21" data-n="21"><i class="k">def</i> exact(cycles, coupling):
+</span><span id="c2L22" data-n="22">    momenta = np.pi / QUBITS * np.arange(<i class="n">1</i>, QUBITS, <i class="n">2</i>)
+</span><span id="c2L23" data-n="23">    cosine = (np.cos(<i class="n">2</i> * KICK) * np.cos(<i class="n">2</i> * coupling)
+</span><span id="c2L24" data-n="24">              + np.sin(<i class="n">2</i> * KICK) * np.sin(<i class="n">2</i> * coupling) * np.cos(momenta))
+</span><span id="c2L25" data-n="25">    angle = np.arccos(cosine)
+</span><span id="c2L26" data-n="26">    waves = np.sin(momenta) ** <i class="n">2</i> * np.sin(cycles * angle) ** <i class="n">2</i> / np.sin(angle) ** <i class="n">2</i>
+</span><span id="c2L27" data-n="27">    <i class="k">return</i> np.sin(<i class="n">2</i> * coupling) ** <i class="n">2</i> * np.mean(waves)
+</span><span id="c2L28" data-n="28">
+</span><span id="c2L29" data-n="29">
+</span><span id="c2L30" data-n="30"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c2L31" data-n="31">    print(<i class="s">"cycles   qubits that matter   E/N at J = 0.5   exact"</i>)
+</span><span id="c2L32" data-n="32">    <i class="k">for</i> cycles <i class="k">in</i> CYCLES:
+</span><span id="c2L33" data-n="33">        problem = stored_energy(cycles, <i class="n">0.5</i>)
+</span><span id="c2L34" data-n="34">        needed = problem.simulation_plan().active_qubits
+</span><span id="c2L35" data-n="35">        print(<i class="s">f"</i>{cycles:<i class="s">2d</i>}<i class="s">       </i>{needed:<i class="s">&lt;20</i>}<i class="s"> </i>{problem.compute().value:<i class="s">.6f</i>}<i class="s">"</i>
+</span><span id="c2L36" data-n="36">              <i class="s">f"</i><i class="s">         </i>{exact(cycles, <i class="n">0.5</i>):<i class="s">.6f</i>}<i class="s">"</i>)
+</span></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">2 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>2 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>2 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">cycles   qubits that matter   E/N at J = 0.5   exact
+ 1       <a href="#L33" data-to="33" title="Computed in line 33">3</a>                    <a href="#L32" data-to="32" title="Computed in line 32">0.354037</a>         <a href="#L20" data-to="26" title="Computed in lines 20 to 26">0.354037</a>
+ 2       <a href="#L33" data-to="33" title="Computed in line 33" tabindex="-1">5</a>                    <a href="#L32" data-to="32" title="Computed in line 32" tabindex="-1">0.255385</a>         <a href="#L20" data-to="26" title="Computed in lines 20 to 26" tabindex="-1">0.255385</a>
+ 3       <a href="#L33" data-to="33" title="Computed in line 33" tabindex="-1">7</a>                    <a href="#L32" data-to="32" title="Computed in line 32" tabindex="-1">0.227733</a>         <a href="#L20" data-to="26" title="Computed in lines 20 to 26" tabindex="-1">0.227733</a>
+ 4       <a href="#L33" data-to="33" title="Computed in line 33" tabindex="-1">9</a>                    <a href="#L32" data-to="32" title="Computed in line 32" tabindex="-1">0.232769</a>         <a href="#L20" data-to="26" title="Computed in lines 20 to 26" tabindex="-1">0.232769</a>
+ 8       <a href="#L33" data-to="33" title="Computed in line 33" tabindex="-1">17</a>                   <a href="#L32" data-to="32" title="Computed in line 32" tabindex="-1">0.239703</a>         <a href="#L20" data-to="26" title="Computed in lines 20 to 26" tabindex="-1">0.239703</a>
+12       <a href="#L33" data-to="33" title="Computed in line 33" tabindex="-1">25</a>                   <a href="#L32" data-to="32" title="Computed in line 32" tabindex="-1">0.234190</a>         <a href="#L20" data-to="26" title="Computed in lines 20 to 26" tabindex="-1">0.234190</a></pre><pre class="output" data-version="1" tabindex="0" hidden>cycles   qubits that matter   E/N at J = π/4   exact
+ 1       <a href="#c1L33" data-to="33" title="Computed in line 33">3</a>                    <a href="#c1L32" data-to="32" title="Computed in line 32">0.500000</a>         <a href="#c1L20" data-to="26" title="Computed in lines 20 to 26">0.500000</a>
+ 2       <a href="#c1L33" data-to="33" title="Computed in line 33" tabindex="-1">5</a>                    <a href="#c1L32" data-to="32" title="Computed in line 32" tabindex="-1">0.500000</a>         <a href="#c1L20" data-to="26" title="Computed in lines 20 to 26" tabindex="-1">0.500000</a>
+ 3       <a href="#c1L33" data-to="33" title="Computed in line 33" tabindex="-1">7</a>                    <a href="#c1L32" data-to="32" title="Computed in line 32" tabindex="-1">0.500000</a>         <a href="#c1L20" data-to="26" title="Computed in lines 20 to 26" tabindex="-1">0.500000</a>
+ 4       <a href="#c1L33" data-to="33" title="Computed in line 33" tabindex="-1">9</a>                    <a href="#c1L32" data-to="32" title="Computed in line 32" tabindex="-1">0.500000</a>         <a href="#c1L20" data-to="26" title="Computed in lines 20 to 26" tabindex="-1">0.500000</a>
+ 8       <a href="#c1L33" data-to="33" title="Computed in line 33" tabindex="-1">17</a>                   <a href="#c1L32" data-to="32" title="Computed in line 32" tabindex="-1">0.500000</a>         <a href="#c1L20" data-to="26" title="Computed in lines 20 to 26" tabindex="-1">0.500000</a>
+12       <a href="#c1L33" data-to="33" title="Computed in line 33" tabindex="-1">25</a>                   <a href="#c1L32" data-to="32" title="Computed in line 32" tabindex="-1">0.500000</a>         <a href="#c1L20" data-to="26" title="Computed in lines 20 to 26" tabindex="-1">0.500000</a></pre><pre class="output" data-version="2" tabindex="0" hidden>cycles   qubits that matter   E/N at J = 0.5   exact
+ 1       <a href="#c2L34" data-to="34" title="Computed in line 34">3</a>                    <a href="#c2L33" data-to="33" title="Computed in line 33">0.365559</a>         <a href="#c2L21" data-to="27" title="Computed in lines 21 to 27">0.354037</a>
+ 2       <a href="#c2L34" data-to="34" title="Computed in line 34" tabindex="-1">5</a>                    <a href="#c2L33" data-to="33" title="Computed in line 33" tabindex="-1">0.298785</a>         <a href="#c2L21" data-to="27" title="Computed in lines 21 to 27" tabindex="-1">0.255385</a>
+ 3       <a href="#c2L34" data-to="34" title="Computed in line 34" tabindex="-1">7</a>                    <a href="#c2L33" data-to="33" title="Computed in line 33" tabindex="-1">0.314693</a>         <a href="#c2L21" data-to="27" title="Computed in lines 21 to 27" tabindex="-1">0.227733</a>
+ 4       <a href="#c2L34" data-to="34" title="Computed in line 34" tabindex="-1">9</a>                    <a href="#c2L33" data-to="33" title="Computed in line 33" tabindex="-1">0.346752</a>         <a href="#c2L21" data-to="27" title="Computed in lines 21 to 27" tabindex="-1">0.232769</a>
+ 8       <a href="#c2L34" data-to="34" title="Computed in line 34" tabindex="-1">17</a>                   <a href="#c2L33" data-to="33" title="Computed in line 33" tabindex="-1">0.325208</a>         <a href="#c2L21" data-to="27" title="Computed in lines 21 to 27" tabindex="-1">0.239703</a>
+12       <a href="#c2L34" data-to="34" title="Computed in line 34" tabindex="-1">25</a>                   <a href="#c2L33" data-to="33" title="Computed in line 33" tabindex="-1">0.284896</a>         <a href="#c2L21" data-to="27" title="Computed in lines 21 to 27" tabindex="-1">0.234190</a></pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>The exact column is the formula of the paper, which adds up the energies of 104 free fermions. It shares the definition of the circuit with PathTube and nothing else. In each cycle the energy of a qubit becomes dependent on one more neighbour on either side, so that 25 of the 104 qubits matter after twelve cycles, and PathTube follows their complete state. Its estimated error is 0 in this case.</p></section>
+<section><h2 id="changes">Changes</h2>
+<p>Every change was made to the program above and run.</p>
+<section class="change"><h3 id="the-self-dual-point">The self-dual point</h3>
+<p>At <math><mrow><mi>J</mi><mo>=</mo><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>4</mn></mrow></math> and <math><mrow><mi>b</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>4</mn></mrow></math> the circuit looks the same if space and time are exchanged. The battery then stores exactly one half of its capacity after each of the first 51 cycles. It is full after cycle 52, when the influence of a qubit has gone around the ring, and empty after 104 cycles.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="5" style="--in: 2">KICK = -<i class="n">0.7</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="5" style="--in: 2">KICK = -np.pi / <i class="n">4</i>
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="30" style="--in: 6">    print(<i class="s">"cycles   qubits that matter   E/N at J = 0.5   exact"</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="30" style="--in: 6">    print(<i class="s">"cycles   qubits that matter   E/N at J = π/4   exact"</i>)
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="32" style="--in: 10">        problem = stored_energy(cycles, <i class="n">0.5</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="32" style="--in: 10">        problem = stored_energy(cycles, np.pi / <i class="n">4</i>)
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="34" style="--in: 10">        print(<i class="s">f"</i>{cycles:<i class="s">2d</i>}<i class="s">       </i>{needed:<i class="s">&lt;20</i>}<i class="s"> </i>{problem.compute().value:<i class="s">.6f</i>}<i class="s">"</i>
+</span><span data-n="35" style="--in: 16">              <i class="s">f"</i><i class="s">         </i>{exact(cycles, <i class="n">0.5</i>):<i class="s">.6f</i>}<i class="s">"</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="34" style="--in: 10">        print(<i class="s">f"</i>{cycles:<i class="s">2d</i>}<i class="s">       </i>{needed:<i class="s">&lt;20</i>}<i class="s"> </i>{problem.compute().value:<i class="s">.6f</i>}<i class="s">"</i>
+</span><span data-n="35" style="--in: 16">              <i class="s">f"</i><i class="s">         </i>{exact(cycles, np.pi / <i class="n">4</i>):<i class="s">.6f</i>}<i class="s">"</i>)
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>2 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">cycles   qubits that matter   E/N at J = π/4   exact
+ 1       3                    0.500000         0.500000
+ 2       5                    0.500000         0.500000
+ 3       7                    0.500000         0.500000
+ 4       9                    0.500000         0.500000
+ 8       17                   0.500000         0.500000
+12       25                   0.500000         0.500000</pre></section>
+<section class="change"><h3 id="additional-fields">Additional fields</h3>
+<p>A field along z on every qubit destroys the free fermions, and the formula does not apply any more. The program needs one more line.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="16" style="--in: 6">    energy = (<i class="n">1</i> + qubits.pauli_x[<i class="n">0</i>]) / <i class="n">2</i>                <i class="c"># the same on every qubit</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="16" style="--in: 6">    cycle += [pt.gates.rotation_z(i, <i class="n">0.4</i>) <i class="k">for</i> i <i class="k">in</i> range(QUBITS)]
+</span><span data-n="17" style="--in: 6">    energy = (<i class="n">1</i> + qubits.pauli_x[<i class="n">0</i>]) / <i class="n">2</i>
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>2 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">cycles   qubits that matter   E/N at J = 0.5   exact
+ 1       3                    0.365559         0.354037
+ 2       5                    0.298785         0.255385
+ 3       7                    0.314693         0.227733
+ 4       9                    0.346752         0.232769
+ 8       17                   0.325208         0.239703
+12       25                   0.284896         0.234190</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="dual_unitary_circuit.html"><span>Previous</span> Quantum chaos in dual-unitary circuits</a><span></span></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="quantum_battery.md">quantum_battery.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Kicked quantum battery
+
+A quantum battery stores energy in many qubits that are charged together. A paper of 2026 charges a ring of 104 qubits by kicks, gives an exact formula for the energy, and runs the circuit on a quantum processor. This program computes the energy of the same ring after each kick.
+
+- System: qubits of a processor
+- Lattice: ring
+- Evolution: circuit
+- Observable: single site
+- Size: 104 qubits
+- Compared with: exact formula
+- Paper: [S. V. Romero, X. Chen, Y. Ban, Kicked-Ising Quantum Battery, Phys. Rev. Lett. 137, 050404 (2026)](https://doi.org/10.1103/j35s-xv5k)
+
+## Model
+
+One cycle couples all neighbours on the ring and then turns every qubit:
+
+$$
+U = \exp\left( -i b \sum_i X_i \right) \exp\left( -i J \sum_i Z_i Z_{i+1} \right)
+$$
+
+The energy of the battery is that of the turning field, and the battery is empty if all qubits are in the lowest state of $X$. The stored energy per qubit is
+
+$$
+\frac{E}{N} = \frac{1 + \langle X \rangle}{2}
+$$
+
+so that it is 0 for the empty and 1 for the full battery. The paper writes the same model with X and Z exchanged.
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.3).
+
+```python
+import numpy as np
+import pathtube as pt
+
+QUBITS = 104
+KICK = -0.7
+CYCLES = (1, 2, 3, 4, 8, 12)
+
+ring = pt.Lattice([(i, (i + 1) % QUBITS) for i in range(QUBITS)])
+qubits = pt.Qubits(ring)
+empty = qubits.product_state([[1, -1]] * QUBITS)        # the lowest state of X on every qubit
+
+
+def stored_energy(cycles, coupling):
+    cycle = [pt.gates.rotation_zz(i, j, 2 * coupling) for i, j in ring.bonds]
+    cycle += [pt.gates.rotation_x(i, 2 * KICK) for i in range(QUBITS)]
+    energy = (1 + qubits.pauli_x[0]) / 2                # the same on every qubit
+    return pt.expectation(energy, empty, pt.Circuit(cycles * cycle))
+
+
+def exact(cycles, coupling):
+    momenta = np.pi / QUBITS * np.arange(1, QUBITS, 2)
+    cosine = (np.cos(2 * KICK) * np.cos(2 * coupling)
+              + np.sin(2 * KICK) * np.sin(2 * coupling) * np.cos(momenta))
+    angle = np.arccos(cosine)
+    waves = np.sin(momenta) ** 2 * np.sin(cycles * angle) ** 2 / np.sin(angle) ** 2
+    return np.sin(2 * coupling) ** 2 * np.mean(waves)
+
+
+if __name__ == "__main__":
+    print("cycles   qubits that matter   E/N at J = 0.5   exact")
+    for cycles in CYCLES:
+        problem = stored_energy(cycles, 0.5)
+        needed = problem.simulation_plan().active_qubits
+        print(f"{cycles:2d}       {needed:&lt;20} {problem.compute().value:.6f}"
+              f"         {exact(cycles, 0.5):.6f}")
+```
+
+## Output
+
+Printed by this program in 2 s on a CPU.
+
+```text
+cycles   qubits that matter   E/N at J = 0.5   exact
+ 1       3                    0.354037         0.354037
+ 2       5                    0.255385         0.255385
+ 3       7                    0.227733         0.227733
+ 4       9                    0.232769         0.232769
+ 8       17                   0.239703         0.239703
+12       25                   0.234190         0.234190
+```
+
+## Why the result is right
+
+The exact column is the formula of the paper, which adds up the energies of 104 free fermions. It shares the definition of the circuit with PathTube and nothing else. In each cycle the energy of a qubit becomes dependent on one more neighbour on either side, so that 25 of the 104 qubits matter after twelve cycles, and PathTube follows their complete state. Its estimated error is 0 in this case.
+
+## Changes
+
+Every change is made to the program above, and was run.
+
+### The self-dual point
+
+At $J = \pi/4$ and $b = -\pi/4$ the circuit looks the same if space and time are exchanged. The battery then stores exactly one half of its capacity after each of the first 51 cycles. It is full after cycle 52, when the influence of a qubit has gone around the ring, and empty after 104 cycles.
+
+```diff
+-KICK = -0.7
++KICK = -np.pi / 4
+
+-    print("cycles   qubits that matter   E/N at J = 0.5   exact")
++    print("cycles   qubits that matter   E/N at J = π/4   exact")
+
+-        problem = stored_energy(cycles, 0.5)
++        problem = stored_energy(cycles, np.pi / 4)
+
+-        print(f"{cycles:2d}       {needed:&lt;20} {problem.compute().value:.6f}"
+-              f"         {exact(cycles, 0.5):.6f}")
++        print(f"{cycles:2d}       {needed:&lt;20} {problem.compute().value:.6f}"
++              f"         {exact(cycles, np.pi / 4):.6f}")
+```
+
+Output (2 s):
+
+```text
+cycles   qubits that matter   E/N at J = π/4   exact
+ 1       3                    0.500000         0.500000
+ 2       5                    0.500000         0.500000
+ 3       7                    0.500000         0.500000
+ 4       9                    0.500000         0.500000
+ 8       17                   0.500000         0.500000
+12       25                   0.500000         0.500000
+```
+
+### Additional fields
+
+A field along z on every qubit destroys the free fermions, and the formula does not apply any more. The program needs one more line.
+
+```diff
+-    energy = (1 + qubits.pauli_x[0]) / 2                # the same on every qubit
++    cycle += [pt.gates.rotation_z(i, 0.4) for i in range(QUBITS)]
++    energy = (1 + qubits.pauli_x[0]) / 2
+```
+
+Output (2 s):
+
+```text
+cycles   qubits that matter   E/N at J = 0.5   exact
+ 1       3                    0.365559         0.354037
+ 2       5                    0.298785         0.255385
+ 3       7                    0.314693         0.227733
+ 4       9                    0.346752         0.232769
+ 8       17                   0.325208         0.239703
+12       25                   0.284896         0.234190
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#the-self-dual-point">The self-dual point</a></li><li class="depth2"><a href="#additional-fields">Additional fields</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/quantum_battery.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+{
+ "package": "63666559be5200ff",
+ "blocks": [
+  {
+   "fingerprint": "67adc7312603eb29",
+   "message": ""
+  },
+  {
+   "fingerprint": "f3f46abfc3f5ce8b",
+   "message": ""
+  },
+  {
+   "fingerprint": "3c755e663d1fa3f2",
+   "message": ""
+  },
+  {
+   "fingerprint": "67c03e74e5f968f6",
+   "message": ""
+  },
+  {
+   "fingerprint": "eb2113d69c912270",
+   "message": ""
+  },
+  {
+   "fingerprint": "e43a232bec0f1924",
+   "message": ""
+  },
+  {
+   "fingerprint": "1a188d98537b8c11",
+   "message": ""
+  },
+  {
+   "fingerprint": "e6b23dfd49a483f9",
+   "message": ""
+  },
+  {
+   "fingerprint": "5cef7bfd881aa375",
+   "message": ""
+  },
+  {
+   "fingerprint": "ae2f7175472f20ca",
+   "message": ""
+  },
+  {
+   "fingerprint": "6243ea2faa48ff0c",
+   "message": "AttributeError: module 'pathtube.gates' has no attribute 'cnot'"
+  },
+  {
+   "fingerprint": "735b7e94c6931c96",
+   "message": "ValueError: a time-dependent Hamiltonian needs a time_step, short enough to follow its changes"
+  },
+  {
+   "fingerprint": "d4a7eda189bc2707",
+   "message": ""
+  },
+  {
+   "fingerprint": "b9f041e58d6aeb3a",
+   "message": "NotImplementedError: Hamiltonian terms on more than two qubits are not supported in this version"
+  },
+  {
+   "fingerprint": "48974cf92a47d862",
+   "message": "TypeError: the evolution must be made by time_evolution() or be a Circuit, for example Circuit([gate, gate])"
+  },
+  {
+   "fingerprint": "45f1c1066e916250",
+   "message": "TypeError: float() argument must be a string or a number, not 'StateVectorResult'"
+  },
+  {
+   "fingerprint": "ff92f3666d7be8e3",
+   "message": ""
+  }
+ ],
+ "signatures": {
+  "pt": [
+   "Qubits(number_of_qubits_or_lattice)",
+   "Chain(number_of_sites)",
+   "SquareLattice(rows, columns)",
+   "TriangularLattice(rows, columns)",
+   "HoneycombLattice(rows, columns)",
+   "HeavyHexLattice(rows, columns)",
+   "KagomeLattice(rows, columns)",
+   "Lattice(bonds, number_of_sites=None, coordinates=None)",
+   "time_evolution(hamiltonian, duration, time_step=None, order=2)",
+   "Circuit(gates, number_of_qubits=None)",
+   "Circuit.from_openqasm(text)",
+   "expectation(observable, initial_state, evolution=None)",
+   "otoc(circuit, butterfly_operator, measured_operator, initial_state, order=1)"
+  ],
+  "pt.gates": [
+   "pauli_x(qubit)",
+   "pauli_y(qubit)",
+   "pauli_z(qubit)",
+   "hadamard(qubit)",
+   "rotation(letter, qubit, angle)",
+   "rotation_x(qubit, angle)",
+   "rotation_y(qubit, angle)",
+   "rotation_z(qubit, angle)",
+   "rotation_xx(first, second, angle)",
+   "rotation_yy(first, second, angle)",
+   "rotation_zz(first, second, angle)",
+   "controlled_not(control, target)",
+   "controlled_z(first, second)",
+   "iswap(first, second)",
+   "fermionic_simulation(first, second, swap_angle, phase_angle)",
+   "unitary(matrix, *qubits)"
+  ],
+  "qubits": [
+   "all_zeros()",
+   "neel_state()",
+   "computational_basis_state(bits)",
+   "product_state(single_qubit_states)"
+  ],
+  "evolution": [
+   "then(following)",
+   "adjoint()"
+  ],
+  "problem": [
+   "compute(target_error=None, max_configurations=None, memory_limit=None, method='auto', largest_window=None, selection='path_tube', qubits_per_group=4, kept_worldlines=None, random_draws=None)",
+   "time_series(target_error=None, max_configurations=None, memory_limit=None, method='auto', largest_window=None, qubits_per_group=4)",
+   "simulation_plan(qubits_per_group=4, perturbed=())",
+   "worldlines()"
+  ],
+  "result": [
+   "derivative(with_respect_to)",
+   "path_tube(time)"
+  ]
+ }
+}

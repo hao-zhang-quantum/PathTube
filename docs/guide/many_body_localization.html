@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Many-body localization | PathTube</title>
+<meta name="description" content="Interacting atoms in a quasiperiodic lattice that keep the memory of their first arrangement, as in the cold-atom experiment of 2015.">
+<link rel="alternate" type="text/markdown" href="many_body_localization.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.3</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><ul><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html" aria-current="page">Many-body localization</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#without-disorder">Without disorder</a></li><li class="depth2"><a href="#random-fields-on-a-chain-of-spins">Random fields on a chain of spins</a></li></ul></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.3</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Landmark papers</p><h1>Many-body localization</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">A system of many interacting particles usually forgets how it started and comes to thermal equilibrium. Disorder can prevent this, even with interactions. In 2015 cold atoms showed it for the first time: they began on every second site of a lattice, and the difference between even and odd sites did not disappear. This program follows five interacting fermions with spin on ten sites.</p><p class="paper">Paper: <a href="https://doi.org/10.1126/science.aaa7432">M. Schreiber et al., Observation of many-body localization of interacting fermions in a quasirandom optical lattice, Science 349, 842 (2015)</a></p>
+<dl class="facts"><div><dt>Size</dt><dd>20 qubits</dd></div><div><dt>Run time</dt><dd>26 s</dd></div><div><dt>Compared with</dt><dd>matrix diagonalization</dd></div><div><dt>Evolution</dt><dd>constant Hamiltonian</dd></div><div><dt>Observable</dt><dd>average over all sites</dd></div></dl>
+<figure id="figure" data-figure="many_body_localization">
+<div class="control"><label for="setting">Repulsion</label><input type="range" id="setting" min="0" max="3" value="2" aria-valuetext="U = 4 J">
+<output for="setting"><math><mrow><mi>U</mi><mo>=</mo><mn>4</mn><mspace width="0.17em"/><mi>J</mi></mrow></math></output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the imbalance, time Jt to the right and disorder Δ/J upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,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" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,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" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="50" y="26" width="300" height="230"/><text x="51.9" y="272" text-anchor="middle">0</text><text x="125.9" y="272" text-anchor="middle">5</text><text x="200.0" y="272" text-anchor="middle">10</text><text x="274.1" y="272" text-anchor="middle">15</text><text x="348.1" y="272" text-anchor="middle">20</text><text x="44" y="249.2" dy="0.35em" text-anchor="end">0</text><text x="44" y="195.1" dy="0.35em" text-anchor="end">2</text><text x="44" y="141.0" dy="0.35em" text-anchor="end">4</text><text x="44" y="86.9" dy="0.35em" text-anchor="end">6</text><text x="44" y="32.8" dy="0.35em" text-anchor="end">8</text><path class="axis" d="M51.9 256v-5M51.9 26v5M125.9 256v-5M125.9 26v5M200.0 256v-5M200.0 26v5M274.1 256v-5M274.1 26v5M348.1 256v-5M348.1 26v5M50 249.2h5M350 249.2h-5M50 195.1h5M350 195.1h-5M50 141.0h5M350 141.0h-5M50 86.9h5M350 86.9h-5M50 32.8h5M350 32.8h-5"/><text class="label" x="200.0" y="291" text-anchor="middle">time <tspan font-style="italic">J</tspan><tspan font-style="italic">t</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">disorder <tspan font-style="italic">Δ</tspan>/<tspan font-style="italic">J</tspan></text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUfQ4ogRYwgRo0gSI8gSZEhSpMhTJUhTZYhT5giUJoiUpwiU54iVaAiVqEjV6MjWaUjWqcjXKkjXaskX6wkYK4kYrAkY7IlZbQlZrUmaLcmabkma7snbL0nbr4ob8ApccIpcsMqdMUrdccrd8gsecoteswufM0vfc8xf9AygNEzgtM1hNQ2hdU4h9c5iNg7itk9i9o+jdtAj9xCkN1Ekt5Gk99HleBJluFLmOJNmeNPm+RRneVTnuVVoOZXoedZo+hbpOhdpulfp+piqepkqutmrOxorexqr+1ssO1vsu5xs+5zte91tu93t/B6ufB8uvF+vPGAvfKDv/KFwPOHwfOKw/SMxPSOxvWRx/WTyPWWyvaYy/abzPadzvegz/ei0Pel0ven0/iq1Pis1fiv1/ix2Pi02fi32vi53Pm83fm/3vnB3/nE4fnG4vnJ4/nM5PnO5fnR5/nU6PnW6fnZ6vnc6/ne7Pnh7fjj7/jm8Pjp8fjr8vju8/jx9Pjz9vj29/j39fL38+/38uz38On27+b27eP27OD26t316dr159f15tT05ND048304crz4Mfz3sTz3cHz277y2rvy2Ljx17Xx1bLx06/w0qzw0Knwz6bvzaPvy6Duyp3uyJruxpftxZTtw5HswY/swIzrvonrvIbqu4TquYHpt3/ptXzotHrosnfnsHXnrnLmrHDmqm7lqWvlp2nkpWfko2TjoWLjn2DinV7inFvhmlnhmFfgllXglFPfklHekE/ej03djUvci0nciUfbh0XahUPZg0HYgkDXgD7WfjzVfDrUejnTeTfSdzXRdTTQdDLOcjHNcC/Mby7KbSzJayvIairGaCnFZyjDZSfBZCbAYiW+YSW9YCS7XiO6XSK4WyK2WiG1WSGzVyCxViCwVR+uUx+sUh6rUR6pUB6nTh2mTR2kTB2iShyhSRyfSBydRxycRRuaRBuYQxuWQhuVQRuTPxqRPhqQPRqOPBqMOxqLORmJOBmHNxmGNhmENRiCMxiBMhh/MRfN0db75qjPAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEWZ2/+Y2f+W1/+U1v+S1P6Q0/6O0f2Mz/2KzvyIzPyGy/uEyfqCx/qAxvl+xPh8w/h6wfd4v/d3vvZ1vPVzu/RxufRvt/NttvJrtPFps/FosfBmr+9kru5irO1gquxfqetdp+pbpulapOhYoudWoeZVn+VTneRSnONQmuFPmeBOl99Mld1LlNxKktpJkNhIj9dHjdVGjNRFitJEiNBDh89Chc1BhMtAgslAgMg/f8Y+fcQ9fMI9esA8eb87d707drs6dLk6crc5cbU4b7M4brE3bK83a602aqs2aKk1Z6c1ZaU0ZKM0YqE0YZ8zX5wzXpoyXZgyW5YxWpQxWZIxV5AwVo0wVYsvU4kvUocvUYQuUIIuToAuTX0tTHstS3gtSnYsSHQsR3EsRm8sRWwsRGorQ2grQmUrQGMrP2AqPl4qPVsqPFkqO1YpOlQpOVIpOE8pN00pNkooNUgoM0YoMkMoMUEnMD4nLzwnLjonLTcmLDUmKzMmKjAlKS4lKCwlJykrJyQtJyQvKCQxKSQzKSQ1KiQ4KyQ6KyQ8LCQ+LCRALSVCLiVELiVHLyVJMCVLMCVNMSVPMSVRMiRTMyRWMyRYNCRaNSRcNSReNiRgNiRiNyRlOCRnOCRpOSRrOiRtOyRvOyRxPCRzPSR1PiR3PiR6PyR8QCR+QSSAQiSCQyWERCWGRSWIRiWKRyWLSCWNSSaPSiaRSyaTTCaVTSeXTyeZUCebUSedUiifUyihVCiiVimkVymmWCmoWSqqWyqsXCutXSuvXyyxYCyzYS20Yy22ZC64ZS+6Zy+7aDC9ajG/azHAbTLCbjPEcDTFcTXHczbIdDfKdjjMeDnNeTrOezvQfD3Rfj7TgD/UgkHVg0LWhUTYh0XZiUfai0nbjErcjkzdkE7ekk/flFHgllPhl1XimVbjm1jknVrln1zmoV3mo1/npWHop2PpqWXqqmfqrGnrrmrssGztsm7ttHDutnLvuHTwunbwvHjxvnnywHvywn3zw3/0xYH0x4P1yYRcYmuiFPlAAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">−1</text><path class="axis" d="M373 198.0h-4"/><text x="378" y="198.0" dy="0.35em">−0.5</text><path class="axis" d="M373 141.0h-4"/><text x="378" y="141.0" dy="0.35em">0</text><path class="axis" d="M373 84.0h-4"/><text x="378" y="84.0" dy="0.35em">0.5</text><path class="axis" d="M373 26.0h-4"/><text x="378" y="26.0" dy="0.35em">1</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle">imbalance</text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="imbalance at late times against disorder Δ/J: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="50" y="26" width="370" height="230"/><text x="50.0" y="272" text-anchor="middle">0</text><text x="142.5" y="272" text-anchor="middle">2</text><text x="235.0" y="272" text-anchor="middle">4</text><text x="327.5" y="272" text-anchor="middle">6</text><text x="420.0" y="272" text-anchor="middle">8</text><text x="44" y="235.1" dy="0.35em" text-anchor="end">0</text><text x="44" y="193.3" dy="0.35em" text-anchor="end">0.2</text><text x="44" y="151.5" dy="0.35em" text-anchor="end">0.4</text><text x="44" y="109.6" dy="0.35em" text-anchor="end">0.6</text><text x="44" y="67.8" dy="0.35em" text-anchor="end">0.8</text><text x="44" y="26.0" dy="0.35em" text-anchor="end">1</text><path class="axis" d="M50.0 256v-5M50.0 26v5M142.5 256v-5M142.5 26v5M235.0 256v-5M235.0 26v5M327.5 256v-5M327.5 26v5M420.0 256v-5M420.0 26v5M50 235.1h5M420 235.1h-5M50 193.3h5M420 193.3h-5M50 151.5h5M420 151.5h-5M50 109.6h5M420 109.6h-5M50 67.8h5M420 67.8h-5M50 26.0h5M420 26.0h-5"/><text class="label" x="235.0" y="291" text-anchor="middle">disorder <tspan font-style="italic">Δ</tspan>/<tspan font-style="italic">J</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">imbalance at late times</text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M47.0 232.1h6v6h-6zM70.1 229.6h6v6h-6zM93.2 226.4h6v6h-6zM116.4 219.5h6v6h-6zM139.5 213.7h6v6h-6zM162.6 200.3h6v6h-6zM185.8 182.9h6v6h-6zM208.9 158.1h6v6h-6zM232.0 136.9h6v6h-6zM255.1 122.8h6v6h-6zM278.2 113.3h6v6h-6zM301.4 108.0h6v6h-6zM324.5 98.1h6v6h-6zM347.6 90.1h6v6h-6zM370.8 84.5h6v6h-6zM393.9 80.5h6v6h-6zM417.0 79.6h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M50.0 235.1L73.1 232.6L96.2 229.4L119.4 222.5L142.5 216.7L165.6 203.4L188.8 185.9L211.9 161.1L235.0 140.0L258.1 125.9L281.2 116.4L304.4 111.1L327.5 101.2L350.6 93.1L373.8 87.6L396.9 83.5L420.0 82.7"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Imbalance between even and odd sites for all times and depths of the disorder. (b) The imbalance averaged over the times from <math><mrow><mn>10</mn><mo lspace="0" rspace="0">/</mo><mi>J</mi></mrow></math> to <span class="kept"><math><mrow><mn>20</mn><mo lspace="0" rspace="0">/</mo><mi>J</mi></mrow></math>.</span> Without disorder it is close to zero. The estimated errors are at most 0.004.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>The atoms have two spin states, hop between neighbouring sites and repel each other if both spin states are on the same site. A second lattice whose period does not fit to the first one plays the part of the disorder:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>H</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>J</mi><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>σ</mi></mrow></munder><mrow><mo stretchy="true">(</mo><msubsup><mi>c</mi><mrow><mi>i</mi><mi>σ</mi></mrow><mo lspace="0" rspace="0">†</mo></msubsup><msub><mi>c</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>σ</mi></mrow></msub><mo>+</mo><mtext>h.c.</mtext><mo stretchy="true">)</mo></mrow><mo>+</mo><mi>Δ</mi><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>σ</mi></mrow></munder><mspace width="0.17em"/><mi>cos</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mn>2</mn><mi>π</mi><mi>β</mi><mi>i</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mspace width="0.17em"/><msub><mi>n</mi><mrow><mi>i</mi><mi>σ</mi></mrow></msub><mo>+</mo><mi>U</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>n</mi><mrow><mi>i</mi><mo>↑</mo></mrow></msub><msub><mi>n</mi><mrow><mi>i</mi><mo>↓</mo></mrow></msub></mrow></math></div>
+<p>Here <math><mrow><mi>β</mi><mo>=</mo><mn>532</mn><mo lspace="0" rspace="0">/</mo><mn>738</mn></mrow></math> is the ratio of the two wavelengths in the experiment. The measured value is the imbalance of the atoms on even and odd sites:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>I</mi><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mtext>even</mtext></msub><mo>−</mo><msub><mi>N</mi><mtext>odd</mtext></msub></mrow><mrow><msub><mi>N</mi><mtext>even</mtext></msub><mo>+</mo><msub><mi>N</mi><mtext>odd</mtext></msub></mrow></mfrac></mrow></math></div>
+<p>In one dimension fermions become spins through the transformation of Jordan and Wigner. The two spin states form two chains of qubits, an atom is a qubit in <span class="kept"><math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math>,</span> and the repulsion couples the two chains like the rungs of a ladder.</p></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">Without disorder</option><option value="2">Random fields on a chain of spins</option></select></label>
+<a href="many_body_localization.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">from</i> itertools <i class="k">import</i> combinations
+</span><span id="L2" data-n="2">
+</span><span id="L3" data-n="3"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L4" data-n="4"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L5" data-n="5">
+</span><span id="L6" data-n="6">SITES, RATIO = <i class="n">10</i>, <i class="n">532</i> / <i class="n">738</i>
+</span><span id="L7" data-n="7">UP, DOWN = (<i class="n">0</i>, <i class="n">4</i>, <i class="n">8</i>), (<i class="n">2</i>, <i class="n">6</i>)                            <i class="c"># the first arrangement of the atoms</i>
+</span><span id="L8" data-n="8">TIMES = (<i class="n">1</i>, <i class="n">5</i>, <i class="n">10</i>, <i class="n">20</i>)
+</span><span id="L9" data-n="9">
+</span><span id="L10" data-n="10">legs = [(i + leg, i + <i class="n">1</i> + leg) <i class="k">for</i> leg <i class="k">in</i> (<i class="n">0</i>, SITES) <i class="k">for</i> i <i class="k">in</i> range(SITES - <i class="n">1</i>)]
+</span><span id="L11" data-n="11">rungs = [(i, i + SITES) <i class="k">for</i> i <i class="k">in</i> range(SITES)]
+</span><span id="L12" data-n="12">qubits = pt.Qubits(pt.Lattice(legs + rungs))
+</span><span id="L13" data-n="13">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="L14" data-n="14">atoms = [(<i class="n">1</i> - z[site]) / <i class="n">2</i> <i class="k">for</i> site <i class="k">in</i> range(<i class="n">2</i> * SITES)]
+</span><span id="L15" data-n="15">
+</span><span id="L16" data-n="16">
+</span><span id="L17" data-n="17"><i class="k">def</i> hamiltonian(depth, repulsion):
+</span><span id="L18" data-n="18">    hopping = -sum(x[i] * x[j] + y[i] * y[j] <i class="k">for</i> i, j <i class="k">in</i> legs) / <i class="n">2</i>
+</span><span id="L19" data-n="19">    disorder = depth * sum(np.cos(<i class="n">2</i> * np.pi * RATIO * i) * (atoms[i] + atoms[j]) <i class="k">for</i> i, j <i class="k">in</i> rungs)
+</span><span id="L20" data-n="20">    <i class="k">return</i> hopping + disorder + repulsion * sum(atoms[i] * atoms[j] <i class="k">for</i> i, j <i class="k">in</i> rungs)
+</span><span id="L21" data-n="21">
+</span><span id="L22" data-n="22">
+</span><span id="L23" data-n="23"><i class="k">def</i> imbalance(depth, repulsion):
+</span><span id="L24" data-n="24">    <i class="s">"""Its values at all times, in steps of 1/40."""</i>
+</span><span id="L25" data-n="25">    start = qubits.computational_basis_state([int(site <i class="k">in</i> UP) <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="L26" data-n="26">                                             + [int(site <i class="k">in</i> DOWN) <i class="k">for</i> site <i class="k">in</i> range(SITES)])
+</span><span id="L27" data-n="27">    difference = sum((-<i class="n">1</i>) ** i * (atoms[i] + atoms[j]) <i class="k">for</i> i, j <i class="k">in</i> rungs) / len(UP + DOWN)
+</span><span id="L28" data-n="28">    evolution = pt.time_evolution(hamiltonian(depth, repulsion), max(TIMES), time_step=<i class="n">1</i> / <i class="n">40</i>)
+</span><span id="L29" data-n="29">    <i class="k">return</i> pt.expectation(difference, start, evolution).time_series(target_error=<i class="n">0.01</i>)
+</span><span id="L30" data-n="30">
+</span><span id="L31" data-n="31">
+</span><span id="L32" data-n="32"><i class="k">def</i> one_kind(depth, start):
+</span><span id="L33" data-n="33">    <i class="s">"""Matrix, occupied sites and first arrangement for the atoms in one spin state."""</i>
+</span><span id="L34" data-n="34">    arrangements = list(combinations(range(SITES), len(start)))
+</span><span id="L35" data-n="35">    matrix = np.zeros((len(arrangements), len(arrangements)))
+</span><span id="L36" data-n="36">    <i class="k">for</i> column, sites <i class="k">in</i> enumerate(arrangements):
+</span><span id="L37" data-n="37">        matrix[column, column] = depth * sum(np.cos(<i class="n">2</i> * np.pi * RATIO * i) <i class="k">for</i> i <i class="k">in</i> sites)
+</span><span id="L38" data-n="38">        <i class="k">for</i> old <i class="k">in</i> sites:
+</span><span id="L39" data-n="39">            new = tuple(sorted(set(sites) - {old} | {old + <i class="n">1</i>}))
+</span><span id="L40" data-n="40">            <i class="k">if</i> new <i class="k">in</i> arrangements <i class="k">and</i> len(new) == len(sites):
+</span><span id="L41" data-n="41">                matrix[arrangements.index(new), column] = matrix[column, arrangements.index(new)] = -<i class="n">1</i>
+</span><span id="L42" data-n="42">    occupied = np.array([[site <i class="k">in</i> sites <i class="k">for</i> site <i class="k">in</i> range(SITES)] <i class="k">for</i> sites <i class="k">in</i> arrangements], float)
+</span><span id="L43" data-n="43">    <i class="k">return</i> matrix, occupied, arrangements.index(start)
+</span><span id="L44" data-n="44">
+</span><span id="L45" data-n="45">
+</span><span id="L46" data-n="46"><i class="k">def</i> exact(depth, repulsion):
+</span><span id="L47" data-n="47">    <i class="s">"""The same with fermions, from a matrix for all arrangements of the five atoms."""</i>
+</span><span id="L48" data-n="48">    first, first_sites, first_start = one_kind(depth, UP)
+</span><span id="L49" data-n="49">    second, second_sites, second_start = one_kind(depth, DOWN)
+</span><span id="L50" data-n="50">    matrix = np.kron(first, np.eye(len(second))) + np.kron(np.eye(len(first)), second)
+</span><span id="L51" data-n="51">    matrix += repulsion * np.diag((first_sites @ second_sites.T).ravel())
+</span><span id="L52" data-n="52">    levels, waves = np.linalg.eigh(matrix)
+</span><span id="L53" data-n="53">    sign = (-<i class="n">1.0</i>) ** np.arange(SITES)
+</span><span id="L54" data-n="54">    difference = np.add.outer(first_sites @ sign, second_sites @ sign).ravel() / len(UP + DOWN)
+</span><span id="L55" data-n="55">    start = waves[first_start * len(second) + second_start]
+</span><span id="L56" data-n="56">    <i class="k">return</i> [np.abs(waves @ (np.exp(-<i class="n">1j</i> * levels * time) * start)) ** <i class="n">2</i> @ difference <i class="k">for</i> time <i class="k">in</i> TIMES]
+</span><span id="L57" data-n="57">
+</span><span id="L58" data-n="58">
+</span><span id="L59" data-n="59"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L60" data-n="60">    print(<i class="s">"depth   repulsion   time   imbalance   estimated error   exact"</i>)
+</span><span id="L61" data-n="61">    <i class="k">for</i> depth, repulsion <i class="k">in</i> ((<i class="n">0.0</i>, <i class="n">4.0</i>), (<i class="n">6.0</i>, <i class="n">0.0</i>), (<i class="n">6.0</i>, <i class="n">4.0</i>)):
+</span><span id="L62" data-n="62">        series = imbalance(depth, repulsion)
+</span><span id="L63" data-n="63">        <i class="k">for</i> time, reference <i class="k">in</i> zip(TIMES, exact(depth, repulsion)):
+</span><span id="L64" data-n="64">            step = round(<i class="n">40</i> * time)
+</span><span id="L65" data-n="65">            print(<i class="s">f"</i>{depth:<i class="s">.0f</i>}<i class="s"> J     </i>{repulsion:<i class="s">.0f</i>}<i class="s"> J         </i>{time:<i class="s">2d</i>}<i class="s">/J   </i><i class="s">"</i>
+</span><span id="L66" data-n="66">                  <i class="s">f"</i>{series.values[step]:<i class="s">+.4f</i>}<i class="s">     </i>{series.estimated_errors[step]:<i class="s">.4f</i>}<i class="s">"</i>
+</span><span id="L67" data-n="67">                  <i class="s">f"</i><i class="s">            </i>{reference:<i class="s">+.4f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: Without disorder" hidden><code><span id="c1L1" data-n="1"><i class="k">from</i> itertools <i class="k">import</i> combinations
+</span><span id="c1L2" data-n="2">
+</span><span id="c1L3" data-n="3"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L4" data-n="4"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L5" data-n="5">
+</span><span id="c1L6" data-n="6">SITES, RATIO = <i class="n">10</i>, <i class="n">532</i> / <i class="n">738</i>
+</span><span id="c1L7" data-n="7">UP, DOWN = (<i class="n">0</i>, <i class="n">4</i>, <i class="n">8</i>), (<i class="n">2</i>, <i class="n">6</i>)                            <i class="c"># the first arrangement of the atoms</i>
+</span><del>TIMES = (<i class="n">1</i>, <i class="n">5</i>, <i class="n">10</i>, <i class="n">20</i>)
+</del><ins id="c1L8" data-n="8">TIMES = (<i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1</i>, <i class="n">1.5</i>)
+</ins><span id="c1L9" data-n="9">
+</span><span id="c1L10" data-n="10">legs = [(i + leg, i + <i class="n">1</i> + leg) <i class="k">for</i> leg <i class="k">in</i> (<i class="n">0</i>, SITES) <i class="k">for</i> i <i class="k">in</i> range(SITES - <i class="n">1</i>)]
+</span><span id="c1L11" data-n="11">rungs = [(i, i + SITES) <i class="k">for</i> i <i class="k">in</i> range(SITES)]
+</span><span id="c1L12" data-n="12">qubits = pt.Qubits(pt.Lattice(legs + rungs))
+</span><span id="c1L13" data-n="13">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c1L14" data-n="14">atoms = [(<i class="n">1</i> - z[site]) / <i class="n">2</i> <i class="k">for</i> site <i class="k">in</i> range(<i class="n">2</i> * SITES)]
+</span><span id="c1L15" data-n="15">
+</span><span id="c1L16" data-n="16">
+</span><span id="c1L17" data-n="17"><i class="k">def</i> hamiltonian(depth, repulsion):
+</span><span id="c1L18" data-n="18">    hopping = -sum(x[i] * x[j] + y[i] * y[j] <i class="k">for</i> i, j <i class="k">in</i> legs) / <i class="n">2</i>
+</span><span id="c1L19" data-n="19">    disorder = depth * sum(np.cos(<i class="n">2</i> * np.pi * RATIO * i) * (atoms[i] + atoms[j]) <i class="k">for</i> i, j <i class="k">in</i> rungs)
+</span><span id="c1L20" data-n="20">    <i class="k">return</i> hopping + disorder + repulsion * sum(atoms[i] * atoms[j] <i class="k">for</i> i, j <i class="k">in</i> rungs)
+</span><span id="c1L21" data-n="21">
+</span><span id="c1L22" data-n="22">
+</span><span id="c1L23" data-n="23"><i class="k">def</i> imbalance(depth, repulsion):
+</span><span id="c1L24" data-n="24">    <i class="s">"""Its values at all times, in steps of 1/40."""</i>
+</span><span id="c1L25" data-n="25">    start = qubits.computational_basis_state([int(site <i class="k">in</i> UP) <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="c1L26" data-n="26">                                             + [int(site <i class="k">in</i> DOWN) <i class="k">for</i> site <i class="k">in</i> range(SITES)])
+</span><del>    difference = sum((-<i class="n">1</i>) ** i * (atoms[i] + atoms[j]) <i class="k">for</i> i, j <i class="k">in</i> rungs) / len(UP + DOWN)
+</del><ins id="c1L27" data-n="27">    difference = atoms[<i class="n">4</i>] + atoms[<i class="n">4</i> + SITES] - atoms[<i class="n">5</i>] - atoms[<i class="n">5</i> + SITES]
+</ins><span id="c1L28" data-n="28">    evolution = pt.time_evolution(hamiltonian(depth, repulsion), max(TIMES), time_step=<i class="n">1</i> / <i class="n">40</i>)
+</span><span id="c1L29" data-n="29">    <i class="k">return</i> pt.expectation(difference, start, evolution).time_series(target_error=<i class="n">0.01</i>)
+</span><span id="c1L30" data-n="30">
+</span><span id="c1L31" data-n="31">
+</span><span id="c1L32" data-n="32"><i class="k">def</i> one_kind(depth, start):
+</span><span id="c1L33" data-n="33">    <i class="s">"""Matrix, occupied sites and first arrangement for the atoms in one spin state."""</i>
+</span><span id="c1L34" data-n="34">    arrangements = list(combinations(range(SITES), len(start)))
+</span><span id="c1L35" data-n="35">    matrix = np.zeros((len(arrangements), len(arrangements)))
+</span><span id="c1L36" data-n="36">    <i class="k">for</i> column, sites <i class="k">in</i> enumerate(arrangements):
+</span><span id="c1L37" data-n="37">        matrix[column, column] = depth * sum(np.cos(<i class="n">2</i> * np.pi * RATIO * i) <i class="k">for</i> i <i class="k">in</i> sites)
+</span><span id="c1L38" data-n="38">        <i class="k">for</i> old <i class="k">in</i> sites:
+</span><span id="c1L39" data-n="39">            new = tuple(sorted(set(sites) - {old} | {old + <i class="n">1</i>}))
+</span><span id="c1L40" data-n="40">            <i class="k">if</i> new <i class="k">in</i> arrangements <i class="k">and</i> len(new) == len(sites):
+</span><span id="c1L41" data-n="41">                matrix[arrangements.index(new), column] = matrix[column, arrangements.index(new)] = -<i class="n">1</i>
+</span><span id="c1L42" data-n="42">    occupied = np.array([[site <i class="k">in</i> sites <i class="k">for</i> site <i class="k">in</i> range(SITES)] <i class="k">for</i> sites <i class="k">in</i> arrangements], float)
+</span><span id="c1L43" data-n="43">    <i class="k">return</i> matrix, occupied, arrangements.index(start)
+</span><span id="c1L44" data-n="44">
+</span><span id="c1L45" data-n="45">
+</span><span id="c1L46" data-n="46"><i class="k">def</i> exact(depth, repulsion):
+</span><span id="c1L47" data-n="47">    <i class="s">"""The same with fermions, from a matrix for all arrangements of the five atoms."""</i>
+</span><span id="c1L48" data-n="48">    first, first_sites, first_start = one_kind(depth, UP)
+</span><span id="c1L49" data-n="49">    second, second_sites, second_start = one_kind(depth, DOWN)
+</span><span id="c1L50" data-n="50">    matrix = np.kron(first, np.eye(len(second))) + np.kron(np.eye(len(first)), second)
+</span><span id="c1L51" data-n="51">    matrix += repulsion * np.diag((first_sites @ second_sites.T).ravel())
+</span><span id="c1L52" data-n="52">    levels, waves = np.linalg.eigh(matrix)
+</span><span id="c1L53" data-n="53">    sign = (-<i class="n">1.0</i>) ** np.arange(SITES)
+</span><span id="c1L54" data-n="54">    difference = np.add.outer(first_sites @ sign, second_sites @ sign).ravel() / len(UP + DOWN)
+</span><span id="c1L55" data-n="55">    start = waves[first_start * len(second) + second_start]
+</span><span id="c1L56" data-n="56">    <i class="k">return</i> [np.abs(waves @ (np.exp(-<i class="n">1j</i> * levels * time) * start)) ** <i class="n">2</i> @ difference <i class="k">for</i> time <i class="k">in</i> TIMES]
+</span><span id="c1L57" data-n="57">
+</span><span id="c1L58" data-n="58">
+</span><span id="c1L59" data-n="59"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L60" data-n="60">    print(<i class="s">"depth   repulsion   time   imbalance   estimated error   exact"</i>)
+</span><del>    <i class="k">for</i> depth, repulsion <i class="k">in</i> ((<i class="n">0.0</i>, <i class="n">4.0</i>), (<i class="n">6.0</i>, <i class="n">0.0</i>), (<i class="n">6.0</i>, <i class="n">4.0</i>)):
+</del><ins id="c1L61" data-n="61">    <i class="k">for</i> depth, repulsion <i class="k">in</i> ((<i class="n">0.0</i>, <i class="n">0.0</i>),):
+</ins><span id="c1L62" data-n="62">        series = imbalance(depth, repulsion)
+</span><del>        <i class="k">for</i> time, reference <i class="k">in</i> zip(TIMES, exact(depth, repulsion)):
+</del><ins id="c1L63" data-n="63">        angles = np.linspace(<i class="n">0</i>, np.pi, <i class="n">1001</i>)
+</ins><ins id="c1L64" data-n="64">        bessel = [np.trapezoid(np.cos(<i class="n">4</i> * time * np.sin(angles)), angles) / np.pi <i class="k">for</i> time <i class="k">in</i> TIMES]
+</ins><ins id="c1L65" data-n="65">        <i class="k">for</i> time, reference <i class="k">in</i> zip(TIMES, bessel):
+</ins><span id="c1L66" data-n="66">            step = round(<i class="n">40</i> * time)
+</span><del>            print(<i class="s">f"</i>{depth:<i class="s">.0f</i>}<i class="s"> J     </i>{repulsion:<i class="s">.0f</i>}<i class="s"> J         </i>{time:<i class="s">2d</i>}<i class="s">/J   </i><i class="s">"</i>
+</del><ins id="c1L67" data-n="67">            print(<i class="s">f"</i>{depth:<i class="s">.0f</i>}<i class="s"> J     </i>{repulsion:<i class="s">.0f</i>}<i class="s"> J       </i>{time:<i class="s">.2f</i>}<i class="s">/J   </i><i class="s">"</i>
+</ins><span id="c1L68" data-n="68">                  <i class="s">f"</i>{series.values[step]:<i class="s">+.4f</i>}<i class="s">     </i>{series.estimated_errors[step]:<i class="s">.4f</i>}<i class="s">"</i>
+</span><span id="c1L69" data-n="69">                  <i class="s">f"</i><i class="s">            </i>{reference:<i class="s">+.4f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: Random fields on a chain of spins" hidden><code><span id="c2L1" data-n="1"><i class="k">from</i> itertools <i class="k">import</i> combinations
+</span><span id="c2L2" data-n="2">
+</span><span id="c2L3" data-n="3"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L4" data-n="4"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L5" data-n="5">
+</span><span id="c2L6" data-n="6">SITES, RATIO = <i class="n">10</i>, <i class="n">532</i> / <i class="n">738</i>
+</span><span id="c2L7" data-n="7">UP, DOWN = (<i class="n">0</i>, <i class="n">4</i>, <i class="n">8</i>), (<i class="n">2</i>, <i class="n">6</i>)                            <i class="c"># the first arrangement of the atoms</i>
+</span><span id="c2L8" data-n="8">TIMES = (<i class="n">1</i>, <i class="n">5</i>, <i class="n">10</i>, <i class="n">20</i>)
+</span><span id="c2L9" data-n="9">
+</span><span id="c2L10" data-n="10">legs = [(i + leg, i + <i class="n">1</i> + leg) <i class="k">for</i> leg <i class="k">in</i> (<i class="n">0</i>, SITES) <i class="k">for</i> i <i class="k">in</i> range(SITES - <i class="n">1</i>)]
+</span><span id="c2L11" data-n="11">rungs = [(i, i + SITES) <i class="k">for</i> i <i class="k">in</i> range(SITES)]
+</span><span id="c2L12" data-n="12">qubits = pt.Qubits(pt.Lattice(legs + rungs))
+</span><span id="c2L13" data-n="13">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c2L14" data-n="14">atoms = [(<i class="n">1</i> - z[site]) / <i class="n">2</i> <i class="k">for</i> site <i class="k">in</i> range(<i class="n">2</i> * SITES)]
+</span><span id="c2L15" data-n="15">
+</span><span id="c2L16" data-n="16">
+</span><span id="c2L17" data-n="17"><i class="k">def</i> hamiltonian(depth, repulsion):
+</span><span id="c2L18" data-n="18">    hopping = -sum(x[i] * x[j] + y[i] * y[j] <i class="k">for</i> i, j <i class="k">in</i> legs) / <i class="n">2</i>
+</span><span id="c2L19" data-n="19">    disorder = depth * sum(np.cos(<i class="n">2</i> * np.pi * RATIO * i) * (atoms[i] + atoms[j]) <i class="k">for</i> i, j <i class="k">in</i> rungs)
+</span><span id="c2L20" data-n="20">    <i class="k">return</i> hopping + disorder + repulsion * sum(atoms[i] * atoms[j] <i class="k">for</i> i, j <i class="k">in</i> rungs)
+</span><span id="c2L21" data-n="21">
+</span><span id="c2L22" data-n="22">
+</span><del><i class="k">def</i> imbalance(depth, repulsion):
+</del><del>    <i class="s">"""Its values at all times, in steps of 1/40."""</i>
+</del><del>    start = qubits.computational_basis_state([int(site <i class="k">in</i> UP) <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</del><del>                                             + [int(site <i class="k">in</i> DOWN) <i class="k">for</i> site <i class="k">in</i> range(SITES)])
+</del><del>    difference = sum((-<i class="n">1</i>) ** i * (atoms[i] + atoms[j]) <i class="k">for</i> i, j <i class="k">in</i> rungs) / len(UP + DOWN)
+</del><del>    evolution = pt.time_evolution(hamiltonian(depth, repulsion), max(TIMES), time_step=<i class="n">1</i> / <i class="n">40</i>)
+</del><del>    <i class="k">return</i> pt.expectation(difference, start, evolution).time_series(target_error=<i class="n">0.01</i>)
+</del><ins id="c2L23" data-n="23"><i class="k">def</i> staggered(strength, spins=<i class="n">16</i>):
+</ins><ins id="c2L24" data-n="24">    qubits = pt.Qubits(pt.Chain(spins))
+</ins><ins id="c2L25" data-n="25">    x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</ins><ins id="c2L26" data-n="26">    fields = np.random.default_rng(<i class="n">1</i>).uniform(-strength, strength, spins)
+</ins><ins id="c2L27" data-n="27">    chain = sum(x[i] * x[j] + y[i] * y[j] + z[i] * z[j] <i class="k">for</i> i, j <i class="k">in</i> qubits.lattice.bonds) / <i class="n">4</i>
+</ins><ins id="c2L28" data-n="28">    disorder = sum(h * s <i class="k">for</i> h, s <i class="k">in</i> zip(fields, z)) / <i class="n">2</i>
+</ins><ins id="c2L29" data-n="29">    evolution = pt.time_evolution(chain + disorder, max(TIMES), time_step=<i class="n">1</i> / <i class="n">40</i>)
+</ins><ins id="c2L30" data-n="30">    start = qubits.computational_basis_state([i % <i class="n">2</i> <i class="k">for</i> i <i class="k">in</i> range(spins)])
+</ins><ins id="c2L31" data-n="31">    difference = sum((-<i class="n">1</i>) ** i * z[i] <i class="k">for</i> i <i class="k">in</i> range(spins)) / spins
+</ins><ins id="c2L32" data-n="32">    <i class="k">return</i> pt.expectation(difference, start, evolution).time_series(target_error=<i class="n">0.01</i>)
+</ins><span id="c2L33" data-n="33">
+</span><span id="c2L34" data-n="34">
+</span><span id="c2L35" data-n="35"><i class="k">def</i> one_kind(depth, start):
+</span><span id="c2L36" data-n="36">    <i class="s">"""Matrix, occupied sites and first arrangement for the atoms in one spin state."""</i>
+</span><span id="c2L37" data-n="37">    arrangements = list(combinations(range(SITES), len(start)))
+</span><span id="c2L38" data-n="38">    matrix = np.zeros((len(arrangements), len(arrangements)))
+</span><span id="c2L39" data-n="39">    <i class="k">for</i> column, sites <i class="k">in</i> enumerate(arrangements):
+</span><span id="c2L40" data-n="40">        matrix[column, column] = depth * sum(np.cos(<i class="n">2</i> * np.pi * RATIO * i) <i class="k">for</i> i <i class="k">in</i> sites)
+</span><span id="c2L41" data-n="41">        <i class="k">for</i> old <i class="k">in</i> sites:
+</span><span id="c2L42" data-n="42">            new = tuple(sorted(set(sites) - {old} | {old + <i class="n">1</i>}))
+</span><span id="c2L43" data-n="43">            <i class="k">if</i> new <i class="k">in</i> arrangements <i class="k">and</i> len(new) == len(sites):
+</span><span id="c2L44" data-n="44">                matrix[arrangements.index(new), column] = matrix[column, arrangements.index(new)] = -<i class="n">1</i>
+</span><span id="c2L45" data-n="45">    occupied = np.array([[site <i class="k">in</i> sites <i class="k">for</i> site <i class="k">in</i> range(SITES)] <i class="k">for</i> sites <i class="k">in</i> arrangements], float)
+</span><span id="c2L46" data-n="46">    <i class="k">return</i> matrix, occupied, arrangements.index(start)
+</span><span id="c2L47" data-n="47">
+</span><span id="c2L48" data-n="48">
+</span><span id="c2L49" data-n="49"><i class="k">def</i> exact(depth, repulsion):
+</span><span id="c2L50" data-n="50">    <i class="s">"""The same with fermions, from a matrix for all arrangements of the five atoms."""</i>
+</span><span id="c2L51" data-n="51">    first, first_sites, first_start = one_kind(depth, UP)
+</span><span id="c2L52" data-n="52">    second, second_sites, second_start = one_kind(depth, DOWN)
+</span><span id="c2L53" data-n="53">    matrix = np.kron(first, np.eye(len(second))) + np.kron(np.eye(len(first)), second)
+</span><span id="c2L54" data-n="54">    matrix += repulsion * np.diag((first_sites @ second_sites.T).ravel())
+</span><span id="c2L55" data-n="55">    levels, waves = np.linalg.eigh(matrix)
+</span><span id="c2L56" data-n="56">    sign = (-<i class="n">1.0</i>) ** np.arange(SITES)
+</span><span id="c2L57" data-n="57">    difference = np.add.outer(first_sites @ sign, second_sites @ sign).ravel() / len(UP + DOWN)
+</span><span id="c2L58" data-n="58">    start = waves[first_start * len(second) + second_start]
+</span><span id="c2L59" data-n="59">    <i class="k">return</i> [np.abs(waves @ (np.exp(-<i class="n">1j</i> * levels * time) * start)) ** <i class="n">2</i> @ difference <i class="k">for</i> time <i class="k">in</i> TIMES]
+</span><span id="c2L60" data-n="60">
+</span><span id="c2L61" data-n="61">
+</span><span id="c2L62" data-n="62"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><del>    print(<i class="s">"depth   repulsion   time   imbalance   estimated error   exact"</i>)
+</del><del>    <i class="k">for</i> depth, repulsion <i class="k">in</i> ((<i class="n">0.0</i>, <i class="n">4.0</i>), (<i class="n">6.0</i>, <i class="n">0.0</i>), (<i class="n">6.0</i>, <i class="n">4.0</i>)):
+</del><del>        series = imbalance(depth, repulsion)
+</del><del>        <i class="k">for</i> time, reference <i class="k">in</i> zip(TIMES, exact(depth, repulsion)):
+</del><del>            step = round(<i class="n">40</i> * time)
+</del><del>            print(<i class="s">f"</i>{depth:<i class="s">.0f</i>}<i class="s"> J     </i>{repulsion:<i class="s">.0f</i>}<i class="s"> J         </i>{time:<i class="s">2d</i>}<i class="s">/J   </i><i class="s">"</i>
+</del><del>                  <i class="s">f"</i>{series.values[step]:<i class="s">+.4f</i>}<i class="s">     </i>{series.estimated_errors[step]:<i class="s">.4f</i>}<i class="s">"</i>
+</del><del>                  <i class="s">f"</i><i class="s">            </i>{reference:<i class="s">+.4f</i>}<i class="s">"</i>)
+</del><ins id="c2L63" data-n="63">    print(<i class="s">"strength   time   staggered magnetization"</i>)
+</ins><ins id="c2L64" data-n="64">    <i class="k">for</i> strength <i class="k">in</i> (<i class="n">0.5</i>, <i class="n">8.0</i>):
+</ins><ins id="c2L65" data-n="65">        values = staggered(strength).values
+</ins><ins id="c2L66" data-n="66">        <i class="k">for</i> time <i class="k">in</i> TIMES:
+</ins><ins id="c2L67" data-n="67">            print(<i class="s">f"</i>{strength:<i class="s">.1f</i>}<i class="s"> J      </i>{time:<i class="s">2d</i>}<i class="s">/J   </i>{values[<i class="n">40</i> * time]:<i class="s">+.4f</i>}<i class="s">"</i>)
+</ins></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">26 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>2 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">depth   repulsion   time   imbalance   estimated error   exact
+0 J     4 J          1/J   <a href="#L64" data-to="64" title="Computed in line 64">-0.3274</a>     <a href="#L64" data-to="64" title="Computed in line 64">0.0001</a>            <a href="#L46" data-to="56" title="Computed in lines 46 to 56">-0.3273</a>
+0 J     4 J          5/J   <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">+0.0561</a>     <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">0.0002</a>            <a href="#L46" data-to="56" title="Computed in lines 46 to 56" tabindex="-1">+0.0561</a>
+0 J     4 J         10/J   <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">+0.2035</a>     <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">0.0009</a>            <a href="#L46" data-to="56" title="Computed in lines 46 to 56" tabindex="-1">+0.2030</a>
+0 J     4 J         20/J   <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">+0.0686</a>     <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">0.0020</a>            <a href="#L46" data-to="56" title="Computed in lines 46 to 56" tabindex="-1">+0.0675</a>
+6 J     0 J          1/J   <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">+0.5091</a>     <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">0.0013</a>            <a href="#L46" data-to="56" title="Computed in lines 46 to 56" tabindex="-1">+0.5087</a>
+6 J     0 J          5/J   <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">+0.7698</a>     <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">0.0013</a>            <a href="#L46" data-to="56" title="Computed in lines 46 to 56" tabindex="-1">+0.7693</a>
+6 J     0 J         10/J   <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">+0.5606</a>     <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">0.0013</a>            <a href="#L46" data-to="56" title="Computed in lines 46 to 56" tabindex="-1">+0.5605</a>
+6 J     0 J         20/J   <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">+0.5917</a>     <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">0.0022</a>            <a href="#L46" data-to="56" title="Computed in lines 46 to 56" tabindex="-1">+0.5914</a>
+6 J     4 J          1/J   <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">+0.5096</a>     <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">0.0013</a>            <a href="#L46" data-to="56" title="Computed in lines 46 to 56" tabindex="-1">+0.5093</a>
+6 J     4 J          5/J   <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">+0.7374</a>     <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">0.0013</a>            <a href="#L46" data-to="56" title="Computed in lines 46 to 56" tabindex="-1">+0.7370</a>
+6 J     4 J         10/J   <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">+0.5682</a>     <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">0.0013</a>            <a href="#L46" data-to="56" title="Computed in lines 46 to 56" tabindex="-1">+0.5678</a>
+6 J     4 J         20/J   <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">+0.6284</a>     <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">0.0019</a>            <a href="#L46" data-to="56" title="Computed in lines 46 to 56" tabindex="-1">+0.6282</a></pre><pre class="output" data-version="1" tabindex="0" hidden>depth   repulsion   time   imbalance   estimated error   exact
+0 J     0 J       0.25/J   <a href="#c1L66" data-to="66" title="Computed in line 66">+0.7652</a>     <a href="#c1L66" data-to="66" title="Computed in line 66">0.0000</a>            <a href="#c1L64" data-to="64" title="Computed in line 64">+0.7652</a>
+0 J     0 J       0.50/J   <a href="#c1L66" data-to="66" title="Computed in line 66" tabindex="-1">+0.2239</a>     <a href="#c1L66" data-to="66" title="Computed in line 66" tabindex="-1">0.0001</a>            <a href="#c1L64" data-to="64" title="Computed in line 64" tabindex="-1">+0.2239</a>
+0 J     0 J       1.00/J   <a href="#c1L66" data-to="66" title="Computed in line 66" tabindex="-1">-0.3969</a>     <a href="#c1L66" data-to="66" title="Computed in line 66" tabindex="-1">0.0001</a>            <a href="#c1L64" data-to="64" title="Computed in line 64" tabindex="-1">-0.3971</a>
+0 J     0 J       1.50/J   <a href="#c1L66" data-to="66" title="Computed in line 66" tabindex="-1">+0.1570</a>     <a href="#c1L66" data-to="66" title="Computed in line 66" tabindex="-1">0.0001</a>            <a href="#c1L64" data-to="64" title="Computed in line 64" tabindex="-1">+0.1506</a></pre><pre class="output" data-version="2" tabindex="0" hidden>strength   time   staggered magnetization
+0.5 J       1/J   <a href="#c2L65" data-to="65" title="Computed in line 65">+0.3336</a>
+0.5 J       5/J   <a href="#c2L65" data-to="65" title="Computed in line 65" tabindex="-1">+0.0153</a>
+0.5 J      10/J   <a href="#c2L65" data-to="65" title="Computed in line 65" tabindex="-1">+0.0848</a>
+0.5 J      20/J   <a href="#c2L65" data-to="65" title="Computed in line 65" tabindex="-1">-0.0030</a>
+8.0 J       1/J   <a href="#c2L65" data-to="65" title="Computed in line 65" tabindex="-1">+0.8446</a>
+8.0 J       5/J   <a href="#c2L65" data-to="65" title="Computed in line 65" tabindex="-1">+0.8620</a>
+8.0 J      10/J   <a href="#c2L65" data-to="65" title="Computed in line 65" tabindex="-1">+0.8796</a>
+8.0 J      20/J   <a href="#c2L65" data-to="65" title="Computed in line 65" tabindex="-1">+0.8710</a></pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>The exact column describes the atoms as fermions, without qubits. Three atoms with spin up have 120 arrangements on ten sites and two with spin down have 45, so that all together are 5400, and NumPy diagonalizes the matrix between them. It shares the Hamiltonian with the program, but has no time step.</p>
+<p>The paper reports for atoms without interactions that the imbalance remains if <math><mrow><mi>Δ</mi></mrow></math> is larger than about <span class="kept"><math><mrow><mn>2</mn><mi>J</mi></mrow></math>,</span> which is the exact limit for one particle in this potential. Panel (b) shows how the imbalance grows in this region. A lattice of ten sites cannot give a sharp limit.</p></section>
+<section><h2 id="changes">Changes</h2>
+<p>Every change was made to the program above and run.</p>
+<section class="change"><h3 id="without-disorder">Without disorder</h3>
+<p>Atoms that do not repel each other and start on every second site of a long lattice follow a simple formula: the imbalance is the Bessel function <span class="kept"><math><mrow><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mn>4</mn><mi>J</mi><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></math>.</span> The change prints it in the last column and measures the two sites in the middle, which hardly notice the ends of the lattice until about <span class="kept"><math><mrow><mi>J</mi><mi>t</mi><mo>=</mo><mn>1</mn></mrow></math>.</span> At <math><mrow><mi>J</mi><mi>t</mi><mo>=</mo><mn>1.5</mn></mrow></math> the difference from the formula is 0.006.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="8" style="--in: 2">TIMES = (<i class="n">1</i>, <i class="n">5</i>, <i class="n">10</i>, <i class="n">20</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="8" style="--in: 2">TIMES = (<i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1</i>, <i class="n">1.5</i>)
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="27" style="--in: 6">    difference = sum((-<i class="n">1</i>) ** i * (atoms[i] + atoms[j]) <i class="k">for</i> i, j <i class="k">in</i> rungs) / len(UP + DOWN)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="27" style="--in: 6">    difference = atoms[<i class="n">4</i>] + atoms[<i class="n">4</i> + SITES] - atoms[<i class="n">5</i>] - atoms[<i class="n">5</i> + SITES]
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="61" style="--in: 6">    <i class="k">for</i> depth, repulsion <i class="k">in</i> ((<i class="n">0.0</i>, <i class="n">4.0</i>), (<i class="n">6.0</i>, <i class="n">0.0</i>), (<i class="n">6.0</i>, <i class="n">4.0</i>)):
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="61" style="--in: 6">    <i class="k">for</i> depth, repulsion <i class="k">in</i> ((<i class="n">0.0</i>, <i class="n">0.0</i>),):
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="63" style="--in: 10">        <i class="k">for</i> time, reference <i class="k">in</i> zip(TIMES, exact(depth, repulsion)):
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="63" style="--in: 10">        angles = np.linspace(<i class="n">0</i>, np.pi, <i class="n">1001</i>)
+</span><span data-n="64" style="--in: 10">        bessel = [np.trapezoid(np.cos(<i class="n">4</i> * time * np.sin(angles)), angles) / np.pi <i class="k">for</i> time <i class="k">in</i> TIMES]
+</span><span data-n="65" style="--in: 10">        <i class="k">for</i> time, reference <i class="k">in</i> zip(TIMES, bessel):
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="65" style="--in: 14">            print(<i class="s">f"</i>{depth:<i class="s">.0f</i>}<i class="s"> J     </i>{repulsion:<i class="s">.0f</i>}<i class="s"> J         </i>{time:<i class="s">2d</i>}<i class="s">/J   </i><i class="s">"</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="67" style="--in: 14">            print(<i class="s">f"</i>{depth:<i class="s">.0f</i>}<i class="s"> J     </i>{repulsion:<i class="s">.0f</i>}<i class="s"> J       </i>{time:<i class="s">.2f</i>}<i class="s">/J   </i><i class="s">"</i>
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>less than 1 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">depth   repulsion   time   imbalance   estimated error   exact
+0 J     0 J       0.25/J   +0.7652     0.0000            +0.7652
+0 J     0 J       0.50/J   +0.2239     0.0001            +0.2239
+0 J     0 J       1.00/J   -0.3969     0.0001            -0.3971
+0 J     0 J       1.50/J   +0.1570     0.0001            +0.1506</pre></section>
+<section class="change"><h3 id="random-fields-on-a-chain-of-spins">Random fields on a chain of spins</h3>
+<p>Most theoretical work uses the Heisenberg chain with random fields between <math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>W</mi></mrow></math> and <span class="kept"><math><mrow><mi>W</mi></mrow></math>.</span> This change starts it from the Néel state and prints the staggered magnetization, whose memory is lost for weak fields and kept for strong ones.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="23" style="--in: 2"><i class="k">def</i> imbalance(depth, repulsion):
+</span><span data-n="24" style="--in: 6">    <i class="s">"""Its values at all times, in steps of 1/40."""</i>
+</span><span data-n="25" style="--in: 6">    start = qubits.computational_basis_state([int(site <i class="k">in</i> UP) <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span data-n="26" style="--in: 47">                                             + [int(site <i class="k">in</i> DOWN) <i class="k">for</i> site <i class="k">in</i> range(SITES)])
+</span><span data-n="27" style="--in: 6">    difference = sum((-<i class="n">1</i>) ** i * (atoms[i] + atoms[j]) <i class="k">for</i> i, j <i class="k">in</i> rungs) / len(UP + DOWN)
+</span><span data-n="28" style="--in: 6">    evolution = pt.time_evolution(hamiltonian(depth, repulsion), max(TIMES), time_step=<i class="n">1</i> / <i class="n">40</i>)
+</span><span data-n="29" style="--in: 6">    <i class="k">return</i> pt.expectation(difference, start, evolution).time_series(target_error=<i class="n">0.01</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="23" style="--in: 2"><i class="k">def</i> staggered(strength, spins=<i class="n">16</i>):
+</span><span data-n="24" style="--in: 6">    qubits = pt.Qubits(pt.Chain(spins))
+</span><span data-n="25" style="--in: 6">    x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span data-n="26" style="--in: 6">    fields = np.random.default_rng(<i class="n">1</i>).uniform(-strength, strength, spins)
+</span><span data-n="27" style="--in: 6">    chain = sum(x[i] * x[j] + y[i] * y[j] + z[i] * z[j] <i class="k">for</i> i, j <i class="k">in</i> qubits.lattice.bonds) / <i class="n">4</i>
+</span><span data-n="28" style="--in: 6">    disorder = sum(h * s <i class="k">for</i> h, s <i class="k">in</i> zip(fields, z)) / <i class="n">2</i>
+</span><span data-n="29" style="--in: 6">    evolution = pt.time_evolution(chain + disorder, max(TIMES), time_step=<i class="n">1</i> / <i class="n">40</i>)
+</span><span data-n="30" style="--in: 6">    start = qubits.computational_basis_state([i % <i class="n">2</i> <i class="k">for</i> i <i class="k">in</i> range(spins)])
+</span><span data-n="31" style="--in: 6">    difference = sum((-<i class="n">1</i>) ** i * z[i] <i class="k">for</i> i <i class="k">in</i> range(spins)) / spins
+</span><span data-n="32" style="--in: 6">    <i class="k">return</i> pt.expectation(difference, start, evolution).time_series(target_error=<i class="n">0.01</i>)
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="60" style="--in: 6">    print(<i class="s">"depth   repulsion   time   imbalance   estimated error   exact"</i>)
+</span><span data-n="61" style="--in: 6">    <i class="k">for</i> depth, repulsion <i class="k">in</i> ((<i class="n">0.0</i>, <i class="n">4.0</i>), (<i class="n">6.0</i>, <i class="n">0.0</i>), (<i class="n">6.0</i>, <i class="n">4.0</i>)):
+</span><span data-n="62" style="--in: 10">        series = imbalance(depth, repulsion)
+</span><span data-n="63" style="--in: 10">        <i class="k">for</i> time, reference <i class="k">in</i> zip(TIMES, exact(depth, repulsion)):
+</span><span data-n="64" style="--in: 14">            step = round(<i class="n">40</i> * time)
+</span><span data-n="65" style="--in: 14">            print(<i class="s">f"</i>{depth:<i class="s">.0f</i>}<i class="s"> J     </i>{repulsion:<i class="s">.0f</i>}<i class="s"> J         </i>{time:<i class="s">2d</i>}<i class="s">/J   </i><i class="s">"</i>
+</span><span data-n="66" style="--in: 20">                  <i class="s">f"</i>{series.values[step]:<i class="s">+.4f</i>}<i class="s">     </i>{series.estimated_errors[step]:<i class="s">.4f</i>}<i class="s">"</i>
+</span><span data-n="67" style="--in: 20">                  <i class="s">f"</i><i class="s">            </i>{reference:<i class="s">+.4f</i>}<i class="s">"</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="63" style="--in: 6">    print(<i class="s">"strength   time   staggered magnetization"</i>)
+</span><span data-n="64" style="--in: 6">    <i class="k">for</i> strength <i class="k">in</i> (<i class="n">0.5</i>, <i class="n">8.0</i>):
+</span><span data-n="65" style="--in: 10">        values = staggered(strength).values
+</span><span data-n="66" style="--in: 10">        <i class="k">for</i> time <i class="k">in</i> TIMES:
+</span><span data-n="67" style="--in: 14">            print(<i class="s">f"</i>{strength:<i class="s">.1f</i>}<i class="s"> J      </i>{time:<i class="s">2d</i>}<i class="s">/J   </i>{values[<i class="n">40</i> * time]:<i class="s">+.4f</i>}<i class="s">"</i>)
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>2 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">strength   time   staggered magnetization
+0.5 J       1/J   +0.3336
+0.5 J       5/J   +0.0153
+0.5 J      10/J   +0.0848
+0.5 J      20/J   -0.0030
+8.0 J       1/J   +0.8446
+8.0 J       5/J   +0.8620
+8.0 J      10/J   +0.8796
+8.0 J      20/J   +0.8710</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="rydberg_scars.html"><span>Previous</span> Quantum many-body scars</a><a href="kicked_ising_127.html"><span>Next</span> Kicked Ising model on 127 qubits</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="many_body_localization.md">many_body_localization.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Many-body localization
+
+A system of many interacting particles usually forgets how it started and comes to thermal equilibrium. Disorder can prevent this, even with interactions. In 2015 cold atoms showed it for the first time: they began on every second site of a lattice, and the difference between even and odd sites did not disappear. This program follows five interacting fermions with spin on ten sites.
+
+- System: fermions in one dimension
+- Lattice: ladder
+- Evolution: constant Hamiltonian
+- Observable: average over all sites
+- Size: 20 qubits
+- Compared with: matrix diagonalization
+- Paper: [M. Schreiber et al., Observation of many-body localization of interacting fermions in a quasirandom optical lattice, Science 349, 842 (2015)](https://doi.org/10.1126/science.aaa7432)
+
+## Model
+
+The atoms have two spin states, hop between neighbouring sites and repel each other if both spin states are on the same site. A second lattice whose period does not fit to the first one plays the part of the disorder:
+
+$$
+H = -J \sum_{i, \sigma} \left( c^\dagger_{i\sigma} c_{i+1,\sigma} + \text{h.c.} \right) + \Delta \sum_{i, \sigma} \cos(2\pi\beta i) \, n_{i\sigma} + U \sum_i n_{i\uparrow} n_{i\downarrow}
+$$
+
+Here $\beta = 532/738$ is the ratio of the two wavelengths in the experiment. The measured value is the imbalance of the atoms on even and odd sites:
+
+$$
+I = \frac{N_\text{even} - N_\text{odd}}{N_\text{even} + N_\text{odd}}
+$$
+
+In one dimension fermions become spins through the transformation of Jordan and Wigner. The two spin states form two chains of qubits, an atom is a qubit in $|1\rangle$, and the repulsion couples the two chains like the rungs of a ladder.
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.3).
+
+```python
+from itertools import combinations
+
+import numpy as np
+import pathtube as pt
+
+SITES, RATIO = 10, 532 / 738
+UP, DOWN = (0, 4, 8), (2, 6)                            # the first arrangement of the atoms
+TIMES = (1, 5, 10, 20)
+
+legs = [(i + leg, i + 1 + leg) for leg in (0, SITES) for i in range(SITES - 1)]
+rungs = [(i, i + SITES) for i in range(SITES)]
+qubits = pt.Qubits(pt.Lattice(legs + rungs))
+x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+atoms = [(1 - z[site]) / 2 for site in range(2 * SITES)]
+
+
+def hamiltonian(depth, repulsion):
+    hopping = -sum(x[i] * x[j] + y[i] * y[j] for i, j in legs) / 2
+    disorder = depth * sum(np.cos(2 * np.pi * RATIO * i) * (atoms[i] + atoms[j]) for i, j in rungs)
+    return hopping + disorder + repulsion * sum(atoms[i] * atoms[j] for i, j in rungs)
+
+
+def imbalance(depth, repulsion):
+    """Its values at all times, in steps of 1/40."""
+    start = qubits.computational_basis_state([int(site in UP) for site in range(SITES)]
+                                             + [int(site in DOWN) for site in range(SITES)])
+    difference = sum((-1) ** i * (atoms[i] + atoms[j]) for i, j in rungs) / len(UP + DOWN)
+    evolution = pt.time_evolution(hamiltonian(depth, repulsion), max(TIMES), time_step=1 / 40)
+    return pt.expectation(difference, start, evolution).time_series(target_error=0.01)
+
+
+def one_kind(depth, start):
+    """Matrix, occupied sites and first arrangement for the atoms in one spin state."""
+    arrangements = list(combinations(range(SITES), len(start)))
+    matrix = np.zeros((len(arrangements), len(arrangements)))
+    for column, sites in enumerate(arrangements):
+        matrix[column, column] = depth * sum(np.cos(2 * np.pi * RATIO * i) for i in sites)
+        for old in sites:
+            new = tuple(sorted(set(sites) - {old} | {old + 1}))
+            if new in arrangements and len(new) == len(sites):
+                matrix[arrangements.index(new), column] = matrix[column, arrangements.index(new)] = -1
+    occupied = np.array([[site in sites for site in range(SITES)] for sites in arrangements], float)
+    return matrix, occupied, arrangements.index(start)
+
+
+def exact(depth, repulsion):
+    """The same with fermions, from a matrix for all arrangements of the five atoms."""
+    first, first_sites, first_start = one_kind(depth, UP)
+    second, second_sites, second_start = one_kind(depth, DOWN)
+    matrix = np.kron(first, np.eye(len(second))) + np.kron(np.eye(len(first)), second)
+    matrix += repulsion * np.diag((first_sites @ second_sites.T).ravel())
+    levels, waves = np.linalg.eigh(matrix)
+    sign = (-1.0) ** np.arange(SITES)
+    difference = np.add.outer(first_sites @ sign, second_sites @ sign).ravel() / len(UP + DOWN)
+    start = waves[first_start * len(second) + second_start]
+    return [np.abs(waves @ (np.exp(-1j * levels * time) * start)) ** 2 @ difference for time in TIMES]
+
+
+if __name__ == "__main__":
+    print("depth   repulsion   time   imbalance   estimated error   exact")
+    for depth, repulsion in ((0.0, 4.0), (6.0, 0.0), (6.0, 4.0)):
+        series = imbalance(depth, repulsion)
+        for time, reference in zip(TIMES, exact(depth, repulsion)):
+            step = round(40 * time)
+            print(f"{depth:.0f} J     {repulsion:.0f} J         {time:2d}/J   "
+                  f"{series.values[step]:+.4f}     {series.estimated_errors[step]:.4f}"
+                  f"            {reference:+.4f}")
+```
+
+## Output
+
+Printed by this program in 26 s on a CPU.
+
+```text
+depth   repulsion   time   imbalance   estimated error   exact
+0 J     4 J          1/J   -0.3274     0.0001            -0.3273
+0 J     4 J          5/J   +0.0561     0.0002            +0.0561
+0 J     4 J         10/J   +0.2035     0.0009            +0.2030
+0 J     4 J         20/J   +0.0686     0.0020            +0.0675
+6 J     0 J          1/J   +0.5091     0.0013            +0.5087
+6 J     0 J          5/J   +0.7698     0.0013            +0.7693
+6 J     0 J         10/J   +0.5606     0.0013            +0.5605
+6 J     0 J         20/J   +0.5917     0.0022            +0.5914
+6 J     4 J          1/J   +0.5096     0.0013            +0.5093
+6 J     4 J          5/J   +0.7374     0.0013            +0.7370
+6 J     4 J         10/J   +0.5682     0.0013            +0.5678
+6 J     4 J         20/J   +0.6284     0.0019            +0.6282
+```
+
+## Why the result is right
+
+The exact column describes the atoms as fermions, without qubits. Three atoms with spin up have 120 arrangements on ten sites and two with spin down have 45, so that all together are 5400, and NumPy diagonalizes the matrix between them. It shares the Hamiltonian with the program, but has no time step.
+
+The paper reports for atoms without interactions that the imbalance remains if $\Delta$ is larger than about $2J$, which is the exact limit for one particle in this potential. Panel (b) shows how the imbalance grows in this region. A lattice of ten sites cannot give a sharp limit.
+
+## Changes
+
+Every change is made to the program above, and was run.
+
+### Without disorder
+
+Atoms that do not repel each other and start on every second site of a long lattice follow a simple formula: the imbalance is the Bessel function $J_0(4Jt)$. The change prints it in the last column and measures the two sites in the middle, which hardly notice the ends of the lattice until about $Jt = 1$. At $Jt = 1.5$ the difference from the formula is 0.006.
+
+```diff
+-TIMES = (1, 5, 10, 20)
++TIMES = (0.25, 0.5, 1, 1.5)
+
+-    difference = sum((-1) ** i * (atoms[i] + atoms[j]) for i, j in rungs) / len(UP + DOWN)
++    difference = atoms[4] + atoms[4 + SITES] - atoms[5] - atoms[5 + SITES]
+
+-    for depth, repulsion in ((0.0, 4.0), (6.0, 0.0), (6.0, 4.0)):
++    for depth, repulsion in ((0.0, 0.0),):
+
+-        for time, reference in zip(TIMES, exact(depth, repulsion)):
++        angles = np.linspace(0, np.pi, 1001)
++        bessel = [np.trapezoid(np.cos(4 * time * np.sin(angles)), angles) / np.pi for time in TIMES]
++        for time, reference in zip(TIMES, bessel):
+
+-            print(f"{depth:.0f} J     {repulsion:.0f} J         {time:2d}/J   "
++            print(f"{depth:.0f} J     {repulsion:.0f} J       {time:.2f}/J   "
+```
+
+Output (less than 1 s):
+
+```text
+depth   repulsion   time   imbalance   estimated error   exact
+0 J     0 J       0.25/J   +0.7652     0.0000            +0.7652
+0 J     0 J       0.50/J   +0.2239     0.0001            +0.2239
+0 J     0 J       1.00/J   -0.3969     0.0001            -0.3971
+0 J     0 J       1.50/J   +0.1570     0.0001            +0.1506
+```
+
+### Random fields on a chain of spins
+
+Most theoretical work uses the Heisenberg chain with random fields between $-W$ and $W$. This change starts it from the Néel state and prints the staggered magnetization, whose memory is lost for weak fields and kept for strong ones.
+
+```diff
+-def imbalance(depth, repulsion):
+-    """Its values at all times, in steps of 1/40."""
+-    start = qubits.computational_basis_state([int(site in UP) for site in range(SITES)]
+-                                             + [int(site in DOWN) for site in range(SITES)])
+-    difference = sum((-1) ** i * (atoms[i] + atoms[j]) for i, j in rungs) / len(UP + DOWN)
+-    evolution = pt.time_evolution(hamiltonian(depth, repulsion), max(TIMES), time_step=1 / 40)
+-    return pt.expectation(difference, start, evolution).time_series(target_error=0.01)
++def staggered(strength, spins=16):
++    qubits = pt.Qubits(pt.Chain(spins))
++    x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
++    fields = np.random.default_rng(1).uniform(-strength, strength, spins)
++    chain = sum(x[i] * x[j] + y[i] * y[j] + z[i] * z[j] for i, j in qubits.lattice.bonds) / 4
++    disorder = sum(h * s for h, s in zip(fields, z)) / 2
++    evolution = pt.time_evolution(chain + disorder, max(TIMES), time_step=1 / 40)
++    start = qubits.computational_basis_state([i % 2 for i in range(spins)])
++    difference = sum((-1) ** i * z[i] for i in range(spins)) / spins
++    return pt.expectation(difference, start, evolution).time_series(target_error=0.01)
+
+-    print("depth   repulsion   time   imbalance   estimated error   exact")
+-    for depth, repulsion in ((0.0, 4.0), (6.0, 0.0), (6.0, 4.0)):
+-        series = imbalance(depth, repulsion)
+-        for time, reference in zip(TIMES, exact(depth, repulsion)):
+-            step = round(40 * time)
+-            print(f"{depth:.0f} J     {repulsion:.0f} J         {time:2d}/J   "
+-                  f"{series.values[step]:+.4f}     {series.estimated_errors[step]:.4f}"
+-                  f"            {reference:+.4f}")
++    print("strength   time   staggered magnetization")
++    for strength in (0.5, 8.0):
++        values = staggered(strength).values
++        for time in TIMES:
++            print(f"{strength:.1f} J      {time:2d}/J   {values[40 * time]:+.4f}")
+```
+
+Output (2 s):
+
+```text
+strength   time   staggered magnetization
+0.5 J       1/J   +0.3336
+0.5 J       5/J   +0.0153
+0.5 J      10/J   +0.0848
+0.5 J      20/J   -0.0030
+8.0 J       1/J   +0.8446
+8.0 J       5/J   +0.8620
+8.0 J      10/J   +0.8796
+8.0 J      20/J   +0.8710
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#without-disorder">Without disorder</a></li><li class="depth2"><a href="#random-fields-on-a-chain-of-spins">Random fields on a chain of spins</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/many_body_localization.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

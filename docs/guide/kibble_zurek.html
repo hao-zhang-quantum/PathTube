@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kibble-Zurek mechanism | PathTube</title>
+<meta name="description" content="A magnet that is cooled or annealed through its critical point ends up with defects, and fewer of them if it goes slowly.">
+<link rel="alternate" type="text/markdown" href="kibble_zurek.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.3</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><ul><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html" aria-current="page">Kibble-Zurek mechanism</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#a-pause-at-the-critical-point">A pause at the critical point</a></li><li class="depth2"><a href="#a-square-lattice">A square lattice</a></li></ul></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.3</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Advanced</p><h1>Kibble-Zurek mechanism</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">Near a phase transition a system reacts so slowly that no ramp is slow enough to follow. Distant parts choose their order independently, and defects remain where the choices do not fit together. Kibble proposed this for the early universe and Zurek for helium. In a chain of spins the defects are kinks between domains, and their number falls with the square root of the duration. This program performs the ramp and counts them.</p>
+<dl class="facts"><div><dt>Size</dt><dd>40 spins</dd></div><div><dt>Run time</dt><dd>27 s</dd></div><div><dt>Compared with</dt><dd>free fermions</dd></div><div><dt>Evolution</dt><dd>time-dependent Hamiltonian</dd></div><div><dt>Observable</dt><dd>correlation</dd></div></dl>
+<figure id="figure" data-figure="kibble_zurek">
+<div class="control"><label for="setting">Duration</label><input type="range" id="setting" min="0" max="6" value="4" aria-valuetext="T = 6">
+<output for="setting"><math><mrow><mi>T</mi><mo>=</mo><mn>6</mn></mrow></math></output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the ⟨Zᵢ Z_i+d⟩, time t/T to the right and distance d (sites) upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACkAAAAICAMAAABTTiZXAAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAAAvklEQVR42mNgwAcYIYCBkCImJiZmIGCCAJyqmFlYWNnY2Tk4ONjZ2dmAAJsyoCpWdg4uHj4BQSFhYWEhIUEBIMCqipOHT1BUQkZeWVVdQ1NDXU1VBQjQVLFxcPEKCItLK6jpGFvau3h6+/r6+nh5egABTBkTCxsnD7+QqKSMIlCRjYtfeEJGQVl1fWNjY0NdbQ0QgFSxcPKLyihp6BiYWNq5eAfHpOZVNHZPmbN0zaYdu/fu27d3z+5du3bvBgCupSTZSr1sZAAAAABJRU5ErkJggg==" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACkAAAAICAMAAABTTiZXAAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAAAvklEQVR42mNgwAcYIYCBkCImJiZmIGCCAJyqmFlYWNnY2Tk4ONjZ2dmAAJsyoCpWdg4uHj4BQSFhYWEhIUEBIMCqipOHT1BUQkZeWVVdQ1NDXU1VBQjQVLFxcPEKCItLK6jpGFvau3h6+/r6+nh5egABTBkTCxsnD7+QqKSMIlCRjYtfeEJGQVl1fWNjY0NdbQ0QgFSxcPKLyihp6BiYWNq5eAfHpOZVNHZPmbN0zaYdu/fu27d3z+5du3bvBgCupSTZSr1sZAAAAABJRU5ErkJggg==" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="50" y="26" width="300" height="230"/><text x="53.7" y="272" text-anchor="middle">0</text><text x="126.8" y="272" text-anchor="middle">0.25</text><text x="200.0" y="272" text-anchor="middle">0.5</text><text x="273.2" y="272" text-anchor="middle">0.75</text><text x="346.3" y="272" text-anchor="middle">1</text><text x="44" y="241.6" dy="0.35em" text-anchor="end">1</text><text x="44" y="212.9" dy="0.35em" text-anchor="end">2</text><text x="44" y="184.1" dy="0.35em" text-anchor="end">3</text><text x="44" y="155.4" dy="0.35em" text-anchor="end">4</text><text x="44" y="126.6" dy="0.35em" text-anchor="end">5</text><text x="44" y="97.9" dy="0.35em" text-anchor="end">6</text><text x="44" y="69.1" dy="0.35em" text-anchor="end">7</text><text x="44" y="40.4" dy="0.35em" text-anchor="end">8</text><path class="axis" d="M53.7 256v-5M53.7 26v5M126.8 256v-5M126.8 26v5M200.0 256v-5M200.0 26v5M273.2 256v-5M273.2 26v5M346.3 256v-5M346.3 26v5M50 241.6h5M350 241.6h-5M50 212.9h5M350 212.9h-5M50 184.1h5M350 184.1h-5M50 155.4h5M350 155.4h-5M50 126.6h5M350 126.6h-5M50 97.9h5M350 97.9h-5M50 69.1h5M350 69.1h-5M50 40.4h5M350 40.4h-5"/><text class="label" x="200.0" y="291" text-anchor="middle">time <tspan font-style="italic">t</tspan>/<tspan font-style="italic">T</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">distance <tspan font-style="italic">d</tspan> (sites)</text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">0</text><path class="axis" d="M373 198.0h-4"/><text x="378" y="198.0" dy="0.35em">0.25</text><path class="axis" d="M373 141.0h-4"/><text x="378" y="141.0" dy="0.35em">0.5</text><path class="axis" d="M373 84.0h-4"/><text x="378" y="84.0" dy="0.35em">0.75</text><path class="axis" d="M373 26.0h-4"/><text x="378" y="26.0" dy="0.35em">1</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle">⟨<tspan font-style="italic">Z</tspan><tspan font-size="75%" dy="3"><tspan font-style="italic">i</tspan></tspan><tspan dy="-3" font-style="italic">Z</tspan><tspan font-size="75%" dy="3"><tspan font-style="italic">i</tspan> + <tspan font-style="italic">d</tspan></tspan><tspan dy="-3">⟩</tspan></text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="kinks per bond against duration T: exact and 1/(π√T) and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="50" y="26" width="370" height="230"/><text x="50.0" y="272" text-anchor="middle">0</text><text x="117.3" y="272" text-anchor="middle">2</text><text x="184.5" y="272" text-anchor="middle">4</text><text x="251.8" y="272" text-anchor="middle">6</text><text x="319.1" y="272" text-anchor="middle">8</text><text x="386.4" y="272" text-anchor="middle">10</text><text x="44" y="256.0" dy="0.35em" text-anchor="end">0</text><text x="44" y="210.0" dy="0.35em" text-anchor="end">0.1</text><text x="44" y="164.0" dy="0.35em" text-anchor="end">0.2</text><text x="44" y="118.0" dy="0.35em" text-anchor="end">0.3</text><text x="44" y="72.0" dy="0.35em" text-anchor="end">0.4</text><text x="44" y="26.0" dy="0.35em" text-anchor="end">0.5</text><path class="axis" d="M50.0 256v-5M50.0 26v5M117.3 256v-5M117.3 26v5M184.5 256v-5M184.5 26v5M251.8 256v-5M251.8 26v5M319.1 256v-5M319.1 26v5M386.4 256v-5M386.4 26v5M50 256.0h5M420 256.0h-5M50 210.0h5M420 210.0h-5M50 164.0h5M420 164.0h-5M50 118.0h5M420 118.0h-5M50 72.0h5M420 72.0h-5M50 26.0h5M420 26.0h-5"/><text class="label" x="235.0" y="291" text-anchor="middle">duration <tspan font-style="italic">T</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">kinks per bond</text><path class="position" data-position="" d="M251.8 26v230"/><path class="bars" data-bars="" d=""/><path class="other" data-path="" d="M78.6 109.6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M112.3 152.5a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M145.9 171.5a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M179.5 182.8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M246.8 196.2a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M314.1 204.2a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M381.4 209.7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M80.6 81.5h6v6h-6zM114.3 146.3h6v6h-6zM147.9 172.2h6v6h-6zM181.5 183.3h6v6h-6zM248.8 192.2h6v6h-6zM316.1 201.3h6v6h-6zM383.4 207.3h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M66.8 43.9L75.2 62.9L83.6 84.4L92.0 105.4L100.5 123.6L108.9 138.2L117.3 149.4L125.7 158.0L134.1 164.8L142.5 170.5L150.9 175.3L159.3 179.1L167.7 182.2L176.1 184.5L184.5 186.3L193.0 187.7L201.4 189.0L209.8 190.1L218.2 191.2L226.6 192.2L235.0 193.2L243.4 194.2L251.8 195.2L260.2 196.3L268.6 197.5L277.0 198.7L285.5 199.9L293.9 201.0L302.3 202.2L310.7 203.3L319.1 204.3L327.5 205.3L335.9 206.3L344.3 207.1L352.7 207.9L361.1 208.6L369.5 209.2L378.0 209.8L386.4 210.3L394.8 210.8L403.2 211.2L411.6 211.6L420.0 212.0"/><g transform="translate(210 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(274 15)"><circle class="other" cx="7.5" cy="0" r="4.5"/><text x="19" dy="0.35em">1/(π√T)</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Correlation <math><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>Z</mi><mi>i</mi></msub><msub><mi>Z</mi><mrow><mi>i</mi><mo>+</mo><mi>d</mi></mrow></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> during a ramp of the duration <span class="kept"><math><mrow><mi>T</mi></mrow></math>.</span> The critical point is at <span class="kept"><math><mrow><mi>t</mi><mo lspace="0" rspace="0">/</mo><mi>T</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>.</span> Cells with an estimated error above 0.01 are grey. (b) Kinks per bond at the end, for all durations. The grey line marks the duration of (a). The estimated errors are at most 0.010.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>The ramp starts with a field along x and ends with an Ising chain, as in a quantum annealer:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>H</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mrow><mo stretchy="true">(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>t</mi></mrow><mrow><mi>T</mi></mrow></mfrac><mo stretchy="true">)</mo></mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mfrac><mrow><mi>t</mi></mrow><mrow><mi>T</mi></mrow></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>Z</mi><mi>i</mi></msub><msub><mi>Z</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="2em"/><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>T</mi></mrow></math></div>
+<p>All spins start along x, which is the ground state at <span class="kept"><math><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math>.</span> The critical point is passed at <span class="kept"><math><mrow><mi>t</mi><mo>=</mo><mi>T</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>,</span> where the two terms are equally strong. At the end every bond with opposite spins is a kink, and the density of kinks is <span class="kept"><math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><mn>1</mn><mo>−</mo><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>Z</mi><mi>i</mi></msub><msub><mi>Z</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>.</span> The strength of the terms is the unit of energy.</p></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">A pause at the critical point</option><option value="2">A square lattice</option></select></label>
+<a href="kibble_zurek.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">SPINS = <i class="n">40</i>
+</span><span id="L5" data-n="5">MIDDLE = SPINS // <i class="n">2</i>
+</span><span id="L6" data-n="6">
+</span><span id="L7" data-n="7">qubits = pt.Qubits(pt.Chain(SPINS))
+</span><span id="L8" data-n="8">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="L9" data-n="9">field = -sum(x)
+</span><span id="L10" data-n="10">coupling = -sum(z[i] * z[j] <i class="k">for</i> i, j <i class="k">in</i> qubits.lattice.bonds)
+</span><span id="L11" data-n="11">
+</span><span id="L12" data-n="12">
+</span><span id="L13" data-n="13"><i class="k">def</i> kinks(duration):
+</span><span id="L14" data-n="14">    <i class="s">"""The density of kinks at the end of the ramp."""</i>
+</span><span id="L15" data-n="15">    ramp = pt.time_evolution(
+</span><span id="L16" data-n="16">        <i class="k">lambda</i> t: (<i class="n">1</i> - t / duration) * field + t / duration * coupling, duration, time_step=<i class="n">0.05</i>)
+</span><span id="L17" data-n="17">    along_x = qubits.product_state([[<i class="n">1</i>, <i class="n">1</i>]] * SPINS)
+</span><span id="L18" data-n="18">    observable = (<i class="n">1</i> - z[MIDDLE] * z[MIDDLE + <i class="n">1</i>]) / <i class="n">2</i>
+</span><span id="L19" data-n="19">    <i class="k">return</i> pt.expectation(observable, along_x, ramp).compute(target_error=<i class="n">0.005</i>)
+</span><span id="L20" data-n="20">
+</span><span id="L21" data-n="21">
+</span><span id="L22" data-n="22"><i class="k">def</i> exact(duration, momenta=<i class="n">400</i>, step=<i class="n">0.01</i>):
+</span><span id="L23" data-n="23">    <i class="s">"""The average over all momenta, each of which is a Landau-Zener problem with two states."""</i>
+</span><span id="L24" data-n="24">    k = (np.arange(momenta) + <i class="n">0.5</i>) * np.pi / momenta
+</span><span id="L25" data-n="25">    lower, upper = np.ones(momenta, complex), np.zeros(momenta, complex)
+</span><span id="L26" data-n="26">    times = np.arange(step / <i class="n">2</i>, duration, step)
+</span><span id="L27" data-n="27">    <i class="k">for</i> share <i class="k">in</i> times / duration:
+</span><span id="L28" data-n="28">        difference = (<i class="n">1</i> - share) - share * np.cos(k)
+</span><span id="L29" data-n="29">        mixing = share * np.sin(k)
+</span><span id="L30" data-n="30">        energy = np.hypot(difference, mixing)
+</span><span id="L31" data-n="31">        cosine, sine = np.cos(<i class="n">2</i> * energy * step), -<i class="n">1j</i> * np.sin(<i class="n">2</i> * energy * step) / energy
+</span><span id="L32" data-n="32">        lower, upper = (cosine * lower + sine * (mixing * upper - difference * lower),
+</span><span id="L33" data-n="33">                        cosine * upper + sine * (mixing * lower + difference * upper))
+</span><span id="L34" data-n="34">    excited = np.cos(k / <i class="n">2</i>) * lower + np.sin(k / <i class="n">2</i>) * upper          <i class="c"># the upper state for t = T</i>
+</span><span id="L35" data-n="35">    <i class="k">return</i> np.mean(abs(excited) ** <i class="n">2</i>)
+</span><span id="L36" data-n="36">
+</span><span id="L37" data-n="37">
+</span><span id="L38" data-n="38"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L39" data-n="39">    print(<i class="s">"duration   kinks per bond   estimated error   exact     1/(π √T)"</i>)
+</span><span id="L40" data-n="40">    <i class="k">for</i> duration <i class="k">in</i> (<i class="n">1.0</i>, <i class="n">4.0</i>, <i class="n">16.0</i>):
+</span><span id="L41" data-n="41">        result = kinks(duration)
+</span><span id="L42" data-n="42">        print(<i class="s">f"</i>{duration:<i class="s">4.1f</i>}<i class="s">       </i>{result.value:<i class="s">.5f</i>}<i class="s">          </i>{result.estimated_error:<i class="s">.4f</i>}<i class="s">"</i>
+</span><span id="L43" data-n="43">              <i class="s">f"</i><i class="s">            </i>{exact(duration):<i class="s">.5f</i>}<i class="s">   </i>{<i class="n">1</i> / (np.pi * np.sqrt(duration)):<i class="s">.5f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: A pause at the critical point" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><span id="c1L4" data-n="4">SPINS = <i class="n">40</i>
+</span><span id="c1L5" data-n="5">MIDDLE = SPINS // <i class="n">2</i>
+</span><span id="c1L6" data-n="6">
+</span><span id="c1L7" data-n="7">qubits = pt.Qubits(pt.Chain(SPINS))
+</span><span id="c1L8" data-n="8">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="c1L9" data-n="9">field = -sum(x)
+</span><span id="c1L10" data-n="10">coupling = -sum(z[i] * z[j] <i class="k">for</i> i, j <i class="k">in</i> qubits.lattice.bonds)
+</span><span id="c1L11" data-n="11">
+</span><span id="c1L12" data-n="12">
+</span><del><i class="k">def</i> kinks(duration):
+</del><ins id="c1L13" data-n="13"><i class="k">def</i> share(s):
+</ins><ins id="c1L14" data-n="14">    <i class="s">"""The strength of the coupling. It stands still while s runs from 1/4 to 3/4."""</i>
+</ins><ins id="c1L15" data-n="15">    <i class="k">return</i> min(<i class="n">2</i> * s, max(<i class="n">0.5</i>, <i class="n">2</i> * s - <i class="n">1</i>))
+</ins><ins id="c1L16" data-n="16">
+</ins><ins id="c1L17" data-n="17">
+</ins><ins id="c1L18" data-n="18"><i class="k">def</i> kinks(duration):
+</ins><span id="c1L19" data-n="19">    <i class="s">"""The density of kinks at the end of the ramp."""</i>
+</span><span id="c1L20" data-n="20">    ramp = pt.time_evolution(
+</span><del>        <i class="k">lambda</i> t: (<i class="n">1</i> - t / duration) * field + t / duration * coupling, duration, time_step=<i class="n">0.05</i>)
+</del><ins id="c1L21" data-n="21">        <i class="k">lambda</i> t: (<i class="n">1</i> - share(t / duration)) * field + share(t / duration) * coupling,
+</ins><ins id="c1L22" data-n="22">        duration, time_step=<i class="n">0.05</i>)
+</ins><span id="c1L23" data-n="23">    along_x = qubits.product_state([[<i class="n">1</i>, <i class="n">1</i>]] * SPINS)
+</span><span id="c1L24" data-n="24">    observable = (<i class="n">1</i> - z[MIDDLE] * z[MIDDLE + <i class="n">1</i>]) / <i class="n">2</i>
+</span><span id="c1L25" data-n="25">    <i class="k">return</i> pt.expectation(observable, along_x, ramp).compute(target_error=<i class="n">0.005</i>)
+</span><span id="c1L26" data-n="26">
+</span><span id="c1L27" data-n="27">
+</span><span id="c1L28" data-n="28"><i class="k">def</i> exact(duration, momenta=<i class="n">400</i>, step=<i class="n">0.01</i>):
+</span><span id="c1L29" data-n="29">    <i class="s">"""The average over all momenta, each of which is a Landau-Zener problem with two states."""</i>
+</span><span id="c1L30" data-n="30">    k = (np.arange(momenta) + <i class="n">0.5</i>) * np.pi / momenta
+</span><span id="c1L31" data-n="31">    lower, upper = np.ones(momenta, complex), np.zeros(momenta, complex)
+</span><span id="c1L32" data-n="32">    times = np.arange(step / <i class="n">2</i>, duration, step)
+</span><span id="c1L33" data-n="33">    <i class="k">for</i> share <i class="k">in</i> times / duration:
+</span><span id="c1L34" data-n="34">        difference = (<i class="n">1</i> - share) - share * np.cos(k)
+</span><span id="c1L35" data-n="35">        mixing = share * np.sin(k)
+</span><span id="c1L36" data-n="36">        energy = np.hypot(difference, mixing)
+</span><span id="c1L37" data-n="37">        cosine, sine = np.cos(<i class="n">2</i> * energy * step), -<i class="n">1j</i> * np.sin(<i class="n">2</i> * energy * step) / energy
+</span><span id="c1L38" data-n="38">        lower, upper = (cosine * lower + sine * (mixing * upper - difference * lower),
+</span><span id="c1L39" data-n="39">                        cosine * upper + sine * (mixing * lower + difference * upper))
+</span><span id="c1L40" data-n="40">    excited = np.cos(k / <i class="n">2</i>) * lower + np.sin(k / <i class="n">2</i>) * upper          <i class="c"># the upper state for t = T</i>
+</span><span id="c1L41" data-n="41">    <i class="k">return</i> np.mean(abs(excited) ** <i class="n">2</i>)
+</span><span id="c1L42" data-n="42">
+</span><span id="c1L43" data-n="43">
+</span><span id="c1L44" data-n="44"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L45" data-n="45">    print(<i class="s">"duration   kinks per bond   estimated error   exact     1/(π √T)"</i>)
+</span><span id="c1L46" data-n="46">    <i class="k">for</i> duration <i class="k">in</i> (<i class="n">1.0</i>, <i class="n">4.0</i>, <i class="n">16.0</i>):
+</span><span id="c1L47" data-n="47">        result = kinks(duration)
+</span><span id="c1L48" data-n="48">        print(<i class="s">f"</i>{duration:<i class="s">4.1f</i>}<i class="s">       </i>{result.value:<i class="s">.5f</i>}<i class="s">          </i>{result.estimated_error:<i class="s">.4f</i>}<i class="s">"</i>
+</span><span id="c1L49" data-n="49">              <i class="s">f"</i><i class="s">            </i>{exact(duration):<i class="s">.5f</i>}<i class="s">   </i>{<i class="n">1</i> / (np.pi * np.sqrt(duration)):<i class="s">.5f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: A square lattice" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><del>SPINS = <i class="n">40</i>
+</del><del>MIDDLE = SPINS // <i class="n">2</i>
+</del><ins id="c2L4" data-n="4">SPINS = <i class="n">36</i>
+</ins><ins id="c2L5" data-n="5">MIDDLE = <i class="n">2</i> * <i class="n">6</i> + <i class="n">2</i>
+</ins><span id="c2L6" data-n="6">
+</span><del>qubits = pt.Qubits(pt.Chain(SPINS))
+</del><ins id="c2L7" data-n="7">qubits = pt.Qubits(pt.SquareLattice(<i class="n">6</i>, <i class="n">6</i>))
+</ins><span id="c2L8" data-n="8">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="c2L9" data-n="9">field = -sum(x)
+</span><span id="c2L10" data-n="10">coupling = -sum(z[i] * z[j] <i class="k">for</i> i, j <i class="k">in</i> qubits.lattice.bonds)
+</span><span id="c2L11" data-n="11">
+</span><span id="c2L12" data-n="12">
+</span><span id="c2L13" data-n="13"><i class="k">def</i> kinks(duration):
+</span><span id="c2L14" data-n="14">    <i class="s">"""The density of kinks at the end of the ramp."""</i>
+</span><span id="c2L15" data-n="15">    ramp = pt.time_evolution(
+</span><span id="c2L16" data-n="16">        <i class="k">lambda</i> t: (<i class="n">1</i> - t / duration) * field + t / duration * coupling, duration, time_step=<i class="n">0.05</i>)
+</span><span id="c2L17" data-n="17">    along_x = qubits.product_state([[<i class="n">1</i>, <i class="n">1</i>]] * SPINS)
+</span><span id="c2L18" data-n="18">    observable = (<i class="n">1</i> - z[MIDDLE] * z[MIDDLE + <i class="n">1</i>]) / <i class="n">2</i>
+</span><span id="c2L19" data-n="19">    <i class="k">return</i> pt.expectation(observable, along_x, ramp).compute(target_error=<i class="n">0.005</i>)
+</span><span id="c2L20" data-n="20">
+</span><span id="c2L21" data-n="21">
+</span><span id="c2L22" data-n="22"><i class="k">def</i> exact(duration, momenta=<i class="n">400</i>, step=<i class="n">0.01</i>):
+</span><span id="c2L23" data-n="23">    <i class="s">"""The average over all momenta, each of which is a Landau-Zener problem with two states."""</i>
+</span><span id="c2L24" data-n="24">    k = (np.arange(momenta) + <i class="n">0.5</i>) * np.pi / momenta
+</span><span id="c2L25" data-n="25">    lower, upper = np.ones(momenta, complex), np.zeros(momenta, complex)
+</span><span id="c2L26" data-n="26">    times = np.arange(step / <i class="n">2</i>, duration, step)
+</span><span id="c2L27" data-n="27">    <i class="k">for</i> share <i class="k">in</i> times / duration:
+</span><span id="c2L28" data-n="28">        difference = (<i class="n">1</i> - share) - share * np.cos(k)
+</span><span id="c2L29" data-n="29">        mixing = share * np.sin(k)
+</span><span id="c2L30" data-n="30">        energy = np.hypot(difference, mixing)
+</span><span id="c2L31" data-n="31">        cosine, sine = np.cos(<i class="n">2</i> * energy * step), -<i class="n">1j</i> * np.sin(<i class="n">2</i> * energy * step) / energy
+</span><span id="c2L32" data-n="32">        lower, upper = (cosine * lower + sine * (mixing * upper - difference * lower),
+</span><span id="c2L33" data-n="33">                        cosine * upper + sine * (mixing * lower + difference * upper))
+</span><span id="c2L34" data-n="34">    excited = np.cos(k / <i class="n">2</i>) * lower + np.sin(k / <i class="n">2</i>) * upper          <i class="c"># the upper state for t = T</i>
+</span><span id="c2L35" data-n="35">    <i class="k">return</i> np.mean(abs(excited) ** <i class="n">2</i>)
+</span><span id="c2L36" data-n="36">
+</span><span id="c2L37" data-n="37">
+</span><span id="c2L38" data-n="38"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c2L39" data-n="39">    print(<i class="s">"duration   kinks per bond   estimated error   exact     1/(π √T)"</i>)
+</span><del>    <i class="k">for</i> duration <i class="k">in</i> (<i class="n">1.0</i>, <i class="n">4.0</i>, <i class="n">16.0</i>):
+</del><ins id="c2L40" data-n="40">    <i class="k">for</i> duration <i class="k">in</i> (<i class="n">0.5</i>, <i class="n">1.0</i>, <i class="n">1.5</i>):
+</ins><span id="c2L41" data-n="41">        result = kinks(duration)
+</span><span id="c2L42" data-n="42">        print(<i class="s">f"</i>{duration:<i class="s">4.1f</i>}<i class="s">       </i>{result.value:<i class="s">.5f</i>}<i class="s">          </i>{result.estimated_error:<i class="s">.4f</i>}<i class="s">"</i>
+</span><span id="c2L43" data-n="43">              <i class="s">f"</i><i class="s">            </i>{exact(duration):<i class="s">.5f</i>}<i class="s">   </i>{<i class="n">1</i> / (np.pi * np.sqrt(duration)):<i class="s">.5f</i>}<i class="s">"</i>)
+</span></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">27 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>93 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>10 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">duration   kinks per bond   estimated error   exact     1/(π √T)
+ 1.0       <a href="#L41" data-to="41" title="Computed in line 41">0.37270</a>          <a href="#L41" data-to="41" title="Computed in line 41">0.0006</a>            <a href="#L22" data-to="35" title="Computed in lines 22 to 35">0.37298</a>   0.31831
+ 4.0       <a href="#L41" data-to="41" title="Computed in line 41" tabindex="-1">0.15161</a>          <a href="#L41" data-to="41" title="Computed in line 41" tabindex="-1">0.0048</a>            <a href="#L22" data-to="35" title="Computed in lines 22 to 35" tabindex="-1">0.15153</a>   0.15915
+16.0       <a href="#L41" data-to="41" title="Computed in line 41" tabindex="-1">0.07907</a>          <a href="#L41" data-to="41" title="Computed in line 41" tabindex="-1">0.0028</a>            <a href="#L22" data-to="35" title="Computed in lines 22 to 35" tabindex="-1">0.07903</a>   0.07958</pre><pre class="output" data-version="1" tabindex="0" hidden>duration   kinks per bond   estimated error   exact     1/(π √T)
+ 1.0       <a href="#c1L47" data-to="47" title="Computed in line 47">0.30365</a>          <a href="#c1L47" data-to="47" title="Computed in line 47">0.0005</a>            <a href="#c1L28" data-to="41" title="Computed in lines 28 to 41">0.37298</a>   0.31831
+ 4.0       <a href="#c1L47" data-to="47" title="Computed in line 47" tabindex="-1">0.18012</a>          <a href="#c1L47" data-to="47" title="Computed in line 47" tabindex="-1">0.0033</a>            <a href="#c1L28" data-to="41" title="Computed in lines 28 to 41" tabindex="-1">0.15153</a>   0.15915
+16.0       <a href="#c1L47" data-to="47" title="Computed in line 47" tabindex="-1">0.08475</a>          <a href="#c1L47" data-to="47" title="Computed in line 47" tabindex="-1">0.0030</a>            <a href="#c1L28" data-to="41" title="Computed in lines 28 to 41" tabindex="-1">0.07903</a>   0.07958</pre><pre class="output" data-version="2" tabindex="0" hidden>duration   kinks per bond   estimated error   exact     1/(π √T)
+ 0.5       <a href="#c2L41" data-to="41" title="Computed in line 41">0.46254</a>          <a href="#c2L41" data-to="41" title="Computed in line 41">0.0012</a>            <a href="#c2L22" data-to="35" title="Computed in lines 22 to 35">0.46115</a>   0.45016
+ 1.0       <a href="#c2L41" data-to="41" title="Computed in line 41" tabindex="-1">0.39112</a>          <a href="#c2L41" data-to="41" title="Computed in line 41" tabindex="-1">0.0016</a>            <a href="#c2L22" data-to="35" title="Computed in lines 22 to 35" tabindex="-1">0.37298</a>   0.31831
+ 1.5       <a href="#c2L41" data-to="41" title="Computed in line 41" tabindex="-1">0.33212</a>          <a href="#c2L41" data-to="41" title="Computed in line 41" tabindex="-1">0.0005</a>            <a href="#c2L22" data-to="35" title="Computed in lines 22 to 35" tabindex="-1">0.28792</a>   0.25990</pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>The Jordan-Wigner transformation turns the chain into free fermions. Every momentum <math><mrow><mi>k</mi></mrow></math> is then a separate system with two states that passes through an avoided crossing, as in <a href="landau_zener.html">Landau-Zener transition</a>. The density of kinks is the average of the probabilities to end up in the upper state. The exact column solves these small problems for an infinite chain. It shares only the ramp with the program.</p>
+<p>The last column is the law of Kibble and Zurek for this ramp. Momenta near <math><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow></math> have a small gap, and the Landau-Zener formula for them gives</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>n</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>π</mi></mrow></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>π</mi><msup><mi>k</mi><mn>2</mn></msup><mi>T</mi><mo lspace="0" rspace="0">/</mo><mn>4</mn></mrow></msup><mspace width="0.17em"/><mi>d</mi><mi>k</mi><mo>≈</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>π</mi><msqrt><mi>T</mi></msqrt></mrow></mfrac></mrow></math></div>
+<p>A ramp that takes four times as long leaves half as many kinks.</p></section>
+<section><h2 id="changes">Changes</h2>
+<p>Every change was made to the program above and run.</p>
+<section class="change"><h3 id="a-pause-at-the-critical-point">A pause at the critical point</h3>
+<p>The ramp can have any shape. Here it stops at the critical point for half of the time and is faster before and after. At <math><mrow><mi>T</mi><mo>=</mo><mn>4</mn></mrow></math> and 16 this leaves more kinks than the linear ramp, whose formulas stay in the two columns on the right.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="13" style="--in: 2"><i class="k">def</i> kinks(duration):
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="13" style="--in: 2"><i class="k">def</i> share(s):
+</span><span data-n="14" style="--in: 6">    <i class="s">"""The strength of the coupling. It stands still while s runs from 1/4 to 3/4."""</i>
+</span><span data-n="15" style="--in: 6">    <i class="k">return</i> min(<i class="n">2</i> * s, max(<i class="n">0.5</i>, <i class="n">2</i> * s - <i class="n">1</i>))
+</span><span data-n="16" style="--in: 2">
+</span><span data-n="17" style="--in: 2">
+</span><span data-n="18" style="--in: 2"><i class="k">def</i> kinks(duration):
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="16" style="--in: 10">        <i class="k">lambda</i> t: (<i class="n">1</i> - t / duration) * field + t / duration * coupling, duration, time_step=<i class="n">0.05</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="21" style="--in: 10">        <i class="k">lambda</i> t: (<i class="n">1</i> - share(t / duration)) * field + share(t / duration) * coupling,
+</span><span data-n="22" style="--in: 10">        duration, time_step=<i class="n">0.05</i>)
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>93 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">duration   kinks per bond   estimated error   exact     1/(π √T)
+ 1.0       0.30365          0.0005            0.37298   0.31831
+ 4.0       0.18012          0.0033            0.15153   0.15915
+16.0       0.08475          0.0030            0.07903   0.07958</pre></section>
+<section class="change"><h3 id="a-square-lattice">A square lattice</h3>
+<p>On a square lattice the ramp reaches the critical point earlier, at <span class="kept"><math><mrow><mi>t</mi><mo lspace="0" rspace="0">/</mo><mi>T</mi><mo>≈</mo><mn>0.25</mn></mrow></math>,</span> and the defects are the lines between domains. Correlations spread in all directions there, and only short ramps have a small error. The two columns on the right are for the chain.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="4" style="--in: 2">SPINS = <i class="n">40</i>
+</span><span data-n="5" style="--in: 2">MIDDLE = SPINS // <i class="n">2</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="4" style="--in: 2">SPINS = <i class="n">36</i>
+</span><span data-n="5" style="--in: 2">MIDDLE = <i class="n">2</i> * <i class="n">6</i> + <i class="n">2</i>
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="7" style="--in: 2">qubits = pt.Qubits(pt.Chain(SPINS))
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="7" style="--in: 2">qubits = pt.Qubits(pt.SquareLattice(<i class="n">6</i>, <i class="n">6</i>))
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="40" style="--in: 6">    <i class="k">for</i> duration <i class="k">in</i> (<i class="n">1.0</i>, <i class="n">4.0</i>, <i class="n">16.0</i>):
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="40" style="--in: 6">    <i class="k">for</i> duration <i class="k">in</i> (<i class="n">0.5</i>, <i class="n">1.0</i>, <i class="n">1.5</i>):
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>10 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">duration   kinks per bond   estimated error   exact     1/(π √T)
+ 0.5       0.46254          0.0012            0.46115   0.45016
+ 1.0       0.39112          0.0016            0.37298   0.31831
+ 1.5       0.33212          0.0005            0.28792   0.25990</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="fermion_light_cone.html"><span>Previous</span> Light cone of interacting fermions</a><a href="linear_response.html"><span>Next</span> Response to a local field</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="kibble_zurek.md">kibble_zurek.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Kibble-Zurek mechanism
+
+Near a phase transition a system reacts so slowly that no ramp is slow enough to follow. Distant parts choose their order independently, and defects remain where the choices do not fit together. Kibble proposed this for the early universe and Zurek for helium. In a chain of spins the defects are kinks between domains, and their number falls with the square root of the duration. This program performs the ramp and counts them.
+
+- System: interacting spins
+- Lattice: chain
+- Evolution: time-dependent Hamiltonian
+- Observable: correlation
+- Size: 40 spins
+- Compared with: free fermions
+
+## Model
+
+The ramp starts with a field along x and ends with an Ising chain, as in a quantum annealer:
+
+$$
+H(t) = -\left( 1 - \frac{t}{T} \right) \sum_i X_i - \frac{t}{T} \sum_i Z_i Z_{i+1}, \qquad 0 \le t \le T
+$$
+
+All spins start along x, which is the ground state at $t = 0$. The critical point is passed at $t = T/2$, where the two terms are equally strong. At the end every bond with opposite spins is a kink, and the density of kinks is $(1 - \langle Z_i Z_{i+1} \rangle)/2$. The strength of the terms is the unit of energy.
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.3).
+
+```python
+import numpy as np
+import pathtube as pt
+
+SPINS = 40
+MIDDLE = SPINS // 2
+
+qubits = pt.Qubits(pt.Chain(SPINS))
+x, z = qubits.pauli_x, qubits.pauli_z
+field = -sum(x)
+coupling = -sum(z[i] * z[j] for i, j in qubits.lattice.bonds)
+
+
+def kinks(duration):
+    """The density of kinks at the end of the ramp."""
+    ramp = pt.time_evolution(
+        lambda t: (1 - t / duration) * field + t / duration * coupling, duration, time_step=0.05)
+    along_x = qubits.product_state([[1, 1]] * SPINS)
+    observable = (1 - z[MIDDLE] * z[MIDDLE + 1]) / 2
+    return pt.expectation(observable, along_x, ramp).compute(target_error=0.005)
+
+
+def exact(duration, momenta=400, step=0.01):
+    """The average over all momenta, each of which is a Landau-Zener problem with two states."""
+    k = (np.arange(momenta) + 0.5) * np.pi / momenta
+    lower, upper = np.ones(momenta, complex), np.zeros(momenta, complex)
+    times = np.arange(step / 2, duration, step)
+    for share in times / duration:
+        difference = (1 - share) - share * np.cos(k)
+        mixing = share * np.sin(k)
+        energy = np.hypot(difference, mixing)
+        cosine, sine = np.cos(2 * energy * step), -1j * np.sin(2 * energy * step) / energy
+        lower, upper = (cosine * lower + sine * (mixing * upper - difference * lower),
+                        cosine * upper + sine * (mixing * lower + difference * upper))
+    excited = np.cos(k / 2) * lower + np.sin(k / 2) * upper          # the upper state for t = T
+    return np.mean(abs(excited) ** 2)
+
+
+if __name__ == "__main__":
+    print("duration   kinks per bond   estimated error   exact     1/(π √T)")
+    for duration in (1.0, 4.0, 16.0):
+        result = kinks(duration)
+        print(f"{duration:4.1f}       {result.value:.5f}          {result.estimated_error:.4f}"
+              f"            {exact(duration):.5f}   {1 / (np.pi * np.sqrt(duration)):.5f}")
+```
+
+## Output
+
+Printed by this program in 27 s on a CPU.
+
+```text
+duration   kinks per bond   estimated error   exact     1/(π √T)
+ 1.0       0.37270          0.0006            0.37298   0.31831
+ 4.0       0.15161          0.0048            0.15153   0.15915
+16.0       0.07907          0.0028            0.07903   0.07958
+```
+
+## Why the result is right
+
+The Jordan-Wigner transformation turns the chain into free fermions. Every momentum $k$ is then a separate system with two states that passes through an avoided crossing, as in [Landau-Zener transition](https://hao-zhang-quantum.github.io/PathTube/guide/landau_zener.md). The density of kinks is the average of the probabilities to end up in the upper state. The exact column solves these small problems for an infinite chain. It shares only the ramp with the program.
+
+The last column is the law of Kibble and Zurek for this ramp. Momenta near $k = 0$ have a small gap, and the Landau-Zener formula for them gives
+
+$$
+n = \frac{1}{\pi} \int_0^\pi e^{-\pi k^2 T / 4} \, dk \approx \frac{1}{\pi \sqrt T}
+$$
+
+A ramp that takes four times as long leaves half as many kinks.
+
+## Changes
+
+Every change is made to the program above, and was run.
+
+### A pause at the critical point
+
+The ramp can have any shape. Here it stops at the critical point for half of the time and is faster before and after. At $T = 4$ and 16 this leaves more kinks than the linear ramp, whose formulas stay in the two columns on the right.
+
+```diff
+-        lambda t: (1 - t / duration) * field + t / duration * coupling, duration, time_step=0.05)
++        lambda t: (1 - share(t / duration)) * field + share(t / duration) * coupling,
++        duration, time_step=0.05)
+
+-def kinks(duration):
++def share(s):
++    """The strength of the coupling. It stands still while s runs from 1/4 to 3/4."""
++    return min(2 * s, max(0.5, 2 * s - 1))
++
++
++def kinks(duration):
+```
+
+Output (93 s):
+
+```text
+duration   kinks per bond   estimated error   exact     1/(π √T)
+ 1.0       0.30365          0.0005            0.37298   0.31831
+ 4.0       0.18012          0.0033            0.15153   0.15915
+16.0       0.08475          0.0030            0.07903   0.07958
+```
+
+### A square lattice
+
+On a square lattice the ramp reaches the critical point earlier, at $t/T \approx 0.25$, and the defects are the lines between domains. Correlations spread in all directions there, and only short ramps have a small error. The two columns on the right are for the chain.
+
+```diff
+-SPINS = 40
+-MIDDLE = SPINS // 2
++SPINS = 36
++MIDDLE = 2 * 6 + 2
+
+-qubits = pt.Qubits(pt.Chain(SPINS))
++qubits = pt.Qubits(pt.SquareLattice(6, 6))
+
+-    for duration in (1.0, 4.0, 16.0):
++    for duration in (0.5, 1.0, 1.5):
+```
+
+Output (10 s):
+
+```text
+duration   kinks per bond   estimated error   exact     1/(π √T)
+ 0.5       0.46254          0.0012            0.46115   0.45016
+ 1.0       0.39112          0.0016            0.37298   0.31831
+ 1.5       0.33212          0.0005            0.28792   0.25990
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#a-pause-at-the-critical-point">A pause at the critical point</a></li><li class="depth2"><a href="#a-square-lattice">A square lattice</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/kibble_zurek.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

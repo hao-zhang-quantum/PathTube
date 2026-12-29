@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum many-body scars | PathTube</title>
+<meta name="description" content="Chains of Rydberg atoms that return to their first state again and again instead of reaching thermal equilibrium.">
+<link rel="alternate" type="text/markdown" href="rydberg_scars.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.3</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><ul><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html" aria-current="page">Quantum many-body scars</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#all-atoms-in-the-ground-state">All atoms in the ground state</a></li><li class="depth2"><a href="#51-atoms">51 atoms</a></li></ul></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.3</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Landmark papers</p><h1>Quantum many-body scars</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">A chain of atoms in optical tweezers, excited by a laser to Rydberg states, was expected to reach thermal equilibrium after a short time. In 2017 an experiment with 51 atoms found lasting oscillations when every second atom was excited at the beginning, and none for most other states. The effect was named a quantum many-body scar. This program follows the chain through two returns.</p><p class="paper">Paper: <a href="https://doi.org/10.1038/nature24622">H. Bernien et al., Probing many-body dynamics on a 51-atom quantum simulator, Nature 551, 579 (2017)</a></p>
+<dl class="facts"><div><dt>Size</dt><dd>11 atoms</dd></div><div><dt>Run time</dt><dd>6 s</dd></div><div><dt>Compared with</dt><dd>matrix diagonalization</dd></div><div><dt>Evolution</dt><dd>constant Hamiltonian</dd></div><div><dt>Observable</dt><dd>average over all sites</dd></div></dl>
+<figure id="figure" data-figure="rydberg_scars">
+<div class="control"><label for="setting">Excited at the beginning</label><input type="range" id="setting" min="0" max="2" value="0" aria-valuetext="every second atom">
+<output for="setting">every second atom</output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the probability of the Rydberg state, time in Rabi periods Ωt/2π to the right and atom upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD0AAAALCAMAAAD7n3VrAAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAABbElEQVR42mP49+PZqeWN0VYKAuxsXPwiYmIiQkJiCoYeyQ2zNuw/emjbkt6SWA9LfS1NLV09PV1tLW19C5eQtPK2idNnTOpgAAJGJlYeKT2vnL71J67fPL9rXn2Cq4GilJiYmLiYqIiImJSSnn1wZv2k+UsXzegoTfR3MDPQ1dU3MDTQ12cA2b2yJdFZR1aEn4eLg42VhZWDV1zVwj+jYdqyDZvXL5vRUZER7e9mZ6avqSwnLSWjqGXmEpJSVNfW2dkKs1tSxy21ben+i7dunt+7DOhYT0tdZWlRAV5ubl4BcQU9u8CUstaJM2bNmNzdWJYVH+JpZ6qjqiCLYjcvN8hyVnZuEUVjz6TqSUs37di+cem01pLUMC97M101BRlJCUkZZR0L11Cg5e09fWh2X7hx/cyuxV2FMV42RlrKMuJCIMuFZTQsvOMKm/pnzJ0zvb+1MjcpzMfZylhHTYmqdlPib7LDnIL4JjutAQCbuNw4Tm9wQwAAAABJRU5ErkJggg==" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD0AAAALCAMAAAD7n3VrAAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAABbElEQVR42mP49+PZqeWN0VYKAuxsXPwiYmIiQkJiCoYeyQ2zNuw/emjbkt6SWA9LfS1NLV09PV1tLW19C5eQtPK2idNnTOpgAAJGJlYeKT2vnL71J67fPL9rXn2Cq4GilJiYmLiYqIiImJSSnn1wZv2k+UsXzegoTfR3MDPQ1dU3MDTQ12cA2b2yJdFZR1aEn4eLg42VhZWDV1zVwj+jYdqyDZvXL5vRUZER7e9mZ6avqSwnLSWjqGXmEpJSVNfW2dkKs1tSxy21ben+i7dunt+7DOhYT0tdZWlRAV5ubl4BcQU9u8CUstaJM2bNmNzdWJYVH+JpZ6qjqiCLYjcvN8hyVnZuEUVjz6TqSUs37di+cem01pLUMC97M101BRlJCUkZZR0L11Cg5e09fWh2X7hx/cyuxV2FMV42RlrKMuJCIMuFZTQsvOMKm/pnzJ0zvb+1MjcpzMfZylhHTYmqdlPib7LDnIL4JjutAQCbuNw4Tm9wQwAAAABJRU5ErkJggg==" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="50" y="26" width="300" height="230"/><text x="52.5" y="272" text-anchor="middle">0</text><text x="101.6" y="272" text-anchor="middle">0.5</text><text x="150.8" y="272" text-anchor="middle">1</text><text x="200.0" y="272" text-anchor="middle">1.5</text><text x="249.2" y="272" text-anchor="middle">2</text><text x="298.4" y="272" text-anchor="middle">2.5</text><text x="347.5" y="272" text-anchor="middle">3</text><text x="44" y="245.5" dy="0.35em" text-anchor="end">1</text><text x="44" y="203.7" dy="0.35em" text-anchor="end">3</text><text x="44" y="161.9" dy="0.35em" text-anchor="end">5</text><text x="44" y="120.1" dy="0.35em" text-anchor="end">7</text><text x="44" y="78.3" dy="0.35em" text-anchor="end">9</text><text x="44" y="36.5" dy="0.35em" text-anchor="end">11</text><path class="axis" d="M52.5 256v-5M52.5 26v5M101.6 256v-5M101.6 26v5M150.8 256v-5M150.8 26v5M200.0 256v-5M200.0 26v5M249.2 256v-5M249.2 26v5M298.4 256v-5M298.4 26v5M347.5 256v-5M347.5 26v5M50 245.5h5M350 245.5h-5M50 203.7h5M350 203.7h-5M50 161.9h5M350 161.9h-5M50 120.1h5M350 120.1h-5M50 78.3h5M350 78.3h-5M50 36.5h5M350 36.5h-5"/><text class="label" x="200.0" y="291" text-anchor="middle">time in Rabi periods <tspan font-style="italic">Ω</tspan><tspan font-style="italic">t</tspan>/2π</text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">atom</text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">0</text><path class="axis" d="M373 198.0h-4"/><text x="378" y="198.0" dy="0.35em">0.25</text><path class="axis" d="M373 141.0h-4"/><text x="378" y="141.0" dy="0.35em">0.5</text><path class="axis" d="M373 84.0h-4"/><text x="378" y="84.0" dy="0.35em">0.75</text><path class="axis" d="M373 26.0h-4"/><text x="378" y="26.0" dy="0.35em">1</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle">probability of the Rydberg state</text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="share of equal neighbours against time in Rabi periods Ωt/2π: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="50" y="26" width="370" height="230"/><text x="50.0" y="272" text-anchor="middle">0</text><text x="111.7" y="272" text-anchor="middle">0.5</text><text x="173.3" y="272" text-anchor="middle">1</text><text x="235.0" y="272" text-anchor="middle">1.5</text><text x="296.7" y="272" text-anchor="middle">2</text><text x="358.3" y="272" text-anchor="middle">2.5</text><text x="420.0" y="272" text-anchor="middle">3</text><text x="44" y="256.0" dy="0.35em" text-anchor="end">0</text><text x="44" y="210.9" dy="0.35em" text-anchor="end">0.2</text><text x="44" y="165.8" dy="0.35em" text-anchor="end">0.4</text><text x="44" y="120.7" dy="0.35em" text-anchor="end">0.6</text><text x="44" y="75.6" dy="0.35em" text-anchor="end">0.8</text><text x="44" y="30.5" dy="0.35em" text-anchor="end">1</text><path class="axis" d="M50.0 256v-5M50.0 26v5M111.7 256v-5M111.7 26v5M173.3 256v-5M173.3 26v5M235.0 256v-5M235.0 26v5M296.7 256v-5M296.7 26v5M358.3 256v-5M358.3 26v5M420.0 256v-5M420.0 26v5M50 256.0h5M420 256.0h-5M50 210.9h5M420 210.9h-5M50 165.8h5M420 165.8h-5M50 120.7h5M420 120.7h-5M50 75.6h5M420 75.6h-5M50 30.5h5M420 30.5h-5"/><text class="label" x="235.0" y="291" text-anchor="middle">time in Rabi periods <tspan font-style="italic">Ω</tspan><tspan font-style="italic">t</tspan>/2π</text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">share of equal neighbours</text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M47.0 253.0h6v6h-6zM53.2 247.4h6v6h-6zM59.3 231.3h6v6h-6zM65.5 207.1h6v6h-6zM71.7 178.0h6v6h-6zM77.8 148.3h6v6h-6zM84.0 123.3h6v6h-6zM90.2 107.7h6v6h-6zM96.3 104.6h6v6h-6zM102.5 114.4h6v6h-6zM108.7 134.7h6v6h-6zM114.8 160.9h6v6h-6zM121.0 187.6h6v6h-6zM127.2 209.8h6v6h-6zM133.3 224.1h6v6h-6zM139.5 228.6h6v6h-6zM145.7 223.2h6v6h-6zM151.8 209.4h6v6h-6zM158.0 189.8h6v6h-6zM164.2 168.1h6v6h-6zM170.3 148.1h6v6h-6zM176.5 133.4h6v6h-6zM182.7 126.7h6v6h-6zM188.8 128.8h6v6h-6zM195.0 138.7h6v6h-6zM201.2 154.0h6v6h-6zM207.3 171.1h6v6h-6zM213.5 186.9h6v6h-6zM219.7 198.9h6v6h-6zM225.8 205.2h6v6h-6zM232.0 205.6h6v6h-6zM238.2 200.3h6v6h-6zM244.3 190.8h6v6h-6zM250.5 178.9h6v6h-6zM256.7 166.8h6v6h-6zM262.8 157.0h6v6h-6zM269.0 151.2h6v6h-6zM275.2 150.9h6v6h-6zM281.3 155.8h6v6h-6zM287.5 165.0h6v6h-6zM293.7 176.0h6v6h-6zM299.8 186.7h6v6h-6zM306.0 194.7h6v6h-6zM312.2 198.6h6v6h-6zM318.3 197.7h6v6h-6zM324.5 192.3h6v6h-6zM330.7 183.6h6v6h-6zM336.8 173.1h6v6h-6zM343.0 162.8h6v6h-6zM349.2 154.8h6v6h-6zM355.3 150.3h6v6h-6zM361.5 150.0h6v6h-6zM367.7 153.9h6v6h-6zM373.8 160.8h6v6h-6zM380.0 169.2h6v6h-6zM386.2 177.5h6v6h-6zM392.3 184.1h6v6h-6zM398.5 187.9h6v6h-6zM404.7 188.7h6v6h-6zM410.8 186.3h6v6h-6zM417.0 181.5h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M50.0 256.0L51.2 255.6L52.5 254.7L53.7 253.8L54.9 252.5L56.2 250.4L57.4 247.7L58.6 245.1L59.9 242.1L61.1 238.5L62.3 234.3L63.6 230.1L64.8 225.7L66.0 220.8L67.3 215.5L68.5 210.1L69.7 204.7L71.0 199.0L72.2 192.9L73.4 186.8L74.7 181.0L75.9 174.9L77.1 168.7L78.4 162.7L79.6 156.9L80.8 151.3L82.1 145.6L83.3 140.2L84.5 135.2L85.8 130.6L87.0 126.2L88.2 122.1L89.5 118.6L90.7 115.5L91.9 112.9L93.2 110.6L94.4 109.0L95.6 107.9L96.9 107.3L98.1 107.2L99.3 107.6L100.6 108.6L101.8 110.1L103.0 112.1L104.3 114.6L105.5 117.5L106.7 120.9L108.0 124.6L109.2 128.7L110.4 133.1L111.7 137.8L112.9 142.8L114.1 147.9L115.4 153.2L116.6 158.6L117.8 164.1L119.1 169.5L120.3 174.9L121.5 180.3L122.8 185.6L124.0 190.8L125.2 195.7L126.5 200.4L127.7 204.9L128.9 209.1L130.2 213.0L131.4 216.5L132.6 219.8L133.9 222.7L135.1 225.1L136.3 227.2L137.6 228.9L138.8 230.2L140.0 231.1L141.3 231.6L142.5 231.6L143.7 231.3L145.0 230.6L146.2 229.5L147.4 228.0L148.7 226.1L149.9 224.0L151.1 221.5L152.4 218.7L153.6 215.6L154.8 212.3L156.1 208.7L157.3 204.9L158.5 201.0L159.8 196.9L161.0 192.7L162.2 188.4L163.5 184.0L164.7 179.6L165.9 175.2L167.2 170.9L168.4 166.6L169.6 162.4L170.9 158.4L172.1 154.6L173.3 150.9L174.6 147.4L175.8 144.2L177.0 141.3L178.3 138.6L179.5 136.3L180.7 134.3L182.0 132.6L183.2 131.3L184.4 130.3L185.7 129.7L186.9 129.4L188.1 129.5L189.4 129.9L190.6 130.7L191.8 131.9L193.1 133.3L194.3 135.1L195.5 137.1L196.8 139.4L198.0 141.9L199.2 144.6L200.5 147.5L201.7 150.6L202.9 153.9L204.2 157.2L205.4 160.6L206.6 164.0L207.9 167.5L209.1 171.0L210.3 174.4L211.6 177.7L212.8 181.1L214.0 184.3L215.3 187.3L216.5 190.2L217.7 193.0L219.0 195.5L220.2 197.9L221.4 200.0L222.7 202.0L223.9 203.8L225.1 205.2L226.4 206.5L227.6 207.5L228.8 208.3L230.1 208.8L231.3 209.1L232.5 209.2L233.8 209.0L235.0 208.6L236.2 207.9L237.5 207.0L238.7 206.0L239.9 204.7L241.2 203.2L242.4 201.6L243.6 199.9L244.9 198.0L246.1 195.9L247.3 193.7L248.6 191.4L249.8 189.1L251.0 186.6L252.3 184.2L253.5 181.7L254.7 179.3L256.0 176.8L257.2 174.3L258.4 171.9L259.7 169.7L260.9 167.4L262.1 165.3L263.4 163.3L264.6 161.5L265.8 159.8L267.1 158.3L268.3 156.9L269.5 155.8L270.8 154.9L272.0 154.2L273.2 153.7L274.5 153.4L275.7 153.4L276.9 153.6L278.2 153.9L279.4 154.6L280.6 155.4L281.9 156.4L283.1 157.6L284.3 159.0L285.6 160.6L286.8 162.3L288.0 164.1L289.3 166.1L290.5 168.2L291.7 170.3L293.0 172.5L294.2 174.7L295.4 177.0L296.7 179.3L297.9 181.5L299.1 183.7L300.4 185.8L301.6 188.0L302.8 189.9L304.1 191.7L305.3 193.5L306.5 195.1L307.8 196.6L309.0 197.8L310.2 199.0L311.5 200.0L312.7 200.7L313.9 201.3L315.2 201.6L316.4 201.8L317.6 201.9L318.9 201.6L320.1 201.2L321.3 200.7L322.6 199.9L323.8 199.0L325.0 197.8L326.3 196.6L327.5 195.2L328.7 193.7L330.0 192.0L331.2 190.2L332.4 188.3L333.7 186.4L334.9 184.3L336.1 182.3L337.4 180.2L338.6 178.0L339.8 175.9L341.1 173.7L342.3 171.7L343.5 169.6L344.8 167.6L346.0 165.7L347.2 163.8L348.5 162.1L349.7 160.5L350.9 159.0L352.2 157.6L353.4 156.5L354.6 155.4L355.9 154.5L357.1 153.8L358.3 153.2L359.6 152.9L360.8 152.6L362.0 152.6L363.3 152.8L364.5 153.1L365.7 153.6L367.0 154.2L368.2 155.0L369.4 156.0L370.7 157.1L371.9 158.3L373.1 159.6L374.4 161.0L375.6 162.5L376.8 164.0L378.1 165.7L379.3 167.4L380.5 169.1L381.8 170.8L383.0 172.5L384.2 174.2L385.5 175.9L386.7 177.6L387.9 179.2L389.2 180.7L390.4 182.2L391.6 183.6L392.9 184.9L394.1 186.1L395.3 187.2L396.6 188.2L397.8 189.1L399.0 189.9L400.3 190.5L401.5 191.0L402.7 191.4L404.0 191.7L405.2 191.8L406.4 191.8L407.7 191.7L408.9 191.4L410.1 191.0L411.4 190.5L412.6 189.9L413.8 189.2L415.1 188.4L416.3 187.5L417.5 186.6L418.8 185.5L420.0 184.4"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Probability of the Rydberg state for every atom of the chain. (b) The share of neighbours in the same state. The revivals appear if every second atom is excited at the beginning. The estimated errors are at most 0.005.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>The laser drives every atom between the ground state <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> and the Rydberg state <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> with the Rabi frequency <span class="kept"><math><mrow><mi>Ω</mi></mrow></math>,</span> and atoms in the Rydberg state repel each other:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>H</mi><mo>=</mo><mfrac><mrow><mi>Ω</mi></mrow><mrow><mn>2</mn></mrow></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>X</mi><mi>i</mi></msub><mo>+</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><mfrac><mrow><mi>V</mi></mrow><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>i</mi><mo>−</mo><mi>j</mi><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>6</mn></msup></mrow></mfrac><mspace width="0.17em"/><msub><mi>n</mi><mi>i</mi></msub><msub><mi>n</mi><mi>j</mi></msub><mo>,</mo><mspace width="2em"/><msub><mi>n</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>Z</mi><mi>i</mi></msub></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+<p>In the experiment <math><mrow><mi>V</mi><mo>=</mo><mn>2</mn><mi>π</mi><mo>×</mo><mn>24</mn></mrow></math> MHz between neighbours and <math><mrow><mi>Ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mo>×</mo><mn>2</mn></mrow></math> MHz, so that <span class="kept"><math><mrow><mi>V</mi><mo>=</mo><mn>12</mn><mspace width="0.17em"/><mi>Ω</mi></mrow></math>.</span> The program keeps the couplings up to the third neighbour, and the next one is only <span class="kept"><math><mrow><mn>0.003</mn><mspace width="0.17em"/><mi>Ω</mi></mrow></math>.</span> Two neighbours can then hardly be excited together, which is called the blockade.</p>
+<p>The measured value is the share of neighbours in the same state. It is 0 if every second atom is excited, and time is given in Rabi periods <span class="kept"><math><mrow><mn>2</mn><mi>π</mi><mo lspace="0" rspace="0">/</mo><mi>Ω</mi></mrow></math>.</span></p></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">All atoms in the ground state</option><option value="2">51 atoms</option></select></label>
+<a href="rydberg_scars.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">ATOMS, REPULSION, REACH = <i class="n">11</i>, <i class="n">12.0</i>, <i class="n">3</i>                   <i class="c"># energies in units of the Rabi frequency</i>
+</span><span id="L5" data-n="5">PERIOD = <i class="n">2</i> * np.pi
+</span><span id="L6" data-n="6">TIMES = (<i class="n">0.375</i>, <i class="n">0.75</i>, <i class="n">1.125</i>, <i class="n">1.5</i>, <i class="n">2.25</i>, <i class="n">3.0</i>)            <i class="c"># in Rabi periods</i>
+</span><span id="L7" data-n="7">
+</span><span id="L8" data-n="8">qubits = pt.Qubits(pt.Chain(ATOMS))
+</span><span id="L9" data-n="9">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="L10" data-n="10">excited = [(<i class="n">1</i> - z[atom]) / <i class="n">2</i> <i class="k">for</i> atom <i class="k">in</i> range(ATOMS)]
+</span><span id="L11" data-n="11">pairs = [(i, j) <i class="k">for</i> i <i class="k">in</i> range(ATOMS) <i class="k">for</i> j <i class="k">in</i> range(i + <i class="n">1</i>, min(i + REACH + <i class="n">1</i>, ATOMS))]
+</span><span id="L12" data-n="12">hamiltonian = sum(x) / <i class="n">2</i> + sum(REPULSION / (j - i) ** <i class="n">6</i> * excited[i] * excited[j] <i class="k">for</i> i, j <i class="k">in</i> pairs)
+</span><span id="L13" data-n="13">
+</span><span id="L14" data-n="14">first_state = [(atom + <i class="n">1</i>) % <i class="n">2</i> <i class="k">for</i> atom <i class="k">in</i> range(ATOMS)]                        <i class="c"># 1, 0, 1, 0, ...</i>
+</span><span id="L15" data-n="15">same = sum((<i class="n">1</i> + z[atom] * z[atom + <i class="n">1</i>]) / <i class="n">2</i> <i class="k">for</i> atom <i class="k">in</i> range(ATOMS - <i class="n">1</i>)) / (ATOMS - <i class="n">1</i>)
+</span><span id="L16" data-n="16">
+</span><span id="L17" data-n="17">
+</span><span id="L18" data-n="18"><i class="k">def</i> share_of_equal_neighbours(time):
+</span><span id="L19" data-n="19">    evolution = pt.time_evolution(hamiltonian, time * PERIOD, time_step=<i class="n">0.01</i>)
+</span><span id="L20" data-n="20">    problem = pt.expectation(same, qubits.computational_basis_state(first_state), evolution)
+</span><span id="L21" data-n="21">    <i class="k">return</i> problem.compute(target_error=<i class="n">0.01</i>)
+</span><span id="L22" data-n="22">
+</span><span id="L23" data-n="23">
+</span><span id="L24" data-n="24"><i class="k">def</i> exact(times):
+</span><span id="L25" data-n="25">    <i class="s">"""The same from a matrix for all 2048 states of the atoms."""</i>
+</span><span id="L26" data-n="26">    states = np.arange(<i class="n">2</i> ** ATOMS)
+</span><span id="L27" data-n="27">    occupied = (states[:, <i class="k">None</i>] &gt;&gt; np.arange(ATOMS)) &amp; <i class="n">1</i>
+</span><span id="L28" data-n="28">    energies = sum(REPULSION / (j - i) ** <i class="n">6</i> * occupied[:, i] * occupied[:, j] <i class="k">for</i> i, j <i class="k">in</i> pairs)
+</span><span id="L29" data-n="29">    matrix = np.diag(energies.astype(float))
+</span><span id="L30" data-n="30">    <i class="k">for</i> atom <i class="k">in</i> range(ATOMS):
+</span><span id="L31" data-n="31">        matrix[states, states ^ (<i class="n">1</i> &lt;&lt; atom)] = <i class="n">1</i> / <i class="n">2</i>
+</span><span id="L32" data-n="32">    levels, waves = np.linalg.eigh(matrix)
+</span><span id="L33" data-n="33">    start = waves[sum(state &lt;&lt; atom <i class="k">for</i> atom, state <i class="k">in</i> enumerate(first_state))]
+</span><span id="L34" data-n="34">    equal = np.mean(occupied[:, <i class="n">1</i>:] == occupied[:, :-<i class="n">1</i>], axis=<i class="n">1</i>)
+</span><span id="L35" data-n="35">    <i class="k">return</i> [np.abs(waves @ (np.exp(-<i class="n">1j</i> * levels * time * PERIOD) * start)) ** <i class="n">2</i> @ equal
+</span><span id="L36" data-n="36">            <i class="k">for</i> time <i class="k">in</i> times]
+</span><span id="L37" data-n="37">
+</span><span id="L38" data-n="38">
+</span><span id="L39" data-n="39"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L40" data-n="40">    print(<i class="s">"Rabi periods   equal neighbours   estimated error   exact"</i>)
+</span><span id="L41" data-n="41">    <i class="k">for</i> time, reference <i class="k">in</i> zip(TIMES, exact(TIMES)):
+</span><span id="L42" data-n="42">        result = share_of_equal_neighbours(time)
+</span><span id="L43" data-n="43">        print(<i class="s">f"</i>{time:<i class="s">.3f</i>}<i class="s">          </i>{result.value:<i class="s">.4f</i>}<i class="s">"</i>
+</span><span id="L44" data-n="44">              <i class="s">f"</i><i class="s">             </i>{result.estimated_error:<i class="s">.4f</i>}<i class="s">            </i>{reference:<i class="s">.4f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: All atoms in the ground state" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><span id="c1L4" data-n="4">ATOMS, REPULSION, REACH = <i class="n">11</i>, <i class="n">12.0</i>, <i class="n">3</i>                   <i class="c"># energies in units of the Rabi frequency</i>
+</span><span id="c1L5" data-n="5">PERIOD = <i class="n">2</i> * np.pi
+</span><del>TIMES = (<i class="n">0.375</i>, <i class="n">0.75</i>, <i class="n">1.125</i>, <i class="n">1.5</i>, <i class="n">2.25</i>, <i class="n">3.0</i>)            <i class="c"># in Rabi periods</i>
+</del><ins id="c1L6" data-n="6">TIMES = (<i class="n">0.6875</i>, <i class="n">1.0</i>, <i class="n">1.375</i>, <i class="n">1.6875</i>, <i class="n">2.0</i>, <i class="n">2.375</i>, <i class="n">2.6875</i>, <i class="n">3.0</i>)
+</ins><span id="c1L7" data-n="7">
+</span><span id="c1L8" data-n="8">qubits = pt.Qubits(pt.Chain(ATOMS))
+</span><span id="c1L9" data-n="9">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="c1L10" data-n="10">excited = [(<i class="n">1</i> - z[atom]) / <i class="n">2</i> <i class="k">for</i> atom <i class="k">in</i> range(ATOMS)]
+</span><span id="c1L11" data-n="11">pairs = [(i, j) <i class="k">for</i> i <i class="k">in</i> range(ATOMS) <i class="k">for</i> j <i class="k">in</i> range(i + <i class="n">1</i>, min(i + REACH + <i class="n">1</i>, ATOMS))]
+</span><span id="c1L12" data-n="12">hamiltonian = sum(x) / <i class="n">2</i> + sum(REPULSION / (j - i) ** <i class="n">6</i> * excited[i] * excited[j] <i class="k">for</i> i, j <i class="k">in</i> pairs)
+</span><span id="c1L13" data-n="13">
+</span><del>first_state = [(atom + <i class="n">1</i>) % <i class="n">2</i> <i class="k">for</i> atom <i class="k">in</i> range(ATOMS)]                        <i class="c"># 1, 0, 1, 0, ...</i>
+</del><ins id="c1L14" data-n="14">first_state = [<i class="n">0</i>] * ATOMS
+</ins><span id="c1L15" data-n="15">same = sum((<i class="n">1</i> + z[atom] * z[atom + <i class="n">1</i>]) / <i class="n">2</i> <i class="k">for</i> atom <i class="k">in</i> range(ATOMS - <i class="n">1</i>)) / (ATOMS - <i class="n">1</i>)
+</span><span id="c1L16" data-n="16">
+</span><span id="c1L17" data-n="17">
+</span><span id="c1L18" data-n="18"><i class="k">def</i> share_of_equal_neighbours(time):
+</span><span id="c1L19" data-n="19">    evolution = pt.time_evolution(hamiltonian, time * PERIOD, time_step=<i class="n">0.01</i>)
+</span><span id="c1L20" data-n="20">    problem = pt.expectation(same, qubits.computational_basis_state(first_state), evolution)
+</span><span id="c1L21" data-n="21">    <i class="k">return</i> problem.compute(target_error=<i class="n">0.01</i>)
+</span><span id="c1L22" data-n="22">
+</span><span id="c1L23" data-n="23">
+</span><span id="c1L24" data-n="24"><i class="k">def</i> exact(times):
+</span><span id="c1L25" data-n="25">    <i class="s">"""The same from a matrix for all 2048 states of the atoms."""</i>
+</span><span id="c1L26" data-n="26">    states = np.arange(<i class="n">2</i> ** ATOMS)
+</span><span id="c1L27" data-n="27">    occupied = (states[:, <i class="k">None</i>] &gt;&gt; np.arange(ATOMS)) &amp; <i class="n">1</i>
+</span><span id="c1L28" data-n="28">    energies = sum(REPULSION / (j - i) ** <i class="n">6</i> * occupied[:, i] * occupied[:, j] <i class="k">for</i> i, j <i class="k">in</i> pairs)
+</span><span id="c1L29" data-n="29">    matrix = np.diag(energies.astype(float))
+</span><span id="c1L30" data-n="30">    <i class="k">for</i> atom <i class="k">in</i> range(ATOMS):
+</span><span id="c1L31" data-n="31">        matrix[states, states ^ (<i class="n">1</i> &lt;&lt; atom)] = <i class="n">1</i> / <i class="n">2</i>
+</span><span id="c1L32" data-n="32">    levels, waves = np.linalg.eigh(matrix)
+</span><span id="c1L33" data-n="33">    start = waves[sum(state &lt;&lt; atom <i class="k">for</i> atom, state <i class="k">in</i> enumerate(first_state))]
+</span><span id="c1L34" data-n="34">    equal = np.mean(occupied[:, <i class="n">1</i>:] == occupied[:, :-<i class="n">1</i>], axis=<i class="n">1</i>)
+</span><span id="c1L35" data-n="35">    <i class="k">return</i> [np.abs(waves @ (np.exp(-<i class="n">1j</i> * levels * time * PERIOD) * start)) ** <i class="n">2</i> @ equal
+</span><span id="c1L36" data-n="36">            <i class="k">for</i> time <i class="k">in</i> times]
+</span><span id="c1L37" data-n="37">
+</span><span id="c1L38" data-n="38">
+</span><span id="c1L39" data-n="39"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L40" data-n="40">    print(<i class="s">"Rabi periods   equal neighbours   estimated error   exact"</i>)
+</span><span id="c1L41" data-n="41">    <i class="k">for</i> time, reference <i class="k">in</i> zip(TIMES, exact(TIMES)):
+</span><span id="c1L42" data-n="42">        result = share_of_equal_neighbours(time)
+</span><span id="c1L43" data-n="43">        print(<i class="s">f"</i>{time:<i class="s">.3f</i>}<i class="s">          </i>{result.value:<i class="s">.4f</i>}<i class="s">"</i>
+</span><span id="c1L44" data-n="44">              <i class="s">f"</i><i class="s">             </i>{result.estimated_error:<i class="s">.4f</i>}<i class="s">            </i>{reference:<i class="s">.4f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: 51 atoms" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><del>ATOMS, REPULSION, REACH = <i class="n">11</i>, <i class="n">12.0</i>, <i class="n">3</i>                   <i class="c"># energies in units of the Rabi frequency</i>
+</del><ins id="c2L4" data-n="4">ATOMS, REPULSION, REACH = <i class="n">51</i>, <i class="n">12.0</i>, <i class="n">3</i>
+</ins><span id="c2L5" data-n="5">PERIOD = <i class="n">2</i> * np.pi
+</span><del>TIMES = (<i class="n">0.375</i>, <i class="n">0.75</i>, <i class="n">1.125</i>, <i class="n">1.5</i>, <i class="n">2.25</i>, <i class="n">3.0</i>)            <i class="c"># in Rabi periods</i>
+</del><ins id="c2L6" data-n="6">TIMES = (<i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">0.75</i>)
+</ins><span id="c2L7" data-n="7">
+</span><span id="c2L8" data-n="8">qubits = pt.Qubits(pt.Chain(ATOMS))
+</span><span id="c2L9" data-n="9">x, z = qubits.pauli_x, qubits.pauli_z
+</span><span id="c2L10" data-n="10">excited = [(<i class="n">1</i> - z[atom]) / <i class="n">2</i> <i class="k">for</i> atom <i class="k">in</i> range(ATOMS)]
+</span><span id="c2L11" data-n="11">pairs = [(i, j) <i class="k">for</i> i <i class="k">in</i> range(ATOMS) <i class="k">for</i> j <i class="k">in</i> range(i + <i class="n">1</i>, min(i + REACH + <i class="n">1</i>, ATOMS))]
+</span><span id="c2L12" data-n="12">hamiltonian = sum(x) / <i class="n">2</i> + sum(REPULSION / (j - i) ** <i class="n">6</i> * excited[i] * excited[j] <i class="k">for</i> i, j <i class="k">in</i> pairs)
+</span><span id="c2L13" data-n="13">
+</span><span id="c2L14" data-n="14">first_state = [(atom + <i class="n">1</i>) % <i class="n">2</i> <i class="k">for</i> atom <i class="k">in</i> range(ATOMS)]                        <i class="c"># 1, 0, 1, 0, ...</i>
+</span><del>same = sum((<i class="n">1</i> + z[atom] * z[atom + <i class="n">1</i>]) / <i class="n">2</i> <i class="k">for</i> atom <i class="k">in</i> range(ATOMS - <i class="n">1</i>)) / (ATOMS - <i class="n">1</i>)
+</del><ins id="c2L15" data-n="15">same = (<i class="n">1</i> + z[<i class="n">25</i>] * z[<i class="n">26</i>]) / <i class="n">2</i>
+</ins><span id="c2L16" data-n="16">
+</span><span id="c2L17" data-n="17">
+</span><span id="c2L18" data-n="18"><i class="k">def</i> share_of_equal_neighbours(time):
+</span><span id="c2L19" data-n="19">    evolution = pt.time_evolution(hamiltonian, time * PERIOD, time_step=<i class="n">0.01</i>)
+</span><span id="c2L20" data-n="20">    problem = pt.expectation(same, qubits.computational_basis_state(first_state), evolution)
+</span><span id="c2L21" data-n="21">    <i class="k">return</i> problem.compute(target_error=<i class="n">0.01</i>)
+</span><span id="c2L22" data-n="22">
+</span><span id="c2L23" data-n="23">
+</span><span id="c2L24" data-n="24"><i class="k">def</i> exact(times):
+</span><span id="c2L25" data-n="25">    <i class="s">"""The same from a matrix for all 2048 states of the atoms."""</i>
+</span><span id="c2L26" data-n="26">    states = np.arange(<i class="n">2</i> ** ATOMS)
+</span><span id="c2L27" data-n="27">    occupied = (states[:, <i class="k">None</i>] &gt;&gt; np.arange(ATOMS)) &amp; <i class="n">1</i>
+</span><span id="c2L28" data-n="28">    energies = sum(REPULSION / (j - i) ** <i class="n">6</i> * occupied[:, i] * occupied[:, j] <i class="k">for</i> i, j <i class="k">in</i> pairs)
+</span><span id="c2L29" data-n="29">    matrix = np.diag(energies.astype(float))
+</span><span id="c2L30" data-n="30">    <i class="k">for</i> atom <i class="k">in</i> range(ATOMS):
+</span><span id="c2L31" data-n="31">        matrix[states, states ^ (<i class="n">1</i> &lt;&lt; atom)] = <i class="n">1</i> / <i class="n">2</i>
+</span><span id="c2L32" data-n="32">    levels, waves = np.linalg.eigh(matrix)
+</span><span id="c2L33" data-n="33">    start = waves[sum(state &lt;&lt; atom <i class="k">for</i> atom, state <i class="k">in</i> enumerate(first_state))]
+</span><span id="c2L34" data-n="34">    equal = np.mean(occupied[:, <i class="n">1</i>:] == occupied[:, :-<i class="n">1</i>], axis=<i class="n">1</i>)
+</span><span id="c2L35" data-n="35">    <i class="k">return</i> [np.abs(waves @ (np.exp(-<i class="n">1j</i> * levels * time * PERIOD) * start)) ** <i class="n">2</i> @ equal
+</span><span id="c2L36" data-n="36">            <i class="k">for</i> time <i class="k">in</i> times]
+</span><span id="c2L37" data-n="37">
+</span><span id="c2L38" data-n="38">
+</span><span id="c2L39" data-n="39"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c2L40" data-n="40">    print(<i class="s">"Rabi periods   equal neighbours   estimated error   exact"</i>)
+</span><del>    <i class="k">for</i> time, reference <i class="k">in</i> zip(TIMES, exact(TIMES)):
+</del><ins id="c2L41" data-n="41">    <i class="k">for</i> time, reference <i class="k">in</i> zip(TIMES, [np.nan] * <i class="n">3</i>):
+</ins><span id="c2L42" data-n="42">        result = share_of_equal_neighbours(time)
+</span><span id="c2L43" data-n="43">        print(<i class="s">f"</i>{time:<i class="s">.3f</i>}<i class="s">          </i>{result.value:<i class="s">.4f</i>}<i class="s">"</i>
+</span><span id="c2L44" data-n="44">              <i class="s">f"</i><i class="s">             </i>{result.estimated_error:<i class="s">.4f</i>}<i class="s">            </i>{reference:<i class="s">.4f</i>}<i class="s">"</i>)
+</span></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">6 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>9 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>16 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">Rabi periods   equal neighbours   estimated error   exact
+0.375          <a href="#L42" data-to="42" title="Computed in line 42">0.6584</a>             <a href="#L42" data-to="42" title="Computed in line 42">0.0005</a>            <a href="#L24" data-to="36" title="Computed in lines 24 to 36">0.6584</a>
+0.750          <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">0.1083</a>             <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">0.0011</a>            <a href="#L24" data-to="36" title="Computed in lines 24 to 36" tabindex="-1">0.1082</a>
+1.125          <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">0.5603</a>             <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">0.0012</a>            <a href="#L24" data-to="36" title="Computed in lines 24 to 36" tabindex="-1">0.5601</a>
+1.500          <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">0.2103</a>             <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">0.0016</a>            <a href="#L24" data-to="36" title="Computed in lines 24 to 36" tabindex="-1">0.2104</a>
+2.250          <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">0.2691</a>             <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">0.0016</a>            <a href="#L24" data-to="36" title="Computed in lines 24 to 36" tabindex="-1">0.2696</a>
+3.000          <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">0.3171</a>             <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">0.0017</a>            <a href="#L24" data-to="36" title="Computed in lines 24 to 36" tabindex="-1">0.3176</a></pre><pre class="output" data-version="1" tabindex="0" hidden>Rabi periods   equal neighbours   estimated error   exact
+0.688          <a href="#c1L42" data-to="42" title="Computed in line 42">0.6719</a>             <a href="#c1L42" data-to="42" title="Computed in line 42">0.0009</a>            <a href="#c1L24" data-to="36" title="Computed in lines 24 to 36">0.6718</a>
+1.000          <a href="#c1L42" data-to="42" title="Computed in line 42" tabindex="-1">0.2697</a>             <a href="#c1L42" data-to="42" title="Computed in line 42" tabindex="-1">0.0013</a>            <a href="#c1L24" data-to="36" title="Computed in lines 24 to 36" tabindex="-1">0.2697</a>
+1.375          <a href="#c1L42" data-to="42" title="Computed in line 42" tabindex="-1">0.5465</a>             <a href="#c1L42" data-to="42" title="Computed in line 42" tabindex="-1">0.0013</a>            <a href="#c1L24" data-to="36" title="Computed in lines 24 to 36" tabindex="-1">0.5462</a>
+1.688          <a href="#c1L42" data-to="42" title="Computed in line 42" tabindex="-1">0.3335</a>             <a href="#c1L42" data-to="42" title="Computed in line 42" tabindex="-1">0.0013</a>            <a href="#c1L24" data-to="36" title="Computed in lines 24 to 36" tabindex="-1">0.3337</a>
+2.000          <a href="#c1L42" data-to="42" title="Computed in line 42" tabindex="-1">0.5037</a>             <a href="#c1L42" data-to="42" title="Computed in line 42" tabindex="-1">0.0013</a>            <a href="#c1L24" data-to="36" title="Computed in lines 24 to 36" tabindex="-1">0.5037</a>
+2.375          <a href="#c1L42" data-to="42" title="Computed in line 42" tabindex="-1">0.3607</a>             <a href="#c1L42" data-to="42" title="Computed in line 42" tabindex="-1">0.0013</a>            <a href="#c1L24" data-to="36" title="Computed in lines 24 to 36" tabindex="-1">0.3611</a>
+2.688          <a href="#c1L42" data-to="42" title="Computed in line 42" tabindex="-1">0.4882</a>             <a href="#c1L42" data-to="42" title="Computed in line 42" tabindex="-1">0.0013</a>            <a href="#c1L24" data-to="36" title="Computed in lines 24 to 36" tabindex="-1">0.4883</a>
+3.000          <a href="#c1L42" data-to="42" title="Computed in line 42" tabindex="-1">0.3904</a>             <a href="#c1L42" data-to="42" title="Computed in line 42" tabindex="-1">0.0013</a>            <a href="#c1L24" data-to="36" title="Computed in lines 24 to 36" tabindex="-1">0.3902</a></pre><pre class="output" data-version="2" tabindex="0" hidden>Rabi periods   equal neighbours   estimated error   exact
+0.250          <a href="#c2L42" data-to="42" title="Computed in line 42">0.4618</a>             <a href="#c2L42" data-to="42" title="Computed in line 42">0.0008</a>            nan
+0.500          <a href="#c2L42" data-to="42" title="Computed in line 42" tabindex="-1">0.5241</a>             <a href="#c2L42" data-to="42" title="Computed in line 42" tabindex="-1">0.0099</a>            nan
+0.750          <a href="#c2L42" data-to="42" title="Computed in line 42" tabindex="-1">0.1178</a>             <a href="#c2L42" data-to="42" title="Computed in line 42" tabindex="-1">0.0042</a>            nan</pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>The exact column diagonalizes the Hamiltonian as a matrix with 2048 rows. It shares the Hamiltonian and the first state with the program, and has no time step.</p>
+<p>The share of equal neighbours is small after 0.75 and 1.5 Rabi periods. At 0.75 the excited and the other atoms have exchanged their places, and at 1.5 the first state has returned in part. C. Turner et al., Nature Physics 14, 745 (2018), found the same time in the limit of a perfect blockade: 2.35 for <span class="kept"><math><mrow><mi>Ω</mi><mo>=</mo><mn>2</mn></mrow></math>,</span> which is 0.75 Rabi periods. The experiment itself reports a return after 1.38 Rabi periods.</p></section>
+<section><h2 id="changes">Changes</h2>
+<p>Every change was made to the program above and run.</p>
+<section class="change"><h3 id="all-atoms-in-the-ground-state">All atoms in the ground state</h3>
+<p>The same chain from a state without excited atoms. The share of equal neighbours oscillates here too, but less with every period: between 0.27 and 0.55 from one to two Rabi periods, and between 0.36 and 0.50 from two to three. The program prints more times to show it.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="6" style="--in: 2">TIMES = (<i class="n">0.375</i>, <i class="n">0.75</i>, <i class="n">1.125</i>, <i class="n">1.5</i>, <i class="n">2.25</i>, <i class="n">3.0</i>)            <i class="c"># in Rabi periods</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="6" style="--in: 2">TIMES = (<i class="n">0.6875</i>, <i class="n">1.0</i>, <i class="n">1.375</i>, <i class="n">1.6875</i>, <i class="n">2.0</i>, <i class="n">2.375</i>, <i class="n">2.6875</i>, <i class="n">3.0</i>)
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="14" style="--in: 2">first_state = [(atom + <i class="n">1</i>) % <i class="n">2</i> <i class="k">for</i> atom <i class="k">in</i> range(ATOMS)]                        <i class="c"># 1, 0, 1, 0, ...</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="14" style="--in: 2">first_state = [<i class="n">0</i>] * ATOMS
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>9 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">Rabi periods   equal neighbours   estimated error   exact
+0.688          0.6719             0.0009            0.6718
+1.000          0.2697             0.0013            0.2697
+1.375          0.5465             0.0013            0.5462
+1.688          0.3335             0.0013            0.3337
+2.000          0.5037             0.0013            0.5037
+2.375          0.3607             0.0013            0.3611
+2.688          0.4882             0.0013            0.4883
+3.000          0.3904             0.0013            0.3902</pre></section>
+<section class="change"><h3 id="51-atoms">51 atoms</h3>
+<p>The length of the chain in the experiment. A pair in the middle is measured here, up to the time at which the atoms have exchanged their places. The program does not need the whole chain for it, because a pair depends only on the atoms around it. The exact column is not possible for this size.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="4" style="--in: 2">ATOMS, REPULSION, REACH = <i class="n">11</i>, <i class="n">12.0</i>, <i class="n">3</i>                   <i class="c"># energies in units of the Rabi frequency</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="4" style="--in: 2">ATOMS, REPULSION, REACH = <i class="n">51</i>, <i class="n">12.0</i>, <i class="n">3</i>
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="6" style="--in: 2">TIMES = (<i class="n">0.375</i>, <i class="n">0.75</i>, <i class="n">1.125</i>, <i class="n">1.5</i>, <i class="n">2.25</i>, <i class="n">3.0</i>)            <i class="c"># in Rabi periods</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="6" style="--in: 2">TIMES = (<i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">0.75</i>)
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="15" style="--in: 2">same = sum((<i class="n">1</i> + z[atom] * z[atom + <i class="n">1</i>]) / <i class="n">2</i> <i class="k">for</i> atom <i class="k">in</i> range(ATOMS - <i class="n">1</i>)) / (ATOMS - <i class="n">1</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="15" style="--in: 2">same = (<i class="n">1</i> + z[<i class="n">25</i>] * z[<i class="n">26</i>]) / <i class="n">2</i>
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="41" style="--in: 6">    <i class="k">for</i> time, reference <i class="k">in</i> zip(TIMES, exact(TIMES)):
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="41" style="--in: 6">    <i class="k">for</i> time, reference <i class="k">in</i> zip(TIMES, [np.nan] * <i class="n">3</i>):
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>16 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">Rabi periods   equal neighbours   estimated error   exact
+0.250          0.4618             0.0008            nan
+0.500          0.5241             0.0099            nan
+0.750          0.1178             0.0042            nan</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="qaoa_maxcut.html"><span>Previous</span> Quantum approximate optimization</a><a href="many_body_localization.html"><span>Next</span> Many-body localization</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="rydberg_scars.md">rydberg_scars.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Quantum many-body scars
+
+A chain of atoms in optical tweezers, excited by a laser to Rydberg states, was expected to reach thermal equilibrium after a short time. In 2017 an experiment with 51 atoms found lasting oscillations when every second atom was excited at the beginning, and none for most other states. The effect was named a quantum many-body scar. This program follows the chain through two returns.
+
+- System: Rydberg atoms
+- Lattice: chain
+- Evolution: constant Hamiltonian
+- Observable: average over all sites
+- Size: 11 atoms
+- Compared with: matrix diagonalization
+- Paper: [H. Bernien et al., Probing many-body dynamics on a 51-atom quantum simulator, Nature 551, 579 (2017)](https://doi.org/10.1038/nature24622)
+
+## Model
+
+The laser drives every atom between the ground state $|0\rangle$ and the Rydberg state $|1\rangle$ with the Rabi frequency $\Omega$, and atoms in the Rydberg state repel each other:
+
+$$
+H = \frac{\Omega}{2} \sum_i X_i + \sum_{i&lt;j} \frac{V}{|i-j|^6} \, n_i n_j, \qquad n_i = \frac{1 - Z_i}{2}
+$$
+
+In the experiment $V = 2\pi \times 24$ MHz between neighbours and $\Omega = 2\pi \times 2$ MHz, so that $V = 12\,\Omega$. The program keeps the couplings up to the third neighbour, and the next one is only $0.003\,\Omega$. Two neighbours can then hardly be excited together, which is called the blockade.
+
+The measured value is the share of neighbours in the same state. It is 0 if every second atom is excited, and time is given in Rabi periods $2\pi/\Omega$.
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.3).
+
+```python
+import numpy as np
+import pathtube as pt
+
+ATOMS, REPULSION, REACH = 11, 12.0, 3                   # energies in units of the Rabi frequency
+PERIOD = 2 * np.pi
+TIMES = (0.375, 0.75, 1.125, 1.5, 2.25, 3.0)            # in Rabi periods
+
+qubits = pt.Qubits(pt.Chain(ATOMS))
+x, z = qubits.pauli_x, qubits.pauli_z
+excited = [(1 - z[atom]) / 2 for atom in range(ATOMS)]
+pairs = [(i, j) for i in range(ATOMS) for j in range(i + 1, min(i + REACH + 1, ATOMS))]
+hamiltonian = sum(x) / 2 + sum(REPULSION / (j - i) ** 6 * excited[i] * excited[j] for i, j in pairs)
+
+first_state = [(atom + 1) % 2 for atom in range(ATOMS)]                        # 1, 0, 1, 0, ...
+same = sum((1 + z[atom] * z[atom + 1]) / 2 for atom in range(ATOMS - 1)) / (ATOMS - 1)
+
+
+def share_of_equal_neighbours(time):
+    evolution = pt.time_evolution(hamiltonian, time * PERIOD, time_step=0.01)
+    problem = pt.expectation(same, qubits.computational_basis_state(first_state), evolution)
+    return problem.compute(target_error=0.01)
+
+
+def exact(times):
+    """The same from a matrix for all 2048 states of the atoms."""
+    states = np.arange(2 ** ATOMS)
+    occupied = (states[:, None] &gt;&gt; np.arange(ATOMS)) &amp; 1
+    energies = sum(REPULSION / (j - i) ** 6 * occupied[:, i] * occupied[:, j] for i, j in pairs)
+    matrix = np.diag(energies.astype(float))
+    for atom in range(ATOMS):
+        matrix[states, states ^ (1 &lt;&lt; atom)] = 1 / 2
+    levels, waves = np.linalg.eigh(matrix)
+    start = waves[sum(state &lt;&lt; atom for atom, state in enumerate(first_state))]
+    equal = np.mean(occupied[:, 1:] == occupied[:, :-1], axis=1)
+    return [np.abs(waves @ (np.exp(-1j * levels * time * PERIOD) * start)) ** 2 @ equal
+            for time in times]
+
+
+if __name__ == "__main__":
+    print("Rabi periods   equal neighbours   estimated error   exact")
+    for time, reference in zip(TIMES, exact(TIMES)):
+        result = share_of_equal_neighbours(time)
+        print(f"{time:.3f}          {result.value:.4f}"
+              f"             {result.estimated_error:.4f}            {reference:.4f}")
+```
+
+## Output
+
+Printed by this program in 6 s on a CPU.
+
+```text
+Rabi periods   equal neighbours   estimated error   exact
+0.375          0.6584             0.0005            0.6584
+0.750          0.1083             0.0011            0.1082
+1.125          0.5603             0.0012            0.5601
+1.500          0.2103             0.0016            0.2104
+2.250          0.2691             0.0016            0.2696
+3.000          0.3171             0.0017            0.3176
+```
+
+## Why the result is right
+
+The exact column diagonalizes the Hamiltonian as a matrix with 2048 rows. It shares the Hamiltonian and the first state with the program, and has no time step.
+
+The share of equal neighbours is small after 0.75 and 1.5 Rabi periods. At 0.75 the excited and the other atoms have exchanged their places, and at 1.5 the first state has returned in part. C. Turner et al., Nature Physics 14, 745 (2018), found the same time in the limit of a perfect blockade: 2.35 for $\Omega = 2$, which is 0.75 Rabi periods. The experiment itself reports a return after 1.38 Rabi periods.
+
+## Changes
+
+Every change is made to the program above, and was run.
+
+### All atoms in the ground state
+
+The same chain from a state without excited atoms. The share of equal neighbours oscillates here too, but less with every period: between 0.27 and 0.55 from one to two Rabi periods, and between 0.36 and 0.50 from two to three. The program prints more times to show it.
+
+```diff
+-first_state = [(atom + 1) % 2 for atom in range(ATOMS)]                        # 1, 0, 1, 0, ...
++first_state = [0] * ATOMS
+
+-TIMES = (0.375, 0.75, 1.125, 1.5, 2.25, 3.0)            # in Rabi periods
++TIMES = (0.6875, 1.0, 1.375, 1.6875, 2.0, 2.375, 2.6875, 3.0)
+```
+
+Output (9 s):
+
+```text
+Rabi periods   equal neighbours   estimated error   exact
+0.688          0.6719             0.0009            0.6718
+1.000          0.2697             0.0013            0.2697
+1.375          0.5465             0.0013            0.5462
+1.688          0.3335             0.0013            0.3337
+2.000          0.5037             0.0013            0.5037
+2.375          0.3607             0.0013            0.3611
+2.688          0.4882             0.0013            0.4883
+3.000          0.3904             0.0013            0.3902
+```
+
+### 51 atoms
+
+The length of the chain in the experiment. A pair in the middle is measured here, up to the time at which the atoms have exchanged their places. The program does not need the whole chain for it, because a pair depends only on the atoms around it. The exact column is not possible for this size.
+
+```diff
+-ATOMS, REPULSION, REACH = 11, 12.0, 3                   # energies in units of the Rabi frequency
++ATOMS, REPULSION, REACH = 51, 12.0, 3
+
+-TIMES = (0.375, 0.75, 1.125, 1.5, 2.25, 3.0)            # in Rabi periods
++TIMES = (0.25, 0.5, 0.75)
+
+-same = sum((1 + z[atom] * z[atom + 1]) / 2 for atom in range(ATOMS - 1)) / (ATOMS - 1)
++same = (1 + z[25] * z[26]) / 2
+
+-    for time, reference in zip(TIMES, exact(TIMES)):
++    for time, reference in zip(TIMES, [np.nan] * 3):
+```
+
+Output (16 s):
+
+```text
+Rabi periods   equal neighbours   estimated error   exact
+0.250          0.4618             0.0008            nan
+0.500          0.5241             0.0099            nan
+0.750          0.1178             0.0042            nan
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#changes">Changes</a></li><li class="depth2"><a href="#all-atoms-in-the-ground-state">All atoms in the ground state</a></li><li class="depth2"><a href="#51-atoms">51 atoms</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/rydberg_scars.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>
