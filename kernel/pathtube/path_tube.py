@@ -68,9 +68,10 @@ def enlarged(error, discarded_weight):
     return np.where(np.less(discarded_weight, NOTHING_LEFT), error * np.exp(np.minimum(discarded_weight, NOTHING_LEFT)), np.inf)
 
 
-def converge(expectation, plan, target_error, limit, selection, error_to_beat=np.inf):
+def converge(expectation, plan, target_error, limit, selection, on_windows=None, is_first_attempt=False):
     """Raise the number of configurations until the target is reached, up to the limit. Without a target there are three runs, with a sixteenth
-    of the limit, a quarter and all of it. Stops early when the error falls too slowly to get below `error_to_beat`."""
+    of the limit, a quarter and all of it. Stops early when the error falls too slowly to get below the one of `on_windows`, the value from windows
+    and its error; and in a first attempt, after which others follow, also before a last run that has no chance to reach the target."""
     adaptive, history, estimates, errors, run, previous = target_error is not None, [], [], [], None, None
     numbers = ladder(limit, 3, adaptive)
     for configurations in numbers:
@@ -80,12 +81,19 @@ def converge(expectation, plan, target_error, limit, selection, error_to_beat=np
         # Unless little of the state is discarded, the value drifts slowly as the configurations grow, and one change is too small an estimate.
         errors.append(estimates[-1] if run.forward.discarded_weight < SMALL_DISCARDED_WEIGHT else sum(estimates[-2:]))
         error = 0.0 if run.is_exact else float(enlarged(errors[-1], run.forward.discarded_weight))
+        if on_windows is not None and not run.is_exact:       # windows leave out something else, so a difference is no accident
+            error = max(error, abs(run.value - on_windows[0]) - on_windows[1])
         history.append((configurations, run.value, error))
         if run.is_exact or (adaptive and len(history) > 1 and error <= target_error):
             break
-        if len(history) > 3:
+        # The next error will hold the last change again, unless the discarded weight becomes small. It would have to fall twice as fast for that.
+        if adaptive and is_first_attempt and len(history) == len(numbers) - 1 > 1 and estimates[-1] > target_error:
+            before, weight = previous.forward.discarded_weight, run.forward.discarded_weight
+            if weight * min(1, weight / before if before else 1) ** 2 > SMALL_DISCARDED_WEIGHT:
+                break
+        if len(history) > 3 and on_windows is not None:
             best_ratio = min(errors[-2] / errors[-3], errors[-1] / errors[-2])
-            if errors[-1] * best_ratio ** (len(numbers) - len(history)) > error_to_beat:
+            if errors[-1] * best_ratio ** (len(numbers) - len(history)) > on_windows[1]:
                 break
     return Convergence(run, previous, history)
 

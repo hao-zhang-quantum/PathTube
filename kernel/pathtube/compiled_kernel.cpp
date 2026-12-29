@@ -227,7 +227,8 @@ Block rotated_block(const Groups& groups, const Partitions& partitions, std::siz
         range = {std::min(range.first, first), std::max(range.second, end)};
     }
     block.start.resize(block.range.size() + 1, 0);
-    for (std::size_t row = 0; row < block.range.size(); ++row) block.start[row + 1] = block.start[row] + block.range[row].second - block.range[row].first;
+    for (std::size_t row = 0; row < block.range.size(); ++row)
+        block.start[row + 1] = block.start[row] + block.range[row].second - block.range[row].first;
     block.forward.assign(block.start.back(), 0);
     for (std::size_t i = 0; i < size; ++i) {
         const auto [row, column] = row_and_column[i];

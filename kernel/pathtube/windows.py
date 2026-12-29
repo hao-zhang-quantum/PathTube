@@ -153,11 +153,13 @@ class Graph:
 
 class WindowFamilies:
     """The growing families of windows for an observable. `supports` are the sets of qubits on which its terms act; the weights are computed for
-    each of them, from the windows that hold it."""
+    each of them, from the windows that hold it. The sizes up to `usual_sites` are chosen as if
+    there were no larger ones."""
 
-    def __init__(self, graph, supports, most_sites):
+    def __init__(self, graph, supports, most_sites, usual_sites=None):
         self.graph, self.supports = graph, sorted(set(supports))
-        near = graph.within(region_of({site for support in self.supports for site in sites_of(support)}), most_sites // 2)
+        usual_sites, sites = usual_sites or most_sites, region_of({site for support in self.supports for site in sites_of(support)})
+        near = graph.within(sites, most_sites // 2)
         pairs, loops = [(site, other) for site in sites_of(near) for other in sites_of(graph.strong.get(site, 0) & near) if other > site], set()
         for first, second in pairs:
             loops |= graph.shortest_loops(first, second, most_sites)
@@ -169,19 +171,26 @@ class WindowFamilies:
         self.parts_of_support = {support: graph.within(support) for support in self.supports}
         self.known_weights, self.known_distances, self.latest = {}, {}, (None, {})
         self.known_windows, self.weights_of = {}, {}                   # for every support and size
-        self.sizes = self.useful_sizes()
+        self.sizes = self.useful_sizes(usual_sites, graph.within(sites, usual_sites // 2))
 
-    def useful_sizes(self):
+    def useful_sizes(self, usual_sites, usual_centers):
         """The numbers of sites of the families, from small to large. At some numbers, such as 9, 12 and 16 on a square lattice, most windows
         grow at the same time, and at others only a few near the edges, so the former are chosen. Every term of the observable has to fit into a
         window, and so do the strongest couplings of its qubits: what fits into no window would be missing without a trace."""
-        windows_of_size = Counter(number_of_sites(window) for windows in self.growths for window in windows if self.holds_a_term(window))
-        possible = [size for size in sorted(windows_of_size) if self.distance_covered(size) > 1 + TOLERANCE]
+        windows_of_size = Counter()
+        for windows in self.growths:
+            windows_of_size.update(size for size, window in ((number_of_sites(window), window) for window in windows)
+                                   if (size > usual_sites or not windows[0] & ~usual_centers) and self.holds_a_term(window))
+        all_sizes = [size for size in sorted(windows_of_size) if self.distance_covered(size) > 1 + TOLERANCE]
+        possible, larger = ([size for size in all_sizes if (size > usual_sites) == is_larger] for is_larger in (False, True))
         sizes, least = [], FEWEST_SITES
-        while possible:
+        while possible or larger:
+            if not possible:
+                possible, larger, least = larger, [], min(least, max([usual_sites, *sizes[-1:]]) + 2)
             large_enough = [size for size in possible if size >= least] or [size for size in possible[-1:] if self.is_whole(size)]
             if not large_enough:
-                break
+                possible = []
+                continue
             near = [size for size in large_enough if size <= max(large_enough[0], least * GROWTH[1] / GROWTH[0])]
             most = max(windows_of_size[size] for size in near)
             sizes.append(next(size for size in near if 3 * windows_of_size[size] >= 2 * most))

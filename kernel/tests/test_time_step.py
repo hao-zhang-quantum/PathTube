@@ -3,6 +3,7 @@ import numpy as np
 import pytest
 
 import pathtube as pt
+from pathtube import time_step
 from pathtube.drive import Drive
 from pathtube.time_step import Clusters, refine_on_clusters
 
@@ -218,3 +219,21 @@ def test_the_error_of_a_short_echo_does_not_vanish_by_accident():
             exact = np.linalg.matrix_power(evolution.conj().T @ butterfly @ evolution @ measured, 4)[0, 0].real
             result = pt.otoc(pt.time_evolution(hamiltonian, duration), x[3], z[1], qubits.all_zeros(), order=2).compute(target_error=0.03)
             assert abs(result.value - exact) < result.estimated_error + 1e-9
+
+
+def test_changes_that_do_not_follow_the_power_law():
+    """The values rise and fall before they settle, as in a long echo. The error is not taken from such changes as if they fell regularly."""
+    qubits = pt.Qubits(2)
+    evolution = pt.time_evolution(qubits.pauli_x[0] + qubits.pauli_z[0] * qubits.pauli_z[1], 2.0)
+    echo = pt.otoc(evolution, qubits.pauli_x[1], qubits.pauli_z[0], qubits.all_zeros()).evolution             # only its last time counts
+    longest = echo.with_time_steps(time_step.LONGEST_AUTOMATIC_FACTOR)
+    place = {len(longest.with_time_steps(0.5 ** k)): k + 1 for k in range(-1, 7)}
+
+    def refined(values, target):
+        return time_step.refine(echo, None, lambda finer, times: np.array([values[place[len(finer)]]]), target)
+
+    values = [-0.313, -0.185, -0.243, -0.268, -0.2745, -0.2761, -0.2765, -0.2766]
+    found = refined(values, 0.03)
+    assert found.halvings > 1 and abs(found.values[-1] - values[-1]) < found.errors[-1] <= 0.03
+    assert refined(values, 0.3).halvings == 1                                           # the changes are small enough for this target
+    assert refined([0.4 * 0.25 ** k for k in range(8)], 0.06).halvings == 1             # a regular fall needs nothing more

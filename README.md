@@ -6,7 +6,7 @@
 <a href="https://hao-zhang-quantum.github.io/PathTube/examples/"><img src="docs/images/button_examples.png" alt="Examples" width="148"></a>
 </p>
 
-<p align="center">Latest version: <a href="CHANGELOG.md"><b>0.1.2</b></a> &nbsp;|&nbsp; C++ backend with a Python interface &nbsp;|&nbsp; <code>pip install pathtube</code></p>
+<p align="center">Latest version: <a href="CHANGELOG.md"><b>0.1.3</b></a> &nbsp;|&nbsp; C++ backend with a Python interface &nbsp;|&nbsp; <code>pip install pathtube</code></p>
 
 <p align="center">Hao Zhang and Matthew Otten, <b>Simulating quantum processors at both extremes of Feynman path spreading</b>,<br>
 <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> [quant-ph] (2026)</p>

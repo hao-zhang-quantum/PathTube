@@ -112,7 +112,7 @@ def crystal(kick_error, coupling, row, column):
         found = [number(time_crystal.magnetization(row, column, kick_error, coupling, periods), target_error=0.01, method="path_tube",
                         max_configurations=16384) for periods in range(1, 11)]
         return {"values": [1.0] + [one["value"] for one in found], "errors": [0.0] + [one["error"] for one in found]}
-    found = curve(time_crystal.magnetization(row, column, kick_error, coupling, 10), target_error=0.02)
+    found = curve(time_crystal.magnetization(row, column, kick_error, coupling, 10), target_error=0.02, largest_window=25)
     whole = [int(np.abs(found["times"] - period).argmin()) for period in range(11)]
     return {"values": found["values"][whole], "errors": found["errors"][whole]}
 
@@ -187,7 +187,7 @@ def plaquettes(weak, method, row, column):
     problem = weak_plaquettes.magnetization(row, column, weak, *TIMES["weak_plaquettes"])
     if method == "path_tube":
         return curve(problem, target_error=0.01, method=method, max_configurations=8192)
-    return curve(problem, target_error=0.01, method=method)
+    return curve(problem, target_error=0.01, method=method, largest_window=25)
 
 
 def point(weak, halves):

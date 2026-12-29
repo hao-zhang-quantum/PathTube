@@ -1,4 +1,4 @@
-one value: 0.868089, estimated error 0.002 (windows 0.0008, time step 0.0008); exact windows of up to 15 qubits, 2.0 s
+one value: 0.868089, estimated error 0.002 (windows 0.0008, time step 0.0008); exact windows of up to 15 qubits, 0.5 s
 
 the whole curve, for a strong field
 t = 0.00   +1.0000 +- 0.0000

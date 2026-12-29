@@ -144,7 +144,7 @@ class Piece:
             index |= (copy[0][members] >> qubit & 1) << place
         amplitudes = np.zeros(self.state.basis.size, dtype=complex)
         amplitudes[index] = copy[1][members]
-        self.state.apply(amplitudes, self.gates)
+        self.state.evolve(amplitudes)
         return amplitudes
 
     def select(self, copy, configurations, generator):

@@ -8,26 +8,26 @@ from typing import NamedTuple
 
 import numpy as np
 
-from ._state_vector import Basis
+from ._state_vector import Basis, evolve_products
 from .compiler import collect_steps, product_of_gates
 from .derivatives import derivative_of_product, matching
+from .gate_table import GateTable, matrix_conserves_ones
 from .sparse_state import number_of_threads
 
 BYTES_PER_AMPLITUDE = 16
-BITS_OF_A_BLOCK = 13                 # see LOW_BITS in state_vector.cpp
+BITS_OF_A_BLOCK = 13                 # see LOW_BITS in basis.h
 BYTES_PER_BLOCK = 24
 MAX_QUBITS = 64
 MOST_KNOWN_MATRICES = 200_000        # no more than this, and
 BYTES_PER_KNOWN_MATRIX = 4000        # no more than fit into the memory limit if each takes so much; it is about a quarter of this
 BYTES_PER_TRANSITION = 3000          # with its key and its gates
-ONES = np.array([0, 1, 1, 2])
 
 
 class NumpyBasis:
     """The configurations of the qubits, qubit q being bit q, or only those with `ones` ones (-1: all). See state_vector.cpp."""
 
     def __init__(self, qubits, ones):
-        self.conserving = ones >= 0
+        self.qubits, self.conserving = qubits, ones >= 0
         self.configurations = configurations_with(qubits, ones) if self.conserving else np.arange(2 ** qubits, dtype=np.int64)
         self.size = self.configurations.size
 
@@ -42,6 +42,8 @@ class NumpyBasis:
 
     def apply(self, amplitudes, pairs, matrices, threads=1):
         for (first, second), matrix in zip(pairs, matrices):
+            if first == second:                      # a gate on one qubit: give it an idle partner
+                second, matrix = (first + 1) % self.qubits, np.kron(matrix[:2, :2], np.eye(2))
             label = 2 * (self.configurations >> first & 1) + (self.configurations >> second & 1)
             environment = self.configurations & ~((1 << first) | (1 << second))
             total = np.zeros_like(amplitudes)
@@ -50,12 +52,20 @@ class NumpyBasis:
                 total += np.where(present, matrix[label, source] * amplitudes[position], 0)
             amplitudes[:] = total if not self.conserving else total * np.conj(matrix[0, 0])
 
+    def evolve(self, amplitudes, pairs, matrix_of, matrices, ends, flips, signs, threads=1):
+        values, start = [], 0
+        for end in ends:
+            self.apply(amplitudes, pairs[start:end], matrices[matrix_of[start:end]])
+            values.append(self.expectation_values(amplitudes, flips, signs))
+            start = end
+        return np.array(values).reshape(len(ends), len(flips))
+
     def _partners(self, amplitudes, flip, sign):
         """string |amplitudes>"""
         partner = self.configurations ^ np.int64(flip)
         position, present = self.positions(partner)
         phase = 1j ** (bin(flip & sign).count("1") % 4)
-        return np.where(present, phase * (1 - 2 * parity_and_count(partner & np.int64(sign), 62)[0]) * amplitudes[position], 0)
+        return np.where(present, phase * (1 - 2 * parity_and_count(partner & np.int64(sign), self.qubits)[0]) * amplitudes[position], 0)
 
     def expectation_values(self, amplitudes, flips, signs, threads=1):
         return [float(np.vdot(amplitudes, self._partners(amplitudes, flip, sign)).real) for flip, sign in zip(flips, signs)]
@@ -66,15 +76,18 @@ class NumpyBasis:
             total += coefficient * self._partners(amplitudes, flip, sign)
         return total
 
-    def transition_matrix(self, bra, ket, first, second, threads=1):
-        label = 2 * (self.configurations >> first & 1) + (self.configurations >> second & 1)
-        environment, result = self.configurations & ~((1 << first) | (1 << second)), np.zeros((4, 4), dtype=complex)
-        for row in range(4):
-            position, present = self.positions(environment | (row >> 1) << first | (row & 1) << second)
-            products = np.where(present, bra[position].conj() * ket, 0)
-            for column in range(4):
-                result[row, column] = products[label == column].sum()
-        return result
+    def carry_back(self, bra, ket, pairs, matrix_of, matrices, threads=1):
+        totals = np.zeros_like(matrices)
+        for (first, second), number in zip(pairs, matrix_of):
+            label = 2 * (self.configurations >> first & 1) + (self.configurations >> second & 1)
+            environment = self.configurations & ~((1 << first) | (1 << second))
+            for row in range(4):
+                position, present = self.positions(environment | (row >> 1) << first | (row & 1) << second)
+                products = np.where(present, bra[position].conj() * ket, 0)
+                totals[number, row] += [products[label == column].sum() for column in range(4)]
+            for amplitudes in (bra, ket):
+                self.apply(amplitudes, [(first, second)], [matrices[number]])
+        return totals
 
 
 def configurations_with(qubits, ones):
@@ -102,25 +115,24 @@ class StateVector:
     `known_matrices` can be shared by problems whose gates have the same matrices (the same objects), such as the windows of one evolution."""
 
     def __init__(self, expectation, keep_all=False, compiled=True, memory_limit=np.inf, threads=None, known_matrices=None):
-        self.expectation, self.threads = expectation, threads or number_of_threads()
-        self.number_of_qubits = max(2, expectation.initial_state.number_of_qubits)          # a single qubit gets an idle partner
-        self.ones = -1 if keep_all else conserved_ones(expectation.initial_state, expectation.evolution.gates)
+        self.expectation, self.table, self.threads = expectation, GateTable(expectation.evolution), threads or number_of_threads()
+        self.states = with_a_partner(expectation.initial_state.single_qubit_states)
+        self.number_of_qubits, self.compiled = len(self.states), compiled
+        self.ones = definite_ones(self.states) if not keep_all and self.table.conserves_ones() else -1
+        self.known_matrices = Known(memory_limit) if known_matrices is None else known_matrices
         needed = bytes_needed(self.number_of_qubits, self.ones, states=2)
         if needed > memory_limit:
             raise TooLarge(f"this needs state vectors of {needed / 1e9:.3g} GB, more than memory_limit")
         self.basis = (Basis if compiled else NumpyBasis)(self.number_of_qubits, self.ones)
-        self.known_matrices = Known(memory_limit) if known_matrices is None else known_matrices
 
     def initial_amplitudes(self):
-        states = list(self.expectation.initial_state.single_qubit_states)
-        states += [np.array([1, 0], dtype=complex)] * (self.number_of_qubits - len(states))
         if self.ones < 0:
             amplitudes = np.ones(1, dtype=complex)
-            for state in states:
-                amplitudes = np.kron(state, amplitudes)
+            for state in self.states:
+                amplitudes = np.outer(state, amplitudes).ravel()
             return amplitudes
         amplitudes = np.zeros(self.basis.size, dtype=complex)
-        amplitudes[self.basis.index(sum(1 << qubit for qubit, state in enumerate(states) if abs(state[1]) > 0.5))] = 1
+        amplitudes[self.basis.index(sum(1 << qubit for qubit, state in enumerate(self.states) if abs(state[1]) > 0.5))] = 1
         return amplitudes
 
     def steps(self, gates):
@@ -130,53 +142,63 @@ class StateVector:
                 for step in collected]
 
     def matrix(self, pair, gates):
-        key = tuple((id(gate.matrix), tuple(pair.index(qubit) for qubit in gate.qubits)) for gate in gates)
+        key = tuple([(id(gate.matrix), tuple([pair.index(qubit) for qubit in gate.qubits])) for gate in gates])
         matrix = self.known_matrices.get(key)
         if matrix is None:
             matrix = product_of_gates(gates, lambda qubits: [pair.index(qubit) for qubit in qubits], 4)
             self.known_matrices.remember(key, matrix)
         return matrix
 
-    def apply(self, amplitudes, gates):
-        steps = self.steps(gates)
-        if steps:
-            matrices = np.array([self.matrix(pair, gates_of_step) for pair, gates_of_step in steps])
-            self.basis.apply(amplitudes, [pair for pair, _ in steps], matrices, self.threads)
+    def evolve(self, amplitudes, strings=(), times=None):
+        """Apply the gates to the amplitudes, and return the expectation values of the strings (columns) after every time (rows). The times
+        increase; without them, all gates are applied."""
+        ends = [len(self.table.times)] if times is None else self.table.ends(times)
+        return self.basis.evolve(amplitudes, self.table.qubits, self.table.matrix_of, self.table.matrices, ends, *masks(strings), self.threads)
 
     def expectation_values(self, strings, times):
-        """The expectation value of every Pauli string (columns) after every time (rows). The times increase."""
-        gates, amplitudes, done, values = self.expectation.evolution.gates, self.initial_amplitudes(), 0, []
-        flips, signs = masks(strings)
-        for time in times:
-            start = done
-            while done < len(gates) and gates[done].time <= time + self.expectation.evolution.time_tolerance:
-                done += 1
-            self.apply(amplitudes, gates[start:done])
-            values.append(self.basis.expectation_values(amplitudes, flips, signs, self.threads))
-        return np.array(values).reshape(len(values), len(strings))
+        if self.compiled:
+            return evolve_products([arguments_for(self.states, self.ones, self.table, strings, times)], self.table.matrices, self.threads)[0]
+        return self.evolve(self.initial_amplitudes(), strings, times)
 
     def transitions(self, observable):
         """What the derivatives of <observable> at the end of the evolution need: for every kind of step on two qubits an example of its gates, the
         inverse of its matrix, and the matrix T for which the derivative is the sum of 2 Re tr(T^T d(step) inverse). The state and
         observable|state> are carried back together, and T sums what they give at all steps of this kind. One pass serves all derivatives."""
         threads, state = self.threads, self.initial_amplitudes()
-        self.apply(state, self.expectation.evolution.gates)
+        self.evolve(state)
         strings = [string for string in observable.terms if string]
         backward = self.basis.apply_strings(state, *masks(strings), [observable.terms[string].real for string in strings], threads)
-        found = {}
+        numbers, found, sequence = {}, [], []
         for pair, gates in reversed(self.steps(self.expectation.evolution.gates)):
             kind = tuple([(id(gate.matrix), id(gate.generator), tuple([pair.index(qubit) for qubit in gate.qubits])) for gate in gates])
-            if (pair, kind) not in found:
-                found[pair, kind] = Transition(pair, kind, gates, self.matrix(pair, gates).conj().T, np.zeros((4, 4), dtype=complex))
-            step = found[pair, kind]
-            step.total[:] += self.basis.transition_matrix(backward, state, *pair, threads)
-            for amplitudes in (state, backward):
-                self.basis.apply(amplitudes, [pair], step.inverse[None], threads)
-        return list(found.values())
+            if (pair, kind) not in numbers:
+                numbers[pair, kind] = len(found)
+                found.append(Transition(pair, kind, gates, self.matrix(pair, gates).conj().T, None))
+            sequence.append(numbers[pair, kind])
+        if not found:
+            return []
+        inverses, pairs = np.array([step.inverse for step in found]), np.array([found[number].pair for number in sequence])
+        totals = self.basis.carry_back(backward, state, pairs, np.array(sequence), inverses, threads)
+        return [step._replace(total=total) for step, total in zip(found, totals)]
 
     def derivative(self, observable, perturbation_matrices):
         """d<observable>/d(strength) at the end of the evolution, when `strength * perturbation` is added to the Hamiltonian."""
         return derivative_from(self.transitions(observable), perturbation_matrices)
+
+
+def values_in_windows(windows, table, times, threads):
+    """The expectation values that StateVector gives, for many windows at once: (states of the qubits, GateTable.window(), strings)."""
+    return evolve_products([arguments_for(with_a_partner(states), definite_ones(states) if window.conserves_ones() else -1, window, strings, times)
+                            for states, window, strings in windows], table.matrices, threads)
+
+
+def arguments_for(states, ones, table, strings, times):
+    return ones, np.array(states), table.qubits, table.matrix_of, table.ends(times), *masks(strings)
+
+
+def with_a_partner(states):
+    """A single qubit gets an idle partner."""
+    return list(states) + [np.array([1, 0], dtype=complex)] * (2 - len(states))
 
 
 class Known(dict):
@@ -241,17 +263,15 @@ def bytes_needed(qubits, ones, states=1):
 
 def conserved_ones(initial_state, gates):
     """The number of ones, if the initial state has a definite one and every gate conserves it; otherwise -1."""
-    bits = np.array([np.abs(state) for state in initial_state.single_qubit_states]).reshape(-1, 2)
-    if np.minimum(bits[:, 0], bits[:, 1]).max(initial=0) > 1e-14:
-        return -1
     if not all(matrix_conserves_ones(matrix) for matrix in {id(gate.matrix): gate.matrix for gate in gates}.values()):
         return -1
-    return int((bits[:, 1] > 0.5).sum())
+    return definite_ones(initial_state.single_qubit_states)
 
 
-def matrix_conserves_ones(matrix):
-    ones = ONES[:len(matrix)]
-    return not np.abs(matrix[ones[:, None] != ones[None, :]]).max(initial=0) > 1e-14 * np.abs(matrix).max()
+def definite_ones(states):
+    """The number of qubits in state 1, or -1 if a qubit is neither in state 0 nor in state 1."""
+    bits = np.abs(np.array(states)).reshape(-1, 2)
+    return -1 if np.minimum(bits[:, 0], bits[:, 1]).max(initial=0) > 1e-14 else int((bits[:, 1] > 0.5).sum())
 
 
 def conserves_ones(operator):

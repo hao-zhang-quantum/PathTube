@@ -23,11 +23,19 @@ class Step:
 
 def cancel_inverse_pairs(gates, only_adjoints=False):
     """`only_adjoints` leaves alone what is inverse by chance, such as two equal CNOT gates that were not made with adjoint()."""
-    kept, last_on_qubit = {}, {}
+    kept, last_on_qubit, known = {}, {}, {}
+
+    def cancel(first, second):
+        """Most gates of an evolution share their matrices, so few pairs are different."""
+        key = id(first.matrix), id(first.generator), id(second.matrix), id(second.generator), first.qubits == second.qubits
+        if key not in known:
+            known[key] = are_inverse(first, second)
+        return known[key]
+
     for index, gate in enumerate(gates):
         previous = {last_on_qubit[qubit][-1] if last_on_qubit.get(qubit) else None for qubit in gate.qubits}
         partner = previous.pop() if len(previous) == 1 else None
-        if partner is not None and set(kept[partner].qubits) == set(gate.qubits) and are_inverse(kept[partner], gate) and (
+        if partner is not None and set(kept[partner].qubits) == set(gate.qubits) and cancel(kept[partner], gate) and (
                 not only_adjoints or kept[partner].origin == -gate.origin):
             del kept[partner]
             for qubit in gate.qubits:

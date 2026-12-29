@@ -39,9 +39,10 @@ gives squares and diamonds, on a kagome lattice stars, and in a disordered syste
 Couplings at all distances, as in chains of ions, are allowed as well. If every qubit is coupled equally strongly to all others, no windows exist,
 and `compute()` uses the other methods.
 
-**The windows grow until the value settles**, by default up to 25 qubits. Copies of a window that are translated, rotated, mirrored or numbered
-differently are computed once, so that a large uniform system costs little more than a small one. `largest_window=30` and a larger `memory_limit`
-reach later times.
+**The windows grow until the value settles**, by default up to 25 qubits. They reach up to 28 if the last step has changed the
+value by less than the target, the memory is large enough, and the additional step takes no more than a few minutes. Copies of a window that are
+translated, rotated, mirrored or numbered differently are computed once, so that a large uniform system costs little more than a small one.
+`largest_window=30` and a larger `memory_limit` reach later times.
 
 Echoes are left to the other methods, because inside a small window an echo can cancel although it does not in the whole system.
 

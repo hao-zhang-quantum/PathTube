@@ -50,8 +50,10 @@ class Gate:
     def changed(self, **attributes):
         """A copy with other qubits, another time or the like. The matrix has been checked before, and is not checked again."""
         copy = object.__new__(Gate)
-        for name in Gate.__slots__:
-            setattr(copy, name, attributes[name] if name in attributes else getattr(self, name))
+        copy.matrix, copy.qubits, copy.time, copy.generator, copy.instantaneous, copy.origin = (
+            self.matrix, self.qubits, self.time, self.generator, self.instantaneous, self.origin)
+        for name, value in attributes.items():
+            setattr(copy, name, value)
         return copy
 
     def relabelled(self, number):

@@ -116,7 +116,7 @@ result = quench.compute(target_error=0.01)
 | `target_error` | the calculation grows until the estimated error is below this value, by default 0.01 |
 | `memory_limit` | the calculation does not grow beyond this, see [Size and memory](#size-and-memory) |
 | `method` | `"state_vector"`, `"linked_clusters"`, `"path_tube"` or `"averaging"`. By default PathTube chooses, see [Methods](methods.md) |
-| `largest_window` | the number of qubits in the largest windows, by default 25 |
+| `largest_window` | the number of qubits in the largest windows. By default 25, or up to 28 where they are [cheap enough](methods.md) and likely to help |
 | `max_configurations` | how many configurations the path tube keeps |
 | `kept_worldlines` | how many worldlines the averaging engine keeps, or a list of the qubits in which they start |
 | `random_draws` | how often the averaging engine draws the signs |
@@ -170,6 +170,7 @@ series.times, series.values, series.estimated_errors
 ```
 
 **Derivatives.** They show how the value changes when a term of the Hamiltonian grows. The Hamiltonian must already have a term on the same qubits.
+They take two states at once. If the largest windows of the value do not fit into `memory_limit` twice, the derivative is computed from the smaller ones.
 
 ```python
 derivative = result.derivative(with_respect_to=z[3, 3] * z[3, 4])

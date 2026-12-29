@@ -42,7 +42,7 @@ x, z = qubits.pauli_x, qubits.pauli_z
         derivative = result.derivative(with_respect_to=term)
         print(<span class="s">f&quot;change with {name:30s} {derivative.value:+.4f} +- {derivative.estimated_error:.4f}&quot;</span>)</pre></div>
 <p>It prints:</p>
-<div class="code"><pre class="out">magnetization in the middle: 0.403439, estimated error 0.005 (windows 0.004, time step 0.0008); exact windows of up to 16 qubits, 1.3 s
+<div class="code"><pre class="out">magnetization in the middle: 0.403439, estimated error 0.005 (windows 0.004, time step 0.0008); exact windows of up to 16 qubits, 0.4 s
 change with the field on the middle spin   -0.4503 +- 0.0047
 change with the field on a neighbour       -0.0426 +- 0.0047
 change with the field two sites away       -0.0008 +- 0.0047

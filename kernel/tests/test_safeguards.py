@@ -3,9 +3,11 @@ import tracemalloc
 
 import numpy as np
 import pytest
+import random_problems
 from exact import exact_expectation
 
 import pathtube as pt
+from pathtube import path_tube
 from pathtube.windows import Graph, WindowFamilies
 
 
@@ -334,3 +336,36 @@ def test_a_term_far_from_the_observable_is_not_said_to_have_no_effect():
     assert np.isfinite(windows.derivative(z[0] * z[1]).estimated_error)
     short = pt.expectation(z[0], qubits.all_zeros(), pt.time_evolution(exchange(qubits, bonds) + 0.5 * sum(x), 0.1, time_step=0.1))
     assert short.compute(method="linked_clusters", largest_window=9, target_error=1).derivative(term) == pt.result.Derivative(0.0, 0.0)
+
+
+def test_a_first_attempt_leaves_out_a_run_without_a_chance(monkeypatch):
+    """Only the first attempt, and only if the error cannot fall below the target: the values and the verdicts stay the same."""
+    qubits, sizes, run_once = pt.Qubits(pt.SquareLattice(5, 5)), [], path_tube.run_once
+    monkeypatch.setattr(path_tube, "run_once", lambda problem, plan, size, selection: sizes.append(size) or run_once(problem, plan, size, selection))
+    ising = sum(qubits.pauli_z[i] * qubits.pauli_z[j] for i, j in qubits.lattice.bonds) + 3 * sum(qubits.pauli_x)
+
+    def attempts(duration, target, **options):
+        sizes.clear()
+        expectation = pt.expectation(qubits.pauli_z[2, 2], qubits.all_zeros(), pt.time_evolution(ising, duration, time_step=0.05))
+        plan = expectation.simulation_plan(4)
+        found = path_tube.converge(expectation, plan, target, 1024, "path_tube", **options)
+        return sizes[:], found.history[-1]
+
+    whole, first = attempts(0.6, 0.001), attempts(0.6, 0.001, is_first_attempt=True)
+    assert whole[0] == [64, 256, 1024] and first[0] == [64, 256] and whole[1][2] > 0.001
+    assert attempts(0.1, 0.01) == attempts(0.1, 0.01, is_first_attempt=True)
+
+
+def test_a_path_tube_that_contradicts_windows_has_not_converged():
+    """A chain in a random field: the kept configurations agree with each other, but the discarded ones change the value by 0.1."""
+    problems = random_problems.solve(("free_fermions", 8001469))
+    assert all(abs(row["value"] - row["exact"]) <= row["target"] for row in problems if row["converged"])
+
+
+def test_a_long_product_that_is_shortened_although_nothing_is_discarded():
+    """The state fits into the path tube exactly, and the only error comes from the observable."""
+    qubits, product = pt.Qubits(pt.Chain(30)), 1.0
+    for i in range(30):
+        product = product * qubits.pauli_z[i]
+    result = pt.expectation(product, qubits.all_zeros(), pt.time_evolution(sum(qubits.pauli_x), 0.1)).compute()
+    assert result.value == pytest.approx(np.cos(0.2) ** 30, abs=1e-4)

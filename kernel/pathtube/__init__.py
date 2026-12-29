@@ -20,7 +20,7 @@ from .lattice import Chain, HeavyHexLattice, HoneycombLattice, KagomeLattice, La
 from .operators import Operator, ProductState, Qubits
 from .result import PathTube, Result
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 __all__ = ["Chain", "Circuit", "Evolution", "ExpectationValue", "Gate", "HeavyHexLattice", "HoneycombLattice", "KagomeLattice", "Lattice",
            "Operator", "PathTube", "ProductState", "Qubits", "Result", "SquareLattice", "TriangularLattice", "expectation", "gates", "otoc",
            "time_evolution"]

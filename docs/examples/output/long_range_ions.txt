@@ -1,4 +1,4 @@
 correlation at t = 0.5 with the ion at distance 1, 2, 4 and 8
 1 / r^1:  0.5196   0.3455   0.2119   0.1506    (complete state vector with 131072 amplitudes)
 1 / r^3:  0.5495   0.2086   0.0268   0.0029    (complete state vector with 131072 amplitudes)
-1 / r^6:  0.5205   0.1513   0.0023   0.0000    (complete state vector with 131072 amplitudes)
+1 / r^6:  0.5205   0.1513   0.0025   0.0000    (complete state vector with 131072 amplitudes)

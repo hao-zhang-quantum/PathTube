@@ -17,7 +17,7 @@
 <p class="eq">H = − ¼ Σ<sub>⟨ij⟩</sub> ( X<sub>i</sub>X<sub>j</sub> + Y<sub>i</sub>Y<sub>j</sub> + Δ Z<sub>i</sub>Z<sub>j</sub> )</p>
 <div class="box" id="play"></div>
 <section><h2 class="plain">What to look for</h2><ul><li>Without attraction, the two flips run to the edges and come back as a ripple.</li><li>At Δ = 5 separating the pair costs more energy than the motion can pay. The pair moves slowly, and the flips stay near the start.</li><li>The number of flips is conserved, and the sum under the curve confirms it.</li></ul></section>
-<section><h2 class="plain">How it was calculated</h2><p>The evolution never changes how many spins are flipped. PathTube finds this out by itself and keeps only the 2,016 configurations with two flips, out of 18 quintillion. That is why one calculation takes about a second.</p></section>
+<section><h2 class="plain">How it was calculated</h2><p>The evolution never changes how many spins are flipped. PathTube finds this out by itself and keeps only the 2,016 configurations with two flips, out of 18 quintillion. That is why one calculation takes less than a second.</p></section>
 <section><h2 class="plain">The script</h2>
 <p><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/examples/two_magnons.py">kernel/examples/two_magnons.py</a> is complete and can be run as it is.</p>
 <div class="code"><pre data-copy><span class="s">&quot;&quot;&quot;Two flipped spins in an 8 x 8 ferromagnet. They spread as waves, unless a strong attraction binds them into a pair.&quot;&quot;&quot;</span>
@@ -42,7 +42,7 @@
               <span class="s">f&quot;({result.elapsed_seconds:.1f} s)&quot;</span>)</pre></div>
 <p>It prints:</p>
 <div class="code"><pre class="out">attraction 0.0: probability 0.0220 that the first spin is still flipped at t = 4   (0.2 s)
-attraction 1.0: probability 0.0367 that the first spin is still flipped at t = 4   (0.3 s)
+attraction 1.0: probability 0.0367 that the first spin is still flipped at t = 4   (0.2 s)
 attraction 5.0: probability 0.5370 that the first spin is still flipped at t = 4   (0.8 s)</pre></div>
 </section>
 <section><h2 class="plain">Things to try</h2><ul><li>Flip a third spin. There are then 41,664 configurations, still a small calculation.</li><li>Place the two flips in opposite corners and watch the waves meet.</li></ul></section>

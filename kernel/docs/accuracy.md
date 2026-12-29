@@ -16,13 +16,14 @@ The estimated error is not a strict bound. This page explains where it comes fro
 
 ## Values that settle too early
 
-A value that has stopped changing with the window size is not always right, so `compute()` looks further in four ways:
+A value that has stopped changing with the window size is not always right, so `compute()` looks further in five ways:
 
 - Around the observable nothing may happen until something arrives from far away. The windows are therefore also computed for a second initial
   state, in which neighbouring qubits point in different directions, and the larger error counts. In windows of more than 16 qubits the second state
-  is followed only if it decides whether the target is reached. Otherwise its error is assumed to fall no faster than it did before. If the
-  observable is a product of three or more Pauli matrices, the qubits point closer to their axes, because the value would otherwise be almost
-  zero. Once such a product has decayed, its changes are measured relative to what is left of it, for each product by itself.
+  is followed only if it decides whether the target is reached, or if this takes less than half of the work done so far. Otherwise its error is
+  assumed to fall no faster than it did before. If the observable is a product of three or more Pauli matrices, the qubits point closer to their
+  axes, because the value would otherwise be almost zero. Once such a product has decayed, its changes are measured relative to what is left of
+  it, for each product by itself.
 - Larger windows can hold the same surroundings of the observable as smaller ones, for example if only their far ends have grown. The windows that
   are compared differ in the distance up to which every qubit shares a window with the observable, by at least one step along the strongest
   couplings.
@@ -34,6 +35,9 @@ A value that has stopped changing with the window size is not always right, so `
   the influence that is still left out to the influence that was added. Both follow from the strengths of the couplings: for every qubit of the
   observable, for the observable together with its strongest partners, and for qubits near it that have many partners. With couplings to near
   neighbours of similar strength only, nothing is left out.
+- The configurations in a path tube can agree with each other while the ones that were left out would change the value. If `compute()` has a value
+  from windows as well, the two are compared. Windows and path tubes leave out different things, so if the values differ by more than the error of
+  the windows, the excess counts as an error of the path tube.
 
 ## The averaging engine
 
@@ -58,33 +62,39 @@ close to a Clifford circuit nor scrambles completely, can still go unnoticed.
 The results are compared with an independent program,
 [`reference.py`](https://github.com/hao-zhang-quantum/PathTube/blob/main/kernel/tests/reference.py), which uses NumPy and textbook definitions
 only. It solves small problems with matrix exponentials, and problems on up to 60 qubits as free fermions, as a few flipped spins, as Clifford
-circuits, or as pure *ZZ* couplings. This is the result for version 0.1.2 and 17 600 random problems:
+circuits, or as pure *ZZ* couplings. This is the result for version 0.1.3 and 18 000 random problems:
 
 | random problems | comparisons | true error above the estimate | reported as converged | of these, true error above the target |
 |---|---|---|---|---|
 | spin models on small lattices and graphs | 2000 | 0 | 2000 | 0 |
-| the same with windows only | 1987 | 0 | 555 | 0 |
-| couplings between all qubits that fall off with the distance, up to 60 qubits, windows only | 2000 | 1 | 651 | 0 |
-| a few qubits coupled to up to 45 others at rest, windows only | 1000 | 17 | 321 | 0 |
-| products of up to 12 Pauli matrices on chains of 16 to 60 sites, windows only | 1000 | 0 | 290 | 0 |
+| the same with windows only | 990 | 0 | 316 | 0 |
+| couplings between all qubits that fall off with the distance, up to 60 qubits, windows only | 1000 | 0 | 319 | 0 |
+| a few qubits coupled to up to 45 others at rest, windows only | 1000 | 14 | 317 | 2 |
+| products of up to 12 Pauli matrices on chains of 16 to 60 sites, windows only | 1000 | 0 | 330 | 0 |
 | chains of free fermions, 16 to 60 sites | 1000 | 1 | 987 | 0 |
-| square lattices with one or two flipped spins, 16 to 49 sites | 1000 | 2 | 1000 | 0 |
-| Clifford circuits, 20 to 60 qubits | 1000 | 0 | 991 | 0 |
-| time series | 6302 | 0 | 6002 | 0 |
-| Hamiltonians that change in time | 1000 | 1 | 915 | 0 |
-| evolutions with two Hamiltonians, one after the other | 1000 | 0 | 943 | 0 |
-| echoes | 1493 | 3 | 507 | 0 |
-| random circuits | 2885 | 0 | | |
-| path tube with few configurations | 1000 | 3 | | |
-| averaging engine with few worldlines | 949 | 0 | | |
-| derivatives | 3300 | 1 | | |
+| square lattices with one or two flipped spins, 16 to 49 sites | 1000 | 1 | 1000 | 0 |
+| Clifford circuits, 20 to 60 qubits | 1000 | 0 | 995 | 0 |
+| time series | 21511 | 0 | 20511 | 0 |
+| Hamiltonians that change in time | 1000 | 0 | 895 | 0 |
+| evolutions with two Hamiltonians, one after the other | 1000 | 0 | 945 | 0 |
+| echoes | 1490 | 1 | 510 | 0 |
+| random circuits | 2895 | 0 | | |
+| products and sums of operators | 2000 | 0 | | |
+| path tube with few configurations | 1000 | 1 | | |
+| averaging engine with few worldlines | 956 | 0 | | |
+| derivatives | 4000 | 1 | | |
 
-The 6700 values for which nothing was left out agree with the independent program to within 1e-13. In the rows with windows only, the windows are
-kept small, with no more than 17 qubits, and `compute()` does not change to another method. Without these restrictions, it reaches the target far
-more often.
+The 10 800 expectation values for which nothing was left out agree with the independent program to within 1e-12. In the rows with windows only,
+the windows are kept small, with no more than 17 qubits, and `compute()` does not change to another method. Without these restrictions, it reaches
+the target far more often.
 
-Among 400 further problems with qubits at rest, two of the 141 values that were reported as converged missed the target, with errors of 0.13 and
-0.04 instead of 0.03. In both, the value was passing a turning point while the windows grew, so that it changed little although much was missing.
+A further 27 000 problems with other random numbers gave 42 700 converged results. Two of them missed the target, by less than a third of it.
+
+Windows of up to 26 qubits were tested on 150 Ising chains of 60 sites, again against free fermions. The target was reached for 128 chains, in all
+of them correctly, and the true error was never more than half of the estimate.
+
+The two failures in the table have errors of 0.14 instead of 0.05 and of 0.08 instead of 0.03. Many qubits at rest around a few others are the
+hardest case for the windows: the value can pass a turning point while they grow, so that it changes little although much is missing.
 
 With only a few dozen configurations the estimate of the path tube is too small more often, in one case out of five. The same holds for problems
 that are difficult for the path tube: among 89 long chains of free fermions, the true error was above the estimate seven times, by a factor of up

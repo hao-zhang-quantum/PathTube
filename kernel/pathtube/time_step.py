@@ -6,6 +6,7 @@ windows of a lattice are compared with themselves. For everything else the error
 because it is local, like the Hamiltonian.
 """
 from dataclasses import dataclass, replace
+from functools import lru_cache
 
 import numpy as np
 
@@ -58,20 +59,32 @@ def refine(evolution, times, values, target_error, halvings=1):
     compared = times_to_compare(longest) if times is None else times
     needed = 1 if longest.splitting.coarseness <= 2 * COARSEST else min(MOST_HALVINGS, int(np.ceil(np.log2(longest.splitting.coarseness / COARSEST))))
 
+    @lru_cache(maxsize=2)
+    def halved(halvings):
+        return longest.with_time_steps(0.5 ** halvings)
+
     def values_after(halvings):
-        return values(longest.with_time_steps(0.5 ** halvings), compared)
+        return values(halved(halvings), compared)
 
     def refined(result, error, number):
-        errors, chosen = SAFETY * np.maximum.accumulate(error), longest.with_time_steps(0.5 ** number)
+        errors, chosen = SAFETY * np.maximum.accumulate(error), halved(number)
         return Refined(chosen, result[-1:], errors[-1:], number) if times is None else Refined(chosen, result, errors, number)
 
     def can_be_coarser(halvings):
         """Not if the whole evolution is a single time step already."""
-        return len(longest.with_time_steps(0.5 ** (halvings - 1))) < len(longest.with_time_steps(0.5 ** halvings))
+        return len(halved(halvings - 1)) < len(halved(halvings))
 
-    def error_from_coarser(result, halvings):
+    def change_from_coarser(result, halvings):
         """For a single time. The change with half the time step can vanish there by accident, but then the one before it does not."""
-        return np.abs(result - values_after(halvings - 1)) / (reduction - 1) if len(compared) == 1 else 0.0
+        return result - values_after(halvings - 1) if len(compared) == 1 else np.zeros(1)
+
+    def error_from(change, earlier):
+        """From the last two changes. For a single time they have to follow the power law, with the same sign; otherwise the larger one counts."""
+        if len(compared) > 1:
+            return np.abs(change) / (reduction - 1)
+        regular = (earlier * change >= 0) & (2 * np.abs(change) <= np.abs(earlier))
+        largest = np.maximum(np.abs(change), np.abs(earlier))
+        return np.where(regular, np.maximum(np.abs(change), np.abs(earlier) / reduction) / (reduction - 1), largest)
 
     if not splitting.automatic:
         given = values_after(0)
@@ -80,11 +93,11 @@ def refine(evolution, times, values, target_error, halvings=1):
             error = np.abs(values_after(needed) - given) / (1 - reduction ** -needed)
         except TooLarge:
             return replace(refined(given, np.abs(given - given) + np.nan, 0), cut_short=True)
-        return refined(given, np.maximum(error, error_from_coarser(given, 0)), 0)
+        return refined(given, np.maximum(error, np.abs(change_from_coarser(given, 0)) / (reduction - 1)), 0)
     halvings, found = max(halvings, needed), None
     confirmed = len(compared) > 1 or can_be_coarser(halvings - 1)      # otherwise there is only one change, which may vanish by accident
     coarse = values_after(halvings - 1)
-    error = error_from_coarser(coarse, halvings - 1)
+    change = change_from_coarser(coarse, halvings - 1)
     while True:
         try:
             fine = values_after(halvings)
@@ -92,8 +105,8 @@ def refine(evolution, times, values, target_error, halvings=1):
             if found is None:
                 raise
             return replace(found, cut_short=True)
-        before, error = error, np.abs(fine - coarse) / (reduction - 1)
-        found = refined(fine, np.maximum(error, before / reduction) if len(compared) == 1 else error, halvings)
+        earlier, change = change, fine - coarse
+        found = refined(fine, error_from(change, earlier), halvings)
         if (confirmed and found.errors.max() <= target_error) or halvings >= MOST_HALVINGS:
             return found
         coarse, halvings, confirmed = fine, halvings + 1, True

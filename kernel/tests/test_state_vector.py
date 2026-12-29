@@ -92,7 +92,8 @@ def test_a_few_ones_on_many_qubits(qubits, ones):
     assert np.allclose(*results, atol=1e-12)
     flips, signs = zip(*((1 << i | 1 << j, 1 << i | 1 << j) if k % 2 else (0, 1 << i | 1 << j) for k, (i, j) in enumerate(pairs)))
     assert np.allclose(compiled.expectation_values(state, flips, signs, 2), plain.expectation_values(state, flips, signs), atol=1e-12)
-    assert np.allclose(compiled.transition_matrix(state, results[0], *pairs[0], 2), plain.transition_matrix(state, results[0], *pairs[0]), atol=1e-12)
+    back = [basis.carry_back(state.copy(), results[0].copy(), pairs, range(30), matrices, 2) for basis in (compiled, plain)]
+    assert np.allclose(*back, atol=1e-12)
 
 
 def test_a_flipped_qubit_in_a_large_lattice():

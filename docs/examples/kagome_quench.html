@@ -51,7 +51,7 @@ best that classical spins can do. How fast is this order lost?&quot;&quot;&quot;
         print(<span class="s">f&quot;{name:10s} {len(lattice)} sites: &quot;</span>, <span class="s">&quot;   &quot;</span>.join(<span class="s">f&quot;{result.value:.3f} +- {result.estimated_error:.3f}&quot;</span> <span class="k">for</span> result <span class="k">in</span> results))</pre></div>
 <p>It prints:</p>
 <div class="code"><pre class="out">kagome     108 sites:  0.956 +- 0.000   0.835 +- 0.000   0.667 +- 0.002   0.488 +- 0.007
-triangular 81 sites:  0.935 +- 0.023   0.771 +- 0.013   0.561 +- 0.014   0.380 +- 0.024</pre></div>
+triangular 81 sites:  0.935 +- 0.023   0.771 +- 0.013   0.560 +- 0.013   0.380 +- 0.024</pre></div>
 </section>
 <section><h2 class="plain">Things to try</h2><ul><li>Give <code>order</code> the pattern <code>lambda row, column, corner: 0</code>. All spins are then parallel, which is an eigenstate, and nothing happens.</li><li>Replace the lattice by <code>pt.HoneycombLattice(5, 5)</code>, start from <code>neel_state()</code>, and compare.</li></ul></section>
 <nav class="pager"><a href="triangular_lattice.html">Previous: Triangular lattice</a><a href="kitaev_honeycomb.html">Next: Kitaev honeycomb</a></nav>

@@ -14,7 +14,7 @@ from pybind11.setup_helpers import Pybind11Extension, build_ext
 from setuptools import setup
 
 MACOS, WINDOWS = sys.platform == "darwin", sys.platform == "win32"
-KERNELS = [Pybind11Extension(f"pathtube._{name}", [f"kernel/pathtube/{name}.cpp"], depends=["kernel/pathtube/parallel.h"], cxx_std=17,
+KERNELS = [Pybind11Extension(f"pathtube._{name}", [f"kernel/pathtube/{name}.cpp"], depends=sorted(glob.glob("kernel/pathtube/*.h")), cxx_std=17,
                              extra_compile_args=["/O2"] if WINDOWS else ["-O3", "-pthread"], extra_link_args=[] if WINDOWS else ["-pthread"])
            for name in ("compiled_kernel", "state_vector")]
 WHAT_TO_INSTALL = """

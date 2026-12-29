@@ -7,6 +7,7 @@ decides which one to use.
 import time as clock
 import warnings
 from dataclasses import replace
+from functools import cached_property
 
 import numpy as np
 
@@ -20,6 +21,8 @@ from .worldlines import number_events
 
 METHODS = ("auto", "state_vector", "linked_clusters", "path_tube", "averaging")
 UPDATES_WITHOUT_EFFORT = 2e9             # amplitudes times gates of a state vector that is computed before anything else is tried
+LARGEST_WINDOW = 25                      # by default,
+LARGEST_SETTLING_WINDOW = 28             # and this if the last change of the value was already below the target
 SITES_WITHOUT_EFFORT = 16                # windows of this size are always tried, and larger ones with no more than so many updates for a family,
 UPDATES_ON_WINDOWS_WITHOUT_EFFORT = 5e9
 UPDATES_ON_SETTLING_WINDOWS = 5e10       # or no more than this if the last change of the value was already below the target
@@ -41,14 +44,25 @@ class Solver:
                  selection="path_tube", kept_worldlines=None, random_draws=None):
         self.expectation, self.method, self.target, self.memory_limit = expectation, method, target_error, memory_limit
         self.max_configurations, self.qubits_per_group, self.selection = max_configurations, qubits_per_group, selection
-        self.largest_window, self.started, self.updates_allowed = largest_window, clock.perf_counter(), 0
-        self.families, self.sizes = None, []       # of the windows, from small to large
-        if method == "linked_clusters" or (method != "state_vector" and linked_cluster.is_applicable(expectation)):
-            self.families = linked_cluster.window_families(expectation, largest_window)
-            self.sizes = self.families.sizes
+        self.started, self.updates_allowed = clock.perf_counter(), 0
+        self.largest_window, self.largest_unless_settling = ((LARGEST_SETTLING_WINDOW, LARGEST_WINDOW) if largest_window is None
+                                                             else (largest_window, largest_window))
         self.kept_worldlines, self.random_draws = kept_worldlines, random_draws
         self.times = None                # those of a time series; None for the value at the end
         self.windows = self.step = None  # the largest windows so far, and the time step for them and for the path tube
+
+    @cached_property
+    def families(self):
+        """The windows, or None if they are not suitable. They take a while to find, and a small problem does not need them."""
+        if self.method == "linked_clusters" or (self.method != "state_vector" and linked_cluster.is_applicable(self.expectation)):
+            return linked_cluster.window_families(self.expectation, self.largest_window, self.largest_unless_settling,
+                                                  is_known_to_fit=self.method != "linked_clusters")
+        return None
+
+    @property
+    def sizes(self):
+        """Of the windows, from small to large"""
+        return self.families.sizes if self.families else []
 
     # ---- the value at the end of the evolution ----------------------------------------------------------------------------------------
 
@@ -110,8 +124,8 @@ class Solver:
             ordered = problem.with_diagonal_gates_reversed() if reverse else problem
             return path_tube.run_once(ordered, ordered.simulation_plan(self.qubits_per_group, perturbed), configurations, self.selection)
 
-        to_beat = np.inf if self.windows is None else self.windows.window_errors[-1]
-        found = path_tube.converge(problem, plan, self.left_over(), limit, self.selection, to_beat)
+        on_windows = self.windows and (float(self.windows.values[-1]) + self.expectation.constant, float(self.windows.window_errors[-1]))
+        found = path_tube.converge(problem, plan, self.left_over(), limit, self.selection, on_windows, most_configurations < np.inf)
         configurations, value, error = found.history[-1]
         result = self.finished(PathTubeResult, step, value, error, 0.0, found.history, configurations, found.run.forward.discarded_weight,
                                found.run, found.previous_run, run_with, configurations if self.target else limit)
@@ -306,7 +320,8 @@ class Solver:
                                                   self.families, stages[0],
                                                   max(self.target / 2, self.target - np.nan_to_num(self.step.errors).max()), self.memory_limit,
                                                   self.windows and self.windows.problems, only_the_end=self.times is None,
-                                                  allowed=lambda size, updates: size <= SITES_WITHOUT_EFFORT or updates <= most_updates)
+                                                  allowed=lambda size, updates: size <= SITES_WITHOUT_EFFORT or updates <= most_updates,
+                                                  largest_unless_settling=self.largest_unless_settling)
             final = self.windows and self.windows_for_the_time_step(self.windows.sizes, self.sites_for_the_time_step())
             settled = final is None or (measured_on is not None and final <= measured_on)
             if not settled:

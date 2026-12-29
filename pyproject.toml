@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pathtube"
-version = "0.1.2"
+version = "0.1.3"
 description = "A classical algorithm for quantum dynamics, based on Feynman paths"
 readme = "kernel/README.md"
 license = "MIT"

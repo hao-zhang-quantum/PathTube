@@ -102,7 +102,7 @@ class ExpectationValue:
 
     # ---- calculation ----------------------------------------------------------------------------------------------------------------
 
-    def compute(self, target_error=None, max_configurations=None, memory_limit=None, method="auto", largest_window=25, selection="path_tube",
+    def compute(self, target_error=None, max_configurations=None, memory_limit=None, method="auto", largest_window=None, selection="path_tube",
                 qubits_per_group=4, kept_worldlines=None, random_draws=None):
         """The expectation value at the end of the evolution.
 
@@ -115,7 +115,7 @@ class ExpectationValue:
                             "averaging"        some worldlines exactly, random signs in place of the others; for circuits that scramble
                             "auto"             small calculations first, then larger ones, and for circuits the averaging engine, until one
                                                of them reaches the target; if none does, the one with the smallest estimated error
-        largest_window      number of qubits in the largest windows
+        largest_window      number of qubits in the largest windows. By default 25, or up to 28 where they are cheap enough and likely to help
 
         For the path tube:
         max_configurations  configurations kept at every step. On its own it fixes the calculation, which then runs with a sixteenth, with a
@@ -143,7 +143,7 @@ class ExpectationValue:
             warnings.warn(f"the target {target:.2g} was not reached: {result}{advice}", stacklevel=2)
         return result
 
-    def time_series(self, target_error=None, max_configurations=None, memory_limit=None, method="auto", largest_window=25, qubits_per_group=4):
+    def time_series(self, target_error=None, max_configurations=None, memory_limit=None, method="auto", largest_window=None, qubits_per_group=4):
         """The expectation value at the end of every time step, all from one calculation. The arguments are those of compute(). The path tube is
         used only if there is no other way, and keeps the largest amplitudes, because there is no single final time to look back from; for the
         times that matter most, compute() is more accurate."""

@@ -41,10 +41,10 @@
         <span class="k">for</span> time <span class="k">in</span> (<span class="n">0.5</span>, <span class="n">1.0</span>):
             print(<span class="s">f&quot;{name:18s} t = {time}:&quot;</span>, magnetization(<span class="n">2</span>, <span class="n">2</span>, diagonal, time).compute(target_error=<span class="n">0.01</span>))</pre></div>
 <p>It prints:</p>
-<div class="code"><pre class="out">square lattice     t = 0.5: 0.619644, estimated error 0.005 (windows 0.004, time step 0.002); exact windows of up to 15 qubits, 1.7 s
-square lattice     t = 1.0: 0.172899, estimated error 0.008 (windows 0.006, time step 0.002); exact windows of up to 20 qubits, 6.0 s
-triangular lattice t = 0.5: 0.591581, estimated error 0.002 (windows 0.001, time step 0.0009); exact windows of up to 16 qubits, 6.2 s
-triangular lattice t = 1.0: 0.043491, estimated error 0.006 (windows 0.005, time step 0.0007); exact windows of up to 21 qubits, 43.2 s</pre></div>
+<div class="code"><pre class="out">square lattice     t = 0.5: 0.619644, estimated error 0.005 (windows 0.004, time step 0.002); exact windows of up to 15 qubits, 0.3 s
+square lattice     t = 1.0: 0.172899, estimated error 0.008 (windows 0.006, time step 0.002); exact windows of up to 20 qubits, 1.3 s
+triangular lattice t = 0.5: 0.591581, estimated error 0.002 (windows 0.001, time step 0.0009); exact windows of up to 16 qubits, 0.7 s
+triangular lattice t = 1.0: 0.043491, estimated error 0.006 (windows 0.005, time step 0.0007); exact windows of up to 21 qubits, 15.2 s</pre></div>
 </section>
 <section><h2 class="plain">Things to try</h2><ul><li>Give the diagonal bonds random strengths. Nothing else in the script has to change.</li><li>Couple only every second diagonal, and compare the spins with and without the extra bond.</li></ul></section>
 <nav class="pager"><a href="ising_quench.html">Previous: Ising quench</a><a href="kagome_quench.html">Next: Kagome lattice</a></nav>

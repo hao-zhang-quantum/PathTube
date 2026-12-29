@@ -64,7 +64,7 @@ print(magnetization.compute(target_error=0.01))
 ```
 
 ```text
-0.868089, estimated error 0.002 (windows 0.0008, time step 0.0008); exact windows of up to 15 qubits, 4.4 s
+0.868089, estimated error 0.002 (windows 0.0008, time step 0.0008); exact windows of up to 15 qubits, 0.5 s
 ```
 
 The complete state of these 36 spins would fill a terabyte of memory. PathTube found that windows of 15 sites are enough, and chose the time

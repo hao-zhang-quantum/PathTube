@@ -89,7 +89,7 @@ PAGES = {
               "At Δ = 5 separating the pair costs more energy than the motion can pay. The pair moves slowly, and the flips stay near the start.",
               "The number of flips is conserved, and the sum under the curve confirms it."],
         method="The evolution never changes how many spins are flipped. PathTube finds this out by itself and keeps only the 2,016 "
-               "configurations with two flips, out of 18 quintillion. That is why one calculation takes about a second.",
+               "configurations with two flips, out of 18 quintillion. That is why one calculation takes less than a second.",
         try_=["Flip a third spin. There are then 41,664 configurations, still a small calculation.",
               "Place the two flips in opposite corners and watch the waves meet."]),
     "time_crystal": dict(

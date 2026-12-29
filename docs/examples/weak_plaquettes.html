@@ -48,8 +48,8 @@ tube follows the oscillations of the plaquettes to late times, where small windo
     print(<span class="s">&quot;path tube:    &quot;</span>, tube)
     print(<span class="s">&quot;largest contributions at t = 2:&quot;</span>, <span class="s">&quot;, &quot;</span>.join(<span class="s">f&quot;{contribution:+.3f}&quot;</span> <span class="k">for</span> contribution <span class="k">in</span> tube.path_tube(time=<span class="n">2.0</span>).contributions[:<span class="n">6</span>]))</pre></div>
 <p>It prints:</p>
-<div class="code"><pre class="out">small windows: -0.465694, estimated error 1 (windows 1, time step 0.0009); exact windows of up to 16 qubits, 7.3 s
-path tube:     -0.471007, estimated error 0.003 (truncation 0.002, time step 0.0009); path tube of 1001 configurations, 45.4 s
+<div class="code"><pre class="out">small windows: -0.465694, estimated error 1 (windows 1, time step 0.0009); exact windows of up to 16 qubits, 0.7 s
+path tube:     -0.471007, estimated error 0.003 (truncation 0.002, time step 0.0009); path tube of 1001 configurations, 39.5 s
 largest contributions at t = 2: -0.453, -0.001, -0.001, +0.001, -0.001, +0.001</pre></div>
 </section>
 <section><h2 class="plain">Things to try</h2><ul><li>Leave out <code>method=</code>. <code>compute</code> then tries both methods and returns the one that reaches the target.</li><li>Shift the blocks by one site, so that they no longer match the groups of the path tube, and compare the number of configurations.</li></ul></section>
