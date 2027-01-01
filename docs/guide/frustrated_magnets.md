@@ -17,17 +17,21 @@ $$
 H = J \sum_{\langle ij \rangle} \mathbf{S}_i \cdot \mathbf{S}_j = \frac{J}{4} \sum_{\langle ij \rangle} \left( X_i X_j + Y_i Y_j + Z_i Z_j \right)
 $$
 
-At the start, spin $i$ points along the angle $\alpha_i$ in the xz plane, and the three angles in every triangle are 0, 120 and 240 degrees. The order that is left is the component along this direction:
+At the start, spin $i$ points along the angle $\alpha_i$ in the xz plane, and the three angles in every triangle are 0, 120 and 240 degrees.
+
+Each spin has four neighbours on the kagome lattice and six on the triangular lattice.
+
+## Observable
+
+The order that is left at the time $t$ is the component of a spin along its first direction. It is 1 at the start:
 
 $$
 m_i(t) = \cos \alpha_i \, \langle Z_i \rangle + \sin \alpha_i \, \langle X_i \rangle
 $$
 
-Each spin has four neighbours on the kagome lattice and six on the triangular lattice.
-
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 from math import cos, pi, sin
@@ -66,7 +70,7 @@ if __name__ == "__main__":
 
 ## Output
 
-Printed by this program in 75 s on a CPU.
+Printed by this program in 37 s on a CPU.
 
 ```text
 time    kagome                triangular
@@ -81,9 +85,9 @@ There is no formula for these magnets. The reference is a separate NumPy program
 
 The reference shares the Hamiltonian and the initial state with PathTube. It also is a finite cluster, like the windows that PathTube chooses for this problem, but it has another shape. The program is the last part of [the source of this page](https://github.com/hao-zhang-quantum/PathTube/blob/main/guide/examples/frustrated_magnets.py).
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### The Néel state on a square lattice
 
@@ -118,7 +122,7 @@ In many materials the coupling differs between the directions. Here the coupling
 +    hamiltonian = sum(x[i] * x[j] + z[i] * z[j] for i, j in lattice.bonds) / 4
 ```
 
-Output (5 s):
+Output (3 s):
 
 ```text
 time    kagome                triangular

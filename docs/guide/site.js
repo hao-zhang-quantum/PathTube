@@ -138,7 +138,7 @@ if (filters) {
     const wanted = selects.filter(select => select.value);
     const fits = cards.map(card => wanted.filter(select => card.dataset[select.dataset.key] === select.value).length), best = Math.max(...fits);
     cards.forEach((card, i) => { card.hidden = fits[i] < best; });
-    $$(".level").forEach(level => { level.hidden = !$(".card:not([hidden])", level); });
+    $$(".level, .group").forEach(part => { part.hidden = !$(".card:not([hidden])", part); });
     const count = fits.filter(fit => fit === best).length;
     $("output", filters).textContent = best < wanted.length && best ? "No example has all of this. Showing the closest." : best < wanted.length ? "No example has this." :
       `${count} example${count > 1 ? "s" : ""}`;

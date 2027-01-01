@@ -17,11 +17,19 @@ $$
 H(t) = \frac{v t}{2} Z + \frac{\Delta}{2} X, \qquad -T \le t \le T
 $$
 
-At every moment the energies are $\pm \frac{1}{2} \sqrt{(vt)^2 + \Delta^2}$. The system starts in the ground state of $H(-T)$. The projector on the excited state of $H(T)$ is $(1 + \cos\alpha \, Z + \sin\alpha \, X)/2$ with $\tan\alpha = \Delta / vT$.
+At every moment the energies are $\pm \frac{1}{2} \sqrt{(vt)^2 + \Delta^2}$. The system starts in the ground state of $H(-T)$.
+
+## Observable
+
+The probability of ending in the excited state of $H(T)$ is the expectation value of the projector on this state:
+
+$$
+P = \frac{1 + \cos\alpha \, \langle Z \rangle + \sin\alpha \, \langle X \rangle}{2}, \qquad \tan\alpha = \frac{\Delta}{vT}
+$$
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -58,7 +66,7 @@ if __name__ == "__main__":
 
 ## Output
 
-Printed by this program in 13 s on a CPU.
+Printed by this program in 12 s on a CPU.
 
 ```text
 speed    PathTube   exact
@@ -78,9 +86,9 @@ $$
 
 It shares only the Hamiltonian with the program. The agreement is limited by the finite duration of the sweep. The differences of up to 0.0001 become smaller if `HALF_TIME` grows.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### States that do not follow the field
 
@@ -91,7 +99,7 @@ If the sweep starts in $|0\rangle$ and the measurement at the end asks for $|0\r
 +    start, end = np.pi, 0.0
 ```
 
-Output (13 s):
+Output (12 s):
 
 ```text
 speed    PathTube   exact
@@ -113,7 +121,7 @@ Two passages through the crossing interfere. Depending on the phase that the sys
 +    start = end = np.arctan2(GAP, -speed * HALF_TIME / 2)
 ```
 
-Output (14 s):
+Output (12 s):
 
 ```text
 speed    PathTube   exact

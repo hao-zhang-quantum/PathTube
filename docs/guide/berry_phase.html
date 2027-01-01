@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adiabatic turning and the Berry phase | PathTube</title>
+<meta name="description" content="A spin follows a magnetic field that turns slowly, and comes back with a phase that depends only on the solid angle of the field&#x27;s path.">
+<link rel="alternate" type="text/markdown" href="berry_phase.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.4</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><h3>One particle in space</h3><ul><li><a href="wave_packet.html">Free wave packet</a></li><li><a href="particle_in_a_box.html">Particle in a box</a></li><li><a href="harmonic_oscillator.html">Coherent and squeezed states</a></li><li><a href="tunnelling.html">Tunnelling through a barrier</a></li><li><a href="double_well.html">Double well</a></li><li><a href="aharonov_bohm_ring.html">Aharonov-Bohm ring</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h3>Spins and few-level systems</h3><ul><li><a href="larmor_precession.html">Larmor precession</a></li><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="two_spin_exchange.html">Exchange between two spins</a></li><li><a href="neutrino_oscillations.html">Neutrino oscillations</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li></ul><h3>Changing fields, decay and measurement</h3><ul><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="berry_phase.html" aria-current="page">Adiabatic turning and the Berry phase</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#wider-cone">Wider cone</a></li><li class="depth2"><a href="#stronger-field">Stronger field</a></li></ul></li><li><a href="golden_rule.html">Decay and the golden rule</a></li><li><a href="zeno_effect.html">Quantum Zeno effect</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.4</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Basics</p><h1>Adiabatic turning and the Berry phase</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">A magnetic field turns once around a cone and is back at its first direction. If it turns slowly, the spin follows it, which is the adiabatic theorem. The state then has an additional phase that depends only on the cone, and a second spin makes this phase visible.</p>
+<dl class="facts"><div><dt>Size</dt><dd>2 spins</dd></div><div><dt>Run time</dt><dd>14 s</dd></div><div><dt>Compared with</dt><dd>exact formula</dd></div><div><dt>Evolution</dt><dd>time-dependent Hamiltonian</dd></div><div><dt>Observable</dt><dd>single site</dd></div></dl>
+<figure id="figure" data-figure="berry_phase">
+<div class="control"><label for="setting">Time of the turn</label><input type="range" id="setting" min="0" max="5" value="4" aria-valuetext="T = 50.3/B">
+<output for="setting"><math><mrow><mi>T</mi><mo>=</mo><mn>50.3</mn><mo lspace="0" rspace="0">/</mo><mi>B</mi></mrow></math></output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="curve" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="probability along the field against angle of the cone θ (degrees): exact and PathTube"><text class="letter" x="0" y="15">(a)</text><rect class="axis" x="50" y="26" width="370" height="230"/><text x="50.0" y="272" text-anchor="middle">0</text><text x="111.7" y="272" text-anchor="middle">15</text><text x="173.3" y="272" text-anchor="middle">30</text><text x="235.0" y="272" text-anchor="middle">45</text><text x="296.7" y="272" text-anchor="middle">60</text><text x="358.3" y="272" text-anchor="middle">75</text><text x="420.0" y="272" text-anchor="middle">90</text><text x="44" y="256.0" dy="0.35em" text-anchor="end">0.5</text><text x="44" y="211.8" dy="0.35em" text-anchor="end">0.6</text><text x="44" y="167.5" dy="0.35em" text-anchor="end">0.7</text><text x="44" y="123.3" dy="0.35em" text-anchor="end">0.8</text><text x="44" y="79.1" dy="0.35em" text-anchor="end">0.9</text><text x="44" y="34.8" dy="0.35em" text-anchor="end">1</text><path class="axis" d="M50.0 256v-5M50.0 26v5M111.7 256v-5M111.7 26v5M173.3 256v-5M173.3 26v5M235.0 256v-5M235.0 26v5M296.7 256v-5M296.7 26v5M358.3 256v-5M358.3 26v5M420.0 256v-5M420.0 26v5M50 256.0h5M420 256.0h-5M50 211.8h5M420 211.8h-5M50 167.5h5M420 167.5h-5M50 123.3h5M420 123.3h-5M50 79.1h5M420 79.1h-5M50 34.8h5M420 34.8h-5"/><text class="label" x="235.0" y="291" text-anchor="middle">angle of the cone <tspan font-style="italic">θ</tspan> (degrees)</text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">probability along the field</text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M67.6 31.8h6v6h-6zM88.1 31.8h6v6h-6zM108.7 31.9h6v6h-6zM129.2 31.9h6v6h-6zM149.8 32.0h6v6h-6zM170.3 32.2h6v6h-6zM190.9 32.6h6v6h-6zM211.4 33.2h6v6h-6zM232.0 34.1h6v6h-6zM252.6 35.2h6v6h-6zM273.1 36.2h6v6h-6zM293.7 36.9h6v6h-6zM314.2 37.0h6v6h-6zM334.8 36.3h6v6h-6zM355.3 35.1h6v6h-6zM375.9 33.7h6v6h-6zM396.4 32.5h6v6h-6zM417.0 32.1h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M54.1 34.8L56.2 34.8L58.2 34.8L60.3 34.8L62.3 34.8L64.4 34.8L66.4 34.8L68.5 34.8L70.6 34.8L72.6 34.8L74.7 34.8L76.7 34.8L78.8 34.8L80.8 34.8L82.9 34.8L84.9 34.8L87.0 34.8L89.1 34.8L91.1 34.8L93.2 34.8L95.2 34.8L97.3 34.8L99.3 34.8L101.4 34.8L103.4 34.8L105.5 34.8L107.6 34.9L109.6 34.9L111.7 34.9L113.7 34.9L115.8 34.9L117.8 34.9L119.9 34.9L121.9 34.9L124.0 34.9L126.1 34.9L128.1 34.9L130.2 34.9L132.2 34.9L134.3 34.9L136.3 34.9L138.4 34.9L140.4 34.9L142.5 34.9L144.6 34.9L146.6 34.9L148.7 34.9L150.7 35.0L152.8 35.0L154.8 35.0L156.9 35.0L158.9 35.0L161.0 35.0L163.1 35.0L165.1 35.1L167.2 35.1L169.2 35.1L171.3 35.1L173.3 35.2L175.4 35.2L177.4 35.2L179.5 35.3L181.6 35.3L183.6 35.3L185.7 35.4L187.7 35.4L189.8 35.5L191.8 35.5L193.9 35.6L195.9 35.6L198.0 35.7L200.1 35.7L202.1 35.8L204.2 35.9L206.2 35.9L208.3 36.0L210.3 36.1L212.4 36.1L214.4 36.2L216.5 36.3L218.6 36.4L220.6 36.5L222.7 36.6L224.7 36.7L226.8 36.7L228.8 36.8L230.9 36.9L232.9 37.0L235.0 37.1L237.1 37.2L239.1 37.4L241.2 37.5L243.2 37.6L245.3 37.7L247.3 37.8L249.4 37.9L251.4 38.0L253.5 38.1L255.6 38.2L257.6 38.3L259.7 38.4L261.7 38.5L263.8 38.7L265.8 38.8L267.9 38.9L269.9 39.0L272.0 39.1L274.1 39.2L276.1 39.2L278.2 39.3L280.2 39.4L282.3 39.5L284.3 39.6L286.4 39.6L288.4 39.7L290.5 39.8L292.6 39.8L294.6 39.9L296.7 39.9L298.7 40.0L300.8 40.0L302.8 40.0L304.9 40.0L306.9 40.0L309.0 40.0L311.1 40.0L313.1 40.0L315.2 40.0L317.2 40.0L319.3 39.9L321.3 39.9L323.4 39.9L325.4 39.8L327.5 39.7L329.6 39.7L331.6 39.6L333.7 39.5L335.7 39.4L337.8 39.3L339.8 39.2L341.9 39.1L343.9 39.0L346.0 38.9L348.1 38.8L350.1 38.6L352.2 38.5L354.2 38.4L356.3 38.2L358.3 38.1L360.4 37.9L362.4 37.8L364.5 37.7L366.6 37.5L368.6 37.4L370.7 37.2L372.7 37.1L374.8 36.9L376.8 36.8L378.9 36.7L380.9 36.5L383.0 36.4L385.1 36.3L387.1 36.2L389.2 36.0L391.2 35.9L393.3 35.8L395.3 35.7L397.4 35.6L399.4 35.5L401.5 35.5L403.6 35.4L405.6 35.3L407.7 35.3L409.7 35.2L411.8 35.2L413.8 35.1L415.9 35.1L417.9 35.1L420.0 35.1"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="interference signal against angle of the cone θ (degrees): Berry phase and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="56.4" y="26" width="363.6" height="230"/><text x="56.4" y="272" text-anchor="middle">0</text><text x="117.0" y="272" text-anchor="middle">15</text><text x="177.6" y="272" text-anchor="middle">30</text><text x="238.2" y="272" text-anchor="middle">45</text><text x="298.8" y="272" text-anchor="middle">60</text><text x="359.4" y="272" text-anchor="middle">75</text><text x="420.0" y="272" text-anchor="middle">90</text><text x="50.4" y="250.5" dy="0.35em" text-anchor="end">−1</text><text x="50.4" y="195.8" dy="0.35em" text-anchor="end">−0.5</text><text x="50.4" y="141.0" dy="0.35em" text-anchor="end">0</text><text x="50.4" y="86.2" dy="0.35em" text-anchor="end">0.5</text><text x="50.4" y="31.5" dy="0.35em" text-anchor="end">1</text><path class="axis" d="M56.4 256v-5M56.4 26v5M117.0 256v-5M117.0 26v5M177.6 256v-5M177.6 26v5M238.2 256v-5M238.2 26v5M298.8 256v-5M298.8 26v5M359.4 256v-5M359.4 26v5M420.0 256v-5M420.0 26v5M56.4 250.5h5M420.0 250.5h-5M56.4 195.8h5M420.0 195.8h-5M56.4 141.0h5M420.0 141.0h-5M56.4 86.2h5M420.0 86.2h-5M56.4 31.5h5M420.0 31.5h-5"/><text class="label" x="238.20000000000002" y="291" text-anchor="middle">angle of the cone <tspan font-style="italic">θ</tspan> (degrees)</text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">interference signal</text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M73.6 28.5h6v6h-6zM93.8 29.0h6v6h-6zM114.0 31.0h6v6h-6zM134.2 36.5h6v6h-6zM154.4 47.4h6v6h-6zM174.6 65.8h6v6h-6zM194.8 92.9h6v6h-6zM215.0 128.0h6v6h-6zM235.2 167.9h6v6h-6zM255.4 206.3h6v6h-6zM275.6 234.8h6v6h-6zM295.8 245.0h6v6h-6zM316.0 231.4h6v6h-6zM336.2 194.3h6v6h-6zM356.4 141.2h6v6h-6zM376.6 85.9h6v6h-6zM396.8 44.1h6v6h-6zM417.0 28.6h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M60.4 31.5L62.5 31.5L64.5 31.5L66.5 31.5L68.5 31.5L70.5 31.5L72.6 31.5L74.6 31.5L76.6 31.5L78.6 31.5L80.6 31.5L82.7 31.6L84.7 31.6L86.7 31.6L88.7 31.7L90.7 31.7L92.8 31.8L94.8 31.9L96.8 32.0L98.8 32.1L100.8 32.2L102.9 32.3L104.9 32.5L106.9 32.7L108.9 32.9L110.9 33.1L113.0 33.4L115.0 33.7L117.0 34.0L119.0 34.3L121.0 34.7L123.1 35.1L125.1 35.6L127.1 36.1L129.1 36.6L131.1 37.2L133.2 37.8L135.2 38.5L137.2 39.2L139.2 40.0L141.2 40.9L143.3 41.8L145.3 42.7L147.3 43.8L149.3 44.9L151.3 46.0L153.4 47.2L155.4 48.5L157.4 49.9L159.4 51.4L161.4 52.9L163.5 54.5L165.5 56.2L167.5 57.9L169.5 59.8L171.5 61.7L173.6 63.7L175.6 65.8L177.6 68.0L179.6 70.3L181.6 72.7L183.7 75.2L185.7 77.7L187.7 80.4L189.7 83.1L191.7 85.9L193.8 88.8L195.8 91.8L197.8 94.9L199.8 98.1L201.8 101.3L203.9 104.6L205.9 108.0L207.9 111.5L209.9 115.1L211.9 118.7L214.0 122.4L216.0 126.2L218.0 130.0L220.0 133.8L222.0 137.8L224.1 141.7L226.1 145.7L228.1 149.7L230.1 153.8L232.1 157.9L234.2 162.0L236.2 166.1L238.2 170.2L240.2 174.2L242.2 178.3L244.3 182.4L246.3 186.4L248.3 190.4L250.3 194.3L252.3 198.2L254.4 202.0L256.4 205.7L258.4 209.3L260.4 212.9L262.4 216.3L264.5 219.6L266.5 222.9L268.5 225.9L270.5 228.9L272.5 231.7L274.6 234.3L276.6 236.7L278.6 239.0L280.6 241.1L282.6 243.0L284.7 244.7L286.7 246.2L288.7 247.5L290.7 248.6L292.7 249.4L294.8 250.0L296.8 250.4L298.8 250.5L300.8 250.4L302.8 250.0L304.9 249.4L306.9 248.5L308.9 247.4L310.9 246.0L312.9 244.3L315.0 242.4L317.0 240.2L319.0 237.8L321.0 235.2L323.0 232.3L325.1 229.1L327.1 225.7L329.1 222.1L331.1 218.3L333.1 214.2L335.2 209.9L337.2 205.5L339.2 200.9L341.2 196.0L343.2 191.1L345.3 185.9L347.3 180.7L349.3 175.3L351.3 169.8L353.3 164.2L355.4 158.6L357.4 152.8L359.4 147.1L361.4 141.3L363.4 135.4L365.5 129.6L367.5 123.8L369.5 118.1L371.5 112.4L373.5 106.7L375.6 101.2L377.6 95.8L379.6 90.5L381.6 85.3L383.6 80.3L385.7 75.4L387.7 70.7L389.7 66.3L391.7 62.0L393.7 58.0L395.8 54.3L397.8 50.7L399.8 47.5L401.8 44.5L403.8 41.8L405.9 39.4L407.9 37.3L409.9 35.6L411.9 34.1L413.9 33.0L416.0 32.1L418.0 31.6L420.0 31.5"/><g transform="translate(250 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">Berry phase</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Probability that the spin still points along the field after one turn, for the time <math><mrow><mi>T</mi></mrow></math> of the turn and the angle of the cone. (b) The interference signal, with the value that the Berry phase gives for a very slow turn. The estimated errors are at most 0.002.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>The field has the strength <math><mrow><mi>B</mi></mrow></math> and the angle <math><mrow><mi>θ</mi></mrow></math> to the <math><mrow><mi>z</mi></mrow></math> axis, and its direction <math><mrow><mi>𝐧</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></math> turns around this axis once in the time <span class="kept"><math><mrow><mi>T</mi></mrow></math>.</span> The spin starts along the field. After a slow turn its state has the Berry phase <span class="kept"><math><mrow><mi>γ</mi></mrow></math>,</span> which is half the solid angle of the cone:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>H</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mrow><mi>B</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mspace width="0.17em"/><mi>𝐧</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>·</mo><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>Z</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>,</mo><mspace width="2em"/><mi>γ</mi><mo>=</mo><mo>∓</mo><mi>π</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mn>1</mn><mo>−</mo><mi>cos</mi><mspace width="0.17em"/><mi>θ</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></math></div>
+<p>The sign belongs to the two directions of the turn. A phase is visible only in an interference. So a second spin, the pointer, decides the direction: the field turns to the left if the pointer is <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> and to the right if it is <span class="kept"><math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math>.</span> The term with <math><mrow><mi>Y</mi></mrow></math> then contains the <math><mrow><mi>Z</mi></mrow></math> of the pointer. The pointer starts in the sum of both states.</p></section>
+<section><h2 id="observable">Observable</h2>
+<p>The phase from the energy is the same for both directions. After one slow turn, the pointer therefore shows the difference of the two Berry phases:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>X</mi><mrow><mtext>pointer</mtext></mrow></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><mi>cos</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mn>2</mn><mi>γ</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></math></div>
+<p>The second value is the probability that the spin still points along the field, which is 1 for a slow turn:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><msub><mi>P</mi><mrow><mtext>along</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>𝐧</mi><mo>·</mo><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>Z</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">Wider cone</option><option value="2">Stronger field</option></select></label>
+<a href="berry_phase.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">FIELD, CONE = <i class="n">1.0</i>, np.pi / <i class="n">4</i>
+</span><span id="L5" data-n="5">
+</span><span id="L6" data-n="6">qubits = pt.Qubits(<i class="n">2</i>)                                                    <i class="c"># the pointer and the spin</i>
+</span><span id="L7" data-n="7">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="L8" data-n="8">start = qubits.product_state([[np.sqrt(<i class="n">0.5</i>), np.sqrt(<i class="n">0.5</i>)], [np.cos(CONE / <i class="n">2</i>), np.sin(CONE / <i class="n">2</i>)]])
+</span><span id="L9" data-n="9">along_the_field = np.sin(CONE) * x[<i class="n">1</i>] + np.cos(CONE) * z[<i class="n">1</i>]              <i class="c"># at the start and at the end</i>
+</span><span id="L10" data-n="10">
+</span><span id="L11" data-n="11">
+</span><span id="L12" data-n="12"><i class="k">def</i> one_turn(duration):
+</span><span id="L13" data-n="13">    <i class="s">"""Interference signal, and probability that the spin is still along the field."""</i>
+</span><span id="L14" data-n="14">    <i class="k">def</i> hamiltonian(time):
+</span><span id="L15" data-n="15">        angle = <i class="n">2</i> * np.pi * time / duration
+</span><span id="L16" data-n="16">        <i class="k">return</i> -FIELD / <i class="n">2</i> * (np.cos(CONE) * z[<i class="n">1</i>] + np.sin(CONE) * np.cos(angle) * x[<i class="n">1</i>]
+</span><span id="L17" data-n="17">                             + np.sin(CONE) * np.sin(angle) * z[<i class="n">0</i>] * y[<i class="n">1</i>])
+</span><span id="L18" data-n="18">
+</span><span id="L19" data-n="19">    evolution = pt.time_evolution(hamiltonian, duration, time_step=<i class="n">0.05</i> / FIELD)
+</span><span id="L20" data-n="20">    <i class="k">return</i> [pt.expectation(observable, start, evolution).compute(target_error=<i class="n">2e-3</i>).value
+</span><span id="L21" data-n="21">            <i class="k">for</i> observable <i class="k">in</i> (x[<i class="n">0</i>], (<i class="n">1</i> + along_the_field) / <i class="n">2</i>)]
+</span><span id="L22" data-n="22">
+</span><span id="L23" data-n="23">
+</span><span id="L24" data-n="24"><i class="k">def</i> exact(duration):
+</span><span id="L25" data-n="25">    <i class="s">"""From the frame that turns with the field, in which the Hamiltonian is constant."""</i>
+</span><span id="L26" data-n="26">    spin = np.array([np.cos(CONE / <i class="n">2</i>), np.sin(CONE / <i class="n">2</i>)])
+</span><span id="L27" data-n="27">    final = []
+</span><span id="L28" data-n="28">    <i class="k">for</i> direction <i class="k">in</i> (<i class="n">1</i>, -<i class="n">1</i>):
+</span><span id="L29" data-n="29">        sideways = FIELD / <i class="n">2</i> * np.sin(CONE)
+</span><span id="L30" data-n="30">        upwards = FIELD / <i class="n">2</i> * np.cos(CONE) + direction * np.pi / duration
+</span><span id="L31" data-n="31">        angle = np.hypot(sideways, upwards) * duration
+</span><span id="L32" data-n="32">        turn = np.array([[upwards, sideways], [sideways, -upwards]]) * duration / angle
+</span><span id="L33" data-n="33">        final.append(np.cos(angle) * spin + <i class="n">1j</i> * np.sin(angle) * turn @ spin)
+</span><span id="L34" data-n="34">    <i class="k">return</i> np.vdot(*final).real, np.mean(abs(np.array(final) @ spin) ** <i class="n">2</i>)
+</span><span id="L35" data-n="35">
+</span><span id="L36" data-n="36">
+</span><span id="L37" data-n="37"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L38" data-n="38">    print(<i class="s">"B T/2pi   along the field   exact     interference   exact"</i>)
+</span><span id="L39" data-n="39">    <i class="k">for</i> turns <i class="k">in</i> (<i class="n">0.5</i>, <i class="n">2</i>, <i class="n">8</i>, <i class="n">20</i>):
+</span><span id="L40" data-n="40">        duration = <i class="n">2</i> * np.pi * turns / FIELD
+</span><span id="L41" data-n="41">        (signal, along), (exact_signal, exact_along) = one_turn(duration), exact(duration)
+</span><span id="L42" data-n="42">        print(<i class="s">f"</i>{turns:<i class="s">5.1f</i>}<i class="s">       </i>{along:<i class="s">.4f</i>}<i class="s">          </i>{exact_along:<i class="s">.4f</i>}<i class="s">    </i><i class="s">"</i>
+</span><span id="L43" data-n="43">              <i class="s">f"</i>{signal:<i class="s">7.4f</i>}<i class="s">       </i>{exact_signal:<i class="s">7.4f</i>}<i class="s">"</i>)
+</span><span id="L44" data-n="44">    print(<i class="s">f"</i><i class="s">Berry phase, for a very slow turn            </i>{np.cos(<i class="n">2</i> * np.pi * (<i class="n">1</i> - np.cos(CONE))):<i class="s">7.4f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: Wider cone" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><del>FIELD, CONE = <i class="n">1.0</i>, np.pi / <i class="n">4</i>
+</del><ins id="c1L4" data-n="4">FIELD, CONE = <i class="n">1.0</i>, np.pi / <i class="n">2</i>
+</ins><span id="c1L5" data-n="5">
+</span><span id="c1L6" data-n="6">qubits = pt.Qubits(<i class="n">2</i>)                                                    <i class="c"># the pointer and the spin</i>
+</span><span id="c1L7" data-n="7">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c1L8" data-n="8">start = qubits.product_state([[np.sqrt(<i class="n">0.5</i>), np.sqrt(<i class="n">0.5</i>)], [np.cos(CONE / <i class="n">2</i>), np.sin(CONE / <i class="n">2</i>)]])
+</span><span id="c1L9" data-n="9">along_the_field = np.sin(CONE) * x[<i class="n">1</i>] + np.cos(CONE) * z[<i class="n">1</i>]              <i class="c"># at the start and at the end</i>
+</span><span id="c1L10" data-n="10">
+</span><span id="c1L11" data-n="11">
+</span><span id="c1L12" data-n="12"><i class="k">def</i> one_turn(duration):
+</span><span id="c1L13" data-n="13">    <i class="s">"""Interference signal, and probability that the spin is still along the field."""</i>
+</span><span id="c1L14" data-n="14">    <i class="k">def</i> hamiltonian(time):
+</span><span id="c1L15" data-n="15">        angle = <i class="n">2</i> * np.pi * time / duration
+</span><span id="c1L16" data-n="16">        <i class="k">return</i> -FIELD / <i class="n">2</i> * (np.cos(CONE) * z[<i class="n">1</i>] + np.sin(CONE) * np.cos(angle) * x[<i class="n">1</i>]
+</span><span id="c1L17" data-n="17">                             + np.sin(CONE) * np.sin(angle) * z[<i class="n">0</i>] * y[<i class="n">1</i>])
+</span><span id="c1L18" data-n="18">
+</span><span id="c1L19" data-n="19">    evolution = pt.time_evolution(hamiltonian, duration, time_step=<i class="n">0.05</i> / FIELD)
+</span><span id="c1L20" data-n="20">    <i class="k">return</i> [pt.expectation(observable, start, evolution).compute(target_error=<i class="n">2e-3</i>).value
+</span><span id="c1L21" data-n="21">            <i class="k">for</i> observable <i class="k">in</i> (x[<i class="n">0</i>], (<i class="n">1</i> + along_the_field) / <i class="n">2</i>)]
+</span><span id="c1L22" data-n="22">
+</span><span id="c1L23" data-n="23">
+</span><span id="c1L24" data-n="24"><i class="k">def</i> exact(duration):
+</span><span id="c1L25" data-n="25">    <i class="s">"""From the frame that turns with the field, in which the Hamiltonian is constant."""</i>
+</span><span id="c1L26" data-n="26">    spin = np.array([np.cos(CONE / <i class="n">2</i>), np.sin(CONE / <i class="n">2</i>)])
+</span><span id="c1L27" data-n="27">    final = []
+</span><span id="c1L28" data-n="28">    <i class="k">for</i> direction <i class="k">in</i> (<i class="n">1</i>, -<i class="n">1</i>):
+</span><span id="c1L29" data-n="29">        sideways = FIELD / <i class="n">2</i> * np.sin(CONE)
+</span><span id="c1L30" data-n="30">        upwards = FIELD / <i class="n">2</i> * np.cos(CONE) + direction * np.pi / duration
+</span><span id="c1L31" data-n="31">        angle = np.hypot(sideways, upwards) * duration
+</span><span id="c1L32" data-n="32">        turn = np.array([[upwards, sideways], [sideways, -upwards]]) * duration / angle
+</span><span id="c1L33" data-n="33">        final.append(np.cos(angle) * spin + <i class="n">1j</i> * np.sin(angle) * turn @ spin)
+</span><span id="c1L34" data-n="34">    <i class="k">return</i> np.vdot(*final).real, np.mean(abs(np.array(final) @ spin) ** <i class="n">2</i>)
+</span><span id="c1L35" data-n="35">
+</span><span id="c1L36" data-n="36">
+</span><span id="c1L37" data-n="37"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L38" data-n="38">    print(<i class="s">"B T/2pi   along the field   exact     interference   exact"</i>)
+</span><span id="c1L39" data-n="39">    <i class="k">for</i> turns <i class="k">in</i> (<i class="n">0.5</i>, <i class="n">2</i>, <i class="n">8</i>, <i class="n">20</i>):
+</span><span id="c1L40" data-n="40">        duration = <i class="n">2</i> * np.pi * turns / FIELD
+</span><span id="c1L41" data-n="41">        (signal, along), (exact_signal, exact_along) = one_turn(duration), exact(duration)
+</span><span id="c1L42" data-n="42">        print(<i class="s">f"</i>{turns:<i class="s">5.1f</i>}<i class="s">       </i>{along:<i class="s">.4f</i>}<i class="s">          </i>{exact_along:<i class="s">.4f</i>}<i class="s">    </i><i class="s">"</i>
+</span><span id="c1L43" data-n="43">              <i class="s">f"</i>{signal:<i class="s">7.4f</i>}<i class="s">       </i>{exact_signal:<i class="s">7.4f</i>}<i class="s">"</i>)
+</span><span id="c1L44" data-n="44">    print(<i class="s">f"</i><i class="s">Berry phase, for a very slow turn            </i>{np.cos(<i class="n">2</i> * np.pi * (<i class="n">1</i> - np.cos(CONE))):<i class="s">7.4f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: Stronger field" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><del>FIELD, CONE = <i class="n">1.0</i>, np.pi / <i class="n">4</i>
+</del><ins id="c2L4" data-n="4">FIELD, CONE = <i class="n">4.0</i>, np.pi / <i class="n">4</i>
+</ins><span id="c2L5" data-n="5">
+</span><span id="c2L6" data-n="6">qubits = pt.Qubits(<i class="n">2</i>)                                                    <i class="c"># the pointer and the spin</i>
+</span><span id="c2L7" data-n="7">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c2L8" data-n="8">start = qubits.product_state([[np.sqrt(<i class="n">0.5</i>), np.sqrt(<i class="n">0.5</i>)], [np.cos(CONE / <i class="n">2</i>), np.sin(CONE / <i class="n">2</i>)]])
+</span><span id="c2L9" data-n="9">along_the_field = np.sin(CONE) * x[<i class="n">1</i>] + np.cos(CONE) * z[<i class="n">1</i>]              <i class="c"># at the start and at the end</i>
+</span><span id="c2L10" data-n="10">
+</span><span id="c2L11" data-n="11">
+</span><span id="c2L12" data-n="12"><i class="k">def</i> one_turn(duration):
+</span><span id="c2L13" data-n="13">    <i class="s">"""Interference signal, and probability that the spin is still along the field."""</i>
+</span><span id="c2L14" data-n="14">    <i class="k">def</i> hamiltonian(time):
+</span><span id="c2L15" data-n="15">        angle = <i class="n">2</i> * np.pi * time / duration
+</span><span id="c2L16" data-n="16">        <i class="k">return</i> -FIELD / <i class="n">2</i> * (np.cos(CONE) * z[<i class="n">1</i>] + np.sin(CONE) * np.cos(angle) * x[<i class="n">1</i>]
+</span><span id="c2L17" data-n="17">                             + np.sin(CONE) * np.sin(angle) * z[<i class="n">0</i>] * y[<i class="n">1</i>])
+</span><span id="c2L18" data-n="18">
+</span><span id="c2L19" data-n="19">    evolution = pt.time_evolution(hamiltonian, duration, time_step=<i class="n">0.05</i> / FIELD)
+</span><span id="c2L20" data-n="20">    <i class="k">return</i> [pt.expectation(observable, start, evolution).compute(target_error=<i class="n">2e-3</i>).value
+</span><span id="c2L21" data-n="21">            <i class="k">for</i> observable <i class="k">in</i> (x[<i class="n">0</i>], (<i class="n">1</i> + along_the_field) / <i class="n">2</i>)]
+</span><span id="c2L22" data-n="22">
+</span><span id="c2L23" data-n="23">
+</span><span id="c2L24" data-n="24"><i class="k">def</i> exact(duration):
+</span><span id="c2L25" data-n="25">    <i class="s">"""From the frame that turns with the field, in which the Hamiltonian is constant."""</i>
+</span><span id="c2L26" data-n="26">    spin = np.array([np.cos(CONE / <i class="n">2</i>), np.sin(CONE / <i class="n">2</i>)])
+</span><span id="c2L27" data-n="27">    final = []
+</span><span id="c2L28" data-n="28">    <i class="k">for</i> direction <i class="k">in</i> (<i class="n">1</i>, -<i class="n">1</i>):
+</span><span id="c2L29" data-n="29">        sideways = FIELD / <i class="n">2</i> * np.sin(CONE)
+</span><span id="c2L30" data-n="30">        upwards = FIELD / <i class="n">2</i> * np.cos(CONE) + direction * np.pi / duration
+</span><span id="c2L31" data-n="31">        angle = np.hypot(sideways, upwards) * duration
+</span><span id="c2L32" data-n="32">        turn = np.array([[upwards, sideways], [sideways, -upwards]]) * duration / angle
+</span><span id="c2L33" data-n="33">        final.append(np.cos(angle) * spin + <i class="n">1j</i> * np.sin(angle) * turn @ spin)
+</span><span id="c2L34" data-n="34">    <i class="k">return</i> np.vdot(*final).real, np.mean(abs(np.array(final) @ spin) ** <i class="n">2</i>)
+</span><span id="c2L35" data-n="35">
+</span><span id="c2L36" data-n="36">
+</span><span id="c2L37" data-n="37"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><del>    print(<i class="s">"B T/2pi   along the field   exact     interference   exact"</i>)
+</del><ins id="c2L38" data-n="38">    print(<i class="s">"  T/2pi   along the field   exact     interference   exact"</i>)
+</ins><del>    <i class="k">for</i> turns <i class="k">in</i> (<i class="n">0.5</i>, <i class="n">2</i>, <i class="n">8</i>, <i class="n">20</i>):
+</del><ins id="c2L39" data-n="39">    <i class="k">for</i> turns <i class="k">in</i> (<i class="n">0.5</i>, <i class="n">2</i>, <i class="n">8</i>):
+</ins><del>        duration = <i class="n">2</i> * np.pi * turns / FIELD
+</del><ins id="c2L40" data-n="40">        duration = <i class="n">2</i> * np.pi * turns
+</ins><span id="c2L41" data-n="41">        (signal, along), (exact_signal, exact_along) = one_turn(duration), exact(duration)
+</span><span id="c2L42" data-n="42">        print(<i class="s">f"</i>{turns:<i class="s">5.1f</i>}<i class="s">       </i>{along:<i class="s">.4f</i>}<i class="s">          </i>{exact_along:<i class="s">.4f</i>}<i class="s">    </i><i class="s">"</i>
+</span><span id="c2L43" data-n="43">              <i class="s">f"</i>{signal:<i class="s">7.4f</i>}<i class="s">       </i>{exact_signal:<i class="s">7.4f</i>}<i class="s">"</i>)
+</span><span id="c2L44" data-n="44">    print(<i class="s">f"</i><i class="s">Berry phase, for a very slow turn            </i>{np.cos(<i class="n">2</i> * np.pi * (<i class="n">1</i> - np.cos(CONE))):<i class="s">7.4f</i>}<i class="s">"</i>)
+</span></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">14 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>22 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>20 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">B T/2pi   along the field   exact     interference   exact
+  0.5       <a href="#L41" data-to="41" title="Computed in line 41">0.6353</a>          <a href="#L41" data-to="41" title="Computed in line 41">0.6354</a>     <a href="#L41" data-to="41" title="Computed in line 41">0.7202</a>        <a href="#L41" data-to="41" title="Computed in line 41">0.7200</a>
+  2.0       <a href="#L41" data-to="41" title="Computed in line 41" tabindex="-1">0.8745</a>          <a href="#L41" data-to="41" title="Computed in line 41" tabindex="-1">0.8744</a>    <a href="#L41" data-to="41" title="Computed in line 41">-0.3634</a>       <a href="#L41" data-to="41" title="Computed in line 41">-0.3634</a>
+  8.0       <a href="#L41" data-to="41" title="Computed in line 41" tabindex="-1">0.9948</a>          <a href="#L41" data-to="41" title="Computed in line 41" tabindex="-1">0.9948</a>    <a href="#L41" data-to="41" title="Computed in line 41" tabindex="-1">-0.2732</a>       <a href="#L41" data-to="41" title="Computed in line 41" tabindex="-1">-0.2730</a>
+ 20.0       <a href="#L41" data-to="41" title="Computed in line 41" tabindex="-1">0.9992</a>          <a href="#L41" data-to="41" title="Computed in line 41" tabindex="-1">0.9992</a>    <a href="#L41" data-to="41" title="Computed in line 41" tabindex="-1">-0.2675</a>       <a href="#L41" data-to="41" title="Computed in line 41" tabindex="-1">-0.2673</a>
+Berry phase, for a very slow turn            -0.2663</pre><pre class="output" data-version="1" tabindex="0" hidden>B T/2pi   along the field   exact     interference   exact
+  0.5       <a href="#c1L41" data-to="41" title="Computed in line 41">0.8953</a>          <a href="#c1L41" data-to="41" title="Computed in line 41">0.8949</a>     <a href="#c1L41" data-to="41" title="Computed in line 41">0.7906</a>        <a href="#c1L41" data-to="41" title="Computed in line 41">0.7899</a>
+  2.0       <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">0.9087</a>          <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">0.9087</a>     <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">0.8175</a>        <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">0.8175</a>
+  8.0       <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">0.9994</a>          <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">0.9994</a>     <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">0.9988</a>        <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">0.9988</a>
+ 20.0       <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">1.0000</a>          <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">1.0000</a>     <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">1.0000</a>        <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">1.0000</a>
+Berry phase, for a very slow turn             1.0000</pre><pre class="output" data-version="2" tabindex="0" hidden>  T/2pi   along the field   exact     interference   exact
+  0.5       <a href="#c2L41" data-to="41" title="Computed in line 41">0.8745</a>          <a href="#c2L41" data-to="41" title="Computed in line 41">0.8744</a>    <a href="#c2L41" data-to="41" title="Computed in line 41">-0.3634</a>       <a href="#c2L41" data-to="41" title="Computed in line 41">-0.3634</a>
+  2.0       <a href="#c2L41" data-to="41" title="Computed in line 41" tabindex="-1">0.9948</a>          <a href="#c2L41" data-to="41" title="Computed in line 41" tabindex="-1">0.9948</a>    <a href="#c2L41" data-to="41" title="Computed in line 41" tabindex="-1">-0.2732</a>       <a href="#c2L41" data-to="41" title="Computed in line 41" tabindex="-1">-0.2730</a>
+  8.0       <a href="#c2L41" data-to="41" title="Computed in line 41" tabindex="-1">0.9997</a>          <a href="#c2L41" data-to="41" title="Computed in line 41" tabindex="-1">0.9997</a>    <a href="#c2L41" data-to="41" title="Computed in line 41" tabindex="-1">-0.2668</a>       <a href="#c2L41" data-to="41" title="Computed in line 41" tabindex="-1">-0.2667</a>
+Berry phase, for a very slow turn            -0.2663</pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>In the frame that turns with the field the Hamiltonian is constant, and the evolution is a single rotation. This gives the exact columns for every duration, without time steps and without a pointer.</p>
+<p>The last line is the limit of a slow turn. The time <math><mrow><mi>T</mi></mrow></math> has dropped out of it, and only the cone remains. The phase from the energy grows with <math><mrow><mi>T</mi></mrow></math> and is larger than 60 for the slowest turn in the table, so a small difference between the two directions would already change the signal.</p></section>
+<section><h2 id="variations">Variations</h2>
+<p>A few changed lines turn the program above into one for a related question. Gray lines are from the program above, and the blue lines replace them.
+Every variation was run, and its output is shown.</p>
+<section class="change"><h3 id="wider-cone">Wider cone</h3>
+<p>For a field in the plane perpendicular to the axis the solid angle is that of a half sphere. The Berry phase is then <span class="kept"><math><mrow><mi>π</mi></mrow></math>,</span> and the two directions interfere as if the field had not turned.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="4" style="--in: 2">FIELD, CONE = <i class="n">1.0</i>, np.pi / <i class="n">4</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="4" style="--in: 2">FIELD, CONE = <i class="n">1.0</i>, np.pi / <i class="n">2</i>
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>22 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">B T/2pi   along the field   exact     interference   exact
+  0.5       0.8953          0.8949     0.7906        0.7899
+  2.0       0.9087          0.9087     0.8175        0.8175
+  8.0       0.9994          0.9994     0.9988        0.9988
+ 20.0       1.0000          1.0000     1.0000        1.0000
+Berry phase, for a very slow turn             1.0000</pre></section>
+<section class="change"><h3 id="stronger-field">Stronger field</h3>
+<p>The theorem asks for a turn that is slow compared with the precession in the field. In a field that is four times stronger the same durations are four times slower.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="4" style="--in: 2">FIELD, CONE = <i class="n">1.0</i>, np.pi / <i class="n">4</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="4" style="--in: 2">FIELD, CONE = <i class="n">4.0</i>, np.pi / <i class="n">4</i>
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="38" style="--in: 6">    print(<i class="s">"B T/2pi   along the field   exact     interference   exact"</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="38" style="--in: 6">    print(<i class="s">"  T/2pi   along the field   exact     interference   exact"</i>)
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="39" style="--in: 6">    <i class="k">for</i> turns <i class="k">in</i> (<i class="n">0.5</i>, <i class="n">2</i>, <i class="n">8</i>, <i class="n">20</i>):
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="39" style="--in: 6">    <i class="k">for</i> turns <i class="k">in</i> (<i class="n">0.5</i>, <i class="n">2</i>, <i class="n">8</i>):
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="40" style="--in: 10">        duration = <i class="n">2</i> * np.pi * turns / FIELD
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="40" style="--in: 10">        duration = <i class="n">2</i> * np.pi * turns
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>20 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">  T/2pi   along the field   exact     interference   exact
+  0.5       0.8745          0.8744    -0.3634       -0.3634
+  2.0       0.9948          0.9948    -0.2732       -0.2730
+  8.0       0.9997          0.9997    -0.2668       -0.2667
+Berry phase, for a very slow turn            -0.2663</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="landau_zener.html"><span>Previous</span> Landau-Zener transition</a><a href="golden_rule.html"><span>Next</span> Decay and the golden rule</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="berry_phase.md">berry_phase.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Adiabatic turning and the Berry phase
+
+A magnetic field turns once around a cone and is back at its first direction. If it turns slowly, the spin follows it, which is the adiabatic theorem. The state then has an additional phase that depends only on the cone, and a second spin makes this phase visible.
+
+- System: two spins
+- Lattice: none
+- Evolution: time-dependent Hamiltonian
+- Observable: single site
+- Size: 2 spins
+- Compared with: exact formula
+
+## Model
+
+The field has the strength $B$ and the angle $\theta$ to the $z$ axis, and its direction $\mathbf{n}(t)$ turns around this axis once in the time $T$. The spin starts along the field. After a slow turn its state has the Berry phase $\gamma$, which is half the solid angle of the cone:
+
+$$
+H(t) = -\frac{B}{2} \, \mathbf{n}(t) \cdot (X, Y, Z), \qquad \gamma = \mp \pi (1 - \cos\theta)
+$$
+
+The sign belongs to the two directions of the turn. A phase is visible only in an interference. So a second spin, the pointer, decides the direction: the field turns to the left if the pointer is $|0\rangle$ and to the right if it is $|1\rangle$. The term with $Y$ then contains the $Z$ of the pointer. The pointer starts in the sum of both states.
+
+## Observable
+
+The phase from the energy is the same for both directions. After one slow turn, the pointer therefore shows the difference of the two Berry phases:
+
+$$
+\langle X_{\mathrm{pointer}} \rangle = \cos(2\gamma)
+$$
+
+The second value is the probability that the spin still points along the field, which is 1 for a slow turn:
+
+$$
+P_{\mathrm{along}} = \frac{1 + \langle \mathbf{n} \cdot (X, Y, Z) \rangle}{2}
+$$
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.4).
+
+```python
+import numpy as np
+import pathtube as pt
+
+FIELD, CONE = 1.0, np.pi / 4
+
+qubits = pt.Qubits(2)                                                    # the pointer and the spin
+x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+start = qubits.product_state([[np.sqrt(0.5), np.sqrt(0.5)], [np.cos(CONE / 2), np.sin(CONE / 2)]])
+along_the_field = np.sin(CONE) * x[1] + np.cos(CONE) * z[1]              # at the start and at the end
+
+
+def one_turn(duration):
+    """Interference signal, and probability that the spin is still along the field."""
+    def hamiltonian(time):
+        angle = 2 * np.pi * time / duration
+        return -FIELD / 2 * (np.cos(CONE) * z[1] + np.sin(CONE) * np.cos(angle) * x[1]
+                             + np.sin(CONE) * np.sin(angle) * z[0] * y[1])
+
+    evolution = pt.time_evolution(hamiltonian, duration, time_step=0.05 / FIELD)
+    return [pt.expectation(observable, start, evolution).compute(target_error=2e-3).value
+            for observable in (x[0], (1 + along_the_field) / 2)]
+
+
+def exact(duration):
+    """From the frame that turns with the field, in which the Hamiltonian is constant."""
+    spin = np.array([np.cos(CONE / 2), np.sin(CONE / 2)])
+    final = []
+    for direction in (1, -1):
+        sideways = FIELD / 2 * np.sin(CONE)
+        upwards = FIELD / 2 * np.cos(CONE) + direction * np.pi / duration
+        angle = np.hypot(sideways, upwards) * duration
+        turn = np.array([[upwards, sideways], [sideways, -upwards]]) * duration / angle
+        final.append(np.cos(angle) * spin + 1j * np.sin(angle) * turn @ spin)
+    return np.vdot(*final).real, np.mean(abs(np.array(final) @ spin) ** 2)
+
+
+if __name__ == "__main__":
+    print("B T/2pi   along the field   exact     interference   exact")
+    for turns in (0.5, 2, 8, 20):
+        duration = 2 * np.pi * turns / FIELD
+        (signal, along), (exact_signal, exact_along) = one_turn(duration), exact(duration)
+        print(f"{turns:5.1f}       {along:.4f}          {exact_along:.4f}    "
+              f"{signal:7.4f}       {exact_signal:7.4f}")
+    print(f"Berry phase, for a very slow turn            {np.cos(2 * np.pi * (1 - np.cos(CONE))):7.4f}")
+```
+
+## Output
+
+Printed by this program in 14 s on a CPU.
+
+```text
+B T/2pi   along the field   exact     interference   exact
+  0.5       0.6353          0.6354     0.7202        0.7200
+  2.0       0.8745          0.8744    -0.3634       -0.3634
+  8.0       0.9948          0.9948    -0.2732       -0.2730
+ 20.0       0.9992          0.9992    -0.2675       -0.2673
+Berry phase, for a very slow turn            -0.2663
+```
+
+## Why the result is right
+
+In the frame that turns with the field the Hamiltonian is constant, and the evolution is a single rotation. This gives the exact columns for every duration, without time steps and without a pointer.
+
+The last line is the limit of a slow turn. The time $T$ has dropped out of it, and only the cone remains. The phase from the energy grows with $T$ and is larger than 60 for the slowest turn in the table, so a small difference between the two directions would already change the signal.
+
+## Variations
+
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
+
+### Wider cone
+
+For a field in the plane perpendicular to the axis the solid angle is that of a half sphere. The Berry phase is then $\pi$, and the two directions interfere as if the field had not turned.
+
+```diff
+-FIELD, CONE = 1.0, np.pi / 4
++FIELD, CONE = 1.0, np.pi / 2
+```
+
+Output (22 s):
+
+```text
+B T/2pi   along the field   exact     interference   exact
+  0.5       0.8953          0.8949     0.7906        0.7899
+  2.0       0.9087          0.9087     0.8175        0.8175
+  8.0       0.9994          0.9994     0.9988        0.9988
+ 20.0       1.0000          1.0000     1.0000        1.0000
+Berry phase, for a very slow turn             1.0000
+```
+
+### Stronger field
+
+The theorem asks for a turn that is slow compared with the precession in the field. In a field that is four times stronger the same durations are four times slower.
+
+```diff
+-FIELD, CONE = 1.0, np.pi / 4
++FIELD, CONE = 4.0, np.pi / 4
+
+-        duration = 2 * np.pi * turns / FIELD
++        duration = 2 * np.pi * turns
+
+-    print("B T/2pi   along the field   exact     interference   exact")
++    print("  T/2pi   along the field   exact     interference   exact")
+
+-    for turns in (0.5, 2, 8, 20):
++    for turns in (0.5, 2, 8):
+```
+
+Output (20 s):
+
+```text
+  T/2pi   along the field   exact     interference   exact
+  0.5       0.8745          0.8744    -0.3634       -0.3634
+  2.0       0.9948          0.9948    -0.2732       -0.2730
+  8.0       0.9997          0.9997    -0.2668       -0.2667
+Berry phase, for a very slow turn            -0.2663
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#wider-cone">Wider cone</a></li><li class="depth2"><a href="#stronger-field">Stronger field</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/berry_phase.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

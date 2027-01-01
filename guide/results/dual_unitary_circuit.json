@@ -1,5 +1,5 @@
 {
- "package": "63666559be5200ff",
+ "package": "7cf6822f71141ccd",
  "program": {
   "fingerprint": "983b2949dd862184",
   "output": "steps   qubits that matter   on the edge   cos(2h)^t   one qubit inside\n1       3                    +0.980067     +0.980067   +0.000000\n3       7                    +0.941384     +0.941384   -0.000000\n6       13                   +0.886204     +0.886204   +0.000000\n9       19                   +0.834258     +0.834258   +0.000000\n12      25                   +0.785357     +0.785357   +0.000000",
@@ -145,7 +145,7 @@
     40
    ]
   ],
-  "seconds": 3.3
+  "seconds": 2.5
  },
  "changes": [
   {
@@ -293,7 +293,7 @@
      40
     ]
    ],
-   "seconds": 3.3
+   "seconds": 2.6
   },
   {
    "fingerprint": "abe3bcd6d83897a2",
@@ -440,7 +440,7 @@
      40
     ]
    ],
-   "seconds": 3.3
+   "seconds": 2.5
   },
   {
    "fingerprint": "be3a81039e361bbb",
@@ -587,7 +587,7 @@
      42
     ]
    ],
-   "seconds": 3.5
+   "seconds": 2.6
   }
  ],
  "test": {

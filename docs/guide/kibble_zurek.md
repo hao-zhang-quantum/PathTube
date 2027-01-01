@@ -17,11 +17,19 @@ $$
 H(t) = -\left( 1 - \frac{t}{T} \right) \sum_i X_i - \frac{t}{T} \sum_i Z_i Z_{i+1}, \qquad 0 \le t \le T
 $$
 
-All spins start along x, which is the ground state at $t = 0$. The critical point is passed at $t = T/2$, where the two terms are equally strong. At the end every bond with opposite spins is a kink, and the density of kinks is $(1 - \langle Z_i Z_{i+1} \rangle)/2$. The strength of the terms is the unit of energy.
+All spins start along x, which is the ground state at $t = 0$. The critical point is passed at $t = T/2$, where the two terms are equally strong. The strength of the terms is the unit of energy.
+
+## Observable
+
+At the end of the ramp, every bond with opposite spins is a kink. The density of kinks is measured on the bond in the middle of the chain:
+
+$$
+n_{\mathrm{kink}} = \frac{1 - \langle Z_m Z_{m+1} \rangle}{2}
+$$
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -71,13 +79,13 @@ if __name__ == "__main__":
 
 ## Output
 
-Printed by this program in 27 s on a CPU.
+Printed by this program in 21 s on a CPU.
 
 ```text
 duration   kinks per bond   estimated error   exact     1/(π √T)
- 1.0       0.37270          0.0006            0.37298   0.31831
- 4.0       0.15161          0.0048            0.15153   0.15915
-16.0       0.07907          0.0028            0.07903   0.07958
+ 1.0       0.37270          0.0005            0.37298   0.31831
+ 4.0       0.15161          0.0032            0.15153   0.15915
+16.0       0.07907          0.0038            0.07903   0.07958
 ```
 
 ## Why the result is right
@@ -92,9 +100,9 @@ $$
 
 A ramp that takes four times as long leaves half as many kinks.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### A pause at the critical point
 
@@ -114,13 +122,13 @@ The ramp can have any shape. Here it stops at the critical point for half of the
 +def kinks(duration):
 ```
 
-Output (93 s):
+Output (85 s):
 
 ```text
 duration   kinks per bond   estimated error   exact     1/(π √T)
- 1.0       0.30365          0.0005            0.37298   0.31831
- 4.0       0.18012          0.0033            0.15153   0.15915
-16.0       0.08475          0.0030            0.07903   0.07958
+ 1.0       0.30365          0.0002            0.37298   0.31831
+ 4.0       0.18012          0.0042            0.15153   0.15915
+16.0       0.08475          0.0017            0.07903   0.07958
 ```
 
 ### A square lattice
@@ -140,13 +148,13 @@ On a square lattice the ramp reaches the critical point earlier, at $t/T \approx
 +    for duration in (0.5, 1.0, 1.5):
 ```
 
-Output (10 s):
+Output (5 s):
 
 ```text
 duration   kinks per bond   estimated error   exact     1/(π √T)
- 0.5       0.46254          0.0012            0.46115   0.45016
+ 0.5       0.46254          0.0008            0.46115   0.45016
  1.0       0.39112          0.0016            0.37298   0.31831
- 1.5       0.33212          0.0005            0.28792   0.25990
+ 1.5       0.33212          0.0002            0.28792   0.25990
 ```
 
 ## Citation

@@ -127,21 +127,48 @@ class Simulation:
     def carry_observable_back(self, final_state, max_configurations):
         """Second pass. Returns the backward state at every step, on the same time slices as the forward trajectory."""
         state = self.apply_observable(final_state, self.frames_at(len(self.steps)), max_configurations)
-        backward = [state]
-        for step, transfer in zip(reversed(self.steps), reversed(self.transfer_matrices)):
-            if transfer is not None:
-                state = self.layout.apply_and_select(state, step.groups, transfer.conj().T, max_configurations).state
-            backward.append(state)
-        return backward[::-1]
+        return [*self._carried_back(state, 0, len(self.steps), max_configurations)][::-1] + [state]
 
-    def follow_path_tube(self, backward, max_configurations, observable_weight):
-        """Third pass. A configuration is scored by its probability plus `observable_weight` times its share of |backward* forward|."""
-        state, trajectory = self.initial_sparse_state(), Trajectory()
+    def _carried_back(self, state, first, last, max_configurations):
+        """The backward states before the steps last - 1, ..., first, from the one after them."""
+        for index in reversed(range(first, last)):
+            transfer = self.transfer_matrices[index]
+            if transfer is not None:
+                state = self.layout.apply_and_select(state, self.steps[index].groups, transfer.conj().T, max_configurations).state
+            yield state
+
+    def carry_observable_back_in_parts(self, final_state, max_configurations, steps_per_part):
+        """Second pass with little memory: only the backward states between the parts are kept, and those within a part are computed again when the
+        third pass gets there. Returns the backward state at the end, and an iterator over all of them."""
+        state, boundaries = self.apply_observable(final_state, self.frames_at(len(self.steps)), max_configurations), {}
+        at_the_end = boundaries[len(self.steps)] = state
+        for index, state in zip(reversed(range(len(self.steps))), self._carried_back(state, 0, len(self.steps), max_configurations)):
+            if index % steps_per_part == 0:
+                boundaries[index] = state
+
+        def in_order():
+            yield boundaries[0]
+            for first in range(0, len(self.steps), steps_per_part):
+                last = min(first + steps_per_part, len(self.steps))
+                within = [*self._carried_back(boundaries[last], first + 1, last, max_configurations)]
+                while within:
+                    yield within.pop()
+                yield boundaries.pop(last)
+
+        return at_the_end, in_order()
+
+    def follow_path_tube(self, backward, max_configurations, observable_weight, keep_states=True):
+        """Third pass. A configuration is scored by its probability plus `observable_weight` times its share of |backward* forward|. `backward` are
+        the backward states, beginning with the one before the first step."""
+        state, trajectory, backward = self.initial_sparse_state(), Trajectory(), iter(backward)
+        next(backward)
         trajectory.states.append(state)
-        for step, transfer, backward_state in zip(self.steps, self.transfers(), backward[1:]):
+        for step, transfer, backward_state in zip(self.steps, self.transfers(), backward):
             if transfer is not None:
                 state = trajectory.keep(self.layout.apply_and_select(state, step.groups, transfer, max_configurations, backward_state,
                                                                      observable_weight))
+            if not keep_states:
+                trajectory.states.clear()
             trajectory.states.append(state)
         return trajectory
 

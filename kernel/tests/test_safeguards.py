@@ -121,10 +121,11 @@ def test_derivative_when_the_state_needs_one_configuration():
     hamiltonian = 0.8 * (x[0] * x[1] + y[0] * y[1] + z[1] * z[2]) + 0.5 * sum(x) + 0.3 * sum(z)
     state = qubits.product_state([[1, 0.4j], [0.6, 1], [1, -0.7]])
     expectation = pt.expectation(y[0] * z[2], state, pt.time_evolution(hamiltonian, 1.0, time_step=0.05))
-    exact = expectation.compute(method="state_vector").derivative(x[0] * x[1]).value
+    exact = expectation.compute(method="state_vector").derivative(x[0] * x[1])
     for configurations in (4, 16, 64):
         derivative = expectation.compute(method="path_tube", max_configurations=configurations).derivative(x[0] * x[1])
-        assert derivative.value == pytest.approx(exact, abs=1e-9) and derivative.estimated_error < 1e-9
+        assert derivative.value == pytest.approx(exact.value, abs=1e-9)
+        assert derivative.estimated_error == pytest.approx(exact.estimated_error, abs=1e-9)          # that of the time step alone
 
 
 def test_derivative_with_a_change_that_reaches_more_qubits():
@@ -183,10 +184,11 @@ def test_derivative_when_only_the_observable_needs_many_configurations():
         observable = observable * (1 + x[i])
     state = qubits.computational_basis_state([int(i == 7) for i in range(16)])
     expectation = pt.expectation(observable, state, pt.time_evolution(hopping, 2.0, time_step=0.2))
-    exact = expectation.compute(method="state_vector").derivative(coupling).value
+    exact = expectation.compute(method="state_vector").derivative(coupling)
     for configurations in (256, 2048):
         derivative = expectation.compute(max_configurations=configurations).derivative(coupling)
-        assert derivative.value == pytest.approx(exact, abs=1e-9) and derivative.estimated_error < 1e-9
+        assert derivative.value == pytest.approx(exact.value, abs=1e-9)
+        assert derivative.estimated_error == pytest.approx(exact.estimated_error, abs=1e-9)          # that of the time step alone
     chain = pt.Qubits(12)
     coupling = sum(chain.pauli_z[i] * chain.pauli_z[i + 1] for i in range(11))
     evolution = pt.time_evolution(coupling + sum(chain.pauli_x) + 0.5 * sum(chain.pauli_z), 1.0, time_step=0.1)

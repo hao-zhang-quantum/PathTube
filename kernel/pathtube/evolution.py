@@ -1,7 +1,7 @@
 """Evolutions: circuits and the time evolution under a Hamiltonian are the same kind of object, a sequence of gates."""
 import itertools
 from dataclasses import dataclass, replace
-from typing import Callable, Optional
+from typing import Callable
 
 import numpy as np
 
@@ -9,14 +9,21 @@ from .drive import Drive
 from .operators import Operator, as_operator
 
 
+BITS_OF_AN_INDEX = 40                       # an origin is the number of a block and, in the last bits, an index in this block
 blocks_of_origins = itertools.count(1)
 
 
 @dataclass(frozen=True)
 class Generator:
-    """What a gate exp(-i duration hamiltonian) was made from; needed for derivatives of the expectation value."""
+    """What a gate exp(-i duration hamiltonian) was made from; needed for derivatives of the expectation value. A term that is added to the
+    Hamiltonian does not change a gate that `is_a_field`, the mean field of qubits that are left out."""
     hamiltonian: np.ndarray
     duration: float
+    is_a_field: bool = False
+
+
+def is_unitary(matrix, tolerance):
+    return np.abs(matrix.conj().T @ matrix - np.eye(len(matrix))).max() <= tolerance                  # not for a matrix with NaN
 
 
 class Gate:
@@ -35,7 +42,7 @@ class Gate:
             raise ValueError(f"qubits are numbered from 0, so there is no qubit {min(qubits)}")
         if matrix.shape != (dimension, dimension):
             raise ValueError(f"a gate on {len(qubits)} qubit(s) needs a {dimension} x {dimension} matrix")
-        if not np.abs(matrix.conj().T @ matrix - np.eye(dimension)).max() <= 1e-10:         # also refuses a matrix with NaN
+        if not is_unitary(matrix, 1e-10):
             raise ValueError("the matrix of a gate must be unitary")
         self.matrix, self.qubits, self.time, self.generator, self.instantaneous = matrix, qubits, time, generator, instantaneous
         self.origin = 0
@@ -45,7 +52,7 @@ class Gate:
 
     def adjoint(self):
         return self.changed(matrix=self.matrix.conj().T, origin=-self.origin,
-                            generator=self.generator and Generator(self.generator.hamiltonian, -self.generator.duration))
+                            generator=self.generator and replace(self.generator, duration=-self.generator.duration))
 
     def changed(self, **attributes):
         """A copy with other qubits, another time or the like. The matrix has been checked before, and is not checked again."""
@@ -67,17 +74,27 @@ class Gate:
 
 @dataclass(frozen=True)
 class Splitting:
-    """How an evolution was split into time steps. `rescaled(factor)` is the same evolution with time steps that are longer by the factor;
-    `automatic` says that the time step was not chosen by the user. `coarseness_at` has for every qubit the time step in units of the couplings:
-    multiplied by the sum of all coefficients in the Hamiltonian that belong to the qubit."""
+    """How an evolution was split into time steps, `time_step` being the longest one. `rescaled(factor)` is the same evolution with time steps that
+    are longer by the factor; `automatic` says that the time step was not chosen by the user. `coarseness_at` has for every qubit the time step in
+    units of the couplings: multiplied by the sum of all coefficients in the Hamiltonian that belong to the qubit. `fewest_steps` is the smallest
+    number of time steps in any of the parts that were joined, apart from those without an error. `made_by` is the name of the function or method that
+    made the evolution, followed by its arguments, see Evolution.description. `follows_a_drive` if the Hamiltonian depends on time."""
     order: int
+    time_step: float
     automatic: bool
     rescaled: Callable
     coarseness_at: dict
+    fewest_steps: float
+    made_by: tuple
+    follows_a_drive: bool = False
 
     @property
     def coarseness(self):
         return max(self.coarseness_at.values(), default=0.0)
+
+    def every_part_has_fewer_steps(self, factor):
+        """With time steps that are longer by the factor than with half of them. A part that is a single time step would keep its error."""
+        return self.fewest_steps > factor / 2
 
 
 class Evolution:
@@ -97,6 +114,18 @@ class Evolution:
         """Times that differ by less are equal up to rounding."""
         return 1e-9 * abs(self.duration)
 
+    @property
+    def time_step(self):
+        """The time step of the Trotter formula, the longest one if they differ, and None for a circuit. compute() can choose another one, which
+        is in the settings of the result."""
+        return self.splitting.time_step if self.splitting else None
+
+    @property
+    def description(self):
+        """What has to be known to make the evolution again. This is the evolution itself if it is a list of gates. Otherwise it is a tuple with
+        a name and arguments, in which the evolutions it was made from are represented by their descriptions, so that no gates are kept."""
+        return self.splitting.made_by if self.splitting else self
+
     def then(self, following):
         """This evolution followed by another one, by a gate, or by an operator that is a single Pauli string, such as a butterfly operator.
         A gate and an operator act in no time."""
@@ -109,14 +138,19 @@ class Evolution:
         shifted = [gate.changed(time=gate.time + self.duration) for gate in following.gates]
         parts, splitting = [part.splitting for part in (self, following) if part.splitting], None
         if parts:
-            splitting = Splitting(min(part.order for part in parts), all(part.automatic for part in parts),
+            splitting = Splitting(min(part.order for part in parts), max(part.time_step for part in parts), all(part.automatic for part in parts),
                                   lambda factor: self.with_time_steps(factor).then(following.with_time_steps(factor)),
-                                  largest_of_each(part.coarseness_at for part in parts))
+                                  largest_of_each(part.coarseness_at for part in parts), min(part.fewest_steps for part in parts),
+                                  ("then", self.description, following.description), any(part.follows_a_drive for part in parts))
         return Evolution(self.gates + tuple(shifted), self.duration + following.duration, splitting)
 
     def with_time_steps(self, factor):
         """The same evolution with time steps that are longer by the factor. A circuit has no time steps and stays as it is."""
-        return self.splitting.rescaled(factor) if self.splitting and factor != 1 else self
+        if self.splitting is None or factor == 1:
+            return self
+        longer = self.splitting.rescaled(factor)
+        longer.splitting = replace(longer.splitting, made_by=("with_time_steps", self.description, factor))
+        return longer
 
     def adjoint(self):
         """The inverse evolution: the adjoint gates in reverse order."""
@@ -131,7 +165,8 @@ class Evolution:
                 inverse[key] = gate.adjoint()
             reversed_gates.append(inverse[key].changed(qubits=gate.qubits, instantaneous=gate.instantaneous, origin=-gate.origin,
                                                        time=self.duration - (gate.time if gate.instantaneous else start_times[gate.time])))
-        splitting = self.splitting and replace(self.splitting, rescaled=lambda factor: self.with_time_steps(factor).adjoint())
+        splitting = self.splitting and replace(self.splitting, rescaled=lambda factor: self.with_time_steps(factor).adjoint(),
+                                               made_by=("adjoint", self.description))
         return Evolution(reversed_gates, self.duration, splitting)
 
     def __len__(self):
@@ -161,7 +196,7 @@ class Circuit(Evolution):
 
 def new_origins():
     """The first of 2^40 numbers that no other evolution uses."""
-    return next(blocks_of_origins) << 40
+    return next(blocks_of_origins) << BITS_OF_AN_INDEX
 
 
 def with_origins(gates):
@@ -215,7 +250,7 @@ def exponential(hermitian, duration):
     return (vectors * np.exp(-1j * duration * energies)) @ vectors.conj().T
 
 
-def time_evolution(hamiltonian, duration, time_step=None, order=2, *, _first_origin=None):
+def time_evolution(hamiltonian, duration, time_step=None, order=2, *, _first_origin=None, _automatic=False):
     """The evolution exp(-i H t) for a time `duration` (hbar = 1), split into gates by a Trotter formula of second or fourth order.
 
     hamiltonian  an Operator with terms on one or two qubits, or a function that returns one for a given time
@@ -225,12 +260,13 @@ def time_evolution(hamiltonian, duration, time_step=None, order=2, *, _first_ori
                  shorter than a quarter of a step can be missed. Steps in which the Hamiltonian jumps are divided there. The splitting error falls as
                  time_step^order and is part of the estimated error
     """
-    time_dependent, automatic = callable(hamiltonian) or isinstance(hamiltonian, Drive), time_step is None
+    time_dependent, automatic = callable(hamiltonian) or isinstance(hamiltonian, Drive), time_step is None or _automatic
+    duration, time_step = float(duration), None if time_step is None else float(time_step)
     if order not in (2, 4):
         raise ValueError("the order of the Trotter formula is 2 or 4")
     if not np.isfinite(duration):
         raise ValueError("the duration must be a finite number")
-    if automatic:
+    if time_step is None:
         if time_dependent:
             raise ValueError("a time-dependent Hamiltonian needs a time_step, short enough to follow its changes")
         time_step = 0.05 / max((abs(c) for string, c in as_operator(hamiltonian).terms.items() if string), default=1.0)
@@ -284,7 +320,11 @@ def time_evolution(hamiltonian, duration, time_step=None, order=2, *, _first_ori
                                  for (_, length), parts in different.items())
     if len(layers) == 1 or have_one_letter_per_qubit(different.values()):                  # then all terms commute
         coarseness = {}
-    return Evolution(gates, abs(duration), Splitting(order, automatic, rescaled, coarseness))
+    fewest_steps = number_of_steps if time_dependent or any(coarseness.values()) else np.inf
+    made_by = ("time-dependent",) if time_dependent else (
+        "time_evolution", as_operator(hamiltonian), duration, time_step, automatic, int(order), first_origin)
+    splitting = Splitting(order, step / divisions or time_step, automatic, rescaled, coarseness, fewest_steps, made_by, time_dependent)
+    return Evolution(gates, abs(duration), splitting)
 
 
 def largest_of_each(dictionaries):

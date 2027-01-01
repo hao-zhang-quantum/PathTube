@@ -19,6 +19,7 @@ from .state_vector import StateVector, TooLarge
 LONGEST_AUTOMATIC_FACTOR = 4         # the automatic time step is at most half of this times the default of time_evolution()
 MOST_HALVINGS = 7
 COARSEST = 1.25                      # the power law holds for shorter time steps than this, in units of the couplings (Splitting.coarseness)
+ROUNDING = 1e-12                     # a derivative that is smaller vanishes
 SAFETY = 1.5                         # the error does not follow the power law exactly
 LATE = 0.7                           # a single value is compared from this fraction of the duration on
 QUBITS_OF_A_CLUSTER = 14
@@ -214,3 +215,38 @@ class LargestChange:
 
     def __getitem__(self, index):
         return self.values[:, index]
+
+
+def number_of_steps(evolution):
+    return len({gate.time for gate in evolution.gates if gate.generator is not None})
+
+
+def error_of_a_derivative(evolution, derivative_with):
+    """The error of the time step in a derivative. `derivative_with(factor)` is the derivative with time steps that are longer by the factor, or an
+    array of derivatives, of which the one with the largest error counts, all from calculations of the same size. Longer steps cost less than shorter
+    ones, which are used if longer ones are too coarse for the power law. A derivative can also vanish only because there are so few steps that
+    the perturbation does not reach the observable, which longer steps do not show."""
+    if evolution.splitting is None:
+        return 0.0
+    order, coarseness = evolution.splitting.order, evolution.splitting.coarseness
+    derivative, steps = lru_cache(lambda factor: np.asarray(derivative_with(factor))), lru_cache(
+        lambda factor: number_of_steps(evolution.with_time_steps(factor)))
+
+    def can_be_compared(longer, shorter):
+        return longer * coarseness <= COARSEST and steps(longer) < steps(shorter) and evolution.splitting.every_part_has_fewer_steps(longer)
+
+    def error_from(longer, shorter):
+        """The error with the given steps, if it is proportional to 1 / steps ** order. The number of steps is rounded up, so three become two."""
+        expected = (steps(1) / steps(longer)) ** order - (steps(1) / steps(shorter)) ** order
+        return np.abs(derivative(longer) - derivative(shorter)).max() / expected
+
+    vanishes = abs(derivative(1).flat[0]) < ROUNDING
+    if can_be_compared(2, 1) and not vanishes:
+        errors = [error_from(2, 1)]                         # one change alone can be small by accident
+        errors.append(error_from(4, 2) if can_be_compared(4, 2) else error_from(1, 0.5))
+    else:
+        halvings = 1 + vanishes if coarseness <= 2 * COARSEST else min(MOST_HALVINGS, int(np.ceil(np.log2(coarseness / COARSEST))) + vanishes)
+        errors = [error_from(1, 0.5 ** halvings)]
+        if steps(2) < steps(1) and not vanishes:
+            errors.append(error_from(2, 1))
+    return SAFETY * max(errors)

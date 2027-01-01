@@ -19,7 +19,9 @@ $$
 
 The spin operators are half of the Pauli matrices, which gives the factor $1/4$ in the program. All spins point up except for two in the middle. The number of flipped spins does not change. The first two terms let each of them hop with amplitude $J/2$, and the last one attracts neighbours with the energy $J\Delta$.
 
-A spin is flipped with probability $(1 - \langle Z_i \rangle)/2$, and the flipped spins are neighbours with the probability
+## Observable
+
+A spin is flipped with the probability $(1 - \langle Z_i \rangle)/2$, and the two flipped spins are neighbours with the probability
 
 $$
 P = \sum_i \frac{\langle (1 - Z_i)(1 - Z_{i+1}) \rangle}{4}
@@ -27,7 +29,7 @@ $$
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -109,9 +111,9 @@ $$
 
 This is $3/8$ at $\Delta = 1$ and 0.773 at $\Delta = 2$. In 2013 an experiment with cold atoms observed the bound pairs at $\Delta \approx 1$ and their slower motion.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### Two dimensions
 
@@ -133,7 +135,7 @@ On a square lattice the same Hamiltonian keeps the pair together with other prob
 +        for time in (1.0, 2.0, 5.0):
 ```
 
-Output (4 s):
+Output (3 s):
 
 ```text
 anisotropy   time     together   estimated error   exact

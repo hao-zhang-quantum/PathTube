@@ -1,5 +1,5 @@
 {
- "package": "63666559be5200ff",
+ "package": "7cf6822f71141ccd",
  "program": {
   "fingerprint": "bcbc217e75d32779",
   "output": "disorder   time     width    estimated error   exact\nW = 0 J       5/J    7.0709   0.0003             7.0711\nW = 0 J      10/J   14.1420   0.0001            14.1421\nW = 2 J       5/J    5.7592   0.0004             5.7595\nW = 2 J      10/J    9.2248   0.0002             9.2249\nW = 5 J       5/J    2.9630   0.0009             2.9636\nW = 5 J      10/J    3.0632   0.0008             3.0636",
@@ -131,7 +131,7 @@
     35
    ]
   ],
-  "seconds": 4.8
+  "seconds": 5.2
  },
  "changes": [
   {
@@ -265,7 +265,7 @@
      35
     ]
    ],
-   "seconds": 3.2
+   "seconds": 3.3
   },
   {
    "fingerprint": "d9ee4317b80d944f",
@@ -398,7 +398,7 @@
      42
     ]
    ],
-   "seconds": 45.8
+   "seconds": 50.4
   }
  ],
  "test": {

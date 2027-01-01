@@ -32,6 +32,11 @@ switches the model on, and follows the correlations on the three kinds of bonds.
 #
 # The product of the signs around a hexagon is its flux, and it is conserved.
 
+# %% Observable
+# The measured value is the correlation of two neighbours in the component that their bond couples:
+#
+#     C_x = \langle X_i X_j \rangle, \qquad C_y = \langle Y_i Y_j \rangle, \qquad C_z = \langle Z_i Z_j \rangle
+
 # %% Program
 import numpy as np
 import pathtube as pt

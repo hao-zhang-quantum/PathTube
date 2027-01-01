@@ -6,7 +6,7 @@ from threading import Lock
 import numpy as np
 
 from .canonical import canonical_labels
-from .derivatives import diagonal_terms_that_change
+from .derivatives import commuting_terms_that_change
 from .evolution import Evolution, split_by_support
 from .gate_table import GateTable, is_symmetric, layer_numbers, matrix_numbers
 from .operators import Operator, ProductState
@@ -68,12 +68,22 @@ class WindowProblems:
                     sites[first] += (kind,)
                 else:
                     couplings.append((first, second, kind, self.symmetric[kind]))
+            for index, labels in self.labels_of_the_edge(number).items():
+                sites[index] += labels
             seen = tuple(sites), tuple(couplings)                   # a translated copy looks the same at once
             if seen not in self.known_labels:
                 self.known_labels[seen] = canonical_labels(sites, couplings)
             labels, key = self.known_labels[seen]
             self.posed[region] = dict(sorted(zip(number, labels), key=lambda item: item[1])), key
         return self.posed[region]
+
+    def labels_of_the_edge(self, number):
+        """{number of a site: what else happens there, as numbers}; see embedded_windows.py"""
+        return {}
+
+    def window_table(self, number):
+        """The gates of a window for the kernel."""
+        return self.table.window(self.gates_of(number), number)
 
     def problem(self, number, observable):
         """The expectation value of an observable on the sites of a window, with the gates inside."""
@@ -93,7 +103,7 @@ class WindowProblems:
             """In one call, or in several, so that the gates of the windows do not take much memory."""
             values, windows, needed = [], [], 0
             for number, strings in (problems[index] for index in indices):
-                windows.append(([states[site] for site in number], self.table.window(self.gates_of(number), number), list(strings)))
+                windows.append(([states[site] for site in number], self.window_table(number), list(strings)))
                 needed += BYTES_PER_GATE * len(windows[-1][1].times)
                 if needed > SHARE_FOR_GATES * self.memory_limit:
                     values += values_in_windows(windows, self.table, times, threads)
@@ -199,7 +209,7 @@ class WindowProblems:
         """The derivative of the value at the last time from a family of windows; nan if no window holds the observable and the operator. What
         has to be computed for it in a window serves all derivatives, and is kept."""
         matrices = {qubits: part.matrix(qubits) for qubits, part in split_by_support(perturbation).items()}
-        changing, observables = diagonal_terms_that_change(matrices, self.expectation.evolution.gates), {}
+        changing, observables = commuting_terms_that_change(matrices, self.expectation.evolution.gates), {}
         for region, weight, strings in self.parts(size):
             number = self.pose(region)[0]
             if region in observables or any(all(qubit in number for qubit in qubits) for qubits in matrices):
@@ -223,7 +233,7 @@ class WindowProblems:
                 number, key = self.pose(region)
                 observable = tuple(sorted((string, coefficient / scale) for string, coefficient in observable.items()))
                 keep_all = needs_all_amplitudes(Operator(dict(observable)), perturbation)
-                # The order of diagonal gates matters if the perturbation is not diagonal, and it is not part of the key.
+                # The order of the gates that commute without the perturbation can matter with it, and it is not part of the key.
                 key = region if changing else key, observable, keep_all
                 if key not in parts:
                     wanted.append((key, number, -1 if keep_all or not self.conserving else number_of_sites(region & self.ones)))

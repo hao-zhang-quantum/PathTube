@@ -17,17 +17,21 @@ $$
 H = -J \sum_i Z_i Z_{i+1} - \sum_i h_i X_i
 $$
 
-All spins start up. The measured value is $\langle X \rangle$ of the spin in the middle at time $t$, and the derivative with respect to the field $h_j$ is the linear response to a weak field that acts on spin $j$ from the beginning:
+All spins start up.
+
+## Observable
+
+The measured value is $\langle X_m \rangle$ of the spin $m$ in the middle at the time $t$. Its derivative with respect to the field $h_j$ is the linear response to a weak field that acts on the spin $j$ from the beginning:
 
 $$
-\frac{\partial \langle X(t) \rangle}{\partial h_j} = i \int_0^t ds \, \langle [X(t), X_j(s)] \rangle
+\frac{\partial \langle X_m(t) \rangle}{\partial h_j} = i \int_0^t ds \, \langle [X_m(t), X_j(s)] \rangle
 $$
 
 PathTube computes the derivatives backwards from the observable, so that one calculation serves all parameters.
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -82,25 +86,25 @@ if __name__ == "__main__":
 
 ## Output
 
-Printed by this program in 9 s on a CPU.
+Printed by this program in 18 s on a CPU.
 
 ```text
 J t = 1
 distance   derivative   estimated error   exact
-0          +0.44381     0.0016            +0.44379
-1          -0.05491     0.0016            -0.05501
-2          -0.02642     0.0016            -0.02645
-3          -0.00036     0.0016            -0.00037
-4          -0.00000     0.0016            -0.00000
-5          -0.00000     0.0016            -0.00000
+0          +0.44381     0.0007            +0.44379
+1          -0.05491     0.0006            -0.05501
+2          -0.02642     0.0004            -0.02645
+3          -0.00036     0.0004            -0.00037
+4          -0.00000     0.0004            -0.00000
+5          -0.00000     0.0001            -0.00000
 J t = 3
 distance   derivative   estimated error   exact
-0          +0.42644     0.0002            +0.42660
-1          +0.00583     0.0002            +0.00578
-2          -0.07906     0.0002            -0.07911
-3          +0.09620     0.0002            +0.09609
-4          +0.05751     0.0002            +0.05759
-5          -0.01325     0.0002            -0.01326
+0          +0.42644     0.0006            +0.42660
+1          +0.00583     0.0005            +0.00578
+2          -0.07906     0.0004            -0.07911
+3          +0.09620     0.0006            +0.09609
+4          +0.05751     0.0005            +0.05759
+5          -0.01325     0.0004            -0.01326
 ```
 
 ## Why the result is right
@@ -109,9 +113,9 @@ The transverse magnetization is a product of two free fermion operators, and Num
 
 At $Jt = 1$ the fields beyond the second neighbour have practically no influence. At $Jt = 3$ the largest response apart from that of the spin itself comes from the third neighbour.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### Bonds in place of fields
 
@@ -125,21 +129,21 @@ Any term of the Hamiltonian can be varied. The derivative with respect to the st
 +            for distance in range(FARTHEST - 1)]
 ```
 
-Output (8 s):
+Output (17 s):
 
 ```text
 J t = 1
 distance   derivative   estimated error   exact
-0          -0.35818     0.0013            +0.44379
-1          +0.05267     0.0013            -0.05501
-2          +0.00314     0.0013            -0.02645
-3          +0.00002     0.0013            -0.00037
+0          -0.35818     0.0005            +0.44379
+1          +0.05267     0.0003            -0.05501
+2          +0.00314     0.0002            -0.02645
+3          +0.00002     0.0002            -0.00037
 J t = 3
 distance   derivative   estimated error   exact
-0          -0.07743     0.0002            +0.42660
-1          -0.06036     0.0002            +0.00578
-2          +0.02233     0.0002            -0.07911
-3          -0.14874     0.0002            +0.09609
+0          -0.07743     0.0005            +0.42660
+1          -0.06036     0.0007            +0.00578
+2          +0.02233     0.0004            -0.07911
+3          -0.14874     0.0003            +0.09609
 ```
 
 ### A square lattice
@@ -162,19 +166,19 @@ Nothing else is needed for a lattice in two dimensions. The distances are along 
 +    for time in (0.2, 0.4):
 ```
 
-Output (9 s):
+Output (7 s):
 
 ```text
 J t = 0.2
 distance   derivative   estimated error   exact
-0          +0.24821     0.0000            +0.14583
-1          -0.00190     0.0000            -0.00287
-2          -0.00000     0.0000            -0.00000
+0          +0.24821     0.0003            +0.14583
+1          -0.00190     0.0001            -0.00287
+2          -0.00000     0.0001            -0.00000
 J t = 0.4
 distance   derivative   estimated error   exact
-0          +0.45401     0.0011            +0.44059
-1          -0.00065     0.0013            -0.03475
-2          -0.00005     0.0044            -0.00006
+0          +0.45401     0.0004            +0.44059
+1          -0.00065     0.0001            -0.03475
+2          -0.00005     0.0001            -0.00006
 ```
 
 ## Citation

@@ -7,8 +7,8 @@ source = "https://github.com/hao-zhang-quantum/PathTube"
 
 # The version that computed everything under results/. The fingerprint is that of its source files without the line of the version.
 [package]
-version = "0.1.3"
-fingerprint = "63666559be5200ff"
+version = "0.1.4"
+fingerprint = "7cf6822f71141ccd"
 
 # The only entry to cite.
 [paper]
@@ -25,12 +25,25 @@ bibtex = """
   url     = {https://arxiv.org/abs/2612.44801}
 }"""
 
-# The order of the levels, and of the examples inside them, is the order on the page. `planned` is a list for the authors and not shown.
+# The order of the levels, and of the examples inside them, is the order on the page.
 [[level]]
 name = "basics"
 title = "Basics"
 text = "One spin or one particle, and a formula to compare with."
-examples = ["rabi_oscillation", "ghz_states", "spin_echo", "landau_zener", "square_lattice_particle", "bloch_oscillations", "anderson_localization"]
+
+# A level can be divided into groups with their own headings.
+[[level.group]]
+title = "One particle in space"
+examples = ["wave_packet", "particle_in_a_box", "harmonic_oscillator", "tunnelling", "double_well", "aharonov_bohm_ring", "bloch_oscillations",
+            "square_lattice_particle", "anderson_localization"]
+
+[[level.group]]
+title = "Spins and few-level systems"
+examples = ["larmor_precession", "rabi_oscillation", "spin_echo", "two_spin_exchange", "neutrino_oscillations", "ghz_states"]
+
+[[level.group]]
+title = "Changing fields, decay and measurement"
+examples = ["landau_zener", "berry_phase", "golden_rule", "zeno_effect"]
 
 [[level]]
 name = "advanced"
@@ -49,3 +62,21 @@ name = "recent"
 title = "Recent papers"
 text = "Experiments of the past year, as far as this version can follow them."
 examples = ["digital_magnetism", "string_breaking", "dual_unitary_circuit", "quantum_battery"]
+
+# The table "By textbook chapter". Only titles of chapters that the publisher lists, and our own choice of where an example belongs.
+[[textbook]]
+title = "Griffiths and Schroeter, Introduction to Quantum Mechanics, 3rd edition"
+chapters = [
+  ["2. Time-independent Schrödinger equation", ["wave_packet", "particle_in_a_box", "harmonic_oscillator", "tunnelling", "double_well"]],
+  ["4. Quantum mechanics in three dimensions", ["larmor_precession", "two_spin_exchange"]],
+  ["11. Quantum dynamics", ["rabi_oscillation", "golden_rule", "berry_phase", "landau_zener"]],
+]
+
+[[textbook]]
+title = "Sakurai and Napolitano, Modern Quantum Mechanics, 3rd edition"
+chapters = [
+  ["2. Quantum dynamics", ["larmor_precession", "neutrino_oscillations", "wave_packet", "harmonic_oscillator", "aharonov_bohm_ring"]],
+  ["3. Theory of angular momentum", ["two_spin_exchange", "spin_echo"]],
+  ["4. Symmetry in quantum mechanics", ["double_well"]],
+  ["5. Approximation methods", ["rabi_oscillation", "golden_rule", "berry_phase", "particle_in_a_box"]],
+]

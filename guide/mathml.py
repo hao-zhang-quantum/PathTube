@@ -6,8 +6,8 @@ import html
 import re
 
 LETTERS = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "varepsilon": "ε", "partial": "∂", "theta": "θ", "lambda": "λ", "mu": "μ", "pi": "π", "rho": "ρ",
-           "sigma": "σ", "tau": "τ", "phi": "φ", "varphi": "φ", "psi": "ψ", "omega": "ω", "hbar": "ħ", "Delta": "Δ", "Omega": "Ω", "infty": "∞", "ell": "ℓ"}
-OPERATORS = {"times": "×", "cdot": "·", "pm": "±", "le": "≤", "ge": "≥", "neq": "≠", "approx": "≈", "to": "→", "in": "∈", "otimes": "⊗",
+           "sigma": "σ", "tau": "τ", "phi": "φ", "varphi": "φ", "psi": "ψ", "omega": "ω", "hbar": "ħ", "Delta": "Δ", "Omega": "Ω", "Gamma": "Γ", "Phi": "Φ", "infty": "∞", "ell": "ℓ"}
+OPERATORS = {"times": "×", "cdot": "·", "pm": "±", "mp": "∓", "propto": "∝", "le": "≤", "ge": "≥", "neq": "≠", "approx": "≈", "to": "→", "in": "∈", "otimes": "⊗",
              "langle": "⟨", "rangle": "⟩", "vert": "|", "sum": "∑", "prod": "∏", "int": "∫", "uparrow": "↑", "downarrow": "↓", "dots": "…", "ldots": "…", "cdots": "⋯", "dagger": "†"}
 FENCES = {"⟨", "⟩", "|", "(", ")", "[", "]"}
 FUNCTIONS = {"exp", "cos", "sin", "log", "max", "min", "tan"}
@@ -116,7 +116,7 @@ class Reader:
         if value == "mathrm":
             return f"<mtext>{self.words()}</mtext>"
         if value == "mathbf":                                                 # the browser draws bold letters only by their own code
-            return "".join(f"<mi>{chr(0x1D400 + ord(letter) - 65)}</mi>" for letter in self.words())
+            return "".join(f"<mi>{chr(0x1D400 + ord(letter) - (65 if letter.isupper() else 71))}</mi>" for letter in self.words())
         if value == "left":
             return self.fenced()
         if value == "begin":

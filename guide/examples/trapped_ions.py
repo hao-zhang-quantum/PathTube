@@ -25,11 +25,12 @@ four power laws of one of these experiments."""
 #
 #     H = \sum_{i<j} J_{ij} X_i X_j, \qquad J_{ij} = \frac{J}{|i-j|^\alpha}
 #
-# All ions start in the lower state $|1\rangle$ along z. The measured value is the correlation of two ions:
+# All ions start in the lower state $|1\rangle$ along z.
+
+# %% Observable
+# The measured value is the connected correlation of two ions. It is zero at the beginning, because the ions are independent of each other then:
 #
 #     C_{ij}(t) = \langle Z_i Z_j \rangle - \langle Z_i \rangle \langle Z_j \rangle
-#
-# It is zero at the beginning, because the ions are independent of each other then.
 
 # %% Program
 import numpy as np

@@ -1,5 +1,5 @@
 {
- "package": "63666559be5200ff",
+ "package": "7cf6822f71141ccd",
  "program": {
   "fingerprint": "233bb4e67a486afa",
   "output": "steps   angle      qubits that matter   PathTube   estimated error   published\n5        8 π/32   19                   0.519411   0.0000            0.519411\n6        8 π/32   31                   0.490456   0.0047            0.489997\n7        8 π/32   40                   0.468690   0.0087            0.469863\n8        8 π/32   54                   0.474868   0.0073            0.471348",
@@ -89,7 +89,7 @@
     38
    ]
   ],
-  "seconds": 17.9
+  "seconds": 15.3
  },
  "changes": [
   {
@@ -314,7 +314,7 @@
      38
     ]
    ],
-   "seconds": 25.4
+   "seconds": 24.6
   },
   {
    "fingerprint": "d7ea0e88b15b3fc6",
@@ -405,7 +405,7 @@
      38
     ]
    ],
-   "seconds": 23.4
+   "seconds": 21.7
   }
  ],
  "test": {

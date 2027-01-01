@@ -26,9 +26,17 @@ $$
 
 The product of the signs around a hexagon is its flux, and it is conserved.
 
+## Observable
+
+The measured value is the correlation of two neighbours in the component that their bond couples:
+
+$$
+C_x = \langle X_i X_j \rangle, \qquad C_y = \langle Y_i Y_j \rangle, \qquad C_z = \langle Z_i Z_j \rangle
+$$
+
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -85,7 +93,7 @@ if __name__ == "__main__":
 
 ## Output
 
-Printed by this program in 47 s on a CPU.
+Printed by this program in 28 s on a CPU.
 
 ```text
 time   bond   correlation   estimated error   exact
@@ -106,9 +114,9 @@ The exact column is Kitaev's solution, Eq. (13) of the paper. If all spins point
 
 For equal couplings, the three correlations add up to the energy of a site pair, apart from the factor $-K$. The energy is conserved and all of it is on the $z$ bonds at the beginning, so their sum has to stay at 1.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### The conserved flux
 
@@ -145,7 +153,7 @@ The flux through a hexagon is a product of six Pauli matrices, one for each corn
 +              f"  {measure(one_spin, couplings, time):+.4f}")
 ```
 
-Output (3 s):
+Output (2 s):
 
 ```text
 time   flux       one spin
@@ -163,7 +171,7 @@ If $K_z$ is much larger than the other two, the spins on every $z$ bond stay tog
 +    couplings = {"x": 0.3, "y": 0.3, "z": 1.0}
 ```
 
-Output (6 s):
+Output (5 s):
 
 ```text
 time   bond   correlation   estimated error   exact

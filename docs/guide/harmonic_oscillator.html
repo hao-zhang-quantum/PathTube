@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coherent and squeezed states | PathTube</title>
+<meta name="description" content="In a harmonic potential a displaced ground state swings like a classical particle without changing its shape, and any other width pulsates.">
+<link rel="alternate" type="text/markdown" href="harmonic_oscillator.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.4</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><h3>One particle in space</h3><ul><li><a href="wave_packet.html">Free wave packet</a></li><li><a href="particle_in_a_box.html">Particle in a box</a></li><li><a href="harmonic_oscillator.html" aria-current="page">Coherent and squeezed states</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#squeezed-state">Squeezed state</a></li><li class="depth2"><a href="#anharmonic-potential">Anharmonic potential</a></li></ul></li><li><a href="tunnelling.html">Tunnelling through a barrier</a></li><li><a href="double_well.html">Double well</a></li><li><a href="aharonov_bohm_ring.html">Aharonov-Bohm ring</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h3>Spins and few-level systems</h3><ul><li><a href="larmor_precession.html">Larmor precession</a></li><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="two_spin_exchange.html">Exchange between two spins</a></li><li><a href="neutrino_oscillations.html">Neutrino oscillations</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li></ul><h3>Changing fields, decay and measurement</h3><ul><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="berry_phase.html">Adiabatic turning and the Berry phase</a></li><li><a href="golden_rule.html">Decay and the golden rule</a></li><li><a href="zeno_effect.html">Quantum Zeno effect</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.4</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Basics</p><h1>Coherent and squeezed states</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">The ground state of a harmonic oscillator is pushed aside and released. It swings back and forth like a classical particle and keeps its shape, which makes it a coherent state. This program follows the average position and the width of the packet.</p>
+<dl class="facts"><div><dt>Size</dt><dd>45 grid points</dd></div><div><dt>Run time</dt><dd>15 s</dd></div><div><dt>Compared with</dt><dd>exact formula</dd></div><div><dt>Evolution</dt><dd>constant Hamiltonian</dd></div><div><dt>Observable</dt><dd>sum over sites</dd></div></dl>
+<figure id="figure" data-figure="harmonic_oscillator">
+<div class="control"><label for="setting">Width</label><input type="range" id="setting" min="0" max="4" value="2" aria-valuetext="σ = 0.71">
+<output for="setting"><math><mrow><mi>σ</mi><mo>=</mo><mn>0.71</mn></mrow></math></output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the probability density, time to the right and position x upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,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" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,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" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="50" y="26" width="300" height="230"/><text x="51.5" y="272" text-anchor="middle">0</text><text x="98.8" y="272" text-anchor="middle">2</text><text x="146.0" y="272" text-anchor="middle">4</text><text x="193.3" y="272" text-anchor="middle">6</text><text x="240.6" y="272" text-anchor="middle">8</text><text x="287.9" y="272" text-anchor="middle">10</text><text x="335.1" y="272" text-anchor="middle">12</text><text x="44" y="222.8" dy="0.35em" text-anchor="end">−4</text><text x="44" y="181.9" dy="0.35em" text-anchor="end">−2</text><text x="44" y="141.0" dy="0.35em" text-anchor="end">0</text><text x="44" y="100.1" dy="0.35em" text-anchor="end">2</text><text x="44" y="59.2" dy="0.35em" text-anchor="end">4</text><path class="axis" d="M51.5 256v-5M51.5 26v5M98.8 256v-5M98.8 26v5M146.0 256v-5M146.0 26v5M193.3 256v-5M193.3 26v5M240.6 256v-5M240.6 26v5M287.9 256v-5M287.9 26v5M335.1 256v-5M335.1 26v5M50 222.8h5M350 222.8h-5M50 181.9h5M350 181.9h-5M50 141.0h5M350 141.0h-5M50 100.1h5M350 100.1h-5M50 59.2h5M350 59.2h-5"/><text class="label" x="200.0" y="291" text-anchor="middle">time</text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">position <tspan font-style="italic">x</tspan></text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">0</text><path class="axis" d="M373 205.3h-4"/><text x="378" y="205.3" dy="0.35em">0.2</text><path class="axis" d="M373 153.7h-4"/><text x="378" y="153.7" dy="0.35em">0.4</text><path class="axis" d="M373 103.0h-4"/><text x="378" y="103.0" dy="0.35em">0.6</text><path class="axis" d="M373 51.4h-4"/><text x="378" y="51.4" dy="0.35em">0.8</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle">probability density</text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="width of the packet against time: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="50" y="26" width="370" height="230"/><text x="50.0" y="272" text-anchor="middle">0</text><text x="108.9" y="272" text-anchor="middle">2</text><text x="167.8" y="272" text-anchor="middle">4</text><text x="226.7" y="272" text-anchor="middle">6</text><text x="285.5" y="272" text-anchor="middle">8</text><text x="344.4" y="272" text-anchor="middle">10</text><text x="403.3" y="272" text-anchor="middle">12</text><text x="44" y="256.0" dy="0.35em" text-anchor="end">0</text><text x="44" y="219.2" dy="0.35em" text-anchor="end">0.2</text><text x="44" y="182.4" dy="0.35em" text-anchor="end">0.4</text><text x="44" y="145.6" dy="0.35em" text-anchor="end">0.6</text><text x="44" y="108.8" dy="0.35em" text-anchor="end">0.8</text><text x="44" y="72.0" dy="0.35em" text-anchor="end">1</text><text x="44" y="35.2" dy="0.35em" text-anchor="end">1.2</text><path class="axis" d="M50.0 256v-5M50.0 26v5M108.9 256v-5M108.9 26v5M167.8 256v-5M167.8 26v5M226.7 256v-5M226.7 26v5M285.5 256v-5M285.5 26v5M344.4 256v-5M344.4 26v5M403.3 256v-5M403.3 26v5M50 256.0h5M420 256.0h-5M50 219.2h5M420 219.2h-5M50 182.4h5M420 182.4h-5M50 145.6h5M420 145.6h-5M50 108.8h5M420 108.8h-5M50 72.0h5M420 72.0h-5M50 35.2h5M420 35.2h-5"/><text class="label" x="235.0" y="291" text-anchor="middle">time</text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">width of the packet</text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M47.0 122.9h6v6h-6zM56.2 122.9h6v6h-6zM65.5 122.9h6v6h-6zM74.8 122.9h6v6h-6zM84.0 122.9h6v6h-6zM93.2 122.9h6v6h-6zM102.5 123.0h6v6h-6zM111.8 123.0h6v6h-6zM121.0 123.0h6v6h-6zM130.2 122.9h6v6h-6zM139.5 122.9h6v6h-6zM148.8 122.9h6v6h-6zM158.0 122.8h6v6h-6zM167.2 122.8h6v6h-6zM176.5 122.9h6v6h-6zM185.8 122.9h6v6h-6zM195.0 123.0h6v6h-6zM204.3 123.0h6v6h-6zM213.5 123.0h6v6h-6zM222.7 123.0h6v6h-6zM232.0 122.9h6v6h-6zM241.3 122.8h6v6h-6zM250.5 122.8h6v6h-6zM259.7 122.8h6v6h-6zM269.0 122.8h6v6h-6zM278.3 122.9h6v6h-6zM287.5 123.1h6v6h-6zM296.7 123.1h6v6h-6zM306.0 123.1h6v6h-6zM315.3 123.0h6v6h-6zM324.5 122.9h6v6h-6zM333.7 122.8h6v6h-6zM343.0 122.7h6v6h-6zM352.3 122.7h6v6h-6zM361.5 122.8h6v6h-6zM370.7 122.9h6v6h-6zM380.0 123.1h6v6h-6zM389.3 123.2h6v6h-6zM398.5 123.2h6v6h-6zM407.7 123.1h6v6h-6zM417.0 122.9h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M50.0 125.9L51.5 125.9L53.1 125.9L54.6 125.9L56.2 125.9L57.7 125.9L59.2 125.9L60.8 125.9L62.3 125.9L63.9 125.9L65.4 125.9L67.0 125.9L68.5 125.9L70.0 125.9L71.6 125.9L73.1 125.9L74.7 125.9L76.2 125.9L77.8 125.9L79.3 125.9L80.8 125.9L82.4 125.9L83.9 125.9L85.5 125.9L87.0 125.9L88.5 125.9L90.1 125.9L91.6 125.9L93.2 125.9L94.7 125.9L96.2 125.9L97.8 125.9L99.3 125.9L100.9 125.9L102.4 125.9L104.0 125.9L105.5 125.9L107.0 125.9L108.6 125.9L110.1 125.9L111.7 125.9L113.2 125.9L114.8 125.9L116.3 125.9L117.8 125.9L119.4 125.9L120.9 125.9L122.5 125.9L124.0 125.9L125.5 125.9L127.1 125.9L128.6 125.9L130.2 125.9L131.7 125.9L133.2 125.9L134.8 125.9L136.3 125.9L137.9 125.9L139.4 125.9L141.0 125.9L142.5 125.9L144.0 125.9L145.6 125.9L147.1 125.9L148.7 125.9L150.2 125.9L151.8 125.9L153.3 125.9L154.8 125.9L156.4 125.9L157.9 125.9L159.5 125.9L161.0 125.9L162.5 125.9L164.1 125.9L165.6 125.9L167.2 125.9L168.7 125.9L170.2 125.9L171.8 125.9L173.3 125.9L174.9 125.9L176.4 125.9L178.0 125.9L179.5 125.9L181.0 125.9L182.6 125.9L184.1 125.9L185.7 125.9L187.2 125.9L188.8 125.9L190.3 125.9L191.8 125.9L193.4 125.9L194.9 125.9L196.5 125.9L198.0 125.9L199.5 125.9L201.1 125.9L202.6 125.9L204.2 125.9L205.7 125.9L207.3 125.9L208.8 125.9L210.3 125.9L211.9 125.9L213.4 125.9L215.0 125.9L216.5 125.9L218.0 125.9L219.6 125.9L221.1 125.9L222.7 125.9L224.2 125.9L225.7 125.9L227.3 125.9L228.8 125.9L230.4 125.9L231.9 125.9L233.5 125.9L235.0 125.9L236.5 125.9L238.1 125.9L239.6 125.9L241.2 125.9L242.7 125.9L244.3 125.9L245.8 125.9L247.3 125.9L248.9 125.9L250.4 125.9L252.0 125.9L253.5 125.9L255.0 125.9L256.6 125.9L258.1 125.9L259.7 125.9L261.2 125.9L262.7 125.9L264.3 125.9L265.8 125.9L267.4 125.9L268.9 125.9L270.5 125.9L272.0 125.9L273.5 125.9L275.1 125.9L276.6 125.9L278.2 125.9L279.7 125.9L281.3 125.9L282.8 125.9L284.3 125.9L285.9 125.9L287.4 125.9L289.0 125.9L290.5 125.9L292.0 125.9L293.6 125.9L295.1 125.9L296.7 125.9L298.2 125.9L299.7 125.9L301.3 125.9L302.8 125.9L304.4 125.9L305.9 125.9L307.5 125.9L309.0 125.9L310.5 125.9L312.1 125.9L313.6 125.9L315.2 125.9L316.7 125.9L318.3 125.9L319.8 125.9L321.3 125.9L322.9 125.9L324.4 125.9L326.0 125.9L327.5 125.9L329.0 125.9L330.6 125.9L332.1 125.9L333.7 125.9L335.2 125.9L336.7 125.9L338.3 125.9L339.8 125.9L341.4 125.9L342.9 125.9L344.5 125.9L346.0 125.9L347.5 125.9L349.1 125.9L350.6 125.9L352.2 125.9L353.7 125.9L355.3 125.9L356.8 125.9L358.3 125.9L359.9 125.9L361.4 125.9L363.0 125.9L364.5 125.9L366.0 125.9L367.6 125.9L369.1 125.9L370.7 125.9L372.2 125.9L373.7 125.9L375.3 125.9L376.8 125.9L378.4 125.9L379.9 125.9L381.5 125.9L383.0 125.9L384.5 125.9L386.1 125.9L387.6 125.9L389.2 125.9L390.7 125.9L392.3 125.9L393.8 125.9L395.3 125.9L396.9 125.9L398.4 125.9L400.0 125.9L401.5 125.9L403.0 125.9L404.6 125.9L406.1 125.9L407.7 125.9L409.2 125.9L410.7 125.9L412.3 125.9L413.8 125.9L415.4 125.9L416.9 125.9L418.5 125.9L420.0 125.9"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Probability density during two periods, for the width <math><mrow><mi>σ</mi></mrow></math> of the packet at the start. (b) Width of the packet. A coherent state has <span class="kept"><math><mrow><mi>σ</mi><mo>=</mo><mn>0.71</mn></mrow></math>.</span> The estimated errors are at most 0.007.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>With <math><mrow><mi>ħ</mi><mo>=</mo><mi>m</mi><mo>=</mo><mi>ω</mi><mo>=</mo><mn>1</mn></mrow></math> the Hamiltonian is</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>H</mi><mo>=</mo><mfrac><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+<p>The packet starts at rest at the position <math><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math> with the width <span class="kept"><math><mrow><mi>σ</mi></mrow></math>.</span> The ground state has the width <span class="kept"><math><mrow><mi>σ</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math>.</span></p>
+<p>Every point of the grid becomes one qubit, <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> with the particle and <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> without. The kinetic energy becomes hops <math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>X</mi><mi>X</mi><mo>+</mo><mi>Y</mi><mi>Y</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math> over up to three points, and the potential multiplies the occupations <span class="kept"><math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><mn>1</mn><mo>−</mo><mi>Z</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>.</span> The gates in <code>prepare</code> write the wave function onto the grid.</p></section>
+<section><h2 id="observable">Observable</h2>
+<p>The averages of the position and of its square are sums over the occupations of the grid points <span class="kept"><math><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow></math>:</span></p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>x</mi><mi>i</mi></msub><mspace width="0.17em"/><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>,</mo><mspace width="2em"/><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup><mspace width="0.17em"/><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>,</mo><mspace width="2em"/><msub><mi>n</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>Z</mi><mi>i</mi></msub></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+<p>The width of the packet is <span class="kept"><math><mrow><msqrt><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>−</mo><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>x</mi><msup><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mn>2</mn></msup></mrow></msqrt></mrow></math>.</span></p></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">Squeezed state</option><option value="2">Anharmonic potential</option></select></label>
+<a href="harmonic_oscillator.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">SITES, SPACING = <i class="n">45</i>, <i class="n">0.25</i>
+</span><span id="L5" data-n="5">START, WIDTH = -<i class="n">2.0</i>, np.sqrt(<i class="n">1</i> / <i class="n">2</i>)
+</span><span id="L6" data-n="6">PERIOD, STEPS = <i class="n">2</i> * np.pi, <i class="n">200</i>
+</span><span id="L7" data-n="7">
+</span><span id="L8" data-n="8">position = SPACING * (np.arange(SITES) - SITES // <i class="n">2</i>)
+</span><span id="L9" data-n="9">qubits = pt.Qubits(SITES)
+</span><span id="L10" data-n="10">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="L11" data-n="11">occupation = [(<i class="n">1</i> - z[site]) / <i class="n">2</i> <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="L12" data-n="12">first_site = qubits.computational_basis_state([<i class="n">1</i>] + [<i class="n">0</i>] * (SITES - <i class="n">1</i>))
+</span><span id="L13" data-n="13">
+</span><span id="L14" data-n="14">kinetic = sum(
+</span><span id="L15" data-n="15">    weight / (<i class="n">4</i> * SPACING ** <i class="n">2</i>) * (x[i] * x[i + distance] + y[i] * y[i + distance])
+</span><span id="L16" data-n="16">    <i class="k">for</i> distance, weight <i class="k">in</i> ((<i class="n">1</i>, -<i class="n">3</i> / <i class="n">2</i>), (<i class="n">2</i>, <i class="n">3</i> / <i class="n">20</i>), (<i class="n">3</i>, -<i class="n">1</i> / <i class="n">90</i>)) <i class="k">for</i> i <i class="k">in</i> range(SITES - distance))
+</span><span id="L17" data-n="17">potential = sum(position[i] ** <i class="n">2</i> / <i class="n">2</i> * occupation[i] <i class="k">for</i> i <i class="k">in</i> range(SITES))
+</span><span id="L18" data-n="18">
+</span><span id="L19" data-n="19">
+</span><span id="L20" data-n="20"><i class="k">def</i> prepare(wave):
+</span><span id="L21" data-n="21">    <i class="s">"""The circuit that turns a particle on the first site into this wave function."""</i>
+</span><span id="L22" data-n="22">    rest = np.sqrt(np.cumsum(abs(wave[::-<i class="n">1</i>]) ** <i class="n">2</i>)[::-<i class="n">1</i>])              <i class="c"># from a site to the end</i>
+</span><span id="L23" data-n="23">    gates = []
+</span><span id="L24" data-n="24">    <i class="k">for</i> site <i class="k">in</i> range(SITES - <i class="n">1</i>):
+</span><span id="L25" data-n="25">        stay, move = wave[site] / rest[site], rest[site + <i class="n">1</i>] / rest[site]
+</span><span id="L26" data-n="26">        gates.append(pt.gates.unitary([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, np.conj(stay), move, <i class="n">0</i>],
+</span><span id="L27" data-n="27">                                       [<i class="n">0</i>, -move, stay, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]], site, site + <i class="n">1</i>))
+</span><span id="L28" data-n="28">    last_phase = np.diag([<i class="n">1</i>, wave[-<i class="n">1</i>] / rest[-<i class="n">1</i>]])
+</span><span id="L29" data-n="29">    <i class="k">return</i> pt.Circuit(gates + [pt.gates.unitary(last_phase, SITES - <i class="n">1</i>)])
+</span><span id="L30" data-n="30">
+</span><span id="L31" data-n="31">
+</span><span id="L32" data-n="32">packet = prepare(np.exp(-(position - START) ** <i class="n">2</i> / (<i class="n">4</i> * WIDTH ** <i class="n">2</i>)))
+</span><span id="L33" data-n="33">
+</span><span id="L34" data-n="34">
+</span><span id="L35" data-n="35"><i class="k">def</i> average(values):
+</span><span id="L36" data-n="36">    <i class="s">"""The average of a function of the position after every time step."""</i>
+</span><span id="L37" data-n="37">    observable = sum(values[site] * occupation[site] <i class="k">for</i> site <i class="k">in</i> range(SITES))
+</span><span id="L38" data-n="38">    evolution = packet.then(
+</span><span id="L39" data-n="39">        pt.time_evolution(kinetic + potential, PERIOD, time_step=PERIOD / STEPS, order=<i class="n">4</i>))
+</span><span id="L40" data-n="40">    series = pt.expectation(observable, first_site, evolution).time_series(target_error=<i class="n">0.01</i>)
+</span><span id="L41" data-n="41">    <i class="k">return</i> series.values[-STEPS - <i class="n">1</i>:]                          <i class="c"># without the gates of `prepare`</i>
+</span><span id="L42" data-n="42">
+</span><span id="L43" data-n="43">
+</span><span id="L44" data-n="44"><i class="k">def</i> center_and_width():
+</span><span id="L45" data-n="45">    center = average(position)
+</span><span id="L46" data-n="46">    <i class="k">return</i> center, np.sqrt(average(position ** <i class="n">2</i>) - center ** <i class="n">2</i>)
+</span><span id="L47" data-n="47">
+</span><span id="L48" data-n="48">
+</span><span id="L49" data-n="49"><i class="k">def</i> exact(time):
+</span><span id="L50" data-n="50">    spreading = np.sin(time) / (<i class="n">2</i> * WIDTH)
+</span><span id="L51" data-n="51">    <i class="k">return</i> START * np.cos(time), np.sqrt((WIDTH * np.cos(time)) ** <i class="n">2</i> + spreading ** <i class="n">2</i>)
+</span><span id="L52" data-n="52">
+</span><span id="L53" data-n="53">
+</span><span id="L54" data-n="54"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L55" data-n="55">    centers, widths = center_and_width()
+</span><span id="L56" data-n="56">    print(<i class="s">"time     center   exact    width   exact"</i>)
+</span><span id="L57" data-n="57">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.125</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1.0</i>):
+</span><span id="L58" data-n="58">        step, (center, width) = round(fraction * STEPS), exact(fraction * PERIOD)
+</span><span id="L59" data-n="59">        print(<i class="s">f"</i>{fraction:<i class="s">.3f</i>}<i class="s"> T  </i>{centers[step]:<i class="s">6.2f</i>}<i class="s">  </i>{center:<i class="s">6.2f</i>}<i class="s">    </i><i class="s">"</i>
+</span><span id="L60" data-n="60">              <i class="s">f"</i>{widths[step]:<i class="s">5.2f</i>}<i class="s">   </i>{width:<i class="s">5.2f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: Squeezed state" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><span id="c1L4" data-n="4">SITES, SPACING = <i class="n">45</i>, <i class="n">0.25</i>
+</span><del>START, WIDTH = -<i class="n">2.0</i>, np.sqrt(<i class="n">1</i> / <i class="n">2</i>)
+</del><ins id="c1L5" data-n="5">START, WIDTH = -<i class="n">2.0</i>, <i class="n">0.45</i>
+</ins><span id="c1L6" data-n="6">PERIOD, STEPS = <i class="n">2</i> * np.pi, <i class="n">200</i>
+</span><span id="c1L7" data-n="7">
+</span><span id="c1L8" data-n="8">position = SPACING * (np.arange(SITES) - SITES // <i class="n">2</i>)
+</span><span id="c1L9" data-n="9">qubits = pt.Qubits(SITES)
+</span><span id="c1L10" data-n="10">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c1L11" data-n="11">occupation = [(<i class="n">1</i> - z[site]) / <i class="n">2</i> <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="c1L12" data-n="12">first_site = qubits.computational_basis_state([<i class="n">1</i>] + [<i class="n">0</i>] * (SITES - <i class="n">1</i>))
+</span><span id="c1L13" data-n="13">
+</span><span id="c1L14" data-n="14">kinetic = sum(
+</span><span id="c1L15" data-n="15">    weight / (<i class="n">4</i> * SPACING ** <i class="n">2</i>) * (x[i] * x[i + distance] + y[i] * y[i + distance])
+</span><span id="c1L16" data-n="16">    <i class="k">for</i> distance, weight <i class="k">in</i> ((<i class="n">1</i>, -<i class="n">3</i> / <i class="n">2</i>), (<i class="n">2</i>, <i class="n">3</i> / <i class="n">20</i>), (<i class="n">3</i>, -<i class="n">1</i> / <i class="n">90</i>)) <i class="k">for</i> i <i class="k">in</i> range(SITES - distance))
+</span><span id="c1L17" data-n="17">potential = sum(position[i] ** <i class="n">2</i> / <i class="n">2</i> * occupation[i] <i class="k">for</i> i <i class="k">in</i> range(SITES))
+</span><span id="c1L18" data-n="18">
+</span><span id="c1L19" data-n="19">
+</span><span id="c1L20" data-n="20"><i class="k">def</i> prepare(wave):
+</span><span id="c1L21" data-n="21">    <i class="s">"""The circuit that turns a particle on the first site into this wave function."""</i>
+</span><span id="c1L22" data-n="22">    rest = np.sqrt(np.cumsum(abs(wave[::-<i class="n">1</i>]) ** <i class="n">2</i>)[::-<i class="n">1</i>])              <i class="c"># from a site to the end</i>
+</span><span id="c1L23" data-n="23">    gates = []
+</span><span id="c1L24" data-n="24">    <i class="k">for</i> site <i class="k">in</i> range(SITES - <i class="n">1</i>):
+</span><span id="c1L25" data-n="25">        stay, move = wave[site] / rest[site], rest[site + <i class="n">1</i>] / rest[site]
+</span><span id="c1L26" data-n="26">        gates.append(pt.gates.unitary([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, np.conj(stay), move, <i class="n">0</i>],
+</span><span id="c1L27" data-n="27">                                       [<i class="n">0</i>, -move, stay, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]], site, site + <i class="n">1</i>))
+</span><span id="c1L28" data-n="28">    last_phase = np.diag([<i class="n">1</i>, wave[-<i class="n">1</i>] / rest[-<i class="n">1</i>]])
+</span><span id="c1L29" data-n="29">    <i class="k">return</i> pt.Circuit(gates + [pt.gates.unitary(last_phase, SITES - <i class="n">1</i>)])
+</span><span id="c1L30" data-n="30">
+</span><span id="c1L31" data-n="31">
+</span><span id="c1L32" data-n="32">packet = prepare(np.exp(-(position - START) ** <i class="n">2</i> / (<i class="n">4</i> * WIDTH ** <i class="n">2</i>)))
+</span><span id="c1L33" data-n="33">
+</span><span id="c1L34" data-n="34">
+</span><span id="c1L35" data-n="35"><i class="k">def</i> average(values):
+</span><span id="c1L36" data-n="36">    <i class="s">"""The average of a function of the position after every time step."""</i>
+</span><span id="c1L37" data-n="37">    observable = sum(values[site] * occupation[site] <i class="k">for</i> site <i class="k">in</i> range(SITES))
+</span><span id="c1L38" data-n="38">    evolution = packet.then(
+</span><span id="c1L39" data-n="39">        pt.time_evolution(kinetic + potential, PERIOD, time_step=PERIOD / STEPS, order=<i class="n">4</i>))
+</span><span id="c1L40" data-n="40">    series = pt.expectation(observable, first_site, evolution).time_series(target_error=<i class="n">0.01</i>)
+</span><span id="c1L41" data-n="41">    <i class="k">return</i> series.values[-STEPS - <i class="n">1</i>:]                          <i class="c"># without the gates of `prepare`</i>
+</span><span id="c1L42" data-n="42">
+</span><span id="c1L43" data-n="43">
+</span><span id="c1L44" data-n="44"><i class="k">def</i> center_and_width():
+</span><span id="c1L45" data-n="45">    center = average(position)
+</span><span id="c1L46" data-n="46">    <i class="k">return</i> center, np.sqrt(average(position ** <i class="n">2</i>) - center ** <i class="n">2</i>)
+</span><span id="c1L47" data-n="47">
+</span><span id="c1L48" data-n="48">
+</span><span id="c1L49" data-n="49"><i class="k">def</i> exact(time):
+</span><span id="c1L50" data-n="50">    spreading = np.sin(time) / (<i class="n">2</i> * WIDTH)
+</span><span id="c1L51" data-n="51">    <i class="k">return</i> START * np.cos(time), np.sqrt((WIDTH * np.cos(time)) ** <i class="n">2</i> + spreading ** <i class="n">2</i>)
+</span><span id="c1L52" data-n="52">
+</span><span id="c1L53" data-n="53">
+</span><span id="c1L54" data-n="54"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L55" data-n="55">    centers, widths = center_and_width()
+</span><span id="c1L56" data-n="56">    print(<i class="s">"time     center   exact    width   exact"</i>)
+</span><span id="c1L57" data-n="57">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.125</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1.0</i>):
+</span><span id="c1L58" data-n="58">        step, (center, width) = round(fraction * STEPS), exact(fraction * PERIOD)
+</span><span id="c1L59" data-n="59">        print(<i class="s">f"</i>{fraction:<i class="s">.3f</i>}<i class="s"> T  </i>{centers[step]:<i class="s">6.2f</i>}<i class="s">  </i>{center:<i class="s">6.2f</i>}<i class="s">    </i><i class="s">"</i>
+</span><span id="c1L60" data-n="60">              <i class="s">f"</i>{widths[step]:<i class="s">5.2f</i>}<i class="s">   </i>{width:<i class="s">5.2f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: Anharmonic potential" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><span id="c2L4" data-n="4">SITES, SPACING = <i class="n">45</i>, <i class="n">0.25</i>
+</span><span id="c2L5" data-n="5">START, WIDTH = -<i class="n">2.0</i>, np.sqrt(<i class="n">1</i> / <i class="n">2</i>)
+</span><span id="c2L6" data-n="6">PERIOD, STEPS = <i class="n">2</i> * np.pi, <i class="n">200</i>
+</span><span id="c2L7" data-n="7">
+</span><span id="c2L8" data-n="8">position = SPACING * (np.arange(SITES) - SITES // <i class="n">2</i>)
+</span><span id="c2L9" data-n="9">qubits = pt.Qubits(SITES)
+</span><span id="c2L10" data-n="10">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c2L11" data-n="11">occupation = [(<i class="n">1</i> - z[site]) / <i class="n">2</i> <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="c2L12" data-n="12">first_site = qubits.computational_basis_state([<i class="n">1</i>] + [<i class="n">0</i>] * (SITES - <i class="n">1</i>))
+</span><span id="c2L13" data-n="13">
+</span><span id="c2L14" data-n="14">kinetic = sum(
+</span><span id="c2L15" data-n="15">    weight / (<i class="n">4</i> * SPACING ** <i class="n">2</i>) * (x[i] * x[i + distance] + y[i] * y[i + distance])
+</span><span id="c2L16" data-n="16">    <i class="k">for</i> distance, weight <i class="k">in</i> ((<i class="n">1</i>, -<i class="n">3</i> / <i class="n">2</i>), (<i class="n">2</i>, <i class="n">3</i> / <i class="n">20</i>), (<i class="n">3</i>, -<i class="n">1</i> / <i class="n">90</i>)) <i class="k">for</i> i <i class="k">in</i> range(SITES - distance))
+</span><del>potential = sum(position[i] ** <i class="n">2</i> / <i class="n">2</i> * occupation[i] <i class="k">for</i> i <i class="k">in</i> range(SITES))
+</del><ins id="c2L17" data-n="17">potential = sum((position[i] ** <i class="n">2</i> / <i class="n">2</i> + position[i] ** <i class="n">4</i> / <i class="n">20</i>) * occupation[i] <i class="k">for</i> i <i class="k">in</i> range(SITES))
+</ins><span id="c2L18" data-n="18">
+</span><span id="c2L19" data-n="19">
+</span><span id="c2L20" data-n="20"><i class="k">def</i> prepare(wave):
+</span><span id="c2L21" data-n="21">    <i class="s">"""The circuit that turns a particle on the first site into this wave function."""</i>
+</span><span id="c2L22" data-n="22">    rest = np.sqrt(np.cumsum(abs(wave[::-<i class="n">1</i>]) ** <i class="n">2</i>)[::-<i class="n">1</i>])              <i class="c"># from a site to the end</i>
+</span><span id="c2L23" data-n="23">    gates = []
+</span><span id="c2L24" data-n="24">    <i class="k">for</i> site <i class="k">in</i> range(SITES - <i class="n">1</i>):
+</span><span id="c2L25" data-n="25">        stay, move = wave[site] / rest[site], rest[site + <i class="n">1</i>] / rest[site]
+</span><span id="c2L26" data-n="26">        gates.append(pt.gates.unitary([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, np.conj(stay), move, <i class="n">0</i>],
+</span><span id="c2L27" data-n="27">                                       [<i class="n">0</i>, -move, stay, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]], site, site + <i class="n">1</i>))
+</span><span id="c2L28" data-n="28">    last_phase = np.diag([<i class="n">1</i>, wave[-<i class="n">1</i>] / rest[-<i class="n">1</i>]])
+</span><span id="c2L29" data-n="29">    <i class="k">return</i> pt.Circuit(gates + [pt.gates.unitary(last_phase, SITES - <i class="n">1</i>)])
+</span><span id="c2L30" data-n="30">
+</span><span id="c2L31" data-n="31">
+</span><span id="c2L32" data-n="32">packet = prepare(np.exp(-(position - START) ** <i class="n">2</i> / (<i class="n">4</i> * WIDTH ** <i class="n">2</i>)))
+</span><span id="c2L33" data-n="33">
+</span><span id="c2L34" data-n="34">
+</span><span id="c2L35" data-n="35"><i class="k">def</i> average(values):
+</span><span id="c2L36" data-n="36">    <i class="s">"""The average of a function of the position after every time step."""</i>
+</span><span id="c2L37" data-n="37">    observable = sum(values[site] * occupation[site] <i class="k">for</i> site <i class="k">in</i> range(SITES))
+</span><span id="c2L38" data-n="38">    evolution = packet.then(
+</span><span id="c2L39" data-n="39">        pt.time_evolution(kinetic + potential, PERIOD, time_step=PERIOD / STEPS, order=<i class="n">4</i>))
+</span><span id="c2L40" data-n="40">    series = pt.expectation(observable, first_site, evolution).time_series(target_error=<i class="n">0.01</i>)
+</span><span id="c2L41" data-n="41">    <i class="k">return</i> series.values[-STEPS - <i class="n">1</i>:]                          <i class="c"># without the gates of `prepare`</i>
+</span><span id="c2L42" data-n="42">
+</span><span id="c2L43" data-n="43">
+</span><span id="c2L44" data-n="44"><i class="k">def</i> center_and_width():
+</span><span id="c2L45" data-n="45">    center = average(position)
+</span><span id="c2L46" data-n="46">    <i class="k">return</i> center, np.sqrt(average(position ** <i class="n">2</i>) - center ** <i class="n">2</i>)
+</span><span id="c2L47" data-n="47">
+</span><span id="c2L48" data-n="48">
+</span><span id="c2L49" data-n="49"><i class="k">def</i> exact(time):
+</span><del>    spreading = np.sin(time) / (<i class="n">2</i> * WIDTH)
+</del><del>    <i class="k">return</i> START * np.cos(time), np.sqrt((WIDTH * np.cos(time)) ** <i class="n">2</i> + spreading ** <i class="n">2</i>)
+</del><ins id="c2L50" data-n="50">    place, velocity, steps = START, <i class="n">0.0</i>, <i class="n">2000</i>
+</ins><ins id="c2L51" data-n="51">    <i class="k">for</i> _ <i class="k">in</i> range(steps):
+</ins><ins id="c2L52" data-n="52">        velocity -= (place + place ** <i class="n">3</i> / <i class="n">5</i>) * time / steps / <i class="n">2</i>
+</ins><ins id="c2L53" data-n="53">        place += velocity * time / steps
+</ins><ins id="c2L54" data-n="54">        velocity -= (place + place ** <i class="n">3</i> / <i class="n">5</i>) * time / steps / <i class="n">2</i>
+</ins><ins id="c2L55" data-n="55">    <i class="k">return</i> place, WIDTH
+</ins><span id="c2L56" data-n="56">
+</span><span id="c2L57" data-n="57">
+</span><span id="c2L58" data-n="58"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c2L59" data-n="59">    centers, widths = center_and_width()
+</span><del>    print(<i class="s">"time     center   exact    width   exact"</i>)
+</del><ins id="c2L60" data-n="60">    print(<i class="s">"time     center   class.   width   start"</i>)
+</ins><span id="c2L61" data-n="61">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.125</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1.0</i>):
+</span><span id="c2L62" data-n="62">        step, (center, width) = round(fraction * STEPS), exact(fraction * PERIOD)
+</span><span id="c2L63" data-n="63">        print(<i class="s">f"</i>{fraction:<i class="s">.3f</i>}<i class="s"> T  </i>{centers[step]:<i class="s">6.2f</i>}<i class="s">  </i>{center:<i class="s">6.2f</i>}<i class="s">    </i><i class="s">"</i>
+</span><span id="c2L64" data-n="64">              <i class="s">f"</i>{widths[step]:<i class="s">5.2f</i>}<i class="s">   </i>{width:<i class="s">5.2f</i>}<i class="s">"</i>)
+</span></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">15 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>15 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>15 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">time     center   exact    width   exact
+0.000 T   <a href="#L55" data-to="55" title="Computed in line 55">-2.00</a>   <a href="#L58" data-to="58" title="Computed in line 58">-2.00</a>     <a href="#L55" data-to="55" title="Computed in line 55">0.71</a>    <a href="#L58" data-to="58" title="Computed in line 58">0.71</a>
+0.125 T   <a href="#L55" data-to="55" title="Computed in line 55" tabindex="-1">-1.41</a>   <a href="#L58" data-to="58" title="Computed in line 58" tabindex="-1">-1.41</a>     <a href="#L55" data-to="55" title="Computed in line 55" tabindex="-1">0.71</a>    <a href="#L58" data-to="58" title="Computed in line 58" tabindex="-1">0.71</a>
+0.250 T   <a href="#L55" data-to="55" title="Computed in line 55" tabindex="-1">-0.00</a>   <a href="#L58" data-to="58" title="Computed in line 58" tabindex="-1">-0.00</a>     <a href="#L55" data-to="55" title="Computed in line 55" tabindex="-1">0.71</a>    <a href="#L58" data-to="58" title="Computed in line 58" tabindex="-1">0.71</a>
+0.500 T    <a href="#L55" data-to="55" title="Computed in line 55">2.00</a>    <a href="#L58" data-to="58" title="Computed in line 58">2.00</a>     <a href="#L55" data-to="55" title="Computed in line 55" tabindex="-1">0.71</a>    <a href="#L58" data-to="58" title="Computed in line 58" tabindex="-1">0.71</a>
+1.000 T   <a href="#L55" data-to="55" title="Computed in line 55" tabindex="-1">-2.00</a>   <a href="#L58" data-to="58" title="Computed in line 58" tabindex="-1">-2.00</a>     <a href="#L55" data-to="55" title="Computed in line 55" tabindex="-1">0.71</a>    <a href="#L58" data-to="58" title="Computed in line 58" tabindex="-1">0.71</a></pre><pre class="output" data-version="1" tabindex="0" hidden>time     center   exact    width   exact
+0.000 T   <a href="#c1L55" data-to="55" title="Computed in line 55">-2.00</a>   <a href="#c1L58" data-to="58" title="Computed in line 58">-2.00</a>     <a href="#c1L55" data-to="55" title="Computed in line 55">0.45</a>    <a href="#c1L58" data-to="58" title="Computed in line 58">0.45</a>
+0.125 T   <a href="#c1L55" data-to="55" title="Computed in line 55" tabindex="-1">-1.41</a>   <a href="#c1L58" data-to="58" title="Computed in line 58" tabindex="-1">-1.41</a>     <a href="#c1L55" data-to="55" title="Computed in line 55" tabindex="-1">0.85</a>    <a href="#c1L58" data-to="58" title="Computed in line 58" tabindex="-1">0.85</a>
+0.250 T   <a href="#c1L55" data-to="55" title="Computed in line 55" tabindex="-1">-0.00</a>   <a href="#c1L58" data-to="58" title="Computed in line 58" tabindex="-1">-0.00</a>     <a href="#c1L55" data-to="55" title="Computed in line 55" tabindex="-1">1.11</a>    <a href="#c1L58" data-to="58" title="Computed in line 58" tabindex="-1">1.11</a>
+0.500 T    <a href="#c1L55" data-to="55" title="Computed in line 55">2.00</a>    <a href="#c1L58" data-to="58" title="Computed in line 58">2.00</a>     <a href="#c1L55" data-to="55" title="Computed in line 55" tabindex="-1">0.45</a>    <a href="#c1L58" data-to="58" title="Computed in line 58" tabindex="-1">0.45</a>
+1.000 T   <a href="#c1L55" data-to="55" title="Computed in line 55" tabindex="-1">-2.00</a>   <a href="#c1L58" data-to="58" title="Computed in line 58" tabindex="-1">-2.00</a>     <a href="#c1L55" data-to="55" title="Computed in line 55" tabindex="-1">0.45</a>    <a href="#c1L58" data-to="58" title="Computed in line 58" tabindex="-1">0.45</a></pre><pre class="output" data-version="2" tabindex="0" hidden>time     center   class.   width   start
+0.000 T   <a href="#c2L59" data-to="59" title="Computed in line 59">-2.00</a>   <a href="#c2L62" data-to="62" title="Computed in line 62">-2.00</a>     <a href="#c2L59" data-to="59" title="Computed in line 59">0.71</a>    <a href="#c2L62" data-to="62" title="Computed in line 62">0.71</a>
+0.125 T   <a href="#c2L59" data-to="59" title="Computed in line 59" tabindex="-1">-0.93</a>   <a href="#c2L62" data-to="62" title="Computed in line 62" tabindex="-1">-1.05</a>     <a href="#c2L59" data-to="59" title="Computed in line 59" tabindex="-1">0.45</a>    <a href="#c2L62" data-to="62" title="Computed in line 62" tabindex="-1">0.71</a>
+0.250 T    <a href="#c2L59" data-to="59" title="Computed in line 59">0.97</a>    <a href="#c2L62" data-to="62" title="Computed in line 62">0.76</a>     <a href="#c2L59" data-to="59" title="Computed in line 59" tabindex="-1">0.83</a>    <a href="#c2L62" data-to="62" title="Computed in line 62" tabindex="-1">0.71</a>
+0.500 T    <a href="#c2L59" data-to="59" title="Computed in line 59" tabindex="-1">0.83</a>    <a href="#c2L62" data-to="62" title="Computed in line 62" tabindex="-1">1.32</a>     <a href="#c2L59" data-to="59" title="Computed in line 59" tabindex="-1">0.72</a>    <a href="#c2L62" data-to="62" title="Computed in line 62" tabindex="-1">0.71</a>
+1.000 T    <a href="#c2L59" data-to="59" title="Computed in line 59" tabindex="-1">0.66</a>    <a href="#c2L62" data-to="62" title="Computed in line 62" tabindex="-1">0.13</a>     <a href="#c2L59" data-to="59" title="Computed in line 59" tabindex="-1">1.32</a>    <a href="#c2L62" data-to="62" title="Computed in line 62" tabindex="-1">0.71</a></pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>The exact columns are the textbook result for the continuous oscillator:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mspace width="0.17em"/><mi>cos</mi><mspace width="0.17em"/><mi>t</mi><mo>,</mo><mspace width="2em"/><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>Δ</mi><mi>x</mi><msup><mo stretchy="false" lspace="0" rspace="0">)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><msup><mspace width="0.17em"/><mi>cos</mi><mn>2</mn></msup><mi>t</mi><mo>+</mo><mfrac><mrow><msup><mi>sin</mi><mn>2</mn></msup><mi>t</mi></mrow><mrow><mn>4</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+<p>The first formula is the classical motion and holds for every width. The second one is constant only for <span class="kept"><math><mrow><mi>σ</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math>.</span> Neither of them contains the grid, and all values agree with them to 0.01.</p></section>
+<section><h2 id="variations">Variations</h2>
+<p>A few changed lines turn the program above into one for a related question. Gray lines are from the program above, and the blue lines replace them.
+Every variation was run, and its output is shown.</p>
+<section class="change"><h3 id="squeezed-state">Squeezed state</h3>
+<p>A packet that is narrower than the ground state becomes wider after a quarter of a period, and has its first width again after half a period. The center moves as before.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="5" style="--in: 2">START, WIDTH = -<i class="n">2.0</i>, np.sqrt(<i class="n">1</i> / <i class="n">2</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="5" style="--in: 2">START, WIDTH = -<i class="n">2.0</i>, <i class="n">0.45</i>
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>15 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">time     center   exact    width   exact
+0.000 T   -2.00   -2.00     0.45    0.45
+0.125 T   -1.41   -1.41     0.85    0.85
+0.250 T   -0.00   -0.00     1.11    1.11
+0.500 T    2.00    2.00     0.45    0.45
+1.000 T   -2.00   -2.00     0.45    0.45</pre></section>
+<section class="change"><h3 id="anharmonic-potential">Anharmonic potential</h3>
+<p>With an additional <math><mrow><msup><mi>x</mi><mn>4</mn></msup></mrow></math> the average position no longer follows the classical path, which is now computed from Newton’s equation. The parts of the packet with different energies swing with different periods and lose step.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="17" style="--in: 2">potential = sum(position[i] ** <i class="n">2</i> / <i class="n">2</i> * occupation[i] <i class="k">for</i> i <i class="k">in</i> range(SITES))
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="17" style="--in: 2">potential = sum((position[i] ** <i class="n">2</i> / <i class="n">2</i> + position[i] ** <i class="n">4</i> / <i class="n">20</i>) * occupation[i] <i class="k">for</i> i <i class="k">in</i> range(SITES))
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="50" style="--in: 6">    spreading = np.sin(time) / (<i class="n">2</i> * WIDTH)
+</span><span data-n="51" style="--in: 6">    <i class="k">return</i> START * np.cos(time), np.sqrt((WIDTH * np.cos(time)) ** <i class="n">2</i> + spreading ** <i class="n">2</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="50" style="--in: 6">    place, velocity, steps = START, <i class="n">0.0</i>, <i class="n">2000</i>
+</span><span data-n="51" style="--in: 6">    <i class="k">for</i> _ <i class="k">in</i> range(steps):
+</span><span data-n="52" style="--in: 10">        velocity -= (place + place ** <i class="n">3</i> / <i class="n">5</i>) * time / steps / <i class="n">2</i>
+</span><span data-n="53" style="--in: 10">        place += velocity * time / steps
+</span><span data-n="54" style="--in: 10">        velocity -= (place + place ** <i class="n">3</i> / <i class="n">5</i>) * time / steps / <i class="n">2</i>
+</span><span data-n="55" style="--in: 6">    <i class="k">return</i> place, WIDTH
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="56" style="--in: 6">    print(<i class="s">"time     center   exact    width   exact"</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="60" style="--in: 6">    print(<i class="s">"time     center   class.   width   start"</i>)
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>15 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">time     center   class.   width   start
+0.000 T   -2.00   -2.00     0.71    0.71
+0.125 T   -0.93   -1.05     0.45    0.71
+0.250 T    0.97    0.76     0.83    0.71
+0.500 T    0.83    1.32     0.72    0.71
+1.000 T    0.66    0.13     1.32    0.71</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="particle_in_a_box.html"><span>Previous</span> Particle in a box</a><a href="tunnelling.html"><span>Next</span> Tunnelling through a barrier</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="harmonic_oscillator.md">harmonic_oscillator.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Coherent and squeezed states
+
+The ground state of a harmonic oscillator is pushed aside and released. It swings back and forth like a classical particle and keeps its shape, which makes it a coherent state. This program follows the average position and the width of the packet.
+
+- System: one particle on a line
+- Lattice: chain
+- Evolution: constant Hamiltonian
+- Observable: sum over sites
+- Size: 45 grid points
+- Compared with: exact formula
+
+## Model
+
+With $\hbar = m = \omega = 1$ the Hamiltonian is
+
+$$
+H = \frac{p^2}{2} + \frac{x^2}{2}
+$$
+
+The packet starts at rest at the position $x_0$ with the width $\sigma$. The ground state has the width $\sigma = 1/\sqrt{2}$.
+
+Every point of the grid becomes one qubit, $|1\rangle$ with the particle and $|0\rangle$ without. The kinetic energy becomes hops $(XX + YY)/2$ over up to three points, and the potential multiplies the occupations $(1 - Z)/2$. The gates in `prepare` write the wave function onto the grid.
+
+## Observable
+
+The averages of the position and of its square are sums over the occupations of the grid points $x_i$:
+
+$$
+\langle x \rangle = \sum_i x_i \, \langle n_i \rangle, \qquad \langle x^2 \rangle = \sum_i x_i^2 \, \langle n_i \rangle, \qquad n_i = \frac{1 - Z_i}{2}
+$$
+
+The width of the packet is $\sqrt{\langle x^2 \rangle - \langle x \rangle^2}$.
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.4).
+
+```python
+import numpy as np
+import pathtube as pt
+
+SITES, SPACING = 45, 0.25
+START, WIDTH = -2.0, np.sqrt(1 / 2)
+PERIOD, STEPS = 2 * np.pi, 200
+
+position = SPACING * (np.arange(SITES) - SITES // 2)
+qubits = pt.Qubits(SITES)
+x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+occupation = [(1 - z[site]) / 2 for site in range(SITES)]
+first_site = qubits.computational_basis_state([1] + [0] * (SITES - 1))
+
+kinetic = sum(
+    weight / (4 * SPACING ** 2) * (x[i] * x[i + distance] + y[i] * y[i + distance])
+    for distance, weight in ((1, -3 / 2), (2, 3 / 20), (3, -1 / 90)) for i in range(SITES - distance))
+potential = sum(position[i] ** 2 / 2 * occupation[i] for i in range(SITES))
+
+
+def prepare(wave):
+    """The circuit that turns a particle on the first site into this wave function."""
+    rest = np.sqrt(np.cumsum(abs(wave[::-1]) ** 2)[::-1])              # from a site to the end
+    gates = []
+    for site in range(SITES - 1):
+        stay, move = wave[site] / rest[site], rest[site + 1] / rest[site]
+        gates.append(pt.gates.unitary([[1, 0, 0, 0], [0, np.conj(stay), move, 0],
+                                       [0, -move, stay, 0], [0, 0, 0, 1]], site, site + 1))
+    last_phase = np.diag([1, wave[-1] / rest[-1]])
+    return pt.Circuit(gates + [pt.gates.unitary(last_phase, SITES - 1)])
+
+
+packet = prepare(np.exp(-(position - START) ** 2 / (4 * WIDTH ** 2)))
+
+
+def average(values):
+    """The average of a function of the position after every time step."""
+    observable = sum(values[site] * occupation[site] for site in range(SITES))
+    evolution = packet.then(
+        pt.time_evolution(kinetic + potential, PERIOD, time_step=PERIOD / STEPS, order=4))
+    series = pt.expectation(observable, first_site, evolution).time_series(target_error=0.01)
+    return series.values[-STEPS - 1:]                          # without the gates of `prepare`
+
+
+def center_and_width():
+    center = average(position)
+    return center, np.sqrt(average(position ** 2) - center ** 2)
+
+
+def exact(time):
+    spreading = np.sin(time) / (2 * WIDTH)
+    return START * np.cos(time), np.sqrt((WIDTH * np.cos(time)) ** 2 + spreading ** 2)
+
+
+if __name__ == "__main__":
+    centers, widths = center_and_width()
+    print("time     center   exact    width   exact")
+    for fraction in (0.0, 0.125, 0.25, 0.5, 1.0):
+        step, (center, width) = round(fraction * STEPS), exact(fraction * PERIOD)
+        print(f"{fraction:.3f} T  {centers[step]:6.2f}  {center:6.2f}    "
+              f"{widths[step]:5.2f}   {width:5.2f}")
+```
+
+## Output
+
+Printed by this program in 15 s on a CPU.
+
+```text
+time     center   exact    width   exact
+0.000 T   -2.00   -2.00     0.71    0.71
+0.125 T   -1.41   -1.41     0.71    0.71
+0.250 T   -0.00   -0.00     0.71    0.71
+0.500 T    2.00    2.00     0.71    0.71
+1.000 T   -2.00   -2.00     0.71    0.71
+```
+
+## Why the result is right
+
+The exact columns are the textbook result for the continuous oscillator:
+
+$$
+\langle x \rangle = x_0 \cos t, \qquad (\Delta x)^2 = \sigma^2 \cos^2 t + \frac{\sin^2 t}{4 \sigma^2}
+$$
+
+The first formula is the classical motion and holds for every width. The second one is constant only for $\sigma = 1/\sqrt{2}$. Neither of them contains the grid, and all values agree with them to 0.01.
+
+## Variations
+
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
+
+### Squeezed state
+
+A packet that is narrower than the ground state becomes wider after a quarter of a period, and has its first width again after half a period. The center moves as before.
+
+```diff
+-START, WIDTH = -2.0, np.sqrt(1 / 2)
++START, WIDTH = -2.0, 0.45
+```
+
+Output (15 s):
+
+```text
+time     center   exact    width   exact
+0.000 T   -2.00   -2.00     0.45    0.45
+0.125 T   -1.41   -1.41     0.85    0.85
+0.250 T   -0.00   -0.00     1.11    1.11
+0.500 T    2.00    2.00     0.45    0.45
+1.000 T   -2.00   -2.00     0.45    0.45
+```
+
+### Anharmonic potential
+
+With an additional $x^4$ the average position no longer follows the classical path, which is now computed from Newton's equation. The parts of the packet with different energies swing with different periods and lose step.
+
+```diff
+-potential = sum(position[i] ** 2 / 2 * occupation[i] for i in range(SITES))
++potential = sum((position[i] ** 2 / 2 + position[i] ** 4 / 20) * occupation[i] for i in range(SITES))
+
+-    spreading = np.sin(time) / (2 * WIDTH)
+-    return START * np.cos(time), np.sqrt((WIDTH * np.cos(time)) ** 2 + spreading ** 2)
++    place, velocity, steps = START, 0.0, 2000
++    for _ in range(steps):
++        velocity -= (place + place ** 3 / 5) * time / steps / 2
++        place += velocity * time / steps
++        velocity -= (place + place ** 3 / 5) * time / steps / 2
++    return place, WIDTH
+
+-    print("time     center   exact    width   exact")
++    print("time     center   class.   width   start")
+```
+
+Output (15 s):
+
+```text
+time     center   class.   width   start
+0.000 T   -2.00   -2.00     0.71    0.71
+0.125 T   -0.93   -1.05     0.45    0.71
+0.250 T    0.97    0.76     0.83    0.71
+0.500 T    0.83    1.32     0.72    0.71
+1.000 T    0.66    0.13     1.32    0.71
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#squeezed-state">Squeezed state</a></li><li class="depth2"><a href="#anharmonic-potential">Anharmonic potential</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/harmonic_oscillator.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

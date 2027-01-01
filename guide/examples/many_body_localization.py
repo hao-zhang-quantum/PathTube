@@ -21,17 +21,20 @@ In 2015 cold atoms showed it for the first time: they began on every second site
 disappear. This program follows five interacting fermions with spin on ten sites."""
 
 # %% Model
-# The atoms have two spin states, hop between neighbouring sites and repel each other if both spin states are on the same site. A second lattice whose period does not fit to the
-# first one plays the part of the disorder:
+# The atoms have two spin states, hop between neighbouring sites and repel each other if both spin states are on the same site. A second lattice whose
+# period does not fit to the first one plays the part of the disorder:
 #
 #     H = -J \sum_{i, \sigma} \left( c^\dagger_{i\sigma} c_{i+1,\sigma} + \text{h.c.} \right) + \Delta \sum_{i, \sigma} \cos(2\pi\beta i) \, n_{i\sigma} + U \sum_i n_{i\uparrow} n_{i\downarrow}
 #
-# Here $\beta = 532/738$ is the ratio of the two wavelengths in the experiment. The measured value is the imbalance of the atoms on even and odd sites:
+# Here $\beta = 532/738$ is the ratio of the two wavelengths in the experiment.
 #
-#     I = \frac{N_\text{even} - N_\text{odd}}{N_\text{even} + N_\text{odd}}
+# In one dimension fermions become spins through the transformation of Jordan and Wigner. The two spin states form two chains of qubits, an atom is a
+# qubit in $|1\rangle$, and the repulsion couples the two chains like the rungs of a ladder.
+
+# %% Observable
+# The measured value is the imbalance between the atoms on even and on odd sites. There are five atoms:
 #
-# In one dimension fermions become spins through the transformation of Jordan and Wigner. The two spin states form two chains of qubits, an atom is a qubit in $|1\rangle$, and
-# the repulsion couples the two chains like the rungs of a ladder.
+#     I = \frac{N_\text{even} - N_\text{odd}}{N_\text{even} + N_\text{odd}} = \frac{1}{5} \sum_i (-1)^i \left( \langle n_{i\uparrow} \rangle + \langle n_{i\downarrow} \rangle \right), \qquad n = \frac{1 - Z}{2}
 
 # %% Program
 from itertools import combinations

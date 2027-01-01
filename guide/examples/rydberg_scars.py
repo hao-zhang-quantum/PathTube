@@ -21,14 +21,21 @@ experiment with 51 atoms found lasting oscillations when every second atom was e
 many-body scar. This program follows the chain through two returns."""
 
 # %% Model
-# The laser drives every atom between the ground state $|0\rangle$ and the Rydberg state $|1\rangle$ with the Rabi frequency $\Omega$, and atoms in the Rydberg state repel each other:
+# The laser drives every atom between the ground state $|0\rangle$ and the Rydberg state $|1\rangle$ with the Rabi frequency $\Omega$, and atoms in
+# the Rydberg state repel each other:
 #
 #     H = \frac{\Omega}{2} \sum_i X_i + \sum_{i<j} \frac{V}{|i-j|^6} \, n_i n_j, \qquad n_i = \frac{1 - Z_i}{2}
 #
-# In the experiment $V = 2\pi \times 24$ MHz between neighbours and $\Omega = 2\pi \times 2$ MHz, so that $V = 12\,\Omega$. The program keeps the couplings up to the third neighbour, and the next one is only $0.003\,\Omega$. Two neighbours can then hardly be excited together, which is called
+# In the experiment $V = 2\pi \times 24$ MHz between neighbours and $\Omega = 2\pi \times 2$ MHz, so that $V = 12\,\Omega$. The program keeps the
+# couplings up to the third neighbour, and the next one is only $0.003\,\Omega$. Two neighbours can then hardly be excited together, which is called
 # the blockade.
 #
-# The measured value is the share of neighbours in the same state. It is 0 if every second atom is excited, and time is given in Rabi periods $2\pi/\Omega$.
+# The time is given in Rabi periods $2\pi/\Omega$.
+
+# %% Observable
+# The measured value is the share of neighbours in the same state among the $N = 11$ atoms. It is 0 if every second atom is excited:
+#
+#     S = \frac{1}{N - 1} \sum_i \frac{1 + \langle Z_i Z_{i+1} \rangle}{2}
 
 # %% Program
 import numpy as np

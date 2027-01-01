@@ -1,5 +1,5 @@
 {
- "package": "63666559be5200ff",
+ "package": "7cf6822f71141ccd",
  "program": {
   "fingerprint": "d133967ec2cb2176",
   "output": "time    kagome                triangular\n0.25    0.9321 ± 0.0001       0.9013 ± 0.0022\n0.50    0.7551 ± 0.0009       0.6657 ± 0.0087\n0.75    0.5319 ± 0.0055       0.4207 ± 0.0071",
@@ -89,7 +89,7 @@
     30
    ]
   ],
-  "seconds": 74.6
+  "seconds": 36.6
  },
  "changes": [
   {
@@ -181,7 +181,7 @@
      29
     ]
    ],
-   "seconds": 2.7
+   "seconds": 2.6
   },
   {
    "fingerprint": "d2e2aabfd300da9f",
@@ -272,7 +272,7 @@
      30
     ]
    ],
-   "seconds": 4.6
+   "seconds": 3.1
   }
  ],
  "test": {

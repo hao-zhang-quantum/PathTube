@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larmor precession | PathTube</title>
+<meta name="description" content="A spin in a magnetic field turns around the direction of the field at a frequency that does not depend on the angle between them.">
+<link rel="alternate" type="text/markdown" href="larmor_precession.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.4</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><h3>One particle in space</h3><ul><li><a href="wave_packet.html">Free wave packet</a></li><li><a href="particle_in_a_box.html">Particle in a box</a></li><li><a href="harmonic_oscillator.html">Coherent and squeezed states</a></li><li><a href="tunnelling.html">Tunnelling through a barrier</a></li><li><a href="double_well.html">Double well</a></li><li><a href="aharonov_bohm_ring.html">Aharonov-Bohm ring</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h3>Spins and few-level systems</h3><ul><li><a href="larmor_precession.html" aria-current="page">Larmor precession</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#field-in-another-direction">Field in another direction</a></li><li class="depth2"><a href="#field-that-is-switched-on-slowly">Field that is switched on slowly</a></li></ul></li><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="two_spin_exchange.html">Exchange between two spins</a></li><li><a href="neutrino_oscillations.html">Neutrino oscillations</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li></ul><h3>Changing fields, decay and measurement</h3><ul><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="berry_phase.html">Adiabatic turning and the Berry phase</a></li><li><a href="golden_rule.html">Decay and the golden rule</a></li><li><a href="zeno_effect.html">Quantum Zeno effect</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.4</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Basics</p><h1>Larmor precession</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">A spin that points at an angle to a magnetic field does not align with it. It turns around the direction of the field at the Larmor frequency, and its component along the field stays the same. This program computes all three components and compares them with the motion of a classical magnetic moment.</p>
+<dl class="facts"><div><dt>Size</dt><dd>1 spin</dd></div><div><dt>Run time</dt><dd>less than 1 s</dd></div><div><dt>Compared with</dt><dd>exact formula</dd></div><div><dt>Evolution</dt><dd>constant Hamiltonian</dd></div><div><dt>Observable</dt><dd>single site</dd></div></dl>
+<figure id="figure" data-figure="larmor_precession">
+<div class="control"><label for="setting">Angle</label><input type="range" id="setting" min="0" max="4" value="1" aria-valuetext="α = 60°">
+<output for="setting"><math><mrow><mi>α</mi><mo>=</mo><mn>60</mn><mo>°</mo></mrow></math></output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the Sx, time Bt to the right and angle αto the field (degrees) upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGEAAAATCAMAAAC3MpNbAAADAFBMVEUfQ4ogRYwgRo0gSI8gSZEhSpMhTJUhTZYhT5giUJoiUpwiU54iVaAiVqEjV6MjWaUjWqcjXKkjXaskX6wkYK4kYrAkY7IlZbQlZrUmaLcmabkma7snbL0nbr4ob8ApccIpcsMqdMUrdccrd8gsecoteswufM0vfc8xf9AygNEzgtM1hNQ2hdU4h9c5iNg7itk9i9o+jdtAj9xCkN1Ekt5Gk99HleBJluFLmOJNmeNPm+RRneVTnuVVoOZXoedZo+hbpOhdpulfp+piqepkqutmrOxorexqr+1ssO1vsu5xs+5zte91tu93t/B6ufB8uvF+vPGAvfKDv/KFwPOHwfOKw/SMxPSOxvWRx/WTyPWWyvaYy/abzPadzvegz/ei0Pel0ven0/iq1Pis1fiv1/ix2Pi02fi32vi53Pm83fm/3vnB3/nE4fnG4vnJ4/nM5PnO5fnR5/nU6PnW6fnZ6vnc6/ne7Pnh7fjj7/jm8Pjp8fjr8vju8/jx9Pjz9vj29/j39fL38+/38uz38On27+b27eP27OD26t316dr159f15tT05ND048304crz4Mfz3sTz3cHz277y2rvy2Ljx17Xx1bLx06/w0qzw0Knwz6bvzaPvy6Duyp3uyJruxpftxZTtw5HswY/swIzrvonrvIbqu4TquYHpt3/ptXzotHrosnfnsHXnrnLmrHDmqm7lqWvlp2nkpWfko2TjoWLjn2DinV7inFvhmlnhmFfgllXglFPfklHekE/ej03djUvci0nciUfbh0XahUPZg0HYgkDXgD7WfjzVfDrUejnTeTfSdzXRdTTQdDLOcjHNcC/Mby7KbSzJayvIairGaCnFZyjDZSfBZCbAYiW+YSW9YCS7XiO6XSK4WyK2WiG1WSGzVyCxViCwVR+uUx+sUh6rUR6pUB6nTh2mTR2kTB2iShyhSRyfSBydRxycRRuaRBuYQxuWQhuVQRuTPxqRPhqQPRqOPBqMOxqLORmJOBmHNxmGNhmENRiCMxiBMhh/MRfN0db75qjPAAACCUlEQVR42mOopzVgmDp1yuRJE/p7utpbm+prKstLivLzcrKzMjMzs7Jz8vKLSsora+qbWtu7evonTJo8ZSrJ6hlWrVq5fOnCeTOnTuhqra8syctMTYiNDA8NCQkJDY+MTUjNzCuprG/tmjB15ryFS5evXEWyeoZ9+/bs2rZxzbL50/vb68vz0+Mjgnw9XJwcHBycXDx8gyLi0/PL69v7p89ftmbjtl179pGsnuHihXOnjh3YuXHFvCld9SVZCWG+rnYWJgZ6unoGJhZ2rr5hCVkl9V1T5q3YuPPAsVPnLpCsnuHB/bs3L585smvDkhk99UVpUX4uVkbaqorycvKKqtpGVi5+UWlF9T0zlmzYdeTM5Zt375OsnuHtm5dP7107e2jbytm99YXJoR42hhoKkqJCgkKikgoahjYeocmF9b2zV247dPbavacv35CsnuHb109vn927fGL32nn99fkJgc5m2goSgjycHJw8ghIK2mbOgQn59f3z1u4+cfnes7efvpKsnuHP7x+fXz+6fnrf+vlAHfH+DsbqMsLcbMxMzGzcwjLqxg7+8UAd89fvO3390evPP36TrJ7h399fX94+uXlm34YFE+rz4vwcjFSlBLlYGBkYWbgEpVSNHPzi8uonLNiw78zNJ2+//PpLsno6+IH28UD7tET7/ED7PE37con2ZSvt6wea13EAbvaYJEFLR6EAAAAASUVORK5CYII=" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGEAAAATCAMAAAC3MpNbAAADAFBMVEWZ2/+Y2f+W1/+U1v+S1P6Q0/6O0f2Mz/2KzvyIzPyGy/uEyfqCx/qAxvl+xPh8w/h6wfd4v/d3vvZ1vPVzu/RxufRvt/NttvJrtPFps/FosfBmr+9kru5irO1gquxfqetdp+pbpulapOhYoudWoeZVn+VTneRSnONQmuFPmeBOl99Mld1LlNxKktpJkNhIj9dHjdVGjNRFitJEiNBDh89Chc1BhMtAgslAgMg/f8Y+fcQ9fMI9esA8eb87d707drs6dLk6crc5cbU4b7M4brE3bK83a602aqs2aKk1Z6c1ZaU0ZKM0YqE0YZ8zX5wzXpoyXZgyW5YxWpQxWZIxV5AwVo0wVYsvU4kvUocvUYQuUIIuToAuTX0tTHstS3gtSnYsSHQsR3EsRm8sRWwsRGorQ2grQmUrQGMrP2AqPl4qPVsqPFkqO1YpOlQpOVIpOE8pN00pNkooNUgoM0YoMkMoMUEnMD4nLzwnLjonLTcmLDUmKzMmKjAlKS4lKCwlJykrJyQtJyQvKCQxKSQzKSQ1KiQ4KyQ6KyQ8LCQ+LCRALSVCLiVELiVHLyVJMCVLMCVNMSVPMSVRMiRTMyRWMyRYNCRaNSRcNSReNiRgNiRiNyRlOCRnOCRpOSRrOiRtOyRvOyRxPCRzPSR1PiR3PiR6PyR8QCR+QSSAQiSCQyWERCWGRSWIRiWKRyWLSCWNSSaPSiaRSyaTTCaVTSeXTyeZUCebUSedUiifUyihVCiiVimkVymmWCmoWSqqWyqsXCutXSuvXyyxYCyzYS20Yy22ZC64ZS+6Zy+7aDC9ajG/azHAbTLCbjPEcDTFcTXHczbIdDfKdjjMeDnNeTrOezvQfD3Rfj7TgD/UgkHVg0LWhUTYh0XZiUfai0nbjErcjkzdkE7ekk/flFHgllPhl1XimVbjm1jknVrln1zmoV3mo1/npWHop2PpqWXqqmfqrGnrrmrssGztsm7ttHDutnLvuHTwunbwvHjxvnnywHvywn3zw3/0xYH0x4P1yYRcYmuiFPlAAAACCUlEQVR42mOopzVgmDp1yuRJE/p7utpbm+prKstLivLzcrKzMjMzs7Jz8vKLSsora+qbWtu7evonTJo8ZSrJ6hlWrVq5fOnCeTOnTuhqra8syctMTYiNDA8NCQkJDY+MTUjNzCuprG/tmjB15ryFS5evXEWyeoZ9+/bs2rZxzbL50/vb68vz0+Mjgnw9XJwcHBycXDx8gyLi0/PL69v7p89ftmbjtl179pGsnuHihXOnjh3YuXHFvCld9SVZCWG+rnYWJgZ6unoGJhZ2rr5hCVkl9V1T5q3YuPPAsVPnLpCsnuHB/bs3L585smvDkhk99UVpUX4uVkbaqorycvKKqtpGVi5+UWlF9T0zlmzYdeTM5Zt375OsnuHtm5dP7107e2jbytm99YXJoR42hhoKkqJCgkKikgoahjYeocmF9b2zV247dPbavacv35CsnuHb109vn927fGL32nn99fkJgc5m2goSgjycHJw8ghIK2mbOgQn59f3z1u4+cfnes7efvpKsnuHP7x+fXz+6fnrf+vlAHfH+DsbqMsLcbMxMzGzcwjLqxg7+8UAd89fvO3390evPP36TrJ7h399fX94+uXlm34YFE+rz4vwcjFSlBLlYGBkYWbgEpVSNHPzi8uonLNiw78zNJ2+//PpLsno6+IH28UD7tET7/ED7PE37con2ZSvt6wea13EAbvaYJEFLR6EAAAAASUVORK5CYII=" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><path class="guide" data-position="" d="M50 177.3h300"/><rect class="axis" x="50" y="26" width="300" height="230"/><text x="51.5" y="272" text-anchor="middle">0</text><text x="98.8" y="272" text-anchor="middle">2</text><text x="146.1" y="272" text-anchor="middle">4</text><text x="193.3" y="272" text-anchor="middle">6</text><text x="240.6" y="272" text-anchor="middle">8</text><text x="287.8" y="272" text-anchor="middle">10</text><text x="335.1" y="272" text-anchor="middle">12</text><text x="44" y="249.9" dy="0.35em" text-anchor="end">0</text><text x="44" y="195.5" dy="0.35em" text-anchor="end">45</text><text x="44" y="141.0" dy="0.35em" text-anchor="end">90</text><text x="44" y="86.5" dy="0.35em" text-anchor="end">135</text><text x="44" y="32.1" dy="0.35em" text-anchor="end">180</text><path class="axis" d="M51.5 256v-5M51.5 26v5M98.8 256v-5M98.8 26v5M146.1 256v-5M146.1 26v5M193.3 256v-5M193.3 26v5M240.6 256v-5M240.6 26v5M287.8 256v-5M287.8 26v5M335.1 256v-5M335.1 26v5M50 249.9h5M350 249.9h-5M50 195.5h5M350 195.5h-5M50 141.0h5M350 141.0h-5M50 86.5h5M350 86.5h-5M50 32.1h5M350 32.1h-5"/><text class="label" x="200.0" y="291" text-anchor="middle">time <tspan font-style="italic">B</tspan><tspan font-style="italic">t</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">angle <tspan font-style="italic">α</tspan> to the field (degrees)</text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUfQ4ogRYwgRo0gSI8gSZEhSpMhTJUhTZYhT5giUJoiUpwiU54iVaAiVqEjV6MjWaUjWqcjXKkjXaskX6wkYK4kYrAkY7IlZbQlZrUmaLcmabkma7snbL0nbr4ob8ApccIpcsMqdMUrdccrd8gsecoteswufM0vfc8xf9AygNEzgtM1hNQ2hdU4h9c5iNg7itk9i9o+jdtAj9xCkN1Ekt5Gk99HleBJluFLmOJNmeNPm+RRneVTnuVVoOZXoedZo+hbpOhdpulfp+piqepkqutmrOxorexqr+1ssO1vsu5xs+5zte91tu93t/B6ufB8uvF+vPGAvfKDv/KFwPOHwfOKw/SMxPSOxvWRx/WTyPWWyvaYy/abzPadzvegz/ei0Pel0ven0/iq1Pis1fiv1/ix2Pi02fi32vi53Pm83fm/3vnB3/nE4fnG4vnJ4/nM5PnO5fnR5/nU6PnW6fnZ6vnc6/ne7Pnh7fjj7/jm8Pjp8fjr8vju8/jx9Pjz9vj29/j39fL38+/38uz38On27+b27eP27OD26t316dr159f15tT05ND048304crz4Mfz3sTz3cHz277y2rvy2Ljx17Xx1bLx06/w0qzw0Knwz6bvzaPvy6Duyp3uyJruxpftxZTtw5HswY/swIzrvonrvIbqu4TquYHpt3/ptXzotHrosnfnsHXnrnLmrHDmqm7lqWvlp2nkpWfko2TjoWLjn2DinV7inFvhmlnhmFfgllXglFPfklHekE/ej03djUvci0nciUfbh0XahUPZg0HYgkDXgD7WfjzVfDrUejnTeTfSdzXRdTTQdDLOcjHNcC/Mby7KbSzJayvIairGaCnFZyjDZSfBZCbAYiW+YSW9YCS7XiO6XSK4WyK2WiG1WSGzVyCxViCwVR+uUx+sUh6rUR6pUB6nTh2mTR2kTB2iShyhSRyfSBydRxycRRuaRBuYQxuWQhuVQRuTPxqRPhqQPRqOPBqMOxqLORmJOBmHNxmGNhmENRiCMxiBMhh/MRfN0db75qjPAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEWZ2/+Y2f+W1/+U1v+S1P6Q0/6O0f2Mz/2KzvyIzPyGy/uEyfqCx/qAxvl+xPh8w/h6wfd4v/d3vvZ1vPVzu/RxufRvt/NttvJrtPFps/FosfBmr+9kru5irO1gquxfqetdp+pbpulapOhYoudWoeZVn+VTneRSnONQmuFPmeBOl99Mld1LlNxKktpJkNhIj9dHjdVGjNRFitJEiNBDh89Chc1BhMtAgslAgMg/f8Y+fcQ9fMI9esA8eb87d707drs6dLk6crc5cbU4b7M4brE3bK83a602aqs2aKk1Z6c1ZaU0ZKM0YqE0YZ8zX5wzXpoyXZgyW5YxWpQxWZIxV5AwVo0wVYsvU4kvUocvUYQuUIIuToAuTX0tTHstS3gtSnYsSHQsR3EsRm8sRWwsRGorQ2grQmUrQGMrP2AqPl4qPVsqPFkqO1YpOlQpOVIpOE8pN00pNkooNUgoM0YoMkMoMUEnMD4nLzwnLjonLTcmLDUmKzMmKjAlKS4lKCwlJykrJyQtJyQvKCQxKSQzKSQ1KiQ4KyQ6KyQ8LCQ+LCRALSVCLiVELiVHLyVJMCVLMCVNMSVPMSVRMiRTMyRWMyRYNCRaNSRcNSReNiRgNiRiNyRlOCRnOCRpOSRrOiRtOyRvOyRxPCRzPSR1PiR3PiR6PyR8QCR+QSSAQiSCQyWERCWGRSWIRiWKRyWLSCWNSSaPSiaRSyaTTCaVTSeXTyeZUCebUSedUiifUyihVCiiVimkVymmWCmoWSqqWyqsXCutXSuvXyyxYCyzYS20Yy22ZC64ZS+6Zy+7aDC9ajG/azHAbTLCbjPEcDTFcTXHczbIdDfKdjjMeDnNeTrOezvQfD3Rfj7TgD/UgkHVg0LWhUTYh0XZiUfai0nbjErcjkzdkE7ekk/flFHgllPhl1XimVbjm1jknVrln1zmoV3mo1/npWHop2PpqWXqqmfqrGnrrmrssGztsm7ttHDutnLvuHTwunbwvHjxvnnywHvywn3zw3/0xYH0x4P1yYRcYmuiFPlAAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">−0.5</text><path class="axis" d="M373 198.0h-4"/><text x="378" y="198.0" dy="0.35em">−0.25</text><path class="axis" d="M373 141.0h-4"/><text x="378" y="141.0" dy="0.35em">0</text><path class="axis" d="M373 84.0h-4"/><text x="378" y="84.0" dy="0.35em">0.25</text><path class="axis" d="M373 26.0h-4"/><text x="378" y="26.0" dy="0.35em">0.5</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle"><tspan font-style="italic">S</tspan><tspan font-size="75%" dy="3"><tspan font-style="italic">x</tspan></tspan></text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Sx against time Bt: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="63.0" y="26" width="357.0" height="230"/><text x="63.0" y="272" text-anchor="middle">0</text><text x="119.8" y="272" text-anchor="middle">2</text><text x="176.6" y="272" text-anchor="middle">4</text><text x="233.5" y="272" text-anchor="middle">6</text><text x="290.3" y="272" text-anchor="middle">8</text><text x="347.1" y="272" text-anchor="middle">10</text><text x="403.9" y="272" text-anchor="middle">12</text><text x="57.0" y="245.5" dy="0.35em" text-anchor="end">−0.5</text><text x="57.0" y="193.3" dy="0.35em" text-anchor="end">−0.25</text><text x="57.0" y="141.0" dy="0.35em" text-anchor="end">0</text><text x="57.0" y="88.7" dy="0.35em" text-anchor="end">0.25</text><text x="57.0" y="36.5" dy="0.35em" text-anchor="end">0.5</text><path class="axis" d="M63.0 256v-5M63.0 26v5M119.8 256v-5M119.8 26v5M176.6 256v-5M176.6 26v5M233.5 256v-5M233.5 26v5M290.3 256v-5M290.3 26v5M347.1 256v-5M347.1 26v5M403.9 256v-5M403.9 26v5M63.0 245.5h5M420.0 245.5h-5M63.0 193.3h5M420.0 193.3h-5M63.0 141.0h5M420.0 141.0h-5M63.0 88.7h5M420.0 88.7h-5M63.0 36.5h5M420.0 36.5h-5"/><text class="label" x="241.5" y="291" text-anchor="middle">time <tspan font-style="italic">B</tspan><tspan font-style="italic">t</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle"><tspan font-style="italic">S</tspan><tspan font-size="75%" dy="3"><tspan font-style="italic">x</tspan></tspan></text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M60.0 47.5h6v6h-6zM71.2 54.4h6v6h-6zM82.3 74.0h6v6h-6zM93.5 103.4h6v6h-6zM104.6 138.0h6v6h-6zM115.8 172.6h6v6h-6zM126.9 202.0h6v6h-6zM138.1 221.6h6v6h-6zM149.3 228.5h6v6h-6zM160.4 221.6h6v6h-6zM171.6 202.0h6v6h-6zM182.7 172.6h6v6h-6zM193.9 138.0h6v6h-6zM205.0 103.4h6v6h-6zM216.2 74.0h6v6h-6zM227.3 54.4h6v6h-6zM238.5 47.5h6v6h-6zM249.7 54.4h6v6h-6zM260.8 74.0h6v6h-6zM272.0 103.4h6v6h-6zM283.1 138.0h6v6h-6zM294.3 172.6h6v6h-6zM305.4 202.0h6v6h-6zM316.6 221.6h6v6h-6zM327.8 228.5h6v6h-6zM338.9 221.6h6v6h-6zM350.1 202.0h6v6h-6zM361.2 172.6h6v6h-6zM372.4 138.0h6v6h-6zM383.5 103.4h6v6h-6zM394.7 74.0h6v6h-6zM405.8 54.4h6v6h-6zM417.0 47.5h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M63.0 50.5L64.5 50.6L66.0 51.0L67.5 51.6L69.0 52.4L70.4 53.5L71.9 54.9L73.4 56.5L74.9 58.3L76.4 60.3L77.9 62.6L79.4 65.1L80.9 67.8L82.3 70.6L83.8 73.7L85.3 77.0L86.8 80.4L88.3 84.0L89.8 87.8L91.3 91.7L92.8 95.7L94.2 99.9L95.7 104.2L97.2 108.6L98.7 113.0L100.2 117.6L101.7 122.2L103.2 126.8L104.7 131.5L106.1 136.3L107.6 141.0L109.1 145.7L110.6 150.5L112.1 155.2L113.6 159.8L115.1 164.4L116.6 169.0L118.0 173.4L119.5 177.8L121.0 182.1L122.5 186.3L124.0 190.3L125.5 194.2L127.0 198.0L128.5 201.6L129.9 205.0L131.4 208.3L132.9 211.4L134.4 214.2L135.9 216.9L137.4 219.4L138.9 221.7L140.4 223.7L141.8 225.5L143.3 227.1L144.8 228.5L146.3 229.6L147.8 230.4L149.3 231.0L150.8 231.4L152.3 231.5L153.7 231.4L155.2 231.0L156.7 230.4L158.2 229.6L159.7 228.5L161.2 227.1L162.7 225.5L164.2 223.7L165.6 221.7L167.1 219.4L168.6 216.9L170.1 214.2L171.6 211.4L173.1 208.3L174.6 205.0L176.1 201.6L177.5 198.0L179.0 194.2L180.5 190.3L182.0 186.3L183.5 182.1L185.0 177.8L186.5 173.4L188.0 169.0L189.4 164.4L190.9 159.8L192.4 155.2L193.9 150.5L195.4 145.7L196.9 141.0L198.4 136.3L199.9 131.5L201.3 126.8L202.8 122.2L204.3 117.6L205.8 113.0L207.3 108.6L208.8 104.2L210.3 99.9L211.8 95.7L213.2 91.7L214.7 87.8L216.2 84.0L217.7 80.4L219.2 77.0L220.7 73.7L222.2 70.6L223.7 67.8L225.1 65.1L226.6 62.6L228.1 60.3L229.6 58.3L231.1 56.5L232.6 54.9L234.1 53.5L235.6 52.4L237.0 51.6L238.5 51.0L240.0 50.6L241.5 50.5L243.0 50.6L244.5 51.0L246.0 51.6L247.5 52.4L248.9 53.5L250.4 54.9L251.9 56.5L253.4 58.3L254.9 60.3L256.4 62.6L257.9 65.1L259.4 67.8L260.8 70.6L262.3 73.7L263.8 77.0L265.3 80.4L266.8 84.0L268.3 87.8L269.8 91.7L271.3 95.7L272.7 99.9L274.2 104.2L275.7 108.6L277.2 113.0L278.7 117.6L280.2 122.2L281.7 126.8L283.2 131.5L284.6 136.3L286.1 141.0L287.6 145.7L289.1 150.5L290.6 155.2L292.1 159.8L293.6 164.4L295.1 169.0L296.5 173.4L298.0 177.8L299.5 182.1L301.0 186.3L302.5 190.3L304.0 194.2L305.5 198.0L307.0 201.6L308.4 205.0L309.9 208.3L311.4 211.4L312.9 214.2L314.4 216.9L315.9 219.4L317.4 221.7L318.9 223.7L320.3 225.5L321.8 227.1L323.3 228.5L324.8 229.6L326.3 230.4L327.8 231.0L329.3 231.4L330.8 231.5L332.2 231.4L333.7 231.0L335.2 230.4L336.7 229.6L338.2 228.5L339.7 227.1L341.2 225.5L342.7 223.7L344.1 221.7L345.6 219.4L347.1 216.9L348.6 214.2L350.1 211.4L351.6 208.3L353.1 205.0L354.5 201.6L356.0 198.0L357.5 194.2L359.0 190.3L360.5 186.3L362.0 182.1L363.5 177.8L365.0 173.4L366.4 169.0L367.9 164.4L369.4 159.8L370.9 155.2L372.4 150.5L373.9 145.7L375.4 141.0L376.9 136.3L378.3 131.5L379.8 126.8L381.3 122.2L382.8 117.6L384.3 113.0L385.8 108.6L387.3 104.2L388.8 99.9L390.2 95.7L391.7 91.7L393.2 87.8L394.7 84.0L396.2 80.4L397.7 77.0L399.2 73.7L400.7 70.6L402.1 67.8L403.6 65.1L405.1 62.6L406.6 60.3L408.1 58.3L409.6 56.5L411.1 54.9L412.6 53.5L414.0 52.4L415.5 51.6L417.0 51.0L418.5 50.6L420.0 50.5"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Component <math><mrow><msub><mi>S</mi><mi>x</mi></msub></mrow></math> of the spin against the time and the angle <math><mrow><mi>α</mi></mrow></math> between spin and field. The dashed line marks the angle in (b). (b) The same component for one angle. All estimated errors are smaller than 0.000001.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>With <math><mrow><mi>ħ</mi><mo>=</mo><mn>1</mn></mrow></math> and a gyromagnetic ratio of 1, the energy of the spin <math><mrow><mi>𝐒</mi><mo>=</mo><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>Z</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math> in the field <math><mrow><mi>𝐁</mi></mrow></math> is</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>H</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>𝐁</mi><mo>·</mo><mi>𝐒</mi></mrow></math></div>
+<p>At the start the spin lies in the plane of <math><mrow><mi>x</mi></mrow></math> and <span class="kept"><math><mrow><mi>z</mi></mrow></math>,</span> at the angle <math><mrow><mi>α</mi></mrow></math> to the <math><mrow><mi>z</mi></mrow></math> axis.</p></section>
+<section><h2 id="observable">Observable</h2>
+<p>All three components of the spin are measured:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>S</mi><mi>x</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><mfrac><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>X</mi><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>,</mo><mspace width="2em"/><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>S</mi><mi>y</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><mfrac><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>Y</mi><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>,</mo><mspace width="2em"/><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>S</mi><mi>z</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><mfrac><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>Z</mi><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">Field in another direction</option><option value="2">Field that is switched on slowly</option></select></label>
+<a href="larmor_precession.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">FIELD = np.array([<i class="n">0.0</i>, <i class="n">0.0</i>, <i class="n">1.0</i>])
+</span><span id="L5" data-n="5">ANGLE = np.pi / <i class="n">3</i>
+</span><span id="L6" data-n="6">PERIOD = <i class="n">2</i> * np.pi / np.linalg.norm(FIELD)
+</span><span id="L7" data-n="7">
+</span><span id="L8" data-n="8">qubits = pt.Qubits(<i class="n">1</i>)
+</span><span id="L9" data-n="9">spin = [pauli[<i class="n">0</i>] / <i class="n">2</i> <i class="k">for</i> pauli <i class="k">in</i> (qubits.pauli_x, qubits.pauli_y, qubits.pauli_z)]
+</span><span id="L10" data-n="10">start = qubits.product_state([[np.cos(ANGLE / <i class="n">2</i>), np.sin(ANGLE / <i class="n">2</i>)]])
+</span><span id="L11" data-n="11">
+</span><span id="L12" data-n="12">
+</span><span id="L13" data-n="13"><i class="k">def</i> components(time):
+</span><span id="L14" data-n="14">    <i class="s">"""The expectation values of the three components of the spin."""</i>
+</span><span id="L15" data-n="15">    hamiltonian = -sum(FIELD[axis] * spin[axis] <i class="k">for</i> axis <i class="k">in</i> range(<i class="n">3</i>))
+</span><span id="L16" data-n="16">    evolution = pt.time_evolution(hamiltonian, time)
+</span><span id="L17" data-n="17">    <i class="k">return</i> [pt.expectation(spin[axis], start, evolution).compute().value <i class="k">for</i> axis <i class="k">in</i> range(<i class="n">3</i>)]
+</span><span id="L18" data-n="18">
+</span><span id="L19" data-n="19">
+</span><span id="L20" data-n="20"><i class="k">def</i> exact(time):
+</span><span id="L21" data-n="21">    <i class="s">"""A classical vector that turns around the field, clockwise as seen from its tip."""</i>
+</span><span id="L22" data-n="22">    vector = np.array([np.sin(ANGLE), <i class="n">0</i>, np.cos(ANGLE)]) / <i class="n">2</i>
+</span><span id="L23" data-n="23">    axis, angle = FIELD / np.linalg.norm(FIELD), -np.linalg.norm(FIELD) * time
+</span><span id="L24" data-n="24">    along = axis * (axis @ vector)
+</span><span id="L25" data-n="25">    <i class="k">return</i> along + np.cos(angle) * (vector - along) + np.sin(angle) * np.cross(axis, vector)
+</span><span id="L26" data-n="26">
+</span><span id="L27" data-n="27">
+</span><span id="L28" data-n="28"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L29" data-n="29">    print(<i class="s">"time     S_x     S_y     S_z       exact"</i>)
+</span><span id="L30" data-n="30">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.125</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1.0</i>):
+</span><span id="L31" data-n="31">        values = [*components(fraction * PERIOD), *exact(fraction * PERIOD)]
+</span><span id="L32" data-n="32">        print(<i class="s">f"</i>{fraction:<i class="s">.3f</i>}<i class="s"> T</i><i class="s">"</i> + <i class="s">"{:7.3f} {:7.3f} {:7.3f}   {:7.3f} {:7.3f} {:7.3f}"</i>.format(
+</span><span id="L33" data-n="33">            *np.round(values, <i class="n">6</i>) + <i class="n">0.0</i>))
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: Field in another direction" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><del>FIELD = np.array([<i class="n">0.0</i>, <i class="n">0.0</i>, <i class="n">1.0</i>])
+</del><ins id="c1L4" data-n="4">FIELD = np.array([<i class="n">1.0</i>, <i class="n">0.0</i>, <i class="n">1.0</i>])
+</ins><span id="c1L5" data-n="5">ANGLE = np.pi / <i class="n">3</i>
+</span><span id="c1L6" data-n="6">PERIOD = <i class="n">2</i> * np.pi / np.linalg.norm(FIELD)
+</span><span id="c1L7" data-n="7">
+</span><span id="c1L8" data-n="8">qubits = pt.Qubits(<i class="n">1</i>)
+</span><span id="c1L9" data-n="9">spin = [pauli[<i class="n">0</i>] / <i class="n">2</i> <i class="k">for</i> pauli <i class="k">in</i> (qubits.pauli_x, qubits.pauli_y, qubits.pauli_z)]
+</span><span id="c1L10" data-n="10">start = qubits.product_state([[np.cos(ANGLE / <i class="n">2</i>), np.sin(ANGLE / <i class="n">2</i>)]])
+</span><span id="c1L11" data-n="11">
+</span><span id="c1L12" data-n="12">
+</span><span id="c1L13" data-n="13"><i class="k">def</i> components(time):
+</span><span id="c1L14" data-n="14">    <i class="s">"""The expectation values of the three components of the spin."""</i>
+</span><span id="c1L15" data-n="15">    hamiltonian = -sum(FIELD[axis] * spin[axis] <i class="k">for</i> axis <i class="k">in</i> range(<i class="n">3</i>))
+</span><span id="c1L16" data-n="16">    evolution = pt.time_evolution(hamiltonian, time)
+</span><span id="c1L17" data-n="17">    <i class="k">return</i> [pt.expectation(spin[axis], start, evolution).compute().value <i class="k">for</i> axis <i class="k">in</i> range(<i class="n">3</i>)]
+</span><span id="c1L18" data-n="18">
+</span><span id="c1L19" data-n="19">
+</span><span id="c1L20" data-n="20"><i class="k">def</i> exact(time):
+</span><span id="c1L21" data-n="21">    <i class="s">"""A classical vector that turns around the field, clockwise as seen from its tip."""</i>
+</span><span id="c1L22" data-n="22">    vector = np.array([np.sin(ANGLE), <i class="n">0</i>, np.cos(ANGLE)]) / <i class="n">2</i>
+</span><span id="c1L23" data-n="23">    axis, angle = FIELD / np.linalg.norm(FIELD), -np.linalg.norm(FIELD) * time
+</span><span id="c1L24" data-n="24">    along = axis * (axis @ vector)
+</span><span id="c1L25" data-n="25">    <i class="k">return</i> along + np.cos(angle) * (vector - along) + np.sin(angle) * np.cross(axis, vector)
+</span><span id="c1L26" data-n="26">
+</span><span id="c1L27" data-n="27">
+</span><span id="c1L28" data-n="28"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L29" data-n="29">    print(<i class="s">"time     S_x     S_y     S_z       exact"</i>)
+</span><span id="c1L30" data-n="30">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.125</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1.0</i>):
+</span><span id="c1L31" data-n="31">        values = [*components(fraction * PERIOD), *exact(fraction * PERIOD)]
+</span><span id="c1L32" data-n="32">        print(<i class="s">f"</i>{fraction:<i class="s">.3f</i>}<i class="s"> T</i><i class="s">"</i> + <i class="s">"{:7.3f} {:7.3f} {:7.3f}   {:7.3f} {:7.3f} {:7.3f}"</i>.format(
+</span><span id="c1L33" data-n="33">            *np.round(values, <i class="n">6</i>) + <i class="n">0.0</i>))
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: Field that is switched on slowly" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><span id="c2L4" data-n="4">FIELD = np.array([<i class="n">0.0</i>, <i class="n">0.0</i>, <i class="n">1.0</i>])
+</span><span id="c2L5" data-n="5">ANGLE = np.pi / <i class="n">3</i>
+</span><span id="c2L6" data-n="6">PERIOD = <i class="n">2</i> * np.pi / np.linalg.norm(FIELD)
+</span><span id="c2L7" data-n="7">
+</span><span id="c2L8" data-n="8">qubits = pt.Qubits(<i class="n">1</i>)
+</span><span id="c2L9" data-n="9">spin = [pauli[<i class="n">0</i>] / <i class="n">2</i> <i class="k">for</i> pauli <i class="k">in</i> (qubits.pauli_x, qubits.pauli_y, qubits.pauli_z)]
+</span><span id="c2L10" data-n="10">start = qubits.product_state([[np.cos(ANGLE / <i class="n">2</i>), np.sin(ANGLE / <i class="n">2</i>)]])
+</span><span id="c2L11" data-n="11">
+</span><span id="c2L12" data-n="12">
+</span><span id="c2L13" data-n="13"><i class="k">def</i> components(time):
+</span><span id="c2L14" data-n="14">    <i class="s">"""The expectation values of the three components of the spin."""</i>
+</span><span id="c2L15" data-n="15">    hamiltonian = -sum(FIELD[axis] * spin[axis] <i class="k">for</i> axis <i class="k">in</i> range(<i class="n">3</i>))
+</span><del>    evolution = pt.time_evolution(hamiltonian, time)
+</del><ins id="c2L16" data-n="16">    <i class="k">if</i> time == <i class="n">0</i>:
+</ins><ins id="c2L17" data-n="17">        <i class="k">return</i> exact(<i class="n">0.0</i>)
+</ins><ins id="c2L18" data-n="18">    evolution = pt.time_evolution(<i class="k">lambda</i> t: t / time * hamiltonian, time, time_step=time / <i class="n">50</i>)
+</ins><span id="c2L19" data-n="19">    <i class="k">return</i> [pt.expectation(spin[axis], start, evolution).compute().value <i class="k">for</i> axis <i class="k">in</i> range(<i class="n">3</i>)]
+</span><span id="c2L20" data-n="20">
+</span><span id="c2L21" data-n="21">
+</span><span id="c2L22" data-n="22"><i class="k">def</i> exact(time):
+</span><span id="c2L23" data-n="23">    <i class="s">"""A classical vector that turns around the field, clockwise as seen from its tip."""</i>
+</span><span id="c2L24" data-n="24">    vector = np.array([np.sin(ANGLE), <i class="n">0</i>, np.cos(ANGLE)]) / <i class="n">2</i>
+</span><del>    axis, angle = FIELD / np.linalg.norm(FIELD), -np.linalg.norm(FIELD) * time
+</del><ins id="c2L25" data-n="25">    axis, angle = FIELD / np.linalg.norm(FIELD), -np.linalg.norm(FIELD) * time / <i class="n">2</i>
+</ins><span id="c2L26" data-n="26">    along = axis * (axis @ vector)
+</span><span id="c2L27" data-n="27">    <i class="k">return</i> along + np.cos(angle) * (vector - along) + np.sin(angle) * np.cross(axis, vector)
+</span><span id="c2L28" data-n="28">
+</span><span id="c2L29" data-n="29">
+</span><span id="c2L30" data-n="30"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c2L31" data-n="31">    print(<i class="s">"time     S_x     S_y     S_z       exact"</i>)
+</span><span id="c2L32" data-n="32">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.125</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1.0</i>):
+</span><span id="c2L33" data-n="33">        values = [*components(fraction * PERIOD), *exact(fraction * PERIOD)]
+</span><span id="c2L34" data-n="34">        print(<i class="s">f"</i>{fraction:<i class="s">.3f</i>}<i class="s"> T</i><i class="s">"</i> + <i class="s">"{:7.3f} {:7.3f} {:7.3f}   {:7.3f} {:7.3f} {:7.3f}"</i>.format(
+</span><span id="c2L35" data-n="35">            *np.round(values, <i class="n">6</i>) + <i class="n">0.0</i>))
+</span></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">time     S_x     S_y     S_z       exact
+0.000 T  0.433   0.000   0.250     0.433   0.000   0.250
+0.125 T  0.306  -0.306   0.250     0.306  -0.306   0.250
+0.250 T  0.000  -0.433   0.250     0.000  -0.433   0.250
+0.500 T -0.433   0.000   0.250    -0.433   0.000   0.250
+1.000 T  0.433   0.000   0.250     0.433   0.000   0.250</pre><pre class="output" data-version="1" tabindex="0" hidden>time     S_x     S_y     S_z       exact
+0.000 T  0.433   0.000   0.250     0.433   0.000   0.250
+0.125 T  0.406  -0.092   0.277     0.406  -0.092   0.277
+0.250 T  0.342  -0.129   0.342     0.342  -0.129   0.342
+0.500 T  0.250   0.000   0.433     0.250   0.000   0.433
+1.000 T  0.433   0.000   0.250     0.433   0.000   0.250</pre><pre class="output" data-version="2" tabindex="0" hidden>time     S_x     S_y     S_z       exact
+0.000 T  0.433   0.000   0.250     0.433   0.000   0.250
+0.125 T  0.400  -0.166   0.250     0.400  -0.166   0.250
+0.250 T  0.306  -0.306   0.250     0.306  -0.306   0.250
+0.500 T  0.000  -0.433   0.250     0.000  -0.433   0.250
+1.000 T -0.433   0.000   0.250    -0.433   0.000   0.250</pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>The expectation values of the three components obey the equation of a classical magnetic moment:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mfrac><mrow><mi>d</mi><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>𝐒</mi><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>𝐒</mi><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>×</mo><mi>𝐁</mi></mrow></math></div>
+<p>The function <code>exact</code> solves it by turning a vector in space, without any wave function. All values agree to three digits.</p></section>
+<section><h2 id="variations">Variations</h2>
+<p>A few changed lines turn the program above into one for a related question. Gray lines are from the program above, and the blue lines replace them.
+Every variation was run, and its output is shown.</p>
+<section class="change"><h3 id="field-in-another-direction">Field in another direction</h3>
+<p>The spin turns around any field in the same way. Here the field lies between the <math><mrow><mi>x</mi></mrow></math> and the <math><mrow><mi>z</mi></mrow></math> axis.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="4" style="--in: 2">FIELD = np.array([<i class="n">0.0</i>, <i class="n">0.0</i>, <i class="n">1.0</i>])
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="4" style="--in: 2">FIELD = np.array([<i class="n">1.0</i>, <i class="n">0.0</i>, <i class="n">1.0</i>])
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>less than 1 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">time     S_x     S_y     S_z       exact
+0.000 T  0.433   0.000   0.250     0.433   0.000   0.250
+0.125 T  0.406  -0.092   0.277     0.406  -0.092   0.277
+0.250 T  0.342  -0.129   0.342     0.342  -0.129   0.342
+0.500 T  0.250   0.000   0.433     0.250   0.000   0.433
+1.000 T  0.433   0.000   0.250     0.433   0.000   0.250</pre></section>
+<section class="change"><h3 id="field-that-is-switched-on-slowly">Field that is switched on slowly</h3>
+<p>A Hamiltonian that changes in time is a function of the time. In a field that grows from 0 to its full value, the spin has turned by the average field times the time.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="16" style="--in: 6">    evolution = pt.time_evolution(hamiltonian, time)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="16" style="--in: 6">    <i class="k">if</i> time == <i class="n">0</i>:
+</span><span data-n="17" style="--in: 10">        <i class="k">return</i> exact(<i class="n">0.0</i>)
+</span><span data-n="18" style="--in: 6">    evolution = pt.time_evolution(<i class="k">lambda</i> t: t / time * hamiltonian, time, time_step=time / <i class="n">50</i>)
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="23" style="--in: 6">    axis, angle = FIELD / np.linalg.norm(FIELD), -np.linalg.norm(FIELD) * time
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="25" style="--in: 6">    axis, angle = FIELD / np.linalg.norm(FIELD), -np.linalg.norm(FIELD) * time / <i class="n">2</i>
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>less than 1 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">time     S_x     S_y     S_z       exact
+0.000 T  0.433   0.000   0.250     0.433   0.000   0.250
+0.125 T  0.400  -0.166   0.250     0.400  -0.166   0.250
+0.250 T  0.306  -0.306   0.250     0.306  -0.306   0.250
+0.500 T  0.000  -0.433   0.250     0.000  -0.433   0.250
+1.000 T -0.433   0.000   0.250    -0.433   0.000   0.250</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="anderson_localization.html"><span>Previous</span> Anderson localization</a><a href="rabi_oscillation.html"><span>Next</span> Spin precession and Rabi oscillation</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="larmor_precession.md">larmor_precession.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Larmor precession
+
+A spin that points at an angle to a magnetic field does not align with it. It turns around the direction of the field at the Larmor frequency, and its component along the field stays the same. This program computes all three components and compares them with the motion of a classical magnetic moment.
+
+- System: a single spin
+- Lattice: none
+- Evolution: constant Hamiltonian
+- Observable: single site
+- Size: 1 spin
+- Compared with: exact formula
+
+## Model
+
+With $\hbar = 1$ and a gyromagnetic ratio of 1, the energy of the spin $\mathbf{S} = (X, Y, Z)/2$ in the field $\mathbf{B}$ is
+
+$$
+H = -\mathbf{B} \cdot \mathbf{S}
+$$
+
+At the start the spin lies in the plane of $x$ and $z$, at the angle $\alpha$ to the $z$ axis.
+
+## Observable
+
+All three components of the spin are measured:
+
+$$
+\langle S_x \rangle = \frac{\langle X \rangle}{2}, \qquad \langle S_y \rangle = \frac{\langle Y \rangle}{2}, \qquad \langle S_z \rangle = \frac{\langle Z \rangle}{2}
+$$
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.4).
+
+```python
+import numpy as np
+import pathtube as pt
+
+FIELD = np.array([0.0, 0.0, 1.0])
+ANGLE = np.pi / 3
+PERIOD = 2 * np.pi / np.linalg.norm(FIELD)
+
+qubits = pt.Qubits(1)
+spin = [pauli[0] / 2 for pauli in (qubits.pauli_x, qubits.pauli_y, qubits.pauli_z)]
+start = qubits.product_state([[np.cos(ANGLE / 2), np.sin(ANGLE / 2)]])
+
+
+def components(time):
+    """The expectation values of the three components of the spin."""
+    hamiltonian = -sum(FIELD[axis] * spin[axis] for axis in range(3))
+    evolution = pt.time_evolution(hamiltonian, time)
+    return [pt.expectation(spin[axis], start, evolution).compute().value for axis in range(3)]
+
+
+def exact(time):
+    """A classical vector that turns around the field, clockwise as seen from its tip."""
+    vector = np.array([np.sin(ANGLE), 0, np.cos(ANGLE)]) / 2
+    axis, angle = FIELD / np.linalg.norm(FIELD), -np.linalg.norm(FIELD) * time
+    along = axis * (axis @ vector)
+    return along + np.cos(angle) * (vector - along) + np.sin(angle) * np.cross(axis, vector)
+
+
+if __name__ == "__main__":
+    print("time     S_x     S_y     S_z       exact")
+    for fraction in (0.0, 0.125, 0.25, 0.5, 1.0):
+        values = [*components(fraction * PERIOD), *exact(fraction * PERIOD)]
+        print(f"{fraction:.3f} T" + "{:7.3f} {:7.3f} {:7.3f}   {:7.3f} {:7.3f} {:7.3f}".format(
+            *np.round(values, 6) + 0.0))
+```
+
+## Output
+
+Printed by this program in less than 1 s on a CPU.
+
+```text
+time     S_x     S_y     S_z       exact
+0.000 T  0.433   0.000   0.250     0.433   0.000   0.250
+0.125 T  0.306  -0.306   0.250     0.306  -0.306   0.250
+0.250 T  0.000  -0.433   0.250     0.000  -0.433   0.250
+0.500 T -0.433   0.000   0.250    -0.433   0.000   0.250
+1.000 T  0.433   0.000   0.250     0.433   0.000   0.250
+```
+
+## Why the result is right
+
+The expectation values of the three components obey the equation of a classical magnetic moment:
+
+$$
+\frac{d \langle \mathbf{S} \rangle}{dt} = \langle \mathbf{S} \rangle \times \mathbf{B}
+$$
+
+The function `exact` solves it by turning a vector in space, without any wave function. All values agree to three digits.
+
+## Variations
+
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
+
+### Field in another direction
+
+The spin turns around any field in the same way. Here the field lies between the $x$ and the $z$ axis.
+
+```diff
+-FIELD = np.array([0.0, 0.0, 1.0])
++FIELD = np.array([1.0, 0.0, 1.0])
+```
+
+Output (less than 1 s):
+
+```text
+time     S_x     S_y     S_z       exact
+0.000 T  0.433   0.000   0.250     0.433   0.000   0.250
+0.125 T  0.406  -0.092   0.277     0.406  -0.092   0.277
+0.250 T  0.342  -0.129   0.342     0.342  -0.129   0.342
+0.500 T  0.250   0.000   0.433     0.250   0.000   0.433
+1.000 T  0.433   0.000   0.250     0.433   0.000   0.250
+```
+
+### Field that is switched on slowly
+
+A Hamiltonian that changes in time is a function of the time. In a field that grows from 0 to its full value, the spin has turned by the average field times the time.
+
+```diff
+-    evolution = pt.time_evolution(hamiltonian, time)
++    if time == 0:
++        return exact(0.0)
++    evolution = pt.time_evolution(lambda t: t / time * hamiltonian, time, time_step=time / 50)
+
+-    axis, angle = FIELD / np.linalg.norm(FIELD), -np.linalg.norm(FIELD) * time
++    axis, angle = FIELD / np.linalg.norm(FIELD), -np.linalg.norm(FIELD) * time / 2
+```
+
+Output (less than 1 s):
+
+```text
+time     S_x     S_y     S_z       exact
+0.000 T  0.433   0.000   0.250     0.433   0.000   0.250
+0.125 T  0.400  -0.166   0.250     0.400  -0.166   0.250
+0.250 T  0.306  -0.306   0.250     0.306  -0.306   0.250
+0.500 T  0.000  -0.433   0.250     0.000  -0.433   0.250
+1.000 T -0.433   0.000   0.250    -0.433   0.000   0.250
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#field-in-another-direction">Field in another direction</a></li><li class="depth2"><a href="#field-that-is-switched-on-slowly">Field that is switched on slowly</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/larmor_precession.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

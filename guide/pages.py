@@ -35,10 +35,12 @@ def sidebar(site, name, sections):
         inside = f'<ul class="inside">{contents(sections)}</ul>' if here and sections else ""
         return f'<li><a href="{page}.html"{here}>{html.escape(title)}</a>{inside}</li>'
 
-    groups = [("", [("index", "Examples"), ("install", "Install")])]
-    groups += [(level["title"], [(item.name, item.entries["title"]) for item in level["examples"]]) for level in site["level"]]
-    groups += [("Reference", [("interface", "Interface")])]
-    return "".join((f"<h2>{html.escape(title)}</h2>" if title else "") + "<ul>" + "".join(link(*page) for page in pages) + "</ul>" for title, pages in groups)
+    def listed(title, pages, tag="h2"):
+        return (f"<{tag}>{html.escape(title)}</{tag}>" if title else "") + "<ul>" + "".join(link(*page) for page in pages) + "</ul>"
+
+    levels = "".join(f'<h2>{html.escape(level["title"])}</h2>' + "".join(
+        listed(title, [(item.name, item.entries["title"]) for item in items], "h3") for title, items in level["groups"]) for level in site["level"])
+    return listed("", [("index", "Examples"), ("install", "Install")]) + levels + listed("Reference", [("interface", "Interface")])
 
 
 def contents(sections):
@@ -109,25 +111,38 @@ def home(site, index):
         for key, label in FILTERS)
     levels = "\n".join(
         f'<section class="level" id="{level["name"]}"><div class="title"><h2>{html.escape(level["title"])}</h2><p>{html.escape(level["text"])}</p></div>\n'
-        f'<div class="cards">{"".join(card(item) for item in level["examples"])}</div></section>' for level in site["level"])
+        + "".join(f'<div class="group">{f"<h3>{html.escape(title)}</h3>" if title else ""}<div class="cards">{"".join(card(item, "h4" if title else "h3") for item in items)}</div></div>'
+                  for title, items in level["groups"]) + "</section>" for level in site["level"])
     body = f"""<div id="page">
 {head(site["name"])}
 <p class="lead">{html.escape(site["about"])}</p>
 <div class="start"><pre data-copy="" tabindex="0"><code>pip install pathtube</code></pre><p>{html.escape(site["summary"])}</p></div>
 <form class="filters" aria-label="Filter the examples">{selects}<button type="reset" class="small" hidden>Clear</button><output></output></form>
 {levels}
+{chapters(site)}
 <section class="cite" id="citation"><h2>Citation</h2><p>{citation(site)}</p><pre data-copy="" tabindex="0"><code>{html.escape(site["paper"]["bibtex"].strip(), quote=False)}</code></pre></section>
 </div>"""
     return frame(site, "index", f"{site['name']} documentation", site["about"], body, index)
 
 
-def card(item):
+def chapters(site):
+    """Where the examples belong in textbooks."""
+    examples = {item.name: item for level in site["level"] for item in level["examples"]}
+    books = "".join(
+        f'<table><thead><tr><th colspan="2">{html.escape(book["title"])}</th></tr></thead><tbody>' + "".join(
+            f'<tr><td>{html.escape(chapter)}</td><td>' + ", ".join(
+                f'<a href="{name}.html">{html.escape(examples[name].entries["title"])}</a>' for name in names if name in examples) + "</td></tr>"
+            for chapter, names in book["chapters"]) + "</tbody></table>" for book in site["textbook"])
+    return f'<section class="textbooks" id="textbooks"><h2>By textbook chapter</h2>\n<p>The examples were written for this site and are sorted here by the subject of the chapter.</p>\n{books}</section>'
+
+
+def card(item, tag="h3"):
     entries = item.entries
     tags = " ".join(f'data-{key}="{attribute(entries[key])}"' for key, _ in FILTERS)
     rows = "".join(f"<div><dt>{name}</dt><dd>{html.escape(value)}</dd></div>" for name, value in facts(item))
     return f"""
 <article class="card" {tags}><div class="thumb" aria-hidden="true">{thumbnail(item.figure)}</div>
-<div><h3><a href="{item.name}.html">{html.escape(entries['title'])}</a></h3><p>{html.escape(entries['summary'])}</p><dl>{rows}</dl></div></article>"""
+<div><{tag}><a href="{item.name}.html">{html.escape(entries['title'])}</a></{tag}><p>{html.escape(entries['summary'])}</p><dl>{rows}</dl></div></article>"""
 
 
 def upper(error):
@@ -166,8 +181,8 @@ def example(site, item, text, before, after):
         f'<section class="change"><h3 id="{anchor(change.title)}">{html.escape(change.title)}</h3>\n{blocks(change.text)}\n{side_by_side(item.program, change)}\n'
         f'<div class="bar"><h4>Output</h4><span>{seconds(change.record["seconds"])}</span><button type="button" class="small" data-show="{number}">Show in the program</button></div>'
         f'<pre class="output" tabindex="0">{html.escape(change.record["output"], quote=False)}</pre></section>' for number, change in enumerate(item.changes, 1))
-    sections = [(1, "figure", "Figure"), (1, "model", "Model"), (1, "program", "Program"), (1, "output", "Output"), (1, "check", "Why the result is right"),
-                (1, "changes", "Changes")] + [(2, anchor(change.title), change.title) for change in item.changes]
+    sections = [(1, "figure", "Figure"), (1, "model", "Model"), (1, "observable", "Observable"), (1, "program", "Program"), (1, "output", "Output"), (1, "check", "Why the result is right"),
+                (1, "variations", "Variations")] + [(2, anchor(change.title), change.title) for change in item.changes]
     body = f"""<div id="page">
 {head(entries["title"], f'<p class="above">{html.escape(item.level["title"])}</p>')}
 <p class="lead">{inline(item.problem)}</p>{paper}
@@ -175,6 +190,8 @@ def example(site, item, text, before, after):
 {drawn}
 <section><h2 id="model">Model</h2>
 {blocks(item.model)}</section>
+<section><h2 id="observable">Observable</h2>
+{blocks(item.observable)}</section>
 <section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option>{options}</select></label>
 <a href="{item.name}.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
 {"".join(program for program, _, _ in versions)}
@@ -182,8 +199,9 @@ def example(site, item, text, before, after):
 {"".join(printed for _, _, printed in versions)}</section>
 <section><h2 id="check">Why the result is right</h2>
 {blocks(item.check)}</section>
-<section><h2 id="changes">Changes</h2>
-<p>Every change was made to the program above and run.</p>
+<section><h2 id="variations">Variations</h2>
+<p>A few changed lines turn the program above into one for a related question. Gray lines are from the program above, and the blue lines replace them.
+Every variation was run, and its output is shown.</p>
 {changes}</section>
 {neighbours(before, after)}
 </div>"""

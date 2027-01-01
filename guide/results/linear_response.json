@@ -1,8 +1,8 @@
 {
- "package": "63666559be5200ff",
+ "package": "7cf6822f71141ccd",
  "program": {
   "fingerprint": "941e3a883d1fd0fc",
-  "output": "J t = 1\ndistance   derivative   estimated error   exact\n0          +0.44381     0.0016            +0.44379\n1          -0.05491     0.0016            -0.05501\n2          -0.02642     0.0016            -0.02645\n3          -0.00036     0.0016            -0.00037\n4          -0.00000     0.0016            -0.00000\n5          -0.00000     0.0016            -0.00000\nJ t = 3\ndistance   derivative   estimated error   exact\n0          +0.42644     0.0002            +0.42660\n1          +0.00583     0.0002            +0.00578\n2          -0.07906     0.0002            -0.07911\n3          +0.09620     0.0002            +0.09609\n4          +0.05751     0.0002            +0.05759\n5          -0.01325     0.0002            -0.01326",
+  "output": "J t = 1\ndistance   derivative   estimated error   exact\n0          +0.44381     0.0007            +0.44379\n1          -0.05491     0.0006            -0.05501\n2          -0.02642     0.0004            -0.02645\n3          -0.00036     0.0004            -0.00037\n4          -0.00000     0.0004            -0.00000\n5          -0.00000     0.0001            -0.00000\nJ t = 3\ndistance   derivative   estimated error   exact\n0          +0.42644     0.0006            +0.42660\n1          +0.00583     0.0005            +0.00578\n2          -0.07906     0.0004            -0.07911\n3          +0.09620     0.0006            +0.09609\n4          +0.05751     0.0005            +0.05759\n5          -0.01325     0.0004            -0.01326",
   "numbers": [
    [
     2,
@@ -341,12 +341,12 @@
     39
    ]
   ],
-  "seconds": 9.3
+  "seconds": 18.4
  },
  "changes": [
   {
    "fingerprint": "e4a9d757fed5039b",
-   "output": "J t = 1\ndistance   derivative   estimated error   exact\n0          -0.35818     0.0013            +0.44379\n1          +0.05267     0.0013            -0.05501\n2          +0.00314     0.0013            -0.02645\n3          +0.00002     0.0013            -0.00037\nJ t = 3\ndistance   derivative   estimated error   exact\n0          -0.07743     0.0002            +0.42660\n1          -0.06036     0.0002            +0.00578\n2          +0.02233     0.0002            -0.07911\n3          -0.14874     0.0002            +0.09609",
+   "output": "J t = 1\ndistance   derivative   estimated error   exact\n0          -0.35818     0.0005            +0.44379\n1          +0.05267     0.0003            -0.05501\n2          +0.00314     0.0002            -0.02645\n3          +0.00002     0.0002            -0.00037\nJ t = 3\ndistance   derivative   estimated error   exact\n0          -0.07743     0.0005            +0.42660\n1          -0.06036     0.0007            +0.00578\n2          +0.02233     0.0004            -0.07911\n3          -0.14874     0.0003            +0.09609",
    "numbers": [
     [
      2,
@@ -573,11 +573,11 @@
      38
     ]
    ],
-   "seconds": 8.1
+   "seconds": 17.2
   },
   {
    "fingerprint": "b18f846c26cf78d4",
-   "output": "J t = 0.2\ndistance   derivative   estimated error   exact\n0          +0.24821     0.0000            +0.14583\n1          -0.00190     0.0000            -0.00287\n2          -0.00000     0.0000            -0.00000\nJ t = 0.4\ndistance   derivative   estimated error   exact\n0          +0.45401     0.0011            +0.44059\n1          -0.00065     0.0013            -0.03475\n2          -0.00005     0.0044            -0.00006",
+   "output": "J t = 0.2\ndistance   derivative   estimated error   exact\n0          +0.24821     0.0003            +0.14583\n1          -0.00190     0.0001            -0.00287\n2          -0.00000     0.0001            -0.00000\nJ t = 0.4\ndistance   derivative   estimated error   exact\n0          +0.45401     0.0004            +0.44059\n1          -0.00065     0.0001            -0.03475\n2          -0.00005     0.0001            -0.00006",
    "numbers": [
     [
      2,
@@ -748,7 +748,7 @@
      39
     ]
    ],
-   "seconds": 9.0
+   "seconds": 7.0
   }
  ],
  "test": {

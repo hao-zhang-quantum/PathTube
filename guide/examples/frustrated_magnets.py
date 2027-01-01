@@ -23,12 +23,14 @@ the classical arrangement on a kagome and on a triangular lattice and computes h
 #
 #     H = J \sum_{\langle ij \rangle} \mathbf{S}_i \cdot \mathbf{S}_j = \frac{J}{4} \sum_{\langle ij \rangle} \left( X_i X_j + Y_i Y_j + Z_i Z_j \right)
 #
-# At the start, spin $i$ points along the angle $\alpha_i$ in the xz plane, and the three angles in every triangle are 0, 120 and 240 degrees. The order that is left
-# is the component along this direction:
-#
-#     m_i(t) = \cos \alpha_i \, \langle Z_i \rangle + \sin \alpha_i \, \langle X_i \rangle
+# At the start, spin $i$ points along the angle $\alpha_i$ in the xz plane, and the three angles in every triangle are 0, 120 and 240 degrees.
 #
 # Each spin has four neighbours on the kagome lattice and six on the triangular lattice.
+
+# %% Observable
+# The order that is left at the time $t$ is the component of a spin along its first direction. It is 1 at the start:
+#
+#     m_i(t) = \cos \alpha_i \, \langle Z_i \rangle + \sin \alpha_i \, \langle X_i \rangle
 
 # %% Program
 from math import cos, pi, sin

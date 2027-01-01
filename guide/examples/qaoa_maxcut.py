@@ -32,6 +32,11 @@ today. This program computes the fraction of edges that one and two layers of th
 # Whether an edge is cut depends only on the qubits up to $p$ edges away from it. The graph here is the one of Tutte and Coxeter, with 30 nodes and no cycle shorter than
 # eight. The surroundings of each edge are therefore a tree, for which the paper gives the best possible fractions.
 
+# %% Observable
+# The measured value is the fraction of the 45 edges that are cut. All edges of this graph are equivalent, so a single edge has the same value:
+#
+#     \frac{\langle C \rangle}{45} = \frac{1 - \langle Z_i Z_j \rangle}{2}
+
 # %% Program
 import numpy as np
 import pathtube as pt

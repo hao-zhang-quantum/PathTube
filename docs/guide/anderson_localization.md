@@ -17,17 +17,21 @@ $$
 H = -J \sum_i \left( |i\rangle\langle i+1| + |i+1\rangle\langle i| \right) + \sum_i \varepsilon_i |i\rangle\langle i|
 $$
 
-Every site is one qubit, $|1\rangle$ with the particle and $|0\rangle$ without. The occupation of a site is $n_i = (1 - Z_i)/2$. The width of the distribution follows from the mean square distance from the start, which is a sum over all sites:
+Every site is one qubit, $|1\rangle$ with the particle and $|0\rangle$ without.
+
+## Observable
+
+The mean square distance from the site $i_0$, where the particle starts, is a sum over the occupations of all sites:
 
 $$
-\langle r^2 \rangle = \sum_i (i - i_0)^2 \, \langle n_i \rangle
+\langle r^2 \rangle = \sum_i (i - i_0)^2 \, \langle n_i \rangle, \qquad n_i = \frac{1 - Z_i}{2}
 $$
 
-Without disorder the width is $\sqrt 2 \, Jt$ and grows until the particle reaches the ends of the chain.
+The width of the distribution is $\sqrt{\langle r^2 \rangle}$. Without disorder it is $\sqrt 2 \, Jt$ and grows until the particle reaches the ends of the chain.
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -96,9 +100,9 @@ One particle on 61 sites is a problem with 61 states, and NumPy finds all of the
 
 In one dimension any disorder localizes all states, and weak disorder over a longer distance. The width at $W = 5J$ hardly changes between the two times, while the particle at $W = 2J$ is still on its way.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### A quasiperiodic potential
 
@@ -144,7 +148,7 @@ One arrangement of energies may be special. The change averages the squared widt
 +                  f"{np.sqrt(np.mean(references)):7.4f}")
 ```
 
-Output (46 s):
+Output (50 s):
 
 ```text
 disorder   time     width    estimated error   exact

@@ -17,11 +17,19 @@ $$
 H = -J \sum_{\langle ij \rangle} \left( |i\rangle\langle j| + |j\rangle\langle i| \right)
 $$
 
-Every site becomes one qubit, $|1\rangle$ with the particle and $|0\rangle$ without. The probability is then $(1 - Z)/2$, and hopping between two sites is $(XX + YY)/2$. The lattice ends after seven sites in each direction, which makes it a box with walls.
+Every site becomes one qubit, $|1\rangle$ with the particle and $|0\rangle$ without. Hopping between two sites is $(XX + YY)/2$. The lattice ends after seven sites in each direction, which makes it a box with walls.
+
+## Observable
+
+The measured value is the probability of finding the particle on the site $s$ at the time $t$:
+
+$$
+P_s(t) = \frac{1 - \langle Z_s \rangle}{2}
+$$
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -96,9 +104,9 @@ $$
 
 Here $L = 7$, and $m = 4$ is the middle. The formula shares the Hamiltonian with the program, and neither the qubits nor the time steps. All values agree with it to within the estimated error.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### Start in a corner
 

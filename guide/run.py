@@ -7,6 +7,7 @@
 build.py refuses to make a page if a program or the package has changed since."""
 import inspect
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -88,6 +89,7 @@ def interface():
     """Runs the blocks of the page one after the other, and checks that the mistakes fail with the error that the page names."""
     (RESULTS / "interface.json").unlink(missing_ok=True)
     text, names, blocks = (HERE / "interface.md").read_text(encoding="utf-8"), {}, []
+    os.chdir(tempfile.mkdtemp())                       # some blocks write files
     for kind, code in code_blocks(text):
         words = kind.split()
         message = ""

@@ -1,5 +1,5 @@
 {
- "package": "63666559be5200ff",
+ "package": "7cf6822f71141ccd",
  "program": {
   "fingerprint": "349d455714a04c01",
   "output": "45 edges\nlayers   qubits that matter   fraction   published\n1        6                    0.692450   0.6924\n2        14                   0.755906   0.7559",
@@ -73,7 +73,7 @@
   },
   {
    "fingerprint": "efb9ed697aa33222",
-   "output": "45 edges\nlayers   qubits that matter   fraction   published\n1        6                    0.500000   0.6924\n2        14                   0.588835   0.7559",
+   "output": "45 edges\nlayers   qubits that matter   fraction   published\n1        2                    0.500000   0.6924\n2        14                   0.588835   0.7559",
    "numbers": [
     [
      2,

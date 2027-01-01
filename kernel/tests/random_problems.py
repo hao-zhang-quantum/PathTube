@@ -143,7 +143,7 @@ def derivatives(g):
     problem = pt.expectation(to_operator(qubits, observable), qubits.product_state(state), evolution)
     for method, options in (("state_vector", {}), ("linked_clusters", {}), ("path_tube", dict(max_configurations=2 ** int(g.integers(4, 9))))):
         found = problem.compute(method=method, **options).derivative(to_operator(qubits, [(1.0, term)]))
-        # the estimated error of a derivative does not contain the time step
+        # the exact derivative is a difference quotient, which is not exact either
         yield dict(value=float(found.value), error=float(found.estimated_error), exact=float(exact), allowed=1e-5, method=method, **options)
 
 

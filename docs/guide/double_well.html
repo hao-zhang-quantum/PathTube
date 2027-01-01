@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double well | PathTube</title>
+<meta name="description" content="A particle in one of two wells moves back and forth through the barrier between them, with the small frequency that separates the two lowest levels.">
+<link rel="alternate" type="text/markdown" href="double_well.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.4</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><h3>One particle in space</h3><ul><li><a href="wave_packet.html">Free wave packet</a></li><li><a href="particle_in_a_box.html">Particle in a box</a></li><li><a href="harmonic_oscillator.html">Coherent and squeezed states</a></li><li><a href="tunnelling.html">Tunnelling through a barrier</a></li><li><a href="double_well.html" aria-current="page">Double well</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#higher-barrier">Higher barrier</a></li><li class="depth2"><a href="#wells-of-different-depth">Wells of different depth</a></li><li class="depth2"><a href="#two-states-only">Two states only</a></li></ul></li><li><a href="aharonov_bohm_ring.html">Aharonov-Bohm ring</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h3>Spins and few-level systems</h3><ul><li><a href="larmor_precession.html">Larmor precession</a></li><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="two_spin_exchange.html">Exchange between two spins</a></li><li><a href="neutrino_oscillations.html">Neutrino oscillations</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li></ul><h3>Changing fields, decay and measurement</h3><ul><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="berry_phase.html">Adiabatic turning and the Berry phase</a></li><li><a href="golden_rule.html">Decay and the golden rule</a></li><li><a href="zeno_effect.html">Quantum Zeno effect</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.4</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Basics</p><h1>Double well</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">In the ammonia molecule the nitrogen atom can be on either side of the plane of the three hydrogen atoms, and it moves from one side to the other through a barrier. A particle in a double well shows the same motion. This program starts it on the left and computes when it is on the right.</p>
+<dl class="facts"><div><dt>Size</dt><dd>33 grid points</dd></div><div><dt>Run time</dt><dd>28 s</dd></div><div><dt>Compared with</dt><dd>matrix diagonalization</dd></div><div><dt>Evolution</dt><dd>constant Hamiltonian</dd></div><div><dt>Observable</dt><dd>sum over sites</dd></div></dl>
+<figure id="figure" data-figure="double_well">
+<div class="control"><label for="setting">Barrier</label><input type="range" id="setting" min="0" max="2" value="1" aria-valuetext="V = 2">
+<output for="setting"><math><mrow><mi>V</mi><mo>=</mo><mn>2</mn></mrow></math></output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the probability density, time to the right and position x upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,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" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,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" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="50" y="26" width="300" height="230"/><text x="51.2" y="272" text-anchor="middle">0</text><text x="110.7" y="272" text-anchor="middle">10</text><text x="170.2" y="272" text-anchor="middle">20</text><text x="229.8" y="272" text-anchor="middle">30</text><text x="289.3" y="272" text-anchor="middle">40</text><text x="348.8" y="272" text-anchor="middle">50</text><text x="44" y="233.9" dy="0.35em" text-anchor="end">−4</text><text x="44" y="187.5" dy="0.35em" text-anchor="end">−2</text><text x="44" y="141.0" dy="0.35em" text-anchor="end">0</text><text x="44" y="94.5" dy="0.35em" text-anchor="end">2</text><text x="44" y="48.1" dy="0.35em" text-anchor="end">4</text><path class="axis" d="M51.2 256v-5M51.2 26v5M110.7 256v-5M110.7 26v5M170.2 256v-5M170.2 26v5M229.8 256v-5M229.8 26v5M289.3 256v-5M289.3 26v5M348.8 256v-5M348.8 26v5M50 233.9h5M350 233.9h-5M50 187.5h5M350 187.5h-5M50 141.0h5M350 141.0h-5M50 94.5h5M350 94.5h-5M50 48.1h5M350 48.1h-5"/><text class="label" x="200.0" y="291" text-anchor="middle">time</text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">position <tspan font-style="italic">x</tspan></text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">0</text><path class="axis" d="M373 218.0h-4"/><text x="378" y="218.0" dy="0.35em">0.2</text><path class="axis" d="M373 179.0h-4"/><text x="378" y="179.0" dy="0.35em">0.4</text><path class="axis" d="M373 141.0h-4"/><text x="378" y="141.0" dy="0.35em">0.6</text><path class="axis" d="M373 103.0h-4"/><text x="378" y="103.0" dy="0.35em">0.8</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle">probability density</text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="probability on the left against time: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="50" y="26" width="370" height="230"/><text x="50.0" y="272" text-anchor="middle">0</text><text x="124.0" y="272" text-anchor="middle">10</text><text x="198.0" y="272" text-anchor="middle">20</text><text x="272.0" y="272" text-anchor="middle">30</text><text x="346.0" y="272" text-anchor="middle">40</text><text x="420.0" y="272" text-anchor="middle">50</text><text x="44" y="256.0" dy="0.35em" text-anchor="end">0</text><text x="44" y="210.9" dy="0.35em" text-anchor="end">0.2</text><text x="44" y="165.8" dy="0.35em" text-anchor="end">0.4</text><text x="44" y="120.7" dy="0.35em" text-anchor="end">0.6</text><text x="44" y="75.6" dy="0.35em" text-anchor="end">0.8</text><text x="44" y="30.5" dy="0.35em" text-anchor="end">1</text><path class="axis" d="M50.0 256v-5M50.0 26v5M124.0 256v-5M124.0 26v5M198.0 256v-5M198.0 26v5M272.0 256v-5M272.0 26v5M346.0 256v-5M346.0 26v5M420.0 256v-5M420.0 26v5M50 256.0h5M420 256.0h-5M50 210.9h5M420 210.9h-5M50 165.8h5M420 165.8h-5M50 120.7h5M420 120.7h-5M50 75.6h5M420 75.6h-5M50 30.5h5M420 30.5h-5"/><text class="label" x="235.0" y="291" text-anchor="middle">time</text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">probability on the left</text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M47.0 27.9h6v6h-6zM56.2 47.0h6v6h-6zM65.5 63.8h6v6h-6zM74.8 54.2h6v6h-6zM84.0 71.9h6v6h-6zM93.2 105.9h6v6h-6zM102.5 120.6h6v6h-6zM111.8 142.2h6v6h-6zM121.0 168.1h6v6h-6zM130.2 188.5h6v6h-6zM139.5 200.5h6v6h-6zM148.8 228.0h6v6h-6zM158.0 238.9h6v6h-6zM167.2 227.2h6v6h-6zM176.5 243.4h6v6h-6zM185.8 245.5h6v6h-6zM195.0 222.4h6v6h-6zM204.2 199.7h6v6h-6zM213.5 201.1h6v6h-6zM222.8 182.6h6v6h-6zM232.0 142.7h6v6h-6zM241.2 132.4h6v6h-6zM250.5 111.0h6v6h-6zM259.8 84.3h6v6h-6zM269.0 67.3h6v6h-6zM278.2 55.4h6v6h-6zM287.5 41.1h6v6h-6zM296.8 35.9h6v6h-6zM306.0 49.9h6v6h-6zM315.2 44.1h6v6h-6zM324.5 49.2h6v6h-6zM333.8 76.4h6v6h-6zM343.0 100.6h6v6h-6zM352.2 109.8h6v6h-6zM361.5 129.0h6v6h-6zM370.8 172.5h6v6h-6zM380.0 180.6h6v6h-6zM389.2 194.1h6v6h-6zM398.5 221.4h6v6h-6zM407.8 229.2h6v6h-6zM417.0 236.5h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M50.0 30.9L50.9 31.0L51.9 31.4L52.8 31.9L53.7 32.6L54.6 32.8L55.5 32.9L56.5 36.2L57.4 40.9L58.3 45.9L59.2 50.0L60.2 53.4L61.1 56.2L62.0 58.7L63.0 60.9L63.9 63.0L64.8 63.5L65.7 62.6L66.7 64.0L67.6 66.1L68.5 66.8L69.4 65.6L70.3 63.5L71.3 61.0L72.2 58.9L73.1 57.4L74.0 56.3L75.0 55.6L75.9 56.6L76.8 57.3L77.8 57.2L78.7 58.0L79.6 60.7L80.5 64.0L81.5 67.3L82.4 69.4L83.3 70.6L84.2 71.3L85.2 72.6L86.1 74.2L87.0 75.0L87.9 77.3L88.8 81.3L89.8 86.3L90.7 90.7L91.6 94.1L92.6 96.8L93.5 99.1L94.4 101.7L95.3 106.3L96.2 109.0L97.2 111.1L98.1 114.8L99.0 118.2L100.0 119.9L100.9 120.0L101.8 120.0L102.7 121.0L103.7 122.1L104.6 123.1L105.5 123.7L106.4 123.7L107.3 123.9L108.3 124.9L109.2 127.0L110.1 130.3L111.1 134.6L112.0 138.7L112.9 141.5L113.8 143.6L114.8 145.4L115.7 146.1L116.6 149.3L117.5 153.2L118.5 155.2L119.4 157.2L120.3 160.7L121.2 165.1L122.2 168.3L123.1 169.7L124.0 171.3L124.9 173.9L125.8 177.4L126.8 182.0L127.7 185.9L128.6 188.0L129.6 189.0L130.5 189.3L131.4 189.6L132.3 190.4L133.2 191.7L134.2 192.8L135.1 193.0L136.0 193.0L136.9 192.3L137.9 192.3L138.8 194.2L139.7 197.0L140.6 199.0L141.6 200.6L142.5 203.7L143.4 207.9L144.4 211.6L145.3 215.0L146.2 216.9L147.1 218.5L148.1 222.1L149.0 226.5L149.9 229.4L150.8 230.6L151.8 231.2L152.7 232.1L153.6 233.1L154.5 234.2L155.4 236.9L156.4 238.8L157.3 240.2L158.2 241.8L159.1 242.3L160.1 241.9L161.0 241.9L161.9 242.6L162.8 242.2L163.8 241.0L164.7 238.9L165.6 235.8L166.6 234.1L167.5 233.1L168.4 230.9L169.3 229.6L170.2 230.2L171.2 231.9L172.1 232.5L173.0 231.7L173.9 231.8L174.9 233.1L175.8 234.0L176.7 237.1L177.6 240.6L178.6 243.4L179.5 246.4L180.4 249.2L181.3 250.7L182.3 249.5L183.2 248.1L184.1 248.0L185.0 248.6L186.0 249.4L186.9 249.4L187.8 248.6L188.8 248.4L189.7 248.2L190.6 247.4L191.5 246.3L192.5 245.6L193.4 244.7L194.3 241.3L195.2 236.2L196.2 232.2L197.1 228.3L198.0 225.2L198.9 222.3L199.9 219.1L200.8 215.8L201.7 213.5L202.6 212.5L203.5 210.4L204.5 206.1L205.4 203.3L206.3 202.1L207.2 202.4L208.2 205.2L209.1 207.1L210.0 207.7L210.9 207.4L211.9 207.6L212.8 207.5L213.7 207.0L214.7 206.2L215.6 205.4L216.5 203.7L217.4 201.2L218.3 198.4L219.3 196.8L220.2 196.3L221.1 196.4L222.1 195.1L223.0 192.7L223.9 190.8L224.8 189.3L225.8 185.2L226.7 180.2L227.6 174.7L228.5 168.6L229.4 165.1L230.4 163.5L231.3 161.9L232.2 157.6L233.2 152.7L234.1 148.5L235.0 145.2L235.9 141.2L236.8 138.3L237.8 136.8L238.7 136.3L239.6 136.1L240.6 135.7L241.5 135.6L242.4 135.8L243.3 135.9L244.2 134.9L245.2 132.5L246.1 130.8L247.0 128.1L248.0 124.9L248.9 122.1L249.8 119.2L250.7 116.5L251.7 114.4L252.6 114.3L253.5 113.6L254.4 110.8L255.4 107.7L256.3 105.4L257.2 102.1L258.1 98.9L259.0 95.6L260.0 93.0L260.9 91.2L261.8 89.3L262.8 86.9L263.7 82.9L264.6 78.7L265.5 76.9L266.4 75.7L267.4 74.1L268.3 72.7L269.2 71.4L270.1 70.1L271.1 69.6L272.0 70.0L272.9 70.5L273.9 71.6L274.8 73.4L275.7 73.3L276.6 71.5L277.5 69.2L278.5 66.2L279.4 63.8L280.3 61.1L281.2 58.1L282.2 55.7L283.1 54.5L284.0 54.7L285.0 54.0L285.9 49.5L286.8 45.4L287.7 44.1L288.6 44.1L289.6 44.3L290.5 43.9L291.4 42.8L292.4 40.9L293.3 39.2L294.2 38.6L295.1 38.3L296.1 38.4L297.0 38.6L297.9 38.6L298.8 38.8L299.8 38.9L300.7 39.5L301.6 41.1L302.5 43.7L303.5 46.1L304.4 47.8L305.3 50.1L306.2 53.7L307.1 55.3L308.1 54.5L309.0 53.0L309.9 52.7L310.8 53.6L311.8 54.3L312.7 54.7L313.6 53.6L314.6 50.6L315.5 48.6L316.4 47.6L317.3 46.8L318.2 47.3L319.2 48.3L320.1 49.5L321.0 50.5L321.9 50.7L322.9 50.4L323.8 50.3L324.7 50.6L325.6 51.4L326.6 51.8L327.5 52.5L328.4 54.2L329.4 56.2L330.3 57.1L331.2 57.9L332.1 60.2L333.1 63.7L334.0 68.2L334.9 73.6L335.8 76.8L336.8 80.0L337.7 84.5L338.6 87.9L339.5 90.8L340.4 93.6L341.4 97.7L342.3 101.6L343.2 104.4L344.2 105.9L345.1 105.8L346.0 104.1L346.9 104.0L347.9 105.5L348.8 106.5L349.7 106.7L350.6 107.3L351.5 109.1L352.5 110.6L353.4 111.7L354.3 112.7L355.2 113.5L356.2 115.1L357.1 115.8L358.0 115.1L358.9 115.4L359.9 116.8L360.8 118.9L361.7 120.6L362.6 123.6L363.6 127.9L364.5 132.8L365.4 137.8L366.3 142.5L367.3 144.9L368.2 146.8L369.1 150.8L370.1 157.5L371.0 164.9L371.9 169.5L372.8 173.3L373.8 176.3L374.7 178.4L375.6 180.1L376.5 181.0L377.4 180.9L378.4 181.2L379.3 181.4L380.2 181.2L381.2 181.3L382.1 182.8L383.0 184.3L383.9 185.7L384.9 187.4L385.8 189.0L386.7 191.1L387.6 193.7L388.6 194.8L389.5 194.3L390.4 193.2L391.3 194.0L392.2 197.7L393.2 201.4L394.1 204.9L395.0 207.9L396.0 209.6L396.9 211.4L397.8 214.5L398.7 216.2L399.6 218.0L400.6 221.0L401.5 225.0L402.4 227.9L403.3 229.8L404.3 232.1L405.2 234.1L406.1 235.3L407.1 235.4L408.0 234.8L408.9 234.2L409.8 233.5L410.8 232.5L411.7 230.8L412.6 229.3L413.5 229.5L414.4 231.3L415.4 233.8L416.3 237.2L417.2 239.2L418.1 238.9L419.1 239.4L420.0 239.7"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Probability density of a particle that starts in the left well, for the height <math><mrow><mi>V</mi></mrow></math> of the barrier. (b) Probability of finding it on the left. The estimated errors are at most 0.003.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>With <math><mrow><mi>ħ</mi><mo>=</mo><mi>m</mi><mo>=</mo><mn>1</mn></mrow></math> the wells are at <span class="kept"><math><mrow><mi>x</mi><mo>=</mo><mo>±</mo><mi>b</mi></mrow></math>,</span> and the barrier between them has the height <span class="kept"><math><mrow><mi>V</mi></mrow></math>:</span></p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>H</mi><mo>=</mo><mfrac><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>V</mi><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mn>1</mn><mo stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow></math></div>
+<p>The two lowest states are spread over both wells, one symmetric and one antisymmetric. A particle on the left is the sum of both. Their energies differ by a small splitting <span class="kept"><math><mrow><mi>Δ</mi></mrow></math>,</span> and after the time <math><mrow><mi>π</mi><mo lspace="0" rspace="0">/</mo><mi>Δ</mi></mrow></math> the sum has become the difference, which is a particle on the right:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><msub><mi>P</mi><mrow><mtext>left</mtext></mrow></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>≈</mo><msup><mspace width="0.17em"/><mi>cos</mi><mn>2</mn></msup><mfrac><mrow><mi>Δ</mi><mi>t</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+<p>Every point of the grid becomes one qubit, <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> with the particle and <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> without. The kinetic energy becomes hops <math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>X</mi><mi>X</mi><mo>+</mo><mi>Y</mi><mi>Y</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math> over up to three points, and the gates in <code>prepare</code> write the wave function onto the grid.</p></section>
+<section><h2 id="observable">Observable</h2>
+<p>The probability of finding the particle in the left well is a sum over the occupations of the grid points <math><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow></math> on the left. The point in the middle counts half:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><msub><mi>P</mi><mrow><mtext>left</mtext></mrow></msub><mo>=</mo><munder><mo>∑</mo><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>&lt;</mo><mn>0</mn></mrow></munder><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>n</mi><mrow><mtext>middle</mtext></mrow></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>,</mo><mspace width="2em"/><msub><mi>n</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>Z</mi><mi>i</mi></msub></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">Higher barrier</option><option value="2">Wells of different depth</option><option value="3">Two states only</option></select></label>
+<a href="double_well.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">SITES, SPACING, STEPS = <i class="n">33</i>, <i class="n">0.3</i>, <i class="n">1000</i>
+</span><span id="L5" data-n="5">BARRIER, DISTANCE = <i class="n">2.0</i>, <i class="n">1.5</i>
+</span><span id="L6" data-n="6">
+</span><span id="L7" data-n="7">position = SPACING * (np.arange(SITES) - SITES // <i class="n">2</i>)
+</span><span id="L8" data-n="8">qubits = pt.Qubits(SITES)
+</span><span id="L9" data-n="9">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="L10" data-n="10">occupation = [(<i class="n">1</i> - z[site]) / <i class="n">2</i> <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="L11" data-n="11">first_site = qubits.computational_basis_state([<i class="n">1</i>] + [<i class="n">0</i>] * (SITES - <i class="n">1</i>))
+</span><span id="L12" data-n="12">
+</span><span id="L13" data-n="13">kinetic = sum(
+</span><span id="L14" data-n="14">    weight / (<i class="n">4</i> * SPACING ** <i class="n">2</i>) * (x[i] * x[i + distance] + y[i] * y[i + distance])
+</span><span id="L15" data-n="15">    <i class="k">for</i> distance, weight <i class="k">in</i> ((<i class="n">1</i>, -<i class="n">3</i> / <i class="n">2</i>), (<i class="n">2</i>, <i class="n">3</i> / <i class="n">20</i>), (<i class="n">3</i>, -<i class="n">1</i> / <i class="n">90</i>)) <i class="k">for</i> i <i class="k">in</i> range(SITES - distance))
+</span><span id="L16" data-n="16">energies = BARRIER * (position ** <i class="n">2</i> / DISTANCE ** <i class="n">2</i> - <i class="n">1</i>) ** <i class="n">2</i>
+</span><span id="L17" data-n="17">potential = sum(energies[i] * occupation[i] <i class="k">for</i> i <i class="k">in</i> range(SITES))
+</span><span id="L18" data-n="18">wave = np.exp(-(position + DISTANCE) ** <i class="n">2</i> / (<i class="n">4</i> * <i class="n">0.5</i> ** <i class="n">2</i>))
+</span><span id="L19" data-n="19">
+</span><span id="L20" data-n="20">
+</span><span id="L21" data-n="21"><i class="k">def</i> prepare(wave):
+</span><span id="L22" data-n="22">    <i class="s">"""The circuit that turns a particle on the first site into this wave function."""</i>
+</span><span id="L23" data-n="23">    rest = np.sqrt(np.cumsum(abs(wave[::-<i class="n">1</i>]) ** <i class="n">2</i>)[::-<i class="n">1</i>])              <i class="c"># from a site to the end</i>
+</span><span id="L24" data-n="24">    gates = []
+</span><span id="L25" data-n="25">    <i class="k">for</i> site <i class="k">in</i> range(SITES - <i class="n">1</i>):
+</span><span id="L26" data-n="26">        stay, move = wave[site] / rest[site], rest[site + <i class="n">1</i>] / rest[site]
+</span><span id="L27" data-n="27">        gates.append(pt.gates.unitary([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, np.conj(stay), move, <i class="n">0</i>],
+</span><span id="L28" data-n="28">                                       [<i class="n">0</i>, -move, stay, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]], site, site + <i class="n">1</i>))
+</span><span id="L29" data-n="29">    last_phase = np.diag([<i class="n">1</i>, wave[-<i class="n">1</i>] / rest[-<i class="n">1</i>]])
+</span><span id="L30" data-n="30">    <i class="k">return</i> pt.Circuit(gates + [pt.gates.unitary(last_phase, SITES - <i class="n">1</i>)])
+</span><span id="L31" data-n="31">
+</span><span id="L32" data-n="32">
+</span><span id="L33" data-n="33"><i class="k">def</i> left(duration):
+</span><span id="L34" data-n="34">    <i class="s">"""The probability of finding the particle in the left well, after every time step."""</i>
+</span><span id="L35" data-n="35">    half = [<i class="n">0.5</i> <i class="k">if</i> site == SITES // <i class="n">2</i> <i class="k">else</i> float(site &lt; SITES // <i class="n">2</i>) <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="L36" data-n="36">    observable = sum(half[site] * occupation[site] <i class="k">for</i> site <i class="k">in</i> range(SITES))
+</span><span id="L37" data-n="37">    evolution = prepare(wave).then(
+</span><span id="L38" data-n="38">        pt.time_evolution(kinetic + potential, duration, time_step=duration / STEPS, order=<i class="n">4</i>))
+</span><span id="L39" data-n="39">    series = pt.expectation(observable, first_site, evolution).time_series(target_error=<i class="n">0.01</i>)
+</span><span id="L40" data-n="40">    <i class="k">return</i> series.values[-STEPS - <i class="n">1</i>:]                          <i class="c"># without the gates of `prepare`</i>
+</span><span id="L41" data-n="41">
+</span><span id="L42" data-n="42">
+</span><span id="L43" data-n="43">hops = {<i class="n">1</i>: -<i class="n">3</i> / <i class="n">4</i>, <i class="n">2</i>: <i class="n">3</i> / <i class="n">40</i>, <i class="n">3</i>: -<i class="n">1</i> / <i class="n">180</i>}                <i class="c"># the same Hamiltonian as a matrix</i>
+</span><span id="L44" data-n="44">matrix = np.diag(energies + <i class="n">49</i> / <i class="n">36</i> / SPACING ** <i class="n">2</i>) + sum(
+</span><span id="L45" data-n="45">    hop / SPACING ** <i class="n">2</i> * (np.eye(SITES, k=distance) + np.eye(SITES, k=-distance))
+</span><span id="L46" data-n="46">    <i class="k">for</i> distance, hop <i class="k">in</i> hops.items())
+</span><span id="L47" data-n="47">levels, waves = np.linalg.eigh(matrix)
+</span><span id="L48" data-n="48">splitting = levels[<i class="n">1</i>] - levels[<i class="n">0</i>]
+</span><span id="L49" data-n="49">
+</span><span id="L50" data-n="50">
+</span><span id="L51" data-n="51"><i class="k">def</i> exact(time):
+</span><span id="L52" data-n="52">    <i class="s">"""From all eigenvectors of the matrix."""</i>
+</span><span id="L53" data-n="53">    final = waves @ (np.exp(-<i class="n">1j</i> * levels * time) * (waves.T @ wave))
+</span><span id="L54" data-n="54">    density = abs(final) ** <i class="n">2</i> / np.sum(wave ** <i class="n">2</i>)
+</span><span id="L55" data-n="55">    <i class="k">return</i> density[:SITES // <i class="n">2</i>].sum() + density[SITES // <i class="n">2</i>] / <i class="n">2</i>
+</span><span id="L56" data-n="56">
+</span><span id="L57" data-n="57">
+</span><span id="L58" data-n="58"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L59" data-n="59">    period = <i class="n">2</i> * np.pi / splitting
+</span><span id="L60" data-n="60">    values = left(period)
+</span><span id="L61" data-n="61">    print(<i class="s">f"</i><i class="s">splitting </i>{splitting:<i class="s">.3f</i>}<i class="s">, period T = </i>{period:<i class="s">.1f</i>}<i class="s">"</i>)
+</span><span id="L62" data-n="62">    print(<i class="s">"time     left     exact    two states"</i>)
+</span><span id="L63" data-n="63">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.125</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1.0</i>):
+</span><span id="L64" data-n="64">        time, value = fraction * period, values[round(fraction * STEPS)]
+</span><span id="L65" data-n="65">        print(<i class="s">f"</i>{fraction:<i class="s">.3f</i>}<i class="s"> T  </i>{value:<i class="s">.3f</i>}<i class="s">    </i>{exact(time):<i class="s">.3f</i>}<i class="s">    </i><i class="s">"</i>
+</span><span id="L66" data-n="66">              <i class="s">f"</i>{np.cos(splitting * time / <i class="n">2</i>) ** <i class="n">2</i>:<i class="s">.3f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: Higher barrier" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><span id="c1L4" data-n="4">SITES, SPACING, STEPS = <i class="n">33</i>, <i class="n">0.3</i>, <i class="n">1000</i>
+</span><del>BARRIER, DISTANCE = <i class="n">2.0</i>, <i class="n">1.5</i>
+</del><ins id="c1L5" data-n="5">BARRIER, DISTANCE = <i class="n">2.5</i>, <i class="n">1.5</i>
+</ins><span id="c1L6" data-n="6">
+</span><span id="c1L7" data-n="7">position = SPACING * (np.arange(SITES) - SITES // <i class="n">2</i>)
+</span><span id="c1L8" data-n="8">qubits = pt.Qubits(SITES)
+</span><span id="c1L9" data-n="9">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c1L10" data-n="10">occupation = [(<i class="n">1</i> - z[site]) / <i class="n">2</i> <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="c1L11" data-n="11">first_site = qubits.computational_basis_state([<i class="n">1</i>] + [<i class="n">0</i>] * (SITES - <i class="n">1</i>))
+</span><span id="c1L12" data-n="12">
+</span><span id="c1L13" data-n="13">kinetic = sum(
+</span><span id="c1L14" data-n="14">    weight / (<i class="n">4</i> * SPACING ** <i class="n">2</i>) * (x[i] * x[i + distance] + y[i] * y[i + distance])
+</span><span id="c1L15" data-n="15">    <i class="k">for</i> distance, weight <i class="k">in</i> ((<i class="n">1</i>, -<i class="n">3</i> / <i class="n">2</i>), (<i class="n">2</i>, <i class="n">3</i> / <i class="n">20</i>), (<i class="n">3</i>, -<i class="n">1</i> / <i class="n">90</i>)) <i class="k">for</i> i <i class="k">in</i> range(SITES - distance))
+</span><span id="c1L16" data-n="16">energies = BARRIER * (position ** <i class="n">2</i> / DISTANCE ** <i class="n">2</i> - <i class="n">1</i>) ** <i class="n">2</i>
+</span><span id="c1L17" data-n="17">potential = sum(energies[i] * occupation[i] <i class="k">for</i> i <i class="k">in</i> range(SITES))
+</span><span id="c1L18" data-n="18">wave = np.exp(-(position + DISTANCE) ** <i class="n">2</i> / (<i class="n">4</i> * <i class="n">0.5</i> ** <i class="n">2</i>))
+</span><span id="c1L19" data-n="19">
+</span><span id="c1L20" data-n="20">
+</span><span id="c1L21" data-n="21"><i class="k">def</i> prepare(wave):
+</span><span id="c1L22" data-n="22">    <i class="s">"""The circuit that turns a particle on the first site into this wave function."""</i>
+</span><span id="c1L23" data-n="23">    rest = np.sqrt(np.cumsum(abs(wave[::-<i class="n">1</i>]) ** <i class="n">2</i>)[::-<i class="n">1</i>])              <i class="c"># from a site to the end</i>
+</span><span id="c1L24" data-n="24">    gates = []
+</span><span id="c1L25" data-n="25">    <i class="k">for</i> site <i class="k">in</i> range(SITES - <i class="n">1</i>):
+</span><span id="c1L26" data-n="26">        stay, move = wave[site] / rest[site], rest[site + <i class="n">1</i>] / rest[site]
+</span><span id="c1L27" data-n="27">        gates.append(pt.gates.unitary([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, np.conj(stay), move, <i class="n">0</i>],
+</span><span id="c1L28" data-n="28">                                       [<i class="n">0</i>, -move, stay, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]], site, site + <i class="n">1</i>))
+</span><span id="c1L29" data-n="29">    last_phase = np.diag([<i class="n">1</i>, wave[-<i class="n">1</i>] / rest[-<i class="n">1</i>]])
+</span><span id="c1L30" data-n="30">    <i class="k">return</i> pt.Circuit(gates + [pt.gates.unitary(last_phase, SITES - <i class="n">1</i>)])
+</span><span id="c1L31" data-n="31">
+</span><span id="c1L32" data-n="32">
+</span><span id="c1L33" data-n="33"><i class="k">def</i> left(duration):
+</span><span id="c1L34" data-n="34">    <i class="s">"""The probability of finding the particle in the left well, after every time step."""</i>
+</span><span id="c1L35" data-n="35">    half = [<i class="n">0.5</i> <i class="k">if</i> site == SITES // <i class="n">2</i> <i class="k">else</i> float(site &lt; SITES // <i class="n">2</i>) <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="c1L36" data-n="36">    observable = sum(half[site] * occupation[site] <i class="k">for</i> site <i class="k">in</i> range(SITES))
+</span><span id="c1L37" data-n="37">    evolution = prepare(wave).then(
+</span><span id="c1L38" data-n="38">        pt.time_evolution(kinetic + potential, duration, time_step=duration / STEPS, order=<i class="n">4</i>))
+</span><span id="c1L39" data-n="39">    series = pt.expectation(observable, first_site, evolution).time_series(target_error=<i class="n">0.01</i>)
+</span><span id="c1L40" data-n="40">    <i class="k">return</i> series.values[-STEPS - <i class="n">1</i>:]                          <i class="c"># without the gates of `prepare`</i>
+</span><span id="c1L41" data-n="41">
+</span><span id="c1L42" data-n="42">
+</span><span id="c1L43" data-n="43">hops = {<i class="n">1</i>: -<i class="n">3</i> / <i class="n">4</i>, <i class="n">2</i>: <i class="n">3</i> / <i class="n">40</i>, <i class="n">3</i>: -<i class="n">1</i> / <i class="n">180</i>}                <i class="c"># the same Hamiltonian as a matrix</i>
+</span><span id="c1L44" data-n="44">matrix = np.diag(energies + <i class="n">49</i> / <i class="n">36</i> / SPACING ** <i class="n">2</i>) + sum(
+</span><span id="c1L45" data-n="45">    hop / SPACING ** <i class="n">2</i> * (np.eye(SITES, k=distance) + np.eye(SITES, k=-distance))
+</span><span id="c1L46" data-n="46">    <i class="k">for</i> distance, hop <i class="k">in</i> hops.items())
+</span><span id="c1L47" data-n="47">levels, waves = np.linalg.eigh(matrix)
+</span><span id="c1L48" data-n="48">splitting = levels[<i class="n">1</i>] - levels[<i class="n">0</i>]
+</span><span id="c1L49" data-n="49">
+</span><span id="c1L50" data-n="50">
+</span><span id="c1L51" data-n="51"><i class="k">def</i> exact(time):
+</span><span id="c1L52" data-n="52">    <i class="s">"""From all eigenvectors of the matrix."""</i>
+</span><span id="c1L53" data-n="53">    final = waves @ (np.exp(-<i class="n">1j</i> * levels * time) * (waves.T @ wave))
+</span><span id="c1L54" data-n="54">    density = abs(final) ** <i class="n">2</i> / np.sum(wave ** <i class="n">2</i>)
+</span><span id="c1L55" data-n="55">    <i class="k">return</i> density[:SITES // <i class="n">2</i>].sum() + density[SITES // <i class="n">2</i>] / <i class="n">2</i>
+</span><span id="c1L56" data-n="56">
+</span><span id="c1L57" data-n="57">
+</span><span id="c1L58" data-n="58"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L59" data-n="59">    period = <i class="n">2</i> * np.pi / splitting
+</span><span id="c1L60" data-n="60">    values = left(period)
+</span><span id="c1L61" data-n="61">    print(<i class="s">f"</i><i class="s">splitting </i>{splitting:<i class="s">.3f</i>}<i class="s">, period T = </i>{period:<i class="s">.1f</i>}<i class="s">"</i>)
+</span><span id="c1L62" data-n="62">    print(<i class="s">"time     left     exact    two states"</i>)
+</span><span id="c1L63" data-n="63">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.125</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1.0</i>):
+</span><span id="c1L64" data-n="64">        time, value = fraction * period, values[round(fraction * STEPS)]
+</span><span id="c1L65" data-n="65">        print(<i class="s">f"</i>{fraction:<i class="s">.3f</i>}<i class="s"> T  </i>{value:<i class="s">.3f</i>}<i class="s">    </i>{exact(time):<i class="s">.3f</i>}<i class="s">    </i><i class="s">"</i>
+</span><span id="c1L66" data-n="66">              <i class="s">f"</i>{np.cos(splitting * time / <i class="n">2</i>) ** <i class="n">2</i>:<i class="s">.3f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: Wells of different depth" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><span id="c2L4" data-n="4">SITES, SPACING, STEPS = <i class="n">33</i>, <i class="n">0.3</i>, <i class="n">1000</i>
+</span><span id="c2L5" data-n="5">BARRIER, DISTANCE = <i class="n">2.0</i>, <i class="n">1.5</i>
+</span><span id="c2L6" data-n="6">
+</span><span id="c2L7" data-n="7">position = SPACING * (np.arange(SITES) - SITES // <i class="n">2</i>)
+</span><span id="c2L8" data-n="8">qubits = pt.Qubits(SITES)
+</span><span id="c2L9" data-n="9">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c2L10" data-n="10">occupation = [(<i class="n">1</i> - z[site]) / <i class="n">2</i> <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="c2L11" data-n="11">first_site = qubits.computational_basis_state([<i class="n">1</i>] + [<i class="n">0</i>] * (SITES - <i class="n">1</i>))
+</span><span id="c2L12" data-n="12">
+</span><span id="c2L13" data-n="13">kinetic = sum(
+</span><span id="c2L14" data-n="14">    weight / (<i class="n">4</i> * SPACING ** <i class="n">2</i>) * (x[i] * x[i + distance] + y[i] * y[i + distance])
+</span><span id="c2L15" data-n="15">    <i class="k">for</i> distance, weight <i class="k">in</i> ((<i class="n">1</i>, -<i class="n">3</i> / <i class="n">2</i>), (<i class="n">2</i>, <i class="n">3</i> / <i class="n">20</i>), (<i class="n">3</i>, -<i class="n">1</i> / <i class="n">90</i>)) <i class="k">for</i> i <i class="k">in</i> range(SITES - distance))
+</span><del>energies = BARRIER * (position ** <i class="n">2</i> / DISTANCE ** <i class="n">2</i> - <i class="n">1</i>) ** <i class="n">2</i>
+</del><ins id="c2L16" data-n="16">energies = BARRIER * (position ** <i class="n">2</i> / DISTANCE ** <i class="n">2</i> - <i class="n">1</i>) ** <i class="n">2</i> - <i class="n">0.1</i> * position
+</ins><span id="c2L17" data-n="17">potential = sum(energies[i] * occupation[i] <i class="k">for</i> i <i class="k">in</i> range(SITES))
+</span><span id="c2L18" data-n="18">wave = np.exp(-(position + DISTANCE) ** <i class="n">2</i> / (<i class="n">4</i> * <i class="n">0.5</i> ** <i class="n">2</i>))
+</span><span id="c2L19" data-n="19">
+</span><span id="c2L20" data-n="20">
+</span><span id="c2L21" data-n="21"><i class="k">def</i> prepare(wave):
+</span><span id="c2L22" data-n="22">    <i class="s">"""The circuit that turns a particle on the first site into this wave function."""</i>
+</span><span id="c2L23" data-n="23">    rest = np.sqrt(np.cumsum(abs(wave[::-<i class="n">1</i>]) ** <i class="n">2</i>)[::-<i class="n">1</i>])              <i class="c"># from a site to the end</i>
+</span><span id="c2L24" data-n="24">    gates = []
+</span><span id="c2L25" data-n="25">    <i class="k">for</i> site <i class="k">in</i> range(SITES - <i class="n">1</i>):
+</span><span id="c2L26" data-n="26">        stay, move = wave[site] / rest[site], rest[site + <i class="n">1</i>] / rest[site]
+</span><span id="c2L27" data-n="27">        gates.append(pt.gates.unitary([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, np.conj(stay), move, <i class="n">0</i>],
+</span><span id="c2L28" data-n="28">                                       [<i class="n">0</i>, -move, stay, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]], site, site + <i class="n">1</i>))
+</span><span id="c2L29" data-n="29">    last_phase = np.diag([<i class="n">1</i>, wave[-<i class="n">1</i>] / rest[-<i class="n">1</i>]])
+</span><span id="c2L30" data-n="30">    <i class="k">return</i> pt.Circuit(gates + [pt.gates.unitary(last_phase, SITES - <i class="n">1</i>)])
+</span><span id="c2L31" data-n="31">
+</span><span id="c2L32" data-n="32">
+</span><span id="c2L33" data-n="33"><i class="k">def</i> left(duration):
+</span><span id="c2L34" data-n="34">    <i class="s">"""The probability of finding the particle in the left well, after every time step."""</i>
+</span><span id="c2L35" data-n="35">    half = [<i class="n">0.5</i> <i class="k">if</i> site == SITES // <i class="n">2</i> <i class="k">else</i> float(site &lt; SITES // <i class="n">2</i>) <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="c2L36" data-n="36">    observable = sum(half[site] * occupation[site] <i class="k">for</i> site <i class="k">in</i> range(SITES))
+</span><span id="c2L37" data-n="37">    evolution = prepare(wave).then(
+</span><span id="c2L38" data-n="38">        pt.time_evolution(kinetic + potential, duration, time_step=duration / STEPS, order=<i class="n">4</i>))
+</span><span id="c2L39" data-n="39">    series = pt.expectation(observable, first_site, evolution).time_series(target_error=<i class="n">0.01</i>)
+</span><span id="c2L40" data-n="40">    <i class="k">return</i> series.values[-STEPS - <i class="n">1</i>:]                          <i class="c"># without the gates of `prepare`</i>
+</span><span id="c2L41" data-n="41">
+</span><span id="c2L42" data-n="42">
+</span><span id="c2L43" data-n="43">hops = {<i class="n">1</i>: -<i class="n">3</i> / <i class="n">4</i>, <i class="n">2</i>: <i class="n">3</i> / <i class="n">40</i>, <i class="n">3</i>: -<i class="n">1</i> / <i class="n">180</i>}                <i class="c"># the same Hamiltonian as a matrix</i>
+</span><span id="c2L44" data-n="44">matrix = np.diag(energies + <i class="n">49</i> / <i class="n">36</i> / SPACING ** <i class="n">2</i>) + sum(
+</span><span id="c2L45" data-n="45">    hop / SPACING ** <i class="n">2</i> * (np.eye(SITES, k=distance) + np.eye(SITES, k=-distance))
+</span><span id="c2L46" data-n="46">    <i class="k">for</i> distance, hop <i class="k">in</i> hops.items())
+</span><span id="c2L47" data-n="47">levels, waves = np.linalg.eigh(matrix)
+</span><span id="c2L48" data-n="48">splitting = levels[<i class="n">1</i>] - levels[<i class="n">0</i>]
+</span><span id="c2L49" data-n="49">
+</span><span id="c2L50" data-n="50">
+</span><span id="c2L51" data-n="51"><i class="k">def</i> exact(time):
+</span><span id="c2L52" data-n="52">    <i class="s">"""From all eigenvectors of the matrix."""</i>
+</span><span id="c2L53" data-n="53">    final = waves @ (np.exp(-<i class="n">1j</i> * levels * time) * (waves.T @ wave))
+</span><span id="c2L54" data-n="54">    density = abs(final) ** <i class="n">2</i> / np.sum(wave ** <i class="n">2</i>)
+</span><span id="c2L55" data-n="55">    <i class="k">return</i> density[:SITES // <i class="n">2</i>].sum() + density[SITES // <i class="n">2</i>] / <i class="n">2</i>
+</span><span id="c2L56" data-n="56">
+</span><span id="c2L57" data-n="57">
+</span><span id="c2L58" data-n="58"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c2L59" data-n="59">    period = <i class="n">2</i> * np.pi / splitting
+</span><span id="c2L60" data-n="60">    values = left(period)
+</span><span id="c2L61" data-n="61">    print(<i class="s">f"</i><i class="s">splitting </i>{splitting:<i class="s">.3f</i>}<i class="s">, period T = </i>{period:<i class="s">.1f</i>}<i class="s">"</i>)
+</span><span id="c2L62" data-n="62">    print(<i class="s">"time     left     exact    two states"</i>)
+</span><span id="c2L63" data-n="63">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.125</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1.0</i>):
+</span><span id="c2L64" data-n="64">        time, value = fraction * period, values[round(fraction * STEPS)]
+</span><span id="c2L65" data-n="65">        print(<i class="s">f"</i>{fraction:<i class="s">.3f</i>}<i class="s"> T  </i>{value:<i class="s">.3f</i>}<i class="s">    </i>{exact(time):<i class="s">.3f</i>}<i class="s">    </i><i class="s">"</i>
+</span><del>              <i class="s">f"</i>{np.cos(splitting * time / <i class="n">2</i>) ** <i class="n">2</i>:<i class="s">.3f</i>}<i class="s">"</i>)
+</del><ins id="c2L66" data-n="66">              <i class="s">f"</i>{<i class="n">1</i> - (<i class="n">0.184</i> / splitting * np.sin(splitting * time / <i class="n">2</i>)) ** <i class="n">2</i>:<i class="s">.3f</i>}<i class="s">"</i>)
+</ins></code></pre>
+<pre class="program" data-version="3" tabindex="0" aria-label="Program with the change: Two states only" hidden><code><span id="c3L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c3L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c3L3" data-n="3">
+</span><span id="c3L4" data-n="4">SITES, SPACING, STEPS = <i class="n">33</i>, <i class="n">0.3</i>, <i class="n">1000</i>
+</span><span id="c3L5" data-n="5">BARRIER, DISTANCE = <i class="n">2.0</i>, <i class="n">1.5</i>
+</span><span id="c3L6" data-n="6">
+</span><span id="c3L7" data-n="7">position = SPACING * (np.arange(SITES) - SITES // <i class="n">2</i>)
+</span><span id="c3L8" data-n="8">qubits = pt.Qubits(SITES)
+</span><span id="c3L9" data-n="9">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c3L10" data-n="10">occupation = [(<i class="n">1</i> - z[site]) / <i class="n">2</i> <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="c3L11" data-n="11">first_site = qubits.computational_basis_state([<i class="n">1</i>] + [<i class="n">0</i>] * (SITES - <i class="n">1</i>))
+</span><span id="c3L12" data-n="12">
+</span><span id="c3L13" data-n="13">kinetic = sum(
+</span><span id="c3L14" data-n="14">    weight / (<i class="n">4</i> * SPACING ** <i class="n">2</i>) * (x[i] * x[i + distance] + y[i] * y[i + distance])
+</span><span id="c3L15" data-n="15">    <i class="k">for</i> distance, weight <i class="k">in</i> ((<i class="n">1</i>, -<i class="n">3</i> / <i class="n">2</i>), (<i class="n">2</i>, <i class="n">3</i> / <i class="n">20</i>), (<i class="n">3</i>, -<i class="n">1</i> / <i class="n">90</i>)) <i class="k">for</i> i <i class="k">in</i> range(SITES - distance))
+</span><span id="c3L16" data-n="16">energies = BARRIER * (position ** <i class="n">2</i> / DISTANCE ** <i class="n">2</i> - <i class="n">1</i>) ** <i class="n">2</i>
+</span><span id="c3L17" data-n="17">potential = sum(energies[i] * occupation[i] <i class="k">for</i> i <i class="k">in</i> range(SITES))
+</span><span id="c3L18" data-n="18">wave = np.exp(-(position + DISTANCE) ** <i class="n">2</i> / (<i class="n">4</i> * <i class="n">0.5</i> ** <i class="n">2</i>))
+</span><span id="c3L19" data-n="19">
+</span><span id="c3L20" data-n="20">
+</span><span id="c3L21" data-n="21"><i class="k">def</i> prepare(wave):
+</span><span id="c3L22" data-n="22">    <i class="s">"""The circuit that turns a particle on the first site into this wave function."""</i>
+</span><span id="c3L23" data-n="23">    rest = np.sqrt(np.cumsum(abs(wave[::-<i class="n">1</i>]) ** <i class="n">2</i>)[::-<i class="n">1</i>])              <i class="c"># from a site to the end</i>
+</span><span id="c3L24" data-n="24">    gates = []
+</span><span id="c3L25" data-n="25">    <i class="k">for</i> site <i class="k">in</i> range(SITES - <i class="n">1</i>):
+</span><span id="c3L26" data-n="26">        stay, move = wave[site] / rest[site], rest[site + <i class="n">1</i>] / rest[site]
+</span><span id="c3L27" data-n="27">        gates.append(pt.gates.unitary([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, np.conj(stay), move, <i class="n">0</i>],
+</span><span id="c3L28" data-n="28">                                       [<i class="n">0</i>, -move, stay, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]], site, site + <i class="n">1</i>))
+</span><span id="c3L29" data-n="29">    last_phase = np.diag([<i class="n">1</i>, wave[-<i class="n">1</i>] / rest[-<i class="n">1</i>]])
+</span><span id="c3L30" data-n="30">    <i class="k">return</i> pt.Circuit(gates + [pt.gates.unitary(last_phase, SITES - <i class="n">1</i>)])
+</span><span id="c3L31" data-n="31">
+</span><span id="c3L32" data-n="32">
+</span><span id="c3L33" data-n="33"><i class="k">def</i> left(duration):
+</span><span id="c3L34" data-n="34">    <i class="s">"""The probability of finding the particle in the left well, after every time step."""</i>
+</span><del>    half = [<i class="n">0.5</i> <i class="k">if</i> site == SITES // <i class="n">2</i> <i class="k">else</i> float(site &lt; SITES // <i class="n">2</i>) <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</del><del>    observable = sum(half[site] * occupation[site] <i class="k">for</i> site <i class="k">in</i> range(SITES))
+</del><del>    evolution = prepare(wave).then(
+</del><del>        pt.time_evolution(kinetic + potential, duration, time_step=duration / STEPS, order=<i class="n">4</i>))
+</del><del>    series = pt.expectation(observable, first_site, evolution).time_series(target_error=<i class="n">0.01</i>)
+</del><del>    <i class="k">return</i> series.values[-STEPS - <i class="n">1</i>:]                          <i class="c"># without the gates of `prepare`</i>
+</del><ins id="c3L35" data-n="35">    molecule = pt.Qubits(<i class="n">1</i>)
+</ins><ins id="c3L36" data-n="36">    hamiltonian = -splitting / <i class="n">2</i> * molecule.pauli_x[<i class="n">0</i>]
+</ins><ins id="c3L37" data-n="37">    evolution = pt.time_evolution(hamiltonian, duration, time_step=duration / STEPS)
+</ins><ins id="c3L38" data-n="38">    on_the_left = (<i class="n">1</i> + molecule.pauli_z[<i class="n">0</i>]) / <i class="n">2</i>
+</ins><ins id="c3L39" data-n="39">    <i class="k">return</i> pt.expectation(on_the_left, molecule.all_zeros(), evolution).time_series().values
+</ins><span id="c3L40" data-n="40">
+</span><span id="c3L41" data-n="41">
+</span><span id="c3L42" data-n="42">hops = {<i class="n">1</i>: -<i class="n">3</i> / <i class="n">4</i>, <i class="n">2</i>: <i class="n">3</i> / <i class="n">40</i>, <i class="n">3</i>: -<i class="n">1</i> / <i class="n">180</i>}                <i class="c"># the same Hamiltonian as a matrix</i>
+</span><span id="c3L43" data-n="43">matrix = np.diag(energies + <i class="n">49</i> / <i class="n">36</i> / SPACING ** <i class="n">2</i>) + sum(
+</span><span id="c3L44" data-n="44">    hop / SPACING ** <i class="n">2</i> * (np.eye(SITES, k=distance) + np.eye(SITES, k=-distance))
+</span><span id="c3L45" data-n="45">    <i class="k">for</i> distance, hop <i class="k">in</i> hops.items())
+</span><span id="c3L46" data-n="46">levels, waves = np.linalg.eigh(matrix)
+</span><span id="c3L47" data-n="47">splitting = levels[<i class="n">1</i>] - levels[<i class="n">0</i>]
+</span><span id="c3L48" data-n="48">
+</span><span id="c3L49" data-n="49">
+</span><span id="c3L50" data-n="50"><i class="k">def</i> exact(time):
+</span><span id="c3L51" data-n="51">    <i class="s">"""From all eigenvectors of the matrix."""</i>
+</span><span id="c3L52" data-n="52">    final = waves @ (np.exp(-<i class="n">1j</i> * levels * time) * (waves.T @ wave))
+</span><span id="c3L53" data-n="53">    density = abs(final) ** <i class="n">2</i> / np.sum(wave ** <i class="n">2</i>)
+</span><span id="c3L54" data-n="54">    <i class="k">return</i> density[:SITES // <i class="n">2</i>].sum() + density[SITES // <i class="n">2</i>] / <i class="n">2</i>
+</span><span id="c3L55" data-n="55">
+</span><span id="c3L56" data-n="56">
+</span><span id="c3L57" data-n="57"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c3L58" data-n="58">    period = <i class="n">2</i> * np.pi / splitting
+</span><span id="c3L59" data-n="59">    values = left(period)
+</span><span id="c3L60" data-n="60">    print(<i class="s">f"</i><i class="s">splitting </i>{splitting:<i class="s">.3f</i>}<i class="s">, period T = </i>{period:<i class="s">.1f</i>}<i class="s">"</i>)
+</span><span id="c3L61" data-n="61">    print(<i class="s">"time     left     exact    two states"</i>)
+</span><span id="c3L62" data-n="62">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.125</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">1.0</i>):
+</span><span id="c3L63" data-n="63">        time, value = fraction * period, values[round(fraction * STEPS)]
+</span><span id="c3L64" data-n="64">        print(<i class="s">f"</i>{fraction:<i class="s">.3f</i>}<i class="s"> T  </i>{value:<i class="s">.3f</i>}<i class="s">    </i>{exact(time):<i class="s">.3f</i>}<i class="s">    </i><i class="s">"</i>
+</span><span id="c3L65" data-n="65">              <i class="s">f"</i>{np.cos(splitting * time / <i class="n">2</i>) ** <i class="n">2</i>:<i class="s">.3f</i>}<i class="s">"</i>)
+</span></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">28 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>25 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>26 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="3" hidden>less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">splitting <a href="#L48" data-to="48" title="Computed in line 48">0.184</a>, period T = <a href="#L59" data-to="59" title="Computed in line 59">34.1</a>
+time     left     exact    two states
+0.000 T  <a href="#L64" data-to="64" title="Computed in line 64">0.998</a>    <a href="#L51" data-to="55" title="Computed in lines 51 to 55">0.998</a>    <a href="#L48" data-to="48" title="Computed in line 48">1.000</a>
+0.125 T  <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">0.836</a>    <a href="#L51" data-to="55" title="Computed in lines 51 to 55" tabindex="-1">0.836</a>    <a href="#L48" data-to="48" title="Computed in line 48" tabindex="-1">0.854</a>
+0.250 T  <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">0.506</a>    <a href="#L51" data-to="55" title="Computed in lines 51 to 55" tabindex="-1">0.506</a>    <a href="#L48" data-to="48" title="Computed in line 48" tabindex="-1">0.500</a>
+0.500 T  <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">0.093</a>    <a href="#L51" data-to="55" title="Computed in lines 51 to 55" tabindex="-1">0.093</a>    <a href="#L48" data-to="48" title="Computed in line 48" tabindex="-1">0.000</a>
+1.000 T  <a href="#L64" data-to="64" title="Computed in line 64" tabindex="-1">0.942</a>    <a href="#L51" data-to="55" title="Computed in lines 51 to 55" tabindex="-1">0.942</a>    <a href="#L48" data-to="48" title="Computed in line 48" tabindex="-1">1.000</a></pre><pre class="output" data-version="1" tabindex="0" hidden>splitting <a href="#c1L48" data-to="48" title="Computed in line 48">0.143</a>, period T = <a href="#c1L59" data-to="59" title="Computed in line 59">43.8</a>
+time     left     exact    two states
+0.000 T  <a href="#c1L64" data-to="64" title="Computed in line 64">0.998</a>    <a href="#c1L51" data-to="55" title="Computed in lines 51 to 55">0.998</a>    <a href="#c1L48" data-to="48" title="Computed in line 48">1.000</a>
+0.125 T  <a href="#c1L64" data-to="64" title="Computed in line 64" tabindex="-1">0.808</a>    <a href="#c1L51" data-to="55" title="Computed in lines 51 to 55" tabindex="-1">0.808</a>    <a href="#c1L48" data-to="48" title="Computed in line 48" tabindex="-1">0.854</a>
+0.250 T  <a href="#c1L64" data-to="64" title="Computed in line 64" tabindex="-1">0.535</a>    <a href="#c1L51" data-to="55" title="Computed in lines 51 to 55" tabindex="-1">0.534</a>    <a href="#c1L48" data-to="48" title="Computed in line 48" tabindex="-1">0.500</a>
+0.500 T  <a href="#c1L64" data-to="64" title="Computed in line 64" tabindex="-1">0.092</a>    <a href="#c1L51" data-to="55" title="Computed in lines 51 to 55" tabindex="-1">0.092</a>    <a href="#c1L48" data-to="48" title="Computed in line 48" tabindex="-1">0.000</a>
+1.000 T  <a href="#c1L64" data-to="64" title="Computed in line 64" tabindex="-1">0.980</a>    <a href="#c1L51" data-to="55" title="Computed in lines 51 to 55" tabindex="-1">0.981</a>    <a href="#c1L48" data-to="48" title="Computed in line 48" tabindex="-1">1.000</a></pre><pre class="output" data-version="2" tabindex="0" hidden>splitting <a href="#c2L48" data-to="48" title="Computed in line 48">0.306</a>, period T = <a href="#c2L59" data-to="59" title="Computed in line 59">20.5</a>
+time     left     exact    two states
+0.000 T  <a href="#c2L64" data-to="64" title="Computed in line 64">0.998</a>    <a href="#c2L51" data-to="55" title="Computed in lines 51 to 55">0.998</a>    <a href="#c2L48" data-to="48" title="Computed in line 48">1.000</a>
+0.125 T  <a href="#c2L64" data-to="64" title="Computed in line 64" tabindex="-1">0.803</a>    <a href="#c2L51" data-to="55" title="Computed in lines 51 to 55" tabindex="-1">0.803</a>    <a href="#c2L48" data-to="48" title="Computed in line 48" tabindex="-1">0.947</a>
+0.250 T  <a href="#c2L64" data-to="64" title="Computed in line 64" tabindex="-1">0.828</a>    <a href="#c2L51" data-to="55" title="Computed in lines 51 to 55" tabindex="-1">0.828</a>    <a href="#c2L48" data-to="48" title="Computed in line 48" tabindex="-1">0.820</a>
+0.500 T  <a href="#c2L64" data-to="64" title="Computed in line 64" tabindex="-1">0.612</a>    <a href="#c2L51" data-to="55" title="Computed in lines 51 to 55" tabindex="-1">0.612</a>    <a href="#c2L48" data-to="48" title="Computed in line 48" tabindex="-1">0.639</a>
+1.000 T  <a href="#c2L64" data-to="64" title="Computed in line 64" tabindex="-1">0.942</a>    <a href="#c2L51" data-to="55" title="Computed in lines 51 to 55" tabindex="-1">0.942</a>    <a href="#c2L48" data-to="48" title="Computed in line 48" tabindex="-1">1.000</a></pre><pre class="output" data-version="3" tabindex="0" hidden>splitting <a href="#c3L47" data-to="47" title="Computed in line 47">0.184</a>, period T = <a href="#c3L58" data-to="58" title="Computed in line 58">34.1</a>
+time     left     exact    two states
+0.000 T  <a href="#c3L63" data-to="63" title="Computed in line 63">1.000</a>    <a href="#c3L50" data-to="54" title="Computed in lines 50 to 54">0.998</a>    <a href="#c3L47" data-to="47" title="Computed in line 47">1.000</a>
+0.125 T  <a href="#c3L63" data-to="63" title="Computed in line 63" tabindex="-1">0.854</a>    <a href="#c3L50" data-to="54" title="Computed in lines 50 to 54" tabindex="-1">0.836</a>    <a href="#c3L47" data-to="47" title="Computed in line 47" tabindex="-1">0.854</a>
+0.250 T  <a href="#c3L63" data-to="63" title="Computed in line 63" tabindex="-1">0.500</a>    <a href="#c3L50" data-to="54" title="Computed in lines 50 to 54" tabindex="-1">0.506</a>    <a href="#c3L47" data-to="47" title="Computed in line 47" tabindex="-1">0.500</a>
+0.500 T  <a href="#c3L63" data-to="63" title="Computed in line 63" tabindex="-1">0.000</a>    <a href="#c3L50" data-to="54" title="Computed in lines 50 to 54" tabindex="-1">0.093</a>    <a href="#c3L47" data-to="47" title="Computed in line 47" tabindex="-1">0.000</a>
+1.000 T  <a href="#c3L63" data-to="63" title="Computed in line 63" tabindex="-1">1.000</a>    <a href="#c3L50" data-to="54" title="Computed in lines 50 to 54" tabindex="-1">0.942</a>    <a href="#c3L47" data-to="47" title="Computed in line 47" tabindex="-1">1.000</a></pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>The column "exact" comes from the eigenvectors of the Hamiltonian as a matrix of 33 by 33 numbers. It shares the grid with the program, but no qubits and no time steps. The levels of the grid are those of the continuum to three digits: a grid with half the spacing gives the same splitting.</p>
+<p>The last column is the formula with the two lowest states. It is not exact, because the packet at the start also contains small parts of the higher states, which add a fast ripple to the slow oscillation.</p></section>
+<section><h2 id="variations">Variations</h2>
+<p>A few changed lines turn the program above into one for a related question. Gray lines are from the program above, and the blue lines replace them.
+Every variation was run, and its output is shown.</p>
+<section class="change"><h3 id="higher-barrier">Higher barrier</h3>
+<p>The barrier is higher by a quarter, the splitting is smaller, and the particle needs more time.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="5" style="--in: 2">BARRIER, DISTANCE = <i class="n">2.0</i>, <i class="n">1.5</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="5" style="--in: 2">BARRIER, DISTANCE = <i class="n">2.5</i>, <i class="n">1.5</i>
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>25 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">splitting 0.143, period T = 43.8
+time     left     exact    two states
+0.000 T  0.998    0.998    1.000
+0.125 T  0.808    0.808    0.854
+0.250 T  0.535    0.534    0.500
+0.500 T  0.092    0.092    0.000
+1.000 T  0.980    0.981    1.000</pre></section>
+<section class="change"><h3 id="wells-of-different-depth">Wells of different depth</h3>
+<p>A weak field lowers the right well by an energy of the size of the splitting. Now the particle never gets to the right side completely. In the formula the amplitude of the motion becomes smaller. The number 0.184 in it is the splitting without the field.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="16" style="--in: 2">energies = BARRIER * (position ** <i class="n">2</i> / DISTANCE ** <i class="n">2</i> - <i class="n">1</i>) ** <i class="n">2</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="16" style="--in: 2">energies = BARRIER * (position ** <i class="n">2</i> / DISTANCE ** <i class="n">2</i> - <i class="n">1</i>) ** <i class="n">2</i> - <i class="n">0.1</i> * position
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="66" style="--in: 16">              <i class="s">f"</i>{np.cos(splitting * time / <i class="n">2</i>) ** <i class="n">2</i>:<i class="s">.3f</i>}<i class="s">"</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="66" style="--in: 16">              <i class="s">f"</i>{<i class="n">1</i> - (<i class="n">0.184</i> / splitting * np.sin(splitting * time / <i class="n">2</i>)) ** <i class="n">2</i>:<i class="s">.3f</i>}<i class="s">"</i>)
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>26 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">splitting 0.306, period T = 20.5
+time     left     exact    two states
+0.000 T  0.998    0.998    1.000
+0.125 T  0.803    0.803    0.947
+0.250 T  0.828    0.828    0.820
+0.500 T  0.612    0.612    0.639
+1.000 T  0.942    0.942    1.000</pre></section>
+<section class="change"><h3 id="two-states-only">Two states only</h3>
+<p>The slow motion needs only one spin, with <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> for a particle on the left and <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> for one on the right. The field <math><mrow><mi>Δ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math> along <math><mrow><mi>X</mi></mrow></math> moves it between them.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="35" style="--in: 6">    half = [<i class="n">0.5</i> <i class="k">if</i> site == SITES // <i class="n">2</i> <i class="k">else</i> float(site &lt; SITES // <i class="n">2</i>) <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span data-n="36" style="--in: 6">    observable = sum(half[site] * occupation[site] <i class="k">for</i> site <i class="k">in</i> range(SITES))
+</span><span data-n="37" style="--in: 6">    evolution = prepare(wave).then(
+</span><span data-n="38" style="--in: 10">        pt.time_evolution(kinetic + potential, duration, time_step=duration / STEPS, order=<i class="n">4</i>))
+</span><span data-n="39" style="--in: 6">    series = pt.expectation(observable, first_site, evolution).time_series(target_error=<i class="n">0.01</i>)
+</span><span data-n="40" style="--in: 6">    <i class="k">return</i> series.values[-STEPS - <i class="n">1</i>:]                          <i class="c"># without the gates of `prepare`</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="35" style="--in: 6">    molecule = pt.Qubits(<i class="n">1</i>)
+</span><span data-n="36" style="--in: 6">    hamiltonian = -splitting / <i class="n">2</i> * molecule.pauli_x[<i class="n">0</i>]
+</span><span data-n="37" style="--in: 6">    evolution = pt.time_evolution(hamiltonian, duration, time_step=duration / STEPS)
+</span><span data-n="38" style="--in: 6">    on_the_left = (<i class="n">1</i> + molecule.pauli_z[<i class="n">0</i>]) / <i class="n">2</i>
+</span><span data-n="39" style="--in: 6">    <i class="k">return</i> pt.expectation(on_the_left, molecule.all_zeros(), evolution).time_series().values
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>less than 1 s</span><button type="button" class="small" data-show="3">Show in the program</button></div><pre class="output" tabindex="0">splitting 0.184, period T = 34.1
+time     left     exact    two states
+0.000 T  1.000    0.998    1.000
+0.125 T  0.854    0.836    0.854
+0.250 T  0.500    0.506    0.500
+0.500 T  0.000    0.093    0.000
+1.000 T  1.000    0.942    1.000</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="tunnelling.html"><span>Previous</span> Tunnelling through a barrier</a><a href="aharonov_bohm_ring.html"><span>Next</span> Aharonov-Bohm ring</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="double_well.md">double_well.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Double well
+
+In the ammonia molecule the nitrogen atom can be on either side of the plane of the three hydrogen atoms, and it moves from one side to the other through a barrier. A particle in a double well shows the same motion. This program starts it on the left and computes when it is on the right.
+
+- System: one particle on a line
+- Lattice: chain
+- Evolution: constant Hamiltonian
+- Observable: sum over sites
+- Size: 33 grid points
+- Compared with: matrix diagonalization
+
+## Model
+
+With $\hbar = m = 1$ the wells are at $x = \pm b$, and the barrier between them has the height $V$:
+
+$$
+H = \frac{p^2}{2} + V \left( \frac{x^2}{b^2} - 1 \right)^2
+$$
+
+The two lowest states are spread over both wells, one symmetric and one antisymmetric. A particle on the left is the sum of both. Their energies differ by a small splitting $\Delta$, and after the time $\pi/\Delta$ the sum has become the difference, which is a particle on the right:
+
+$$
+P_{\mathrm{left}}(t) \approx \cos^2 \frac{\Delta t}{2}
+$$
+
+Every point of the grid becomes one qubit, $|1\rangle$ with the particle and $|0\rangle$ without. The kinetic energy becomes hops $(XX + YY)/2$ over up to three points, and the gates in `prepare` write the wave function onto the grid.
+
+## Observable
+
+The probability of finding the particle in the left well is a sum over the occupations of the grid points $x_i$ on the left. The point in the middle counts half:
+
+$$
+P_{\mathrm{left}} = \sum_{x_i &lt; 0} \langle n_i \rangle + \frac{1}{2} \langle n_{\mathrm{middle}} \rangle, \qquad n_i = \frac{1 - Z_i}{2}
+$$
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.4).
+
+```python
+import numpy as np
+import pathtube as pt
+
+SITES, SPACING, STEPS = 33, 0.3, 1000
+BARRIER, DISTANCE = 2.0, 1.5
+
+position = SPACING * (np.arange(SITES) - SITES // 2)
+qubits = pt.Qubits(SITES)
+x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+occupation = [(1 - z[site]) / 2 for site in range(SITES)]
+first_site = qubits.computational_basis_state([1] + [0] * (SITES - 1))
+
+kinetic = sum(
+    weight / (4 * SPACING ** 2) * (x[i] * x[i + distance] + y[i] * y[i + distance])
+    for distance, weight in ((1, -3 / 2), (2, 3 / 20), (3, -1 / 90)) for i in range(SITES - distance))
+energies = BARRIER * (position ** 2 / DISTANCE ** 2 - 1) ** 2
+potential = sum(energies[i] * occupation[i] for i in range(SITES))
+wave = np.exp(-(position + DISTANCE) ** 2 / (4 * 0.5 ** 2))
+
+
+def prepare(wave):
+    """The circuit that turns a particle on the first site into this wave function."""
+    rest = np.sqrt(np.cumsum(abs(wave[::-1]) ** 2)[::-1])              # from a site to the end
+    gates = []
+    for site in range(SITES - 1):
+        stay, move = wave[site] / rest[site], rest[site + 1] / rest[site]
+        gates.append(pt.gates.unitary([[1, 0, 0, 0], [0, np.conj(stay), move, 0],
+                                       [0, -move, stay, 0], [0, 0, 0, 1]], site, site + 1))
+    last_phase = np.diag([1, wave[-1] / rest[-1]])
+    return pt.Circuit(gates + [pt.gates.unitary(last_phase, SITES - 1)])
+
+
+def left(duration):
+    """The probability of finding the particle in the left well, after every time step."""
+    half = [0.5 if site == SITES // 2 else float(site &lt; SITES // 2) for site in range(SITES)]
+    observable = sum(half[site] * occupation[site] for site in range(SITES))
+    evolution = prepare(wave).then(
+        pt.time_evolution(kinetic + potential, duration, time_step=duration / STEPS, order=4))
+    series = pt.expectation(observable, first_site, evolution).time_series(target_error=0.01)
+    return series.values[-STEPS - 1:]                          # without the gates of `prepare`
+
+
+hops = {1: -3 / 4, 2: 3 / 40, 3: -1 / 180}                # the same Hamiltonian as a matrix
+matrix = np.diag(energies + 49 / 36 / SPACING ** 2) + sum(
+    hop / SPACING ** 2 * (np.eye(SITES, k=distance) + np.eye(SITES, k=-distance))
+    for distance, hop in hops.items())
+levels, waves = np.linalg.eigh(matrix)
+splitting = levels[1] - levels[0]
+
+
+def exact(time):
+    """From all eigenvectors of the matrix."""
+    final = waves @ (np.exp(-1j * levels * time) * (waves.T @ wave))
+    density = abs(final) ** 2 / np.sum(wave ** 2)
+    return density[:SITES // 2].sum() + density[SITES // 2] / 2
+
+
+if __name__ == "__main__":
+    period = 2 * np.pi / splitting
+    values = left(period)
+    print(f"splitting {splitting:.3f}, period T = {period:.1f}")
+    print("time     left     exact    two states")
+    for fraction in (0.0, 0.125, 0.25, 0.5, 1.0):
+        time, value = fraction * period, values[round(fraction * STEPS)]
+        print(f"{fraction:.3f} T  {value:.3f}    {exact(time):.3f}    "
+              f"{np.cos(splitting * time / 2) ** 2:.3f}")
+```
+
+## Output
+
+Printed by this program in 28 s on a CPU.
+
+```text
+splitting 0.184, period T = 34.1
+time     left     exact    two states
+0.000 T  0.998    0.998    1.000
+0.125 T  0.836    0.836    0.854
+0.250 T  0.506    0.506    0.500
+0.500 T  0.093    0.093    0.000
+1.000 T  0.942    0.942    1.000
+```
+
+## Why the result is right
+
+The column "exact" comes from the eigenvectors of the Hamiltonian as a matrix of 33 by 33 numbers. It shares the grid with the program, but no qubits and no time steps. The levels of the grid are those of the continuum to three digits: a grid with half the spacing gives the same splitting.
+
+The last column is the formula with the two lowest states. It is not exact, because the packet at the start also contains small parts of the higher states, which add a fast ripple to the slow oscillation.
+
+## Variations
+
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
+
+### Higher barrier
+
+The barrier is higher by a quarter, the splitting is smaller, and the particle needs more time.
+
+```diff
+-BARRIER, DISTANCE = 2.0, 1.5
++BARRIER, DISTANCE = 2.5, 1.5
+```
+
+Output (25 s):
+
+```text
+splitting 0.143, period T = 43.8
+time     left     exact    two states
+0.000 T  0.998    0.998    1.000
+0.125 T  0.808    0.808    0.854
+0.250 T  0.535    0.534    0.500
+0.500 T  0.092    0.092    0.000
+1.000 T  0.980    0.981    1.000
+```
+
+### Wells of different depth
+
+A weak field lowers the right well by an energy of the size of the splitting. Now the particle never gets to the right side completely. In the formula the amplitude of the motion becomes smaller. The number 0.184 in it is the splitting without the field.
+
+```diff
+-energies = BARRIER * (position ** 2 / DISTANCE ** 2 - 1) ** 2
++energies = BARRIER * (position ** 2 / DISTANCE ** 2 - 1) ** 2 - 0.1 * position
+
+-              f"{np.cos(splitting * time / 2) ** 2:.3f}")
++              f"{1 - (0.184 / splitting * np.sin(splitting * time / 2)) ** 2:.3f}")
+```
+
+Output (26 s):
+
+```text
+splitting 0.306, period T = 20.5
+time     left     exact    two states
+0.000 T  0.998    0.998    1.000
+0.125 T  0.803    0.803    0.947
+0.250 T  0.828    0.828    0.820
+0.500 T  0.612    0.612    0.639
+1.000 T  0.942    0.942    1.000
+```
+
+### Two states only
+
+The slow motion needs only one spin, with $|0\rangle$ for a particle on the left and $|1\rangle$ for one on the right. The field $\Delta/2$ along $X$ moves it between them.
+
+```diff
+-    half = [0.5 if site == SITES // 2 else float(site &lt; SITES // 2) for site in range(SITES)]
+-    observable = sum(half[site] * occupation[site] for site in range(SITES))
+-    evolution = prepare(wave).then(
+-        pt.time_evolution(kinetic + potential, duration, time_step=duration / STEPS, order=4))
+-    series = pt.expectation(observable, first_site, evolution).time_series(target_error=0.01)
+-    return series.values[-STEPS - 1:]                          # without the gates of `prepare`
++    molecule = pt.Qubits(1)
++    hamiltonian = -splitting / 2 * molecule.pauli_x[0]
++    evolution = pt.time_evolution(hamiltonian, duration, time_step=duration / STEPS)
++    on_the_left = (1 + molecule.pauli_z[0]) / 2
++    return pt.expectation(on_the_left, molecule.all_zeros(), evolution).time_series().values
+```
+
+Output (less than 1 s):
+
+```text
+splitting 0.184, period T = 34.1
+time     left     exact    two states
+0.000 T  1.000    0.998    1.000
+0.125 T  0.854    0.836    0.854
+0.250 T  0.500    0.506    0.500
+0.500 T  0.000    0.093    0.000
+1.000 T  1.000    0.942    1.000
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#higher-barrier">Higher barrier</a></li><li class="depth2"><a href="#wells-of-different-depth">Wells of different depth</a></li><li class="depth2"><a href="#two-states-only">Two states only</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/double_well.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

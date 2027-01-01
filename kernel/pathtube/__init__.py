@@ -19,8 +19,9 @@ from .expectation import ExpectationValue, expectation, otoc
 from .lattice import Chain, HeavyHexLattice, HoneycombLattice, KagomeLattice, Lattice, SquareLattice, TriangularLattice
 from .operators import Operator, ProductState, Qubits
 from .result import PathTube, Result
+from .saving import load_problem
 
-__version__ = "0.1.3"
+__version__ = "0.1.4"
 __all__ = ["Chain", "Circuit", "Evolution", "ExpectationValue", "Gate", "HeavyHexLattice", "HoneycombLattice", "KagomeLattice", "Lattice",
-           "Operator", "PathTube", "ProductState", "Qubits", "Result", "SquareLattice", "TriangularLattice", "expectation", "gates", "otoc",
-           "time_evolution"]
+           "Operator", "PathTube", "ProductState", "Qubits", "Result", "SquareLattice", "TriangularLattice", "expectation", "gates",
+           "load_problem", "otoc", "time_evolution"]

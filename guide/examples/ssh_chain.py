@@ -26,6 +26,11 @@ leaves. This program computes the probability that the particle is still at the 
 # The chain begins with the bond $v$. For $v < w$ there is an edge state. It lives on the sites $A$ only, and its amplitude changes by the factor $-v/w$ from
 # cell to cell. Every site is one qubit, $|1\rangle$ with the particle and $|0\rangle$ without.
 
+# %% Observable
+# The particle starts on the first site of the chain. The measured value is the probability that it is still there at the time $t$:
+#
+#     P(t) = \frac{1 - \langle Z_{\mathrm{first}} \rangle}{2}
+
 # %% Program
 import numpy as np
 import pathtube as pt

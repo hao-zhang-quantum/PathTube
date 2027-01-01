@@ -18,17 +18,21 @@ $$
 U = \exp\left( -i b \sum_i X_i \right) \exp\left( -i J \sum_i Z_i Z_{i+1} \right)
 $$
 
-The energy of the battery is that of the turning field, and the battery is empty if all qubits are in the lowest state of $X$. The stored energy per qubit is
+The paper writes the same model with X and Z exchanged.
+
+## Observable
+
+The energy of the battery is that of the turning field, and the battery is empty if all qubits are in the lowest state of $X$. All qubits of the ring are equivalent, so a single one gives the stored energy per qubit:
 
 $$
-\frac{E}{N} = \frac{1 + \langle X \rangle}{2}
+\frac{E}{N} = \frac{1}{N} \sum_i \frac{1 + \langle X_i \rangle}{2} = \frac{1 + \langle X_0 \rangle}{2}
 $$
 
-so that it is 0 for the empty and 1 for the full battery. The paper writes the same model with X and Z exchanged.
+It is 0 for the empty and 1 for the full battery.
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -86,9 +90,9 @@ cycles   qubits that matter   E/N at J = 0.5   exact
 
 The exact column is the formula of the paper, which adds up the energies of 104 free fermions. It shares the definition of the circuit with PathTube and nothing else. In each cycle the energy of a qubit becomes dependent on one more neighbour on either side, so that 25 of the 104 qubits matter after twelve cycles, and PathTube follows their complete state. Its estimated error is 0 in this case.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### The self-dual point
 

@@ -1,6 +1,7 @@
 #!/bin/bash
 # All tests of the package. usage: tests/run_all_gates.sh GPU_A GPU_B     (GPU_A: core; GPU_B: mp and rc; they may be the same)
 #   orbital         core/tests/run_gates.sh        the orbital engine: exact limits, truncated regressions, selection, protocols
+#   orbital_lists   core/tests/gate_list_limit.sh  the same engine with more than 2^27 configurations (24 GB on GPU_A)
 #   plaquette_ref   mp/ref/tests/run_gates.sh      the plaquette Python reference (CPU)
 #   plaquette_gpu   mp/gpu/tests/run_gates.sh      the plaquette CUDA engine against the reference; resuming from a snapshot
 #   circuit_ref     rc/ref/tests/run_gates.sh      the circuit reference: circuits, published values, fixed numbers (CPU)
@@ -19,8 +20,7 @@
 #   REF132     optional: a ptgpu binary of pathtube-dev1.3.2, for the identity test G30, skipped without it
 #   PYC (python3), ARCH (sm_120), CUDA_PATH (/usr/local/cuda), CUPY_CACHE_DIR, GATE_HOST_LABEL (host label of the fixed numbers)
 # Exit 0 if every part passes; skipped tests are named in the last line.
-set -u; VERSION=0.1.1; ROOT=$(cd "$(dirname "$0")/.." && pwd); GA=${1:?GPU for the orbital feature}; GB=${2:?GPU for plaquette/circuit}
-[ "$(cat $ROOT/VERSION)" = "$VERSION" ] || { echo "FAIL version: VERSION file '$(cat $ROOT/VERSION)' != $VERSION"; exit 9; }
+set -u; ROOT=$(cd "$(dirname "$0")/.." && pwd); VERSION=$(cat "$ROOT/VERSION"); GA=${1:?GPU for the orbital feature}; GB=${2:?GPU for plaquette/circuit}
 if git -C $ROOT rev-parse --git-dir >/dev/null 2>&1; then GV="git $(git -C $ROOT rev-parse --short HEAD)$([ -z "$(git -C $ROOT status --porcelain)" ] || echo +dirty)"
 else GV="tree $(cd $ROOT && find . -type f ! -path './tests/out_*' ! -path '*/__pycache__/*' ! -name '*.pyc' ! -path './mp/gpu/mpgpu' | LC_ALL=C sort | xargs md5sum | md5sum | cut -c1-12) (not a git checkout)"; fi
 echo "# PathTube $VERSION  $GV"
@@ -34,6 +34,7 @@ pre=0; for x in "EIGEN (Eigen 3.4 include dir):$EIGEN/Eigen" "GZIP (OTOC2_circui
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1      # single-thread BLAS: bitwise-reproducible CPU gates
 r=(); run() { local n=$1; shift; echo; echo "########## $n"; local t0=$SECONDS; "$@"; local c=$?; r+=("$n=$c"); echo "TIME $n $((SECONDS - t0)) s (exit $c)"; }
 run orbital            bash $ROOT/core/tests/run_gates.sh $GA "$REF132" $ARCH
+run orbital_lists      env CUDA_VISIBLE_DEVICES=$GA PATH="$CUDA_PATH/bin:$PATH" bash $ROOT/core/tests/gate_list_limit.sh
 run plaquette_ref      env PYTHONPATH=$PYLIBS bash $ROOT/mp/ref/tests/run_gates.sh
 run plaquette_gpu      env PYTHONPATH=$PYLIBS bash $ROOT/mp/gpu/tests/run_gates.sh $GB $PYC
 run circuit_ref        env PYTHONPATH=$PYLIBS QUIMB_PATH=$PYLIBS bash $ROOT/rc/ref/tests/run_gates.sh $ROOT/tests/out_circuit_ref.txt 8

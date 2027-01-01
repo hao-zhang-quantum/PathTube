@@ -1,8 +1,8 @@
 {
- "package": "63666559be5200ff",
+ "package": "7cf6822f71141ccd",
  "program": {
   "fingerprint": "ddf7b448c73f511f",
-  "output": "duration   kinks per bond   estimated error   exact     1/(π √T)\n 1.0       0.37270          0.0006            0.37298   0.31831\n 4.0       0.15161          0.0048            0.15153   0.15915\n16.0       0.07907          0.0028            0.07903   0.07958",
+  "output": "duration   kinks per bond   estimated error   exact     1/(π √T)\n 1.0       0.37270          0.0005            0.37298   0.31831\n 4.0       0.15161          0.0032            0.15153   0.15915\n16.0       0.07907          0.0038            0.07903   0.07958",
   "numbers": [
    [
     1,
@@ -68,12 +68,12 @@
     35
    ]
   ],
-  "seconds": 26.8
+  "seconds": 21.1
  },
  "changes": [
   {
    "fingerprint": "8c6e1b4c5914e4f7",
-   "output": "duration   kinks per bond   estimated error   exact     1/(π √T)\n 1.0       0.30365          0.0005            0.37298   0.31831\n 4.0       0.18012          0.0033            0.15153   0.15915\n16.0       0.08475          0.0030            0.07903   0.07958",
+   "output": "duration   kinks per bond   estimated error   exact     1/(π √T)\n 1.0       0.30365          0.0002            0.37298   0.31831\n 4.0       0.18012          0.0042            0.15153   0.15915\n16.0       0.08475          0.0017            0.07903   0.07958",
    "numbers": [
     [
      1,
@@ -139,11 +139,11 @@
      41
     ]
    ],
-   "seconds": 92.8
+   "seconds": 85.3
   },
   {
    "fingerprint": "1e15d1bf16d50185",
-   "output": "duration   kinks per bond   estimated error   exact     1/(π √T)\n 0.5       0.46254          0.0012            0.46115   0.45016\n 1.0       0.39112          0.0016            0.37298   0.31831\n 1.5       0.33212          0.0005            0.28792   0.25990",
+   "output": "duration   kinks per bond   estimated error   exact     1/(π √T)\n 0.5       0.46254          0.0008            0.46115   0.45016\n 1.0       0.39112          0.0016            0.37298   0.31831\n 1.5       0.33212          0.0002            0.28792   0.25990",
    "numbers": [
     [
      1,
@@ -209,7 +209,7 @@
      35
     ]
    ],
-   "seconds": 9.5
+   "seconds": 4.6
   }
  ],
  "test": {

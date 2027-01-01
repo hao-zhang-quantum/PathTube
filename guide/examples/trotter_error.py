@@ -27,8 +27,13 @@ first-order and of the second-order formula for a chain of spins."""
 #
 #     S_1(\delta) = e^{-iB\delta} \, e^{-iA\delta}, \qquad S_2(\delta) = e^{-iB\delta/2} \, e^{-iA\delta} \, e^{-iB\delta/2}
 #
-# Their errors per step are proportional to $\delta^2$ and $\delta^3$. A fixed time $t$ needs $t/\delta$ steps, so the errors at the end are proportional to $\delta$
-# and $\delta^2$. The observable is $\langle Y \rangle$ of a spin in the middle, which is proportional to the speed at which $\langle Z \rangle$ changes.
+# Their errors per step are proportional to $\delta^2$ and $\delta^3$. A fixed time $t$ needs $t/\delta$ steps, so the errors at the end are
+# proportional to $\delta$ and $\delta^2$.
+
+# %% Observable
+# The measured value is $\langle Y_m \rangle$ of the spin $m$ in the middle. It gives the speed at which the magnetization of this spin changes:
+#
+#     \frac{d}{dt} \langle Z_m \rangle = -2h \, \langle Y_m \rangle
 
 # %% Program
 import numpy as np

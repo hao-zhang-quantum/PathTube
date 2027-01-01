@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Zeno effect | PathTube</title>
+<meta name="description" content="A spin that is measured often enough during a rotation stays where it is.">
+<link rel="alternate" type="text/markdown" href="zeno_effect.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.4</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><h3>One particle in space</h3><ul><li><a href="wave_packet.html">Free wave packet</a></li><li><a href="particle_in_a_box.html">Particle in a box</a></li><li><a href="harmonic_oscillator.html">Coherent and squeezed states</a></li><li><a href="tunnelling.html">Tunnelling through a barrier</a></li><li><a href="double_well.html">Double well</a></li><li><a href="aharonov_bohm_ring.html">Aharonov-Bohm ring</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h3>Spins and few-level systems</h3><ul><li><a href="larmor_precession.html">Larmor precession</a></li><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="two_spin_exchange.html">Exchange between two spins</a></li><li><a href="neutrino_oscillations.html">Neutrino oscillations</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li></ul><h3>Changing fields, decay and measurement</h3><ul><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="berry_phase.html">Adiabatic turning and the Berry phase</a></li><li><a href="golden_rule.html">Decay and the golden rule</a></li><li><a href="zeno_effect.html" aria-current="page">Quantum Zeno effect</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#weaker-measurements">Weaker measurements</a></li><li class="depth2"><a href="#measurements-that-move-the-spin">Measurements that move the spin</a></li></ul></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.4</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Basics</p><h1>Quantum Zeno effect</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">A pulse turns a spin from <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> to <span class="kept"><math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math>.</span> If the spin is measured on the way, it is found in <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> with a high probability and has to start again. This program computes how the probability of staying in <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> grows with the number of measurements.</p>
+<dl class="facts"><div><dt>Size</dt><dd>up to 33 qubits</dd></div><div><dt>Run time</dt><dd>less than 1 s</dd></div><div><dt>Compared with</dt><dd>exact formula</dd></div><div><dt>Evolution</dt><dd>circuit</dd></div><div><dt>Observable</dt><dd>single site</dd></div></dl>
+<figure id="figure" data-figure="zeno_effect">
+<div class="control"><label for="setting">Measurements</label><input type="range" id="setting" min="0" max="5" value="3" aria-valuetext="n = 8">
+<output for="setting"><math><mrow><mi>n</mi><mo>=</mo><mn>8</mn></mrow></math></output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="curve" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="probability of |0⟩ against part of the pulse that is over: exact and PathTube"><text class="letter" x="0" y="15">(a)</text><rect class="axis" x="50" y="26" width="370" height="230"/><text x="50.0" y="272" text-anchor="middle">0</text><text x="142.5" y="272" text-anchor="middle">0.25</text><text x="235.0" y="272" text-anchor="middle">0.5</text><text x="327.5" y="272" text-anchor="middle">0.75</text><text x="420.0" y="272" text-anchor="middle">1</text><text x="44" y="256.0" dy="0.35em" text-anchor="end">0</text><text x="44" y="210.9" dy="0.35em" text-anchor="end">0.2</text><text x="44" y="165.8" dy="0.35em" text-anchor="end">0.4</text><text x="44" y="120.7" dy="0.35em" text-anchor="end">0.6</text><text x="44" y="75.6" dy="0.35em" text-anchor="end">0.8</text><text x="44" y="30.5" dy="0.35em" text-anchor="end">1</text><path class="axis" d="M50.0 256v-5M50.0 26v5M142.5 256v-5M142.5 26v5M235.0 256v-5M235.0 26v5M327.5 256v-5M327.5 26v5M420.0 256v-5M420.0 26v5M50 256.0h5M420 256.0h-5M50 210.9h5M420 210.9h-5M50 165.8h5M420 165.8h-5M50 120.7h5M420 120.7h-5M50 75.6h5M420 75.6h-5M50 30.5h5M420 30.5h-5"/><text class="label" x="235.0" y="291" text-anchor="middle">part of the pulse that is over</text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">probability of |0⟩</text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M47.0 27.5h6v6h-6zM93.2 36.1h6v6h-6zM139.5 44.0h6v6h-6zM185.8 51.3h6v6h-6zM232.0 58.1h6v6h-6zM278.2 64.4h6v6h-6zM324.5 70.1h6v6h-6zM370.8 75.5h6v6h-6zM417.0 80.4h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M50.0 30.5L51.0 30.5L51.9 30.5L52.9 30.5L53.9 30.6L54.8 30.6L55.8 30.6L56.7 30.7L57.7 30.8L58.7 30.8L59.6 30.9L60.6 31.0L61.6 31.1L62.5 31.1L63.5 31.2L64.5 31.4L65.4 31.5L66.4 31.6L67.3 31.7L68.3 31.9L69.3 32.0L70.2 32.2L71.2 32.3L72.2 32.5L73.1 32.7L74.1 32.9L75.1 33.1L76.0 33.2L77.0 33.5L77.9 33.7L78.9 33.9L79.9 34.1L80.8 34.4L81.8 34.6L82.8 34.8L83.7 35.1L84.7 35.4L85.7 35.6L86.6 35.9L87.6 36.2L88.5 36.5L89.5 36.8L90.5 37.1L91.4 37.4L92.4 37.7L93.4 38.1L94.3 38.4L95.3 38.7L96.2 39.1L97.2 39.1L98.2 39.1L99.1 39.1L100.1 39.1L101.1 39.2L102.0 39.2L103.0 39.3L104.0 39.3L104.9 39.4L105.9 39.4L106.8 39.5L107.8 39.6L108.8 39.7L109.7 39.8L110.7 39.9L111.7 40.0L112.6 40.1L113.6 40.2L114.6 40.3L115.5 40.5L116.5 40.6L117.4 40.8L118.4 40.9L119.4 41.1L120.3 41.3L121.3 41.4L122.3 41.6L123.2 41.8L124.2 42.0L125.2 42.2L126.1 42.4L127.1 42.6L128.0 42.9L129.0 43.1L130.0 43.3L130.9 43.6L131.9 43.8L132.9 44.1L133.8 44.3L134.8 44.6L135.8 44.9L136.7 45.2L137.7 45.5L138.6 45.8L139.6 46.1L140.6 46.4L141.5 46.7L142.5 47.0L143.5 47.0L144.4 47.0L145.4 47.0L146.4 47.1L147.3 47.1L148.3 47.1L149.2 47.2L150.2 47.2L151.2 47.3L152.1 47.3L153.1 47.4L154.1 47.5L155.0 47.6L156.0 47.7L157.0 47.7L157.9 47.8L158.9 48.0L159.8 48.1L160.8 48.2L161.8 48.3L162.7 48.4L163.7 48.6L164.7 48.7L165.6 48.9L166.6 49.0L167.6 49.2L168.5 49.4L169.5 49.5L170.4 49.7L171.4 49.9L172.4 50.1L173.3 50.3L174.3 50.5L175.3 50.7L176.2 50.9L177.2 51.2L178.2 51.4L179.1 51.6L180.1 51.9L181.0 52.1L182.0 52.4L183.0 52.6L183.9 52.9L184.9 53.2L185.9 53.5L186.8 53.8L187.8 54.0L188.8 54.3L189.7 54.3L190.7 54.4L191.6 54.4L192.6 54.4L193.6 54.4L194.5 54.5L195.5 54.5L196.5 54.5L197.4 54.6L198.4 54.6L199.3 54.7L200.3 54.8L201.3 54.8L202.2 54.9L203.2 55.0L204.2 55.1L205.1 55.2L206.1 55.3L207.1 55.4L208.0 55.5L209.0 55.7L209.9 55.8L210.9 55.9L211.9 56.1L212.8 56.2L213.8 56.4L214.8 56.5L215.7 56.7L216.7 56.8L217.7 57.0L218.6 57.2L219.6 57.4L220.5 57.6L221.5 57.8L222.5 58.0L223.4 58.2L224.4 58.4L225.4 58.6L226.3 58.8L227.3 59.1L228.3 59.3L229.2 59.5L230.2 59.8L231.1 60.0L232.1 60.3L233.1 60.6L234.0 60.8L235.0 61.1L236.0 61.1L236.9 61.1L237.9 61.1L238.9 61.2L239.8 61.2L240.8 61.2L241.7 61.2L242.7 61.3L243.7 61.3L244.6 61.4L245.6 61.4L246.6 61.5L247.5 61.6L248.5 61.7L249.5 61.7L250.4 61.8L251.4 61.9L252.3 62.0L253.3 62.1L254.3 62.2L255.2 62.3L256.2 62.4L257.2 62.6L258.1 62.7L259.1 62.8L260.1 63.0L261.0 63.1L262.0 63.3L262.9 63.4L263.9 63.6L264.9 63.7L265.8 63.9L266.8 64.1L267.8 64.3L268.7 64.5L269.7 64.7L270.7 64.8L271.6 65.1L272.6 65.3L273.5 65.5L274.5 65.7L275.5 65.9L276.4 66.1L277.4 66.4L278.4 66.6L279.3 66.9L280.3 67.1L281.2 67.4L282.2 67.4L283.2 67.4L284.1 67.4L285.1 67.4L286.1 67.4L287.0 67.5L288.0 67.5L289.0 67.5L289.9 67.6L290.9 67.6L291.8 67.7L292.8 67.7L293.8 67.8L294.7 67.9L295.7 67.9L296.7 68.0L297.6 68.1L298.6 68.2L299.6 68.3L300.5 68.4L301.5 68.5L302.4 68.6L303.4 68.7L304.4 68.8L305.3 68.9L306.3 69.1L307.3 69.2L308.2 69.3L309.2 69.5L310.2 69.6L311.1 69.8L312.1 70.0L313.0 70.1L314.0 70.3L315.0 70.5L315.9 70.6L316.9 70.8L317.9 71.0L318.8 71.2L319.8 71.4L320.8 71.6L321.7 71.8L322.7 72.0L323.6 72.2L324.6 72.5L325.6 72.7L326.5 72.9L327.5 73.1L328.5 73.1L329.4 73.2L330.4 73.2L331.4 73.2L332.3 73.2L333.3 73.2L334.2 73.3L335.2 73.3L336.2 73.3L337.1 73.4L338.1 73.4L339.1 73.5L340.0 73.5L341.0 73.6L342.0 73.7L342.9 73.7L343.9 73.8L344.8 73.9L345.8 74.0L346.8 74.1L347.7 74.2L348.7 74.3L349.7 74.4L350.6 74.5L351.6 74.6L352.6 74.7L353.5 74.8L354.5 75.0L355.4 75.1L356.4 75.2L357.4 75.4L358.3 75.5L359.3 75.7L360.3 75.8L361.2 76.0L362.2 76.2L363.2 76.3L364.1 76.5L365.1 76.7L366.0 76.9L367.0 77.1L368.0 77.2L368.9 77.4L369.9 77.6L370.9 77.8L371.8 78.0L372.8 78.3L373.8 78.5L374.7 78.5L375.7 78.5L376.6 78.5L377.6 78.5L378.6 78.5L379.5 78.6L380.5 78.6L381.5 78.6L382.4 78.7L383.4 78.7L384.3 78.7L385.3 78.8L386.3 78.8L387.2 78.9L388.2 79.0L389.2 79.0L390.1 79.1L391.1 79.2L392.1 79.3L393.0 79.3L394.0 79.4L394.9 79.5L395.9 79.6L396.9 79.7L397.8 79.8L398.8 79.9L399.8 80.1L400.7 80.2L401.7 80.3L402.7 80.4L403.6 80.6L404.6 80.7L405.5 80.8L406.5 81.0L407.5 81.1L408.4 81.3L409.4 81.4L410.4 81.6L411.3 81.7L412.3 81.9L413.3 82.1L414.2 82.3L415.2 82.4L416.1 82.6L417.1 82.8L418.1 83.0L419.0 83.2L420.0 83.4"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="probability of |0⟩at the end against number of measurements n: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="50" y="26" width="370" height="230"/><text x="50.0" y="272" text-anchor="middle">0</text><text x="139.7" y="272" text-anchor="middle">8</text><text x="229.4" y="272" text-anchor="middle">16</text><text x="319.1" y="272" text-anchor="middle">24</text><text x="408.8" y="272" text-anchor="middle">32</text><text x="44" y="256.0" dy="0.35em" text-anchor="end">0</text><text x="44" y="210.9" dy="0.35em" text-anchor="end">0.2</text><text x="44" y="165.8" dy="0.35em" text-anchor="end">0.4</text><text x="44" y="120.7" dy="0.35em" text-anchor="end">0.6</text><text x="44" y="75.6" dy="0.35em" text-anchor="end">0.8</text><text x="44" y="30.5" dy="0.35em" text-anchor="end">1</text><path class="axis" d="M50.0 256v-5M50.0 26v5M139.7 256v-5M139.7 26v5M229.4 256v-5M229.4 26v5M319.1 256v-5M319.1 26v5M408.8 256v-5M408.8 26v5M50 256.0h5M420 256.0h-5M50 210.9h5M420 210.9h-5M50 165.8h5M420 165.8h-5M50 120.7h5M420 120.7h-5M50 75.6h5M420 75.6h-5M50 30.5h5M420 30.5h-5"/><text class="label" x="235.0" y="291" text-anchor="middle">number of measurements <tspan font-style="italic">n</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">probability of |0⟩ at the end</text><path class="position" data-position="" d="M139.7 26v230"/><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M58.2 253.0h6v6h-6zM69.4 140.3h6v6h-6zM80.6 126.2h6v6h-6zM91.8 112.1h6v6h-6zM103.1 101.2h6v6h-6zM114.3 92.7h6v6h-6zM125.5 85.9h6v6h-6zM136.7 80.4h6v6h-6zM147.9 75.8h6v6h-6zM159.1 72.0h6v6h-6zM170.3 68.7h6v6h-6zM181.5 65.9h6v6h-6zM192.8 63.4h6v6h-6zM204.0 61.2h6v6h-6zM215.2 59.3h6v6h-6zM226.4 57.6h6v6h-6zM237.6 56.1h6v6h-6zM248.8 54.7h6v6h-6zM260.0 53.4h6v6h-6zM271.2 52.3h6v6h-6zM282.5 51.2h6v6h-6zM293.7 50.2h6v6h-6zM304.9 49.3h6v6h-6zM316.1 48.5h6v6h-6zM327.3 47.8h6v6h-6zM338.5 47.0h6v6h-6zM349.7 46.4h6v6h-6zM360.9 45.8h6v6h-6zM372.2 45.2h6v6h-6zM383.4 44.6h6v6h-6zM394.6 44.1h6v6h-6zM405.8 43.6h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M61.2 256.0L72.4 143.3L83.6 129.2L94.8 115.1L106.1 104.2L117.3 95.7L128.5 88.9L139.7 83.4L150.9 78.8L162.1 75.0L173.3 71.7L184.5 68.9L195.8 66.4L207.0 64.2L218.2 62.3L229.4 60.6L240.6 59.1L251.8 57.7L263.0 56.4L274.2 55.3L285.5 54.2L296.7 53.2L307.9 52.3L319.1 51.5L330.3 50.8L341.5 50.0L352.7 49.4L363.9 48.8L375.2 48.2L386.4 47.6L397.6 47.1L408.8 46.6"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Probability that the spin is still in <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> while it turns by half a turn, for the number <math><mrow><mi>n</mi></mrow></math> of measurements on the way. (b) The same probability at the end. The estimated errors are at most 0.002.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>The pulse is divided into <math><mrow><mi>n</mi></mrow></math> equal parts, each of which turns the spin by the angle <math><mrow><mi>π</mi><mo lspace="0" rspace="0">/</mo><mi>n</mi></mrow></math> around the <math><mrow><mi>x</mi></mrow></math> axis. A measurement follows after each part.</p>
+<p>A measurement copies the result onto a pointer that nobody touches afterwards. Here every measurement is a CNOT gate from the spin onto a fresh qubit in <span class="kept"><math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math>.</span> The expectation values of the spin are then those that remain after averaging over all results.</p>
+<p>With 32 measurements the state of the 33 qubits has <math><mrow><msup><mn>2</mn><mrow><mn>32</mn></mrow></msup></mrow></math> amplitudes that are not 0. PathTube keeps the 1024 configurations that contribute most.</p></section>
+<section><h2 id="observable">Observable</h2>
+<p>The measured value is the probability that the spin is still in <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> at the end:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mi>Z</mi><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">Weaker measurements</option><option value="2">Measurements that move the spin</option></select></label>
+<a href="zeno_effect.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">PULSE = np.pi
+</span><span id="L5" data-n="5">
+</span><span id="L6" data-n="6">
+</span><span id="L7" data-n="7"><i class="k">def</i> unchanged(measurements):
+</span><span id="L8" data-n="8">    <i class="s">"""The probability of finding the spin in |0&gt; after the pulse."""</i>
+</span><span id="L9" data-n="9">    qubits = pt.Qubits(<i class="n">1</i> + measurements)                                 <i class="c"># the spin and the pointers</i>
+</span><span id="L10" data-n="10">    gates = []
+</span><span id="L11" data-n="11">    <i class="k">for</i> pointer <i class="k">in</i> range(<i class="n">1</i>, <i class="n">1</i> + measurements):
+</span><span id="L12" data-n="12">        gates.append(pt.gates.rotation_x(<i class="n">0</i>, PULSE / measurements))
+</span><span id="L13" data-n="13">        gates.append(pt.gates.controlled_not(<i class="n">0</i>, pointer))
+</span><span id="L14" data-n="14">    in_zero = (<i class="n">1</i> + qubits.pauli_z[<i class="n">0</i>]) / <i class="n">2</i>
+</span><span id="L15" data-n="15">    <i class="k">return</i> pt.expectation(in_zero, qubits.all_zeros(), pt.Circuit(gates)).compute(target_error=<i class="n">1e-3</i>)
+</span><span id="L16" data-n="16">
+</span><span id="L17" data-n="17">
+</span><span id="L18" data-n="18"><i class="k">def</i> exact(measurements):
+</span><span id="L19" data-n="19">    <i class="k">return</i> (<i class="n">1</i> + np.cos(PULSE / measurements) ** measurements) / <i class="n">2</i>
+</span><span id="L20" data-n="20">
+</span><span id="L21" data-n="21">
+</span><span id="L22" data-n="22"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L23" data-n="23">    print(<i class="s">"measurements   still in |0&gt;   estimated error   exact"</i>)
+</span><span id="L24" data-n="24">    <i class="k">for</i> measurements <i class="k">in</i> (<i class="n">1</i>, <i class="n">2</i>, <i class="n">4</i>, <i class="n">8</i>, <i class="n">16</i>, <i class="n">32</i>):
+</span><span id="L25" data-n="25">        result = unchanged(measurements)
+</span><span id="L26" data-n="26">        print(<i class="s">f"</i>{measurements:<i class="s">7d</i>}<i class="s">        </i>{abs(result.value):<i class="s">.4f</i>}<i class="s">         </i>{result.estimated_error:<i class="s">.0e</i>}<i class="s">             </i><i class="s">"</i>
+</span><span id="L27" data-n="27">              <i class="s">f"</i>{exact(measurements):<i class="s">.4f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: Weaker measurements" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><del>PULSE = np.pi
+</del><ins id="c1L4" data-n="4">PULSE, STRENGTH = np.pi, np.pi / <i class="n">4</i>
+</ins><ins id="c1L5" data-n="5">weak = np.eye(<i class="n">4</i>, dtype=complex)                                          <i class="c"># turns the pointer if the spin is |1&gt;</i>
+</ins><ins id="c1L6" data-n="6">weak[<i class="n">2</i>:, <i class="n">2</i>:] = [[np.cos(STRENGTH / <i class="n">2</i>), -np.sin(STRENGTH / <i class="n">2</i>)],
+</ins><ins id="c1L7" data-n="7">                [np.sin(STRENGTH / <i class="n">2</i>), np.cos(STRENGTH / <i class="n">2</i>)]]
+</ins><span id="c1L8" data-n="8">
+</span><span id="c1L9" data-n="9">
+</span><span id="c1L10" data-n="10"><i class="k">def</i> unchanged(measurements):
+</span><span id="c1L11" data-n="11">    <i class="s">"""The probability of finding the spin in |0&gt; after the pulse."""</i>
+</span><span id="c1L12" data-n="12">    qubits = pt.Qubits(<i class="n">1</i> + measurements)                                 <i class="c"># the spin and the pointers</i>
+</span><span id="c1L13" data-n="13">    gates = []
+</span><span id="c1L14" data-n="14">    <i class="k">for</i> pointer <i class="k">in</i> range(<i class="n">1</i>, <i class="n">1</i> + measurements):
+</span><span id="c1L15" data-n="15">        gates.append(pt.gates.rotation_x(<i class="n">0</i>, PULSE / measurements))
+</span><del>        gates.append(pt.gates.controlled_not(<i class="n">0</i>, pointer))
+</del><ins id="c1L16" data-n="16">        gates.append(pt.gates.unitary(weak, <i class="n">0</i>, pointer))
+</ins><span id="c1L17" data-n="17">    in_zero = (<i class="n">1</i> + qubits.pauli_z[<i class="n">0</i>]) / <i class="n">2</i>
+</span><span id="c1L18" data-n="18">    <i class="k">return</i> pt.expectation(in_zero, qubits.all_zeros(), pt.Circuit(gates)).compute(target_error=<i class="n">1e-3</i>)
+</span><span id="c1L19" data-n="19">
+</span><span id="c1L20" data-n="20">
+</span><span id="c1L21" data-n="21"><i class="k">def</i> exact(measurements):
+</span><del>    <i class="k">return</i> (<i class="n">1</i> + np.cos(PULSE / measurements) ** measurements) / <i class="n">2</i>
+</del><ins id="c1L22" data-n="22">    along_z, across, angle = <i class="n">1.0</i>, <i class="n">0.0</i>, PULSE / measurements
+</ins><ins id="c1L23" data-n="23">    <i class="k">for</i> _ <i class="k">in</i> range(measurements):
+</ins><ins id="c1L24" data-n="24">        along_z, across = (along_z * np.cos(angle) - across * np.sin(angle),
+</ins><ins id="c1L25" data-n="25">                           (along_z * np.sin(angle) + across * np.cos(angle)) * np.cos(STRENGTH / <i class="n">2</i>))
+</ins><ins id="c1L26" data-n="26">    <i class="k">return</i> (<i class="n">1</i> + along_z) / <i class="n">2</i>
+</ins><span id="c1L27" data-n="27">
+</span><span id="c1L28" data-n="28">
+</span><span id="c1L29" data-n="29"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L30" data-n="30">    print(<i class="s">"measurements   still in |0&gt;   estimated error   exact"</i>)
+</span><del>    <i class="k">for</i> measurements <i class="k">in</i> (<i class="n">1</i>, <i class="n">2</i>, <i class="n">4</i>, <i class="n">8</i>, <i class="n">16</i>, <i class="n">32</i>):
+</del><ins id="c1L31" data-n="31">    <i class="k">for</i> measurements <i class="k">in</i> (<i class="n">1</i>, <i class="n">2</i>, <i class="n">4</i>, <i class="n">8</i>, <i class="n">16</i>, <i class="n">24</i>):
+</ins><span id="c1L32" data-n="32">        result = unchanged(measurements)
+</span><span id="c1L33" data-n="33">        print(<i class="s">f"</i>{measurements:<i class="s">7d</i>}<i class="s">        </i>{abs(result.value):<i class="s">.4f</i>}<i class="s">         </i>{result.estimated_error:<i class="s">.0e</i>}<i class="s">             </i><i class="s">"</i>
+</span><span id="c1L34" data-n="34">              <i class="s">f"</i>{exact(measurements):<i class="s">.4f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: Measurements that move the spin" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><span id="c2L4" data-n="4">PULSE = np.pi
+</span><span id="c2L5" data-n="5">
+</span><span id="c2L6" data-n="6">
+</span><span id="c2L7" data-n="7"><i class="k">def</i> unchanged(measurements):
+</span><span id="c2L8" data-n="8">    <i class="s">"""The probability of finding the spin in |0&gt; after the pulse."""</i>
+</span><span id="c2L9" data-n="9">    qubits = pt.Qubits(<i class="n">1</i> + measurements)                                 <i class="c"># the spin and the pointers</i>
+</span><span id="c2L10" data-n="10">    gates = []
+</span><span id="c2L11" data-n="11">    <i class="k">for</i> pointer <i class="k">in</i> range(<i class="n">1</i>, <i class="n">1</i> + measurements):
+</span><del>        gates.append(pt.gates.rotation_x(<i class="n">0</i>, PULSE / measurements))
+</del><del>        gates.append(pt.gates.controlled_not(<i class="n">0</i>, pointer))
+</del><ins id="c2L12" data-n="12">        direction = PULSE * pointer / measurements
+</ins><ins id="c2L13" data-n="13">        gates.append(pt.gates.rotation_x(<i class="n">0</i>, -direction))
+</ins><ins id="c2L14" data-n="14">        gates.append(pt.gates.controlled_not(<i class="n">0</i>, pointer))
+</ins><ins id="c2L15" data-n="15">        gates.append(pt.gates.rotation_x(<i class="n">0</i>, direction))
+</ins><span id="c2L16" data-n="16">    in_zero = (<i class="n">1</i> + qubits.pauli_z[<i class="n">0</i>]) / <i class="n">2</i>
+</span><span id="c2L17" data-n="17">    <i class="k">return</i> pt.expectation(in_zero, qubits.all_zeros(), pt.Circuit(gates)).compute(target_error=<i class="n">1e-3</i>)
+</span><span id="c2L18" data-n="18">
+</span><span id="c2L19" data-n="19">
+</span><span id="c2L20" data-n="20"><i class="k">def</i> exact(measurements):
+</span><del>    <i class="k">return</i> (<i class="n">1</i> + np.cos(PULSE / measurements) ** measurements) / <i class="n">2</i>
+</del><ins id="c2L21" data-n="21">    <i class="k">return</i> (<i class="n">1</i> - np.cos(PULSE / measurements) ** measurements) / <i class="n">2</i>
+</ins><span id="c2L22" data-n="22">
+</span><span id="c2L23" data-n="23">
+</span><span id="c2L24" data-n="24"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c2L25" data-n="25">    print(<i class="s">"measurements   still in |0&gt;   estimated error   exact"</i>)
+</span><span id="c2L26" data-n="26">    <i class="k">for</i> measurements <i class="k">in</i> (<i class="n">1</i>, <i class="n">2</i>, <i class="n">4</i>, <i class="n">8</i>, <i class="n">16</i>, <i class="n">32</i>):
+</span><span id="c2L27" data-n="27">        result = unchanged(measurements)
+</span><span id="c2L28" data-n="28">        print(<i class="s">f"</i>{measurements:<i class="s">7d</i>}<i class="s">        </i>{abs(result.value):<i class="s">.4f</i>}<i class="s">         </i>{result.estimated_error:<i class="s">.0e</i>}<i class="s">             </i><i class="s">"</i>
+</span><span id="c2L29" data-n="29">              <i class="s">f"</i>{exact(measurements):<i class="s">.4f</i>}<i class="s">"</i>)
+</span></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">measurements   still in |0&gt;   estimated error   exact
+      1        <a href="#L25" data-to="25" title="Computed in line 25">0.0000</a>         <a href="#L25" data-to="25" title="Computed in line 25">0e+00</a>             <a href="#L18" data-to="19" title="Computed in lines 18 to 19">0.0000</a>
+      2        <a href="#L25" data-to="25" title="Computed in line 25" tabindex="-1">0.5000</a>         <a href="#L25" data-to="25" title="Computed in line 25" tabindex="-1">0e+00</a>             <a href="#L18" data-to="19" title="Computed in lines 18 to 19" tabindex="-1">0.5000</a>
+      4        <a href="#L25" data-to="25" title="Computed in line 25" tabindex="-1">0.6250</a>         <a href="#L25" data-to="25" title="Computed in line 25" tabindex="-1">0e+00</a>             <a href="#L18" data-to="19" title="Computed in lines 18 to 19" tabindex="-1">0.6250</a>
+      8        <a href="#L25" data-to="25" title="Computed in line 25" tabindex="-1">0.7654</a>         <a href="#L25" data-to="25" title="Computed in line 25" tabindex="-1">0e+00</a>             <a href="#L18" data-to="19" title="Computed in lines 18 to 19" tabindex="-1">0.7654</a>
+     16        <a href="#L25" data-to="25" title="Computed in line 25" tabindex="-1">0.8666</a>         <a href="#L25" data-to="25" title="Computed in line 25" tabindex="-1">0e+00</a>             <a href="#L18" data-to="19" title="Computed in lines 18 to 19" tabindex="-1">0.8666</a>
+     32        <a href="#L25" data-to="25" title="Computed in line 25" tabindex="-1">0.9285</a>         <a href="#L25" data-to="25" title="Computed in line 25" tabindex="-1">8e-04</a>             <a href="#L18" data-to="19" title="Computed in lines 18 to 19" tabindex="-1">0.9284</a></pre><pre class="output" data-version="1" tabindex="0" hidden>measurements   still in |0&gt;   estimated error   exact
+      1        <a href="#c1L32" data-to="32" title="Computed in line 32">0.0000</a>         <a href="#c1L32" data-to="32" title="Computed in line 32">0e+00</a>             <a href="#c1L21" data-to="26" title="Computed in lines 21 to 26">0.0000</a>
+      2        <a href="#c1L32" data-to="32" title="Computed in line 32" tabindex="-1">0.0381</a>         <a href="#c1L32" data-to="32" title="Computed in line 32" tabindex="-1">0e+00</a>             <a href="#c1L21" data-to="26" title="Computed in lines 21 to 26" tabindex="-1">0.0381</a>
+      4        <a href="#c1L32" data-to="32" title="Computed in line 32" tabindex="-1">0.0733</a>         <a href="#c1L32" data-to="32" title="Computed in line 32" tabindex="-1">0e+00</a>             <a href="#c1L21" data-to="26" title="Computed in lines 21 to 26" tabindex="-1">0.0733</a>
+      8        <a href="#c1L32" data-to="32" title="Computed in line 32" tabindex="-1">0.1363</a>         <a href="#c1L32" data-to="32" title="Computed in line 32" tabindex="-1">0e+00</a>             <a href="#c1L21" data-to="26" title="Computed in lines 21 to 26" tabindex="-1">0.1363</a>
+     16        <a href="#c1L32" data-to="32" title="Computed in line 32" tabindex="-1">0.2386</a>         <a href="#c1L32" data-to="32" title="Computed in line 32" tabindex="-1">0e+00</a>             <a href="#c1L21" data-to="26" title="Computed in lines 21 to 26" tabindex="-1">0.2386</a>
+     24        <a href="#c1L32" data-to="32" title="Computed in line 32" tabindex="-1">0.3176</a>         <a href="#c1L32" data-to="32" title="Computed in line 32" tabindex="-1">0e+00</a>             <a href="#c1L21" data-to="26" title="Computed in lines 21 to 26" tabindex="-1">0.3176</a></pre><pre class="output" data-version="2" tabindex="0" hidden>measurements   still in |0&gt;   estimated error   exact
+      1        <a href="#c2L27" data-to="27" title="Computed in line 27">1.0000</a>         <a href="#c2L27" data-to="27" title="Computed in line 27">0e+00</a>             <a href="#c2L20" data-to="21" title="Computed in lines 20 to 21">1.0000</a>
+      2        <a href="#c2L27" data-to="27" title="Computed in line 27" tabindex="-1">0.5000</a>         <a href="#c2L27" data-to="27" title="Computed in line 27" tabindex="-1">0e+00</a>             <a href="#c2L20" data-to="21" title="Computed in lines 20 to 21" tabindex="-1">0.5000</a>
+      4        <a href="#c2L27" data-to="27" title="Computed in line 27" tabindex="-1">0.3750</a>         <a href="#c2L27" data-to="27" title="Computed in line 27" tabindex="-1">0e+00</a>             <a href="#c2L20" data-to="21" title="Computed in lines 20 to 21" tabindex="-1">0.3750</a>
+      8        <a href="#c2L27" data-to="27" title="Computed in line 27" tabindex="-1">0.2346</a>         <a href="#c2L27" data-to="27" title="Computed in line 27" tabindex="-1">0e+00</a>             <a href="#c2L20" data-to="21" title="Computed in lines 20 to 21" tabindex="-1">0.2346</a>
+     16        <a href="#c2L27" data-to="27" title="Computed in line 27" tabindex="-1">0.1334</a>         <a href="#c2L27" data-to="27" title="Computed in line 27" tabindex="-1">0e+00</a>             <a href="#c2L20" data-to="21" title="Computed in lines 20 to 21" tabindex="-1">0.1334</a>
+     32        <a href="#c2L27" data-to="27" title="Computed in line 27" tabindex="-1">0.0715</a>         <a href="#c2L27" data-to="27" title="Computed in line 27" tabindex="-1">9e-04</a>             <a href="#c2L20" data-to="21" title="Computed in lines 20 to 21" tabindex="-1">0.0716</a></pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>A measurement along <math><mrow><mi>z</mi></mrow></math> leaves the <math><mrow><mi>z</mi></mrow></math> component of the spin as it is and removes the other two. Each part of the pulse multiplies the <math><mrow><mi>z</mi></mrow></math> component by <span class="kept"><math><mrow><mi>cos</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>π</mi><mo lspace="0" rspace="0">/</mo><mi>n</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></math>:</span></p>
+<div class="formula" tabindex="0"><math display="block"><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo stretchy="true">(</mo><mn>1</mn><mo>+</mo><msup><mi>cos</mi><mi>n</mi></msup><mfrac><mrow><mi>π</mi></mrow><mrow><mi>n</mi></mrow></mfrac><mo stretchy="true">)</mo></mrow><mo>≈</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msup><mi>π</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>n</mi></mrow></mfrac></mrow></math></div>
+<p>The formula contains no pointers, so it tests all gates of the program. It also shows that the spin does not move at all in the limit of many measurements.</p></section>
+<section><h2 id="variations">Variations</h2>
+<p>A few changed lines turn the program above into one for a related question. Gray lines are from the program above, and the blue lines replace them.
+Every variation was run, and its output is shown.</p>
+<section class="change"><h3 id="weaker-measurements">Weaker measurements</h3>
+<p>A pointer that is turned by less than half a turn records only a part of the result. The other components of the spin survive each measurement with the factor <math><mrow><mi>cos</mi><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>s</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></math> for the strength <span class="kept"><math><mrow><mi>s</mi></mrow></math>,</span> and the formula becomes a loop over the two components. Weak measurements scramble less, so more configurations contribute, and the list ends at 24 measurements.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="4" style="--in: 2">PULSE = np.pi
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="4" style="--in: 2">PULSE, STRENGTH = np.pi, np.pi / <i class="n">4</i>
+</span><span data-n="5" style="--in: 2">weak = np.eye(<i class="n">4</i>, dtype=complex)                                          <i class="c"># turns the pointer if the spin is |1&gt;</i>
+</span><span data-n="6" style="--in: 2">weak[<i class="n">2</i>:, <i class="n">2</i>:] = [[np.cos(STRENGTH / <i class="n">2</i>), -np.sin(STRENGTH / <i class="n">2</i>)],
+</span><span data-n="7" style="--in: 18">                [np.sin(STRENGTH / <i class="n">2</i>), np.cos(STRENGTH / <i class="n">2</i>)]]
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="13" style="--in: 10">        gates.append(pt.gates.controlled_not(<i class="n">0</i>, pointer))
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="16" style="--in: 10">        gates.append(pt.gates.unitary(weak, <i class="n">0</i>, pointer))
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="19" style="--in: 6">    <i class="k">return</i> (<i class="n">1</i> + np.cos(PULSE / measurements) ** measurements) / <i class="n">2</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="22" style="--in: 6">    along_z, across, angle = <i class="n">1.0</i>, <i class="n">0.0</i>, PULSE / measurements
+</span><span data-n="23" style="--in: 6">    <i class="k">for</i> _ <i class="k">in</i> range(measurements):
+</span><span data-n="24" style="--in: 10">        along_z, across = (along_z * np.cos(angle) - across * np.sin(angle),
+</span><span data-n="25" style="--in: 29">                           (along_z * np.sin(angle) + across * np.cos(angle)) * np.cos(STRENGTH / <i class="n">2</i>))
+</span><span data-n="26" style="--in: 6">    <i class="k">return</i> (<i class="n">1</i> + along_z) / <i class="n">2</i>
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="24" style="--in: 6">    <i class="k">for</i> measurements <i class="k">in</i> (<i class="n">1</i>, <i class="n">2</i>, <i class="n">4</i>, <i class="n">8</i>, <i class="n">16</i>, <i class="n">32</i>):
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="31" style="--in: 6">    <i class="k">for</i> measurements <i class="k">in</i> (<i class="n">1</i>, <i class="n">2</i>, <i class="n">4</i>, <i class="n">8</i>, <i class="n">16</i>, <i class="n">24</i>):
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>less than 1 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">measurements   still in |0&gt;   estimated error   exact
+      1        0.0000         0e+00             0.0000
+      2        0.0381         0e+00             0.0381
+      4        0.0733         0e+00             0.0733
+      8        0.1363         0e+00             0.1363
+     16        0.2386         0e+00             0.2386
+     24        0.3176         0e+00             0.3176</pre></section>
+<section class="change"><h3 id="measurements-that-move-the-spin">Measurements that move the spin</h3>
+<p>Without any pulse, measurements alone can turn the spin. Each of them is made along a direction that is turned a little further than the last one, and the spin follows.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="12" style="--in: 10">        gates.append(pt.gates.rotation_x(<i class="n">0</i>, PULSE / measurements))
+</span><span data-n="13" style="--in: 10">        gates.append(pt.gates.controlled_not(<i class="n">0</i>, pointer))
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="12" style="--in: 10">        direction = PULSE * pointer / measurements
+</span><span data-n="13" style="--in: 10">        gates.append(pt.gates.rotation_x(<i class="n">0</i>, -direction))
+</span><span data-n="14" style="--in: 10">        gates.append(pt.gates.controlled_not(<i class="n">0</i>, pointer))
+</span><span data-n="15" style="--in: 10">        gates.append(pt.gates.rotation_x(<i class="n">0</i>, direction))
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="19" style="--in: 6">    <i class="k">return</i> (<i class="n">1</i> + np.cos(PULSE / measurements) ** measurements) / <i class="n">2</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="21" style="--in: 6">    <i class="k">return</i> (<i class="n">1</i> - np.cos(PULSE / measurements) ** measurements) / <i class="n">2</i>
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>less than 1 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">measurements   still in |0&gt;   estimated error   exact
+      1        1.0000         0e+00             1.0000
+      2        0.5000         0e+00             0.5000
+      4        0.3750         0e+00             0.3750
+      8        0.2346         0e+00             0.2346
+     16        0.1334         0e+00             0.1334
+     32        0.0715         9e-04             0.0716</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="golden_rule.html"><span>Previous</span> Decay and the golden rule</a><a href="trotter_error.html"><span>Next</span> Trotter error</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="zeno_effect.md">zeno_effect.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Quantum Zeno effect
+
+A pulse turns a spin from $|0\rangle$ to $|1\rangle$. If the spin is measured on the way, it is found in $|0\rangle$ with a high probability and has to start again. This program computes how the probability of staying in $|0\rangle$ grows with the number of measurements.
+
+- System: a single spin
+- Lattice: star
+- Evolution: circuit
+- Observable: single site
+- Size: up to 33 qubits
+- Compared with: exact formula
+
+## Model
+
+The pulse is divided into $n$ equal parts, each of which turns the spin by the angle $\pi/n$ around the $x$ axis. A measurement follows after each part.
+
+A measurement copies the result onto a pointer that nobody touches afterwards. Here every measurement is a CNOT gate from the spin onto a fresh qubit in $|0\rangle$. The expectation values of the spin are then those that remain after averaging over all results.
+
+With 32 measurements the state of the 33 qubits has $2^{32}$ amplitudes that are not 0. PathTube keeps the 1024 configurations that contribute most.
+
+## Observable
+
+The measured value is the probability that the spin is still in $|0\rangle$ at the end:
+
+$$
+P_0 = \frac{1 + \langle Z \rangle}{2}
+$$
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.4).
+
+```python
+import numpy as np
+import pathtube as pt
+
+PULSE = np.pi
+
+
+def unchanged(measurements):
+    """The probability of finding the spin in |0&gt; after the pulse."""
+    qubits = pt.Qubits(1 + measurements)                                 # the spin and the pointers
+    gates = []
+    for pointer in range(1, 1 + measurements):
+        gates.append(pt.gates.rotation_x(0, PULSE / measurements))
+        gates.append(pt.gates.controlled_not(0, pointer))
+    in_zero = (1 + qubits.pauli_z[0]) / 2
+    return pt.expectation(in_zero, qubits.all_zeros(), pt.Circuit(gates)).compute(target_error=1e-3)
+
+
+def exact(measurements):
+    return (1 + np.cos(PULSE / measurements) ** measurements) / 2
+
+
+if __name__ == "__main__":
+    print("measurements   still in |0&gt;   estimated error   exact")
+    for measurements in (1, 2, 4, 8, 16, 32):
+        result = unchanged(measurements)
+        print(f"{measurements:7d}        {abs(result.value):.4f}         {result.estimated_error:.0e}             "
+              f"{exact(measurements):.4f}")
+```
+
+## Output
+
+Printed by this program in less than 1 s on a CPU.
+
+```text
+measurements   still in |0&gt;   estimated error   exact
+      1        0.0000         0e+00             0.0000
+      2        0.5000         0e+00             0.5000
+      4        0.6250         0e+00             0.6250
+      8        0.7654         0e+00             0.7654
+     16        0.8666         0e+00             0.8666
+     32        0.9285         8e-04             0.9284
+```
+
+## Why the result is right
+
+A measurement along $z$ leaves the $z$ component of the spin as it is and removes the other two. Each part of the pulse multiplies the $z$ component by $\cos(\pi/n)$:
+
+$$
+P_0 = \frac{1}{2} \left( 1 + \cos^n \frac{\pi}{n} \right) \approx 1 - \frac{\pi^2}{4n}
+$$
+
+The formula contains no pointers, so it tests all gates of the program. It also shows that the spin does not move at all in the limit of many measurements.
+
+## Variations
+
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
+
+### Weaker measurements
+
+A pointer that is turned by less than half a turn records only a part of the result. The other components of the spin survive each measurement with the factor $\cos(s/2)$ for the strength $s$, and the formula becomes a loop over the two components. Weak measurements scramble less, so more configurations contribute, and the list ends at 24 measurements.
+
+```diff
+-PULSE = np.pi
++PULSE, STRENGTH = np.pi, np.pi / 4
++weak = np.eye(4, dtype=complex)                                          # turns the pointer if the spin is |1&gt;
++weak[2:, 2:] = [[np.cos(STRENGTH / 2), -np.sin(STRENGTH / 2)],
++                [np.sin(STRENGTH / 2), np.cos(STRENGTH / 2)]]
+
+-        gates.append(pt.gates.controlled_not(0, pointer))
++        gates.append(pt.gates.unitary(weak, 0, pointer))
+
+-    return (1 + np.cos(PULSE / measurements) ** measurements) / 2
++    along_z, across, angle = 1.0, 0.0, PULSE / measurements
++    for _ in range(measurements):
++        along_z, across = (along_z * np.cos(angle) - across * np.sin(angle),
++                           (along_z * np.sin(angle) + across * np.cos(angle)) * np.cos(STRENGTH / 2))
++    return (1 + along_z) / 2
+
+-    for measurements in (1, 2, 4, 8, 16, 32):
++    for measurements in (1, 2, 4, 8, 16, 24):
+```
+
+Output (less than 1 s):
+
+```text
+measurements   still in |0&gt;   estimated error   exact
+      1        0.0000         0e+00             0.0000
+      2        0.0381         0e+00             0.0381
+      4        0.0733         0e+00             0.0733
+      8        0.1363         0e+00             0.1363
+     16        0.2386         0e+00             0.2386
+     24        0.3176         0e+00             0.3176
+```
+
+### Measurements that move the spin
+
+Without any pulse, measurements alone can turn the spin. Each of them is made along a direction that is turned a little further than the last one, and the spin follows.
+
+```diff
+-        gates.append(pt.gates.rotation_x(0, PULSE / measurements))
+-        gates.append(pt.gates.controlled_not(0, pointer))
++        direction = PULSE * pointer / measurements
++        gates.append(pt.gates.rotation_x(0, -direction))
++        gates.append(pt.gates.controlled_not(0, pointer))
++        gates.append(pt.gates.rotation_x(0, direction))
+
+-    return (1 + np.cos(PULSE / measurements) ** measurements) / 2
++    return (1 - np.cos(PULSE / measurements) ** measurements) / 2
+```
+
+Output (less than 1 s):
+
+```text
+measurements   still in |0&gt;   estimated error   exact
+      1        1.0000         0e+00             1.0000
+      2        0.5000         0e+00             0.5000
+      4        0.3750         0e+00             0.3750
+      8        0.2346         0e+00             0.2346
+     16        0.1334         0e+00             0.1334
+     32        0.0715         9e-04             0.0716
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#weaker-measurements">Weaker measurements</a></li><li class="depth2"><a href="#measurements-that-move-the-spin">Measurements that move the spin</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/zeno_effect.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

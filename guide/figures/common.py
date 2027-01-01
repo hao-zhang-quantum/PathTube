@@ -5,6 +5,7 @@ the setting shown first. Kinds of panels:
     map      a value on a grid, from `grid(...)`, with the axes `x` and `y` = {label, first, step, count}
     device   a value on every qubit of a processor, at `positions`, joined by `bonds`
     curve    `series` of points or lines over the axes `x` and `y` = {label, low, high, ticks}. Its `role` is pathtube, exact or other
+On a map, `position` has a horizontal line for every setting, `lines` a straight line {x: [from, to], y: [from, to]}.
 `value` describes the colours: {label, scale: sequential or diverging, limit, root: True for square-root colours, ticks}.
 Text may contain formulas between dollar signs."""
 import base64

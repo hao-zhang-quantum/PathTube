@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aharonov-Bohm ring | PathTube</title>
+<meta name="description" content="A magnetic flux through a ring decides whether the two halves of an electron wave meet in phase, although the electron never touches the field.">
+<link rel="alternate" type="text/markdown" href="aharonov_bohm_ring.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.4</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><h3>One particle in space</h3><ul><li><a href="wave_packet.html">Free wave packet</a></li><li><a href="particle_in_a_box.html">Particle in a box</a></li><li><a href="harmonic_oscillator.html">Coherent and squeezed states</a></li><li><a href="tunnelling.html">Tunnelling through a barrier</a></li><li><a href="double_well.html">Double well</a></li><li><a href="aharonov_bohm_ring.html" aria-current="page">Aharonov-Bohm ring</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#phase-spread-over-all-bonds">Phase spread over all bonds</a></li><li class="depth2"><a href="#one-path-blocked">One path blocked</a></li></ul></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h3>Spins and few-level systems</h3><ul><li><a href="larmor_precession.html">Larmor precession</a></li><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="two_spin_exchange.html">Exchange between two spins</a></li><li><a href="neutrino_oscillations.html">Neutrino oscillations</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li></ul><h3>Changing fields, decay and measurement</h3><ul><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="berry_phase.html">Adiabatic turning and the Berry phase</a></li><li><a href="golden_rule.html">Decay and the golden rule</a></li><li><a href="zeno_effect.html">Quantum Zeno effect</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.4</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Basics</p><h1>Aharonov-Bohm ring</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">An electron starts on one side of a ring and reaches the other side along two paths at once. A magnetic field passes through the hole of the ring, where the electron never is. The flux of this field still changes the phase between the two paths, and with it the probability of arriving.</p>
+<dl class="facts"><div><dt>Size</dt><dd>40 sites</dd></div><div><dt>Run time</dt><dd>3 s</dd></div><div><dt>Compared with</dt><dd>exact formula</dd></div><div><dt>Evolution</dt><dd>constant Hamiltonian</dd></div><div><dt>Observable</dt><dd>single site</dd></div></dl>
+<figure id="figure" data-figure="aharonov_bohm_ring">
+<div class="control"><label for="setting">Flux</label><input type="range" id="setting" min="0" max="6" value="4" aria-valuetext="Φ = 0.5 Φ₀">
+<output for="setting"><math><mrow><mi>Φ</mi><mo>=</mo><mn>0.5</mn><mspace width="0.17em"/><msub><mi>Φ</mi><mn>0</mn></msub></mrow></math></output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the probability, time Jt to the right and site upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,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" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGUAAAAoCAMAAADQZMRPAAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAAGVUlEQVR42s1XyY7b2BV9lCiJpCTOlEiJgziPIiVR81RSlYYq1eSh1NWTnQpiBwkCZwCyCbLIJj+Q5C/yQ/mRrIM8ldFoO3HbTqdd6LvhgouDe865594HQOf5n/7ytz//4lhk0ovb/SZmSG+6PhmYRdLqTkaxXKCMpNtxq1laj1qRwQGm4UeeSiGs5vpWrYRymu3oVTzPqZalcnmsotmWJuBZUhCFMlKuOUkHgBznLb989Yc//u7ZQs3Z84vrbU9BpGS6nDQlpOJ1h6krAN5OOk2DyfBmFPsKifK6H9i1Yk5ouK5RxQuCZtsQAa80bFurENkyL9AFTAzGm6vH17tjAEAGY/XO+vblq1cvno4VRO2tduuhSVB2bzbp6CVCbfa6kVrE614r8eoELtlRaIkYLpq+pwt5QjRcW2XRomg4h14KrFSrlBFGb40Xi0nqKVyxAFEAguJ03R9u93cvX3x13quDeutofTJ0aEyJh+PU4RDBaaWJxQNWD5NQZxFa9UJPYwAl254tU/BruVadQkpVRRVJQOvxcDYbtV21ygs1Mx6C+8qgGFnV4+nZzdc/+frpKqkiUnNyvBi4XFb0u8OuL+aoRtRuuTWMqDnNyJZwrGr6vilCsvQDaUSOlfWGRMIemr1hv+UqAlWmq3pzuFgdjwD4BqdQ4mS3M989/eLLzy5mAY9K0eho3nd5INjtfjeQCbzmJa1AJbO8EUD9aUCrju8oNFTYsHQRqmQ20zR2ZMgRRop2ujx/dL0de1wGgDdwioyoh/3l7vF+/2gzsOl8LRzMpl1HQFgz7qahWs5VrOjAWYZS3ND/RhWNQ0t1J04iu07nAZIpit5w82h/czGPoDVVr/ktCvybzROkINvJ6Hj36Mnj80VbK+H1sD8Zd2whw+hRpxNqVIbTgzg0K3lCgpwdDFYxgmZgiiWkUMQzRC2and98vr88iut4npXkepUtA/A2Tg4rsWLD70xOdlfXl5tJVMeKStgbDVsWn6G1sN0OGwykyjv47B4g8hsCliN5nsyUtfbyav/Zk9NxWC8jeZwooAjI5MsV8B8FcQpFSpCtqDdb7S4vTpc9t4KSWtQd9mODQyjVh9o02Awpu1HkyAdfyUq1lBXc4RrOxnbWMqsUgeElmuMoDDIbdEcj8F+FZNE8UWZFzU0G8/XZ+dlq2jIYOPFRt9+N7hvxkyTQ+RxR1W1LYRDa6Mw3p5ujftgQOYYTNdsPXY1FGKu72KxncQ0F7ygkg+axEi3UjaAzWqxPzzaLQaiUUd5opr1OoNGAUpwodOrlLG+1x/PZsOUoPEVC70T9+fFiFEpZzp9sL3aLlpxnrHQCwLtxIHEEyYmq3exOFuvt5mSaOiIGh6TZSRO3XjpAdge9BLqqgIBsser0Tq72+6vjRALVaLo5W49DKVeW3WYT6gbAd+KgefzQkO4l/elytV4dDWMdWhamX6/fCXUBy5ZZjspjUji7/OLu7qurmceikg9lSAOVRgsUXxFYEs9lEQSA9+JgRQo2ZIXt4Wx5slpOe4HKZIpV3fFsKAhjDbb7Z3fPb88ngYjBAFOUWoUuFnJoroATBIZmcEZUNFUC7ynkNXFlRqg33GY6mi2Wi2k/ggajGslse/3kyeVm2oajXsLyBbxEUmU8m6Mkw49gXkPNzGQwTD0pT+rg/fWauENDihm0IHPr7Xa9nHRDQ2KIfO6QSk4ymM7GbZtHOKd/fHa6TBtE2eqfnG1nTfGg0Wo9B+AjcA4N0byoGG4Yt1pJaNVIwJjd9dPnL37+09vTVM5WmnAc4byHPCq3F6e7k75J4mprupz3HDZTAeCjcF4LpDnxYLG7efbiV7/57a9/eXezThtw7YTDxclynDRohG2E7TTx4Cog65bv2wqbL3Cyburgx1If7uXoA700fhS6vO2xwafw2EPMy4dnH/zfs/8QOfa+TE7fzOT4zUy+/p8y+SH2y/fflb2P3pUPsPffdcPUvvOGMb/XDfMg99inuS3Ft27Lh7iT729+442bP/PD3/wP8n75xG8x+f4t9jDvysMb+a+f7o0M0zXugH/98x9///0IJI9/9vJ2Jhec+e58EbGE2ZvPu0axpLcGvbBeIBtRJ7ErWUoL4kBnAa15gaOQGVZ1PFMqohDBblQgkmIYMpMtSVYQerpIYbkCJTcX/wYSA9de+IlN6wAAAABJRU5ErkJggg==" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="50" y="26" width="300" height="230"/><text x="51.5" y="272" text-anchor="middle">0</text><text x="125.7" y="272" text-anchor="middle">5</text><text x="200.0" y="272" text-anchor="middle">10</text><text x="274.3" y="272" text-anchor="middle">15</text><text x="348.5" y="272" text-anchor="middle">20</text><text x="44" y="253.1" dy="0.35em" text-anchor="end">0</text><text x="44" y="195.6" dy="0.35em" text-anchor="end">10</text><text x="44" y="138.1" dy="0.35em" text-anchor="end">20</text><text x="44" y="80.6" dy="0.35em" text-anchor="end">30</text><path class="axis" d="M51.5 256v-5M51.5 26v5M125.7 256v-5M125.7 26v5M200.0 256v-5M200.0 26v5M274.3 256v-5M274.3 26v5M348.5 256v-5M348.5 26v5M50 253.1h5M350 253.1h-5M50 195.6h5M350 195.6h-5M50 138.1h5M350 138.1h-5M50 80.6h5M350 80.6h-5"/><text class="label" x="200.0" y="291" text-anchor="middle">time <tspan font-style="italic">J</tspan><tspan font-style="italic">t</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">site</text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">0</text><path class="axis" d="M373 204.4h-4"/><text x="378" y="204.4" dy="0.35em">0.05</text><path class="axis" d="M373 152.8h-4"/><text x="378" y="152.8" dy="0.35em">0.2</text><path class="axis" d="M373 93.0h-4"/><text x="378" y="93.0" dy="0.35em">0.5</text><path class="axis" d="M373 26.0h-4"/><text x="378" y="26.0" dy="0.35em">1</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle">probability</text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="probability opposite the start against flux Φ/Φ₀: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="56.4" y="26" width="363.6" height="230"/><text x="56.4" y="272" text-anchor="middle">0</text><text x="147.3" y="272" text-anchor="middle">0.25</text><text x="238.2" y="272" text-anchor="middle">0.5</text><text x="329.1" y="272" text-anchor="middle">0.75</text><text x="420.0" y="272" text-anchor="middle">1</text><text x="50.4" y="256.0" dy="0.35em" text-anchor="end">0</text><text x="50.4" y="210.0" dy="0.35em" text-anchor="end">0.05</text><text x="50.4" y="164.0" dy="0.35em" text-anchor="end">0.1</text><text x="50.4" y="118.0" dy="0.35em" text-anchor="end">0.15</text><text x="50.4" y="72.0" dy="0.35em" text-anchor="end">0.2</text><text x="50.4" y="26.0" dy="0.35em" text-anchor="end">0.25</text><path class="axis" d="M56.4 256v-5M56.4 26v5M147.3 256v-5M147.3 26v5M238.2 256v-5M238.2 26v5M329.1 256v-5M329.1 26v5M420.0 256v-5M420.0 26v5M56.4 256.0h5M420.0 256.0h-5M56.4 210.0h5M420.0 210.0h-5M56.4 164.0h5M420.0 164.0h-5M56.4 118.0h5M420.0 118.0h-5M56.4 72.0h5M420.0 72.0h-5M56.4 26.0h5M420.0 26.0h-5"/><text class="label" x="238.20000000000002" y="291" text-anchor="middle">flux <tspan font-style="italic">Φ</tspan>/<tspan font-style="italic">Φ</tspan><tspan font-size="75%" dy="3">0</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">probability opposite the start</text><path class="position" data-position="" d="M238.2 26v230"/><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M53.4 37.1h6v6h-6zM76.1 45.3h6v6h-6zM98.8 68.7h6v6h-6zM121.6 103.7h6v6h-6zM144.3 145.0h6v6h-6zM167.0 186.3h6v6h-6zM189.8 221.4h6v6h-6zM212.5 244.8h6v6h-6zM235.2 253.0h6v6h-6zM257.9 244.8h6v6h-6zM280.6 221.4h6v6h-6zM303.4 186.3h6v6h-6zM326.1 145.0h6v6h-6zM348.8 103.7h6v6h-6zM371.6 68.7h6v6h-6zM394.3 45.3h6v6h-6zM417.0 37.1h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M56.4 40.1L60.0 40.3L63.7 40.9L67.3 42.0L70.9 43.5L74.6 45.4L78.2 47.7L81.9 50.4L85.5 53.4L89.1 56.9L92.8 60.7L96.4 64.9L100.0 69.3L103.7 74.1L107.3 79.2L110.9 84.6L114.6 90.2L118.2 96.0L121.8 102.1L125.5 108.3L129.1 114.7L132.8 121.2L136.4 127.8L140.0 134.5L143.7 141.3L147.3 148.0L150.9 154.8L154.6 161.6L158.2 168.3L161.8 174.9L165.5 181.4L169.1 187.8L172.8 194.0L176.4 200.1L180.0 205.9L183.7 211.5L187.3 216.9L190.9 221.9L194.6 226.7L198.2 231.2L201.8 235.4L205.5 239.2L209.1 242.6L212.7 245.7L216.4 248.4L220.0 250.7L223.7 252.6L227.3 254.1L230.9 255.1L234.6 255.8L238.2 256.0L241.8 255.8L245.5 255.1L249.1 254.1L252.7 252.6L256.4 250.7L260.0 248.4L263.7 245.7L267.3 242.6L270.9 239.2L274.6 235.4L278.2 231.2L281.8 226.7L285.5 221.9L289.1 216.9L292.7 211.5L296.4 205.9L300.0 200.1L303.6 194.0L307.3 187.8L310.9 181.4L314.6 174.9L318.2 168.3L321.8 161.6L325.5 154.8L329.1 148.0L332.7 141.3L336.4 134.5L340.0 127.8L343.6 121.2L347.3 114.7L350.9 108.3L354.6 102.1L358.2 96.0L361.8 90.2L365.5 84.6L369.1 79.2L372.7 74.1L376.4 69.3L380.0 64.9L383.6 60.7L387.3 56.9L390.9 53.4L394.5 50.4L398.2 47.7L401.8 45.4L405.5 43.5L409.1 42.0L412.7 40.9L416.4 40.3L420.0 40.1"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Probability of finding the electron on each site of the ring, for the flux <math><mrow><mi>Φ</mi></mrow></math> in units of the flux quantum <span class="kept"><math><mrow><msub><mi>Φ</mi><mn>0</mn></msub></mrow></math>.</span> The electron starts at site 0, and site 20 is opposite. The colours follow the square root of the probability. (b) Probability of finding it opposite the start at time 11. The estimated errors are at most 0.002.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>The electron hops between neighbouring sites of a ring. A flux <math><mrow><mi>Φ</mi></mrow></math> through the ring gives a hop around the ring the phase <span class="kept"><math><mrow><mi>φ</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>Φ</mi><mo lspace="0" rspace="0">/</mo><msub><mi>Φ</mi><mn>0</mn></msub></mrow></math>,</span> with the flux quantum <span class="kept"><math><mrow><msub><mi>Φ</mi><mn>0</mn></msub><mo>=</mo><mi>h</mi><mo lspace="0" rspace="0">/</mo><mi>e</mi></mrow></math>.</span> It does not matter how the phase is distributed, and here it sits on a single bond, from the last site to the first:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>H</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>J</mi><munder><mo>∑</mo><mi>n</mi></munder><mrow><mo stretchy="true">(</mo><msup><mi>e</mi><mrow><mi>i</mi><msub><mi>φ</mi><mi>n</mi></msub></mrow></msup><msubsup><mi>c</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mo lspace="0" rspace="0">†</mo></msubsup><msub><mi>c</mi><mi>n</mi></msub><mo>+</mo><mtext>h.c.</mtext><mo stretchy="true">)</mo></mrow><mo>,</mo><mspace width="2em"/><munder><mo>∑</mo><mi>n</mi></munder><msub><mi>φ</mi><mi>n</mi></msub><mo>=</mo><mi>φ</mi></mrow></math></div>
+<p>Every site becomes one qubit, <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> with the electron and <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>0</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> without. A hop with the phase <math><mrow><msub><mi>φ</mi><mi>n</mi></msub></mrow></math> is <math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>X</mi><mi>X</mi><mo>+</mo><mi>Y</mi><mi>Y</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math> times <math><mrow><mi>cos</mi><mspace width="0.17em"/><msub><mi>φ</mi><mi>n</mi></msub></mrow></math> plus <math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>X</mi><mi>Y</mi><mo>−</mo><mi>Y</mi><mi>X</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math> times <span class="kept"><math><mrow><mi>sin</mi><mspace width="0.17em"/><msub><mi>φ</mi><mi>n</mi></msub></mrow></math>.</span></p></section>
+<section><h2 id="observable">Observable</h2>
+<p>The electron starts on one side of the ring. The measured value is the probability of finding it on the opposite site <math><mrow><mi>s</mi></mrow></math> at the time <span class="kept"><math><mrow><mi>t</mi></mrow></math>:</span></p>
+<div class="formula" tabindex="0"><math display="block"><mrow><msub><mi>P</mi><mi>s</mi></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo>=</mo><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msubsup><mi>c</mi><mi>s</mi><mo lspace="0" rspace="0">†</mo></msubsup><msub><mi>c</mi><mi>s</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>Z</mi><mi>s</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">Phase spread over all bonds</option><option value="2">One path blocked</option></select></label>
+<a href="aharonov_bohm_ring.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">SITES, TIME = <i class="n">40</i>, <i class="n">11.0</i>
+</span><span id="L5" data-n="5">OPPOSITE = SITES // <i class="n">2</i>
+</span><span id="L6" data-n="6">
+</span><span id="L7" data-n="7">bonds = [(site, (site + <i class="n">1</i>) % SITES) <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="L8" data-n="8">qubits = pt.Qubits(pt.Lattice(bonds))
+</span><span id="L9" data-n="9">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="L10" data-n="10">one_electron = qubits.computational_basis_state([<i class="n">1</i>] + [<i class="n">0</i>] * (SITES - <i class="n">1</i>))
+</span><span id="L11" data-n="11">
+</span><span id="L12" data-n="12">
+</span><span id="L13" data-n="13"><i class="k">def</i> hamiltonian(flux):
+</span><span id="L14" data-n="14">    <i class="s">"""With hopping 1, and with the flux in units of the flux quantum."""</i>
+</span><span id="L15" data-n="15">    phases = np.zeros(SITES)
+</span><span id="L16" data-n="16">    phases[-<i class="n">1</i>] = <i class="n">2</i> * np.pi * flux
+</span><span id="L17" data-n="17">    <i class="k">return</i> -sum(np.cos(phase) / <i class="n">2</i> * (x[i] * x[j] + y[i] * y[j])
+</span><span id="L18" data-n="18">                + np.sin(phase) / <i class="n">2</i> * (x[i] * y[j] - y[i] * x[j])
+</span><span id="L19" data-n="19">                <i class="k">for</i> phase, (i, j) <i class="k">in</i> zip(phases, bonds))
+</span><span id="L20" data-n="20">
+</span><span id="L21" data-n="21">
+</span><span id="L22" data-n="22"><i class="k">def</i> probability(flux, site=OPPOSITE, time=TIME):
+</span><span id="L23" data-n="23">    evolution = pt.time_evolution(hamiltonian(flux), time)
+</span><span id="L24" data-n="24">    occupation = (<i class="n">1</i> - z[site]) / <i class="n">2</i>
+</span><span id="L25" data-n="25">    <i class="k">return</i> pt.expectation(occupation, one_electron, evolution).compute(target_error=<i class="n">1e-4</i>)
+</span><span id="L26" data-n="26">
+</span><span id="L27" data-n="27">
+</span><span id="L28" data-n="28"><i class="k">def</i> exact(flux, site=OPPOSITE, time=TIME):
+</span><span id="L29" data-n="29">    <i class="s">"""The sum over all numbers of turns around the ring, each with its Bessel function."""</i>
+</span><span id="L30" data-n="30">    angles = <i class="n">2</i> * np.pi * np.arange(<i class="n">400</i>) / <i class="n">400</i>
+</span><span id="L31" data-n="31">    amplitude = <i class="n">0</i>
+</span><span id="L32" data-n="32">    <i class="k">for</i> turns <i class="k">in</i> (-<i class="n">2</i>, -<i class="n">1</i>, <i class="n">0</i>, <i class="n">1</i>):
+</span><span id="L33" data-n="33">        hops = site + turns * SITES
+</span><span id="L34" data-n="34">        bessel = np.mean(np.cos(hops * angles - <i class="n">2</i> * time * np.sin(angles)))
+</span><span id="L35" data-n="35">        amplitude += <i class="n">1j</i> ** hops * bessel * np.exp(<i class="n">2j</i> * np.pi * flux * turns)
+</span><span id="L36" data-n="36">    <i class="k">return</i> abs(amplitude) ** <i class="n">2</i>
+</span><span id="L37" data-n="37">
+</span><span id="L38" data-n="38">
+</span><span id="L39" data-n="39"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L40" data-n="40">    print(<i class="s">"flux    PathTube   estimated error   exact"</i>)
+</span><span id="L41" data-n="41">    <i class="k">for</i> flux <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">0.75</i>, <i class="n">1.0</i>):
+</span><span id="L42" data-n="42">        result = probability(flux)
+</span><span id="L43" data-n="43">        print(<i class="s">f"</i>{flux:<i class="s">.2f</i>}<i class="s">    </i>{result.value:<i class="s">.5f</i>}<i class="s">    </i>{result.estimated_error:<i class="s">.0e</i>}<i class="s">             </i>{exact(flux):<i class="s">.5f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: Phase spread over all bonds" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><span id="c1L4" data-n="4">SITES, TIME = <i class="n">40</i>, <i class="n">11.0</i>
+</span><span id="c1L5" data-n="5">OPPOSITE = SITES // <i class="n">2</i>
+</span><span id="c1L6" data-n="6">
+</span><span id="c1L7" data-n="7">bonds = [(site, (site + <i class="n">1</i>) % SITES) <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="c1L8" data-n="8">qubits = pt.Qubits(pt.Lattice(bonds))
+</span><span id="c1L9" data-n="9">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c1L10" data-n="10">one_electron = qubits.computational_basis_state([<i class="n">1</i>] + [<i class="n">0</i>] * (SITES - <i class="n">1</i>))
+</span><span id="c1L11" data-n="11">
+</span><span id="c1L12" data-n="12">
+</span><span id="c1L13" data-n="13"><i class="k">def</i> hamiltonian(flux):
+</span><span id="c1L14" data-n="14">    <i class="s">"""With hopping 1, and with the flux in units of the flux quantum."""</i>
+</span><del>    phases = np.zeros(SITES)
+</del><del>    phases[-<i class="n">1</i>] = <i class="n">2</i> * np.pi * flux
+</del><ins id="c1L15" data-n="15">    phases = np.full(SITES, <i class="n">2</i> * np.pi * flux / SITES)
+</ins><span id="c1L16" data-n="16">    <i class="k">return</i> -sum(np.cos(phase) / <i class="n">2</i> * (x[i] * x[j] + y[i] * y[j])
+</span><span id="c1L17" data-n="17">                + np.sin(phase) / <i class="n">2</i> * (x[i] * y[j] - y[i] * x[j])
+</span><span id="c1L18" data-n="18">                <i class="k">for</i> phase, (i, j) <i class="k">in</i> zip(phases, bonds))
+</span><span id="c1L19" data-n="19">
+</span><span id="c1L20" data-n="20">
+</span><span id="c1L21" data-n="21"><i class="k">def</i> probability(flux, site=OPPOSITE, time=TIME):
+</span><span id="c1L22" data-n="22">    evolution = pt.time_evolution(hamiltonian(flux), time)
+</span><span id="c1L23" data-n="23">    occupation = (<i class="n">1</i> - z[site]) / <i class="n">2</i>
+</span><span id="c1L24" data-n="24">    <i class="k">return</i> pt.expectation(occupation, one_electron, evolution).compute(target_error=<i class="n">1e-4</i>)
+</span><span id="c1L25" data-n="25">
+</span><span id="c1L26" data-n="26">
+</span><span id="c1L27" data-n="27"><i class="k">def</i> exact(flux, site=OPPOSITE, time=TIME):
+</span><span id="c1L28" data-n="28">    <i class="s">"""The sum over all numbers of turns around the ring, each with its Bessel function."""</i>
+</span><span id="c1L29" data-n="29">    angles = <i class="n">2</i> * np.pi * np.arange(<i class="n">400</i>) / <i class="n">400</i>
+</span><span id="c1L30" data-n="30">    amplitude = <i class="n">0</i>
+</span><span id="c1L31" data-n="31">    <i class="k">for</i> turns <i class="k">in</i> (-<i class="n">2</i>, -<i class="n">1</i>, <i class="n">0</i>, <i class="n">1</i>):
+</span><span id="c1L32" data-n="32">        hops = site + turns * SITES
+</span><span id="c1L33" data-n="33">        bessel = np.mean(np.cos(hops * angles - <i class="n">2</i> * time * np.sin(angles)))
+</span><span id="c1L34" data-n="34">        amplitude += <i class="n">1j</i> ** hops * bessel * np.exp(<i class="n">2j</i> * np.pi * flux * turns)
+</span><span id="c1L35" data-n="35">    <i class="k">return</i> abs(amplitude) ** <i class="n">2</i>
+</span><span id="c1L36" data-n="36">
+</span><span id="c1L37" data-n="37">
+</span><span id="c1L38" data-n="38"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L39" data-n="39">    print(<i class="s">"flux    PathTube   estimated error   exact"</i>)
+</span><span id="c1L40" data-n="40">    <i class="k">for</i> flux <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">0.75</i>, <i class="n">1.0</i>):
+</span><span id="c1L41" data-n="41">        result = probability(flux)
+</span><span id="c1L42" data-n="42">        print(<i class="s">f"</i>{flux:<i class="s">.2f</i>}<i class="s">    </i>{result.value:<i class="s">.5f</i>}<i class="s">    </i>{result.estimated_error:<i class="s">.0e</i>}<i class="s">             </i>{exact(flux):<i class="s">.5f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: One path blocked" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><span id="c2L4" data-n="4">SITES, TIME = <i class="n">40</i>, <i class="n">11.0</i>
+</span><span id="c2L5" data-n="5">OPPOSITE = SITES // <i class="n">2</i>
+</span><span id="c2L6" data-n="6">
+</span><span id="c2L7" data-n="7">bonds = [(site, (site + <i class="n">1</i>) % SITES) <i class="k">for</i> site <i class="k">in</i> range(SITES)]
+</span><span id="c2L8" data-n="8">qubits = pt.Qubits(pt.Lattice(bonds))
+</span><span id="c2L9" data-n="9">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c2L10" data-n="10">one_electron = qubits.computational_basis_state([<i class="n">1</i>] + [<i class="n">0</i>] * (SITES - <i class="n">1</i>))
+</span><span id="c2L11" data-n="11">
+</span><span id="c2L12" data-n="12">
+</span><span id="c2L13" data-n="13"><i class="k">def</i> hamiltonian(flux):
+</span><span id="c2L14" data-n="14">    <i class="s">"""With hopping 1, and with the flux in units of the flux quantum."""</i>
+</span><del>    phases = np.zeros(SITES)
+</del><ins id="c2L15" data-n="15">    phases, intact = np.zeros(SITES), np.arange(SITES) != <i class="n">30</i>
+</ins><span id="c2L16" data-n="16">    phases[-<i class="n">1</i>] = <i class="n">2</i> * np.pi * flux
+</span><del>    <i class="k">return</i> -sum(np.cos(phase) / <i class="n">2</i> * (x[i] * x[j] + y[i] * y[j])
+</del><del>                + np.sin(phase) / <i class="n">2</i> * (x[i] * y[j] - y[i] * x[j])
+</del><del>                <i class="k">for</i> phase, (i, j) <i class="k">in</i> zip(phases, bonds))
+</del><ins id="c2L17" data-n="17">    <i class="k">return</i> -sum(np.cos(phase) / <i class="n">2</i> * (x[i] * x[j] + y[i] * y[j])
+</ins><ins id="c2L18" data-n="18">                + np.sin(phase) / <i class="n">2</i> * (x[i] * y[j] - y[i] * x[j])
+</ins><ins id="c2L19" data-n="19">                <i class="k">for</i> phase, (i, j), whole <i class="k">in</i> zip(phases, bonds, intact) <i class="k">if</i> whole)
+</ins><span id="c2L20" data-n="20">
+</span><span id="c2L21" data-n="21">
+</span><span id="c2L22" data-n="22"><i class="k">def</i> probability(flux, site=OPPOSITE, time=TIME):
+</span><span id="c2L23" data-n="23">    evolution = pt.time_evolution(hamiltonian(flux), time)
+</span><span id="c2L24" data-n="24">    occupation = (<i class="n">1</i> - z[site]) / <i class="n">2</i>
+</span><span id="c2L25" data-n="25">    <i class="k">return</i> pt.expectation(occupation, one_electron, evolution).compute(target_error=<i class="n">1e-4</i>)
+</span><span id="c2L26" data-n="26">
+</span><span id="c2L27" data-n="27">
+</span><span id="c2L28" data-n="28"><i class="k">def</i> exact(flux, site=OPPOSITE, time=TIME):
+</span><span id="c2L29" data-n="29">    <i class="s">"""The sum over all numbers of turns around the ring, each with its Bessel function."""</i>
+</span><span id="c2L30" data-n="30">    angles = <i class="n">2</i> * np.pi * np.arange(<i class="n">400</i>) / <i class="n">400</i>
+</span><span id="c2L31" data-n="31">    amplitude = <i class="n">0</i>
+</span><del>    <i class="k">for</i> turns <i class="k">in</i> (-<i class="n">2</i>, -<i class="n">1</i>, <i class="n">0</i>, <i class="n">1</i>):
+</del><ins id="c2L32" data-n="32">    <i class="k">for</i> turns <i class="k">in</i> (<i class="n">0</i>,):
+</ins><span id="c2L33" data-n="33">        hops = site + turns * SITES
+</span><span id="c2L34" data-n="34">        bessel = np.mean(np.cos(hops * angles - <i class="n">2</i> * time * np.sin(angles)))
+</span><span id="c2L35" data-n="35">        amplitude += <i class="n">1j</i> ** hops * bessel * np.exp(<i class="n">2j</i> * np.pi * flux * turns)
+</span><span id="c2L36" data-n="36">    <i class="k">return</i> abs(amplitude) ** <i class="n">2</i>
+</span><span id="c2L37" data-n="37">
+</span><span id="c2L38" data-n="38">
+</span><span id="c2L39" data-n="39"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c2L40" data-n="40">    print(<i class="s">"flux    PathTube   estimated error   exact"</i>)
+</span><span id="c2L41" data-n="41">    <i class="k">for</i> flux <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">0.75</i>, <i class="n">1.0</i>):
+</span><span id="c2L42" data-n="42">        result = probability(flux)
+</span><span id="c2L43" data-n="43">        print(<i class="s">f"</i>{flux:<i class="s">.2f</i>}<i class="s">    </i>{result.value:<i class="s">.5f</i>}<i class="s">    </i>{result.estimated_error:<i class="s">.0e</i>}<i class="s">             </i>{exact(flux):<i class="s">.5f</i>}<i class="s">"</i>)
+</span></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">3 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>3 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>2 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">flux    PathTube   estimated error   exact
+0.00    <a href="#L42" data-to="42" title="Computed in line 42">0.23469</a>    <a href="#L42" data-to="42" title="Computed in line 42">4e-05</a>             <a href="#L28" data-to="36" title="Computed in lines 28 to 36">0.23469</a>
+0.25    <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">0.11736</a>    <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">7e-05</a>             <a href="#L28" data-to="36" title="Computed in lines 28 to 36" tabindex="-1">0.11734</a>
+0.50    <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">0.00000</a>    <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">5e-15</a>             <a href="#L28" data-to="36" title="Computed in lines 28 to 36" tabindex="-1">0.00000</a>
+0.75    <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">0.11736</a>    <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">7e-05</a>             <a href="#L28" data-to="36" title="Computed in lines 28 to 36" tabindex="-1">0.11734</a>
+1.00    <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">0.23469</a>    <a href="#L42" data-to="42" title="Computed in line 42" tabindex="-1">4e-05</a>             <a href="#L28" data-to="36" title="Computed in lines 28 to 36" tabindex="-1">0.23469</a></pre><pre class="output" data-version="1" tabindex="0" hidden>flux    PathTube   estimated error   exact
+0.00    <a href="#c1L41" data-to="41" title="Computed in line 41">0.23469</a>    <a href="#c1L41" data-to="41" title="Computed in line 41">4e-05</a>             <a href="#c1L27" data-to="35" title="Computed in lines 27 to 35">0.23469</a>
+0.25    <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">0.11736</a>    <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">7e-05</a>             <a href="#c1L27" data-to="35" title="Computed in lines 27 to 35" tabindex="-1">0.11734</a>
+0.50    <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">0.00000</a>    <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">8e-15</a>             <a href="#c1L27" data-to="35" title="Computed in lines 27 to 35" tabindex="-1">0.00000</a>
+0.75    <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">0.11736</a>    <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">7e-05</a>             <a href="#c1L27" data-to="35" title="Computed in lines 27 to 35" tabindex="-1">0.11734</a>
+1.00    <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">0.23469</a>    <a href="#c1L41" data-to="41" title="Computed in line 41" tabindex="-1">4e-05</a>             <a href="#c1L27" data-to="35" title="Computed in lines 27 to 35" tabindex="-1">0.23469</a></pre><pre class="output" data-version="2" tabindex="0" hidden>flux    PathTube   estimated error   exact
+0.00    <a href="#c2L42" data-to="42" title="Computed in line 42">0.05868</a>    <a href="#c2L42" data-to="42" title="Computed in line 42">4e-05</a>             <a href="#c2L28" data-to="36" title="Computed in lines 28 to 36">0.05867</a>
+0.25    <a href="#c2L42" data-to="42" title="Computed in line 42" tabindex="-1">0.05868</a>    <a href="#c2L42" data-to="42" title="Computed in line 42" tabindex="-1">4e-05</a>             <a href="#c2L28" data-to="36" title="Computed in lines 28 to 36" tabindex="-1">0.05867</a>
+0.50    <a href="#c2L42" data-to="42" title="Computed in line 42" tabindex="-1">0.05868</a>    <a href="#c2L42" data-to="42" title="Computed in line 42" tabindex="-1">4e-05</a>             <a href="#c2L28" data-to="36" title="Computed in lines 28 to 36" tabindex="-1">0.05867</a>
+0.75    <a href="#c2L42" data-to="42" title="Computed in line 42" tabindex="-1">0.05868</a>    <a href="#c2L42" data-to="42" title="Computed in line 42" tabindex="-1">4e-05</a>             <a href="#c2L28" data-to="36" title="Computed in lines 28 to 36" tabindex="-1">0.05867</a>
+1.00    <a href="#c2L42" data-to="42" title="Computed in line 42" tabindex="-1">0.05868</a>    <a href="#c2L42" data-to="42" title="Computed in line 42" tabindex="-1">4e-05</a>             <a href="#c2L28" data-to="36" title="Computed in lines 28 to 36" tabindex="-1">0.05867</a></pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>The formula adds the amplitudes of all paths from the start to the site. A path that ends <math><mrow><mi>m</mi></mrow></math> hops further in one direction has the amplitude <math><mrow><msup><mi>i</mi><mi>m</mi></msup><msub><mi>J</mi><mi>m</mi></msub><mo stretchy="false" lspace="0" rspace="0">(</mo><mn>2</mn><mi>J</mi><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo></mrow></math> with the Bessel function <span class="kept"><math><mrow><msub><mi>J</mi><mi>m</mi></msub></mrow></math>,</span> and every full turn around the ring adds the phase <span class="kept"><math><mrow><mi>φ</mi></mrow></math>.</span> At time 11 only the two direct paths matter, and their sum is</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>P</mi><mo>=</mo><mn>4</mn><msubsup><mi>J</mi><mrow><mn>20</mn></mrow><mn>2</mn></msubsup><mo stretchy="false" lspace="0" rspace="0">(</mo><mn>2</mn><mi>J</mi><mi>t</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><msup><mspace width="0.17em"/><mi>cos</mi><mn>2</mn></msup><mfrac><mrow><mi>φ</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+<p>The probability vanishes at half a flux quantum and returns at a full one. The formula shares the Hamiltonian with the program, but no qubits and no time steps.</p></section>
+<section><h2 id="variations">Variations</h2>
+<p>A few changed lines turn the program above into one for a related question. Gray lines are from the program above, and the blue lines replace them.
+Every variation was run, and its output is shown.</p>
+<section class="change"><h3 id="phase-spread-over-all-bonds">Phase spread over all bonds</h3>
+<p>A vector potential that is the same everywhere on the ring describes the same flux. The Hamiltonian is different, and all probabilities are the same.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="15" style="--in: 6">    phases = np.zeros(SITES)
+</span><span data-n="16" style="--in: 6">    phases[-<i class="n">1</i>] = <i class="n">2</i> * np.pi * flux
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="15" style="--in: 6">    phases = np.full(SITES, <i class="n">2</i> * np.pi * flux / SITES)
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>3 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">flux    PathTube   estimated error   exact
+0.00    0.23469    4e-05             0.23469
+0.25    0.11736    7e-05             0.11734
+0.50    0.00000    8e-15             0.00000
+0.75    0.11736    7e-05             0.11734
+1.00    0.23469    4e-05             0.23469</pre></section>
+<section class="change"><h3 id="one-path-blocked">One path blocked</h3>
+<p>When one bond of the left half is cut, the electron arrives along a single path. There is nothing to interfere with, and the flux has no effect.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="15" style="--in: 6">    phases = np.zeros(SITES)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="15" style="--in: 6">    phases, intact = np.zeros(SITES), np.arange(SITES) != <i class="n">30</i>
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="17" style="--in: 6">    <i class="k">return</i> -sum(np.cos(phase) / <i class="n">2</i> * (x[i] * x[j] + y[i] * y[j])
+</span><span data-n="18" style="--in: 18">                + np.sin(phase) / <i class="n">2</i> * (x[i] * y[j] - y[i] * x[j])
+</span><span data-n="19" style="--in: 18">                <i class="k">for</i> phase, (i, j) <i class="k">in</i> zip(phases, bonds))
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="17" style="--in: 6">    <i class="k">return</i> -sum(np.cos(phase) / <i class="n">2</i> * (x[i] * x[j] + y[i] * y[j])
+</span><span data-n="18" style="--in: 18">                + np.sin(phase) / <i class="n">2</i> * (x[i] * y[j] - y[i] * x[j])
+</span><span data-n="19" style="--in: 18">                <i class="k">for</i> phase, (i, j), whole <i class="k">in</i> zip(phases, bonds, intact) <i class="k">if</i> whole)
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="32" style="--in: 6">    <i class="k">for</i> turns <i class="k">in</i> (-<i class="n">2</i>, -<i class="n">1</i>, <i class="n">0</i>, <i class="n">1</i>):
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="32" style="--in: 6">    <i class="k">for</i> turns <i class="k">in</i> (<i class="n">0</i>,):
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>2 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">flux    PathTube   estimated error   exact
+0.00    0.05868    4e-05             0.05867
+0.25    0.05868    4e-05             0.05867
+0.50    0.05868    4e-05             0.05867
+0.75    0.05868    4e-05             0.05867
+1.00    0.05868    4e-05             0.05867</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="double_well.html"><span>Previous</span> Double well</a><a href="bloch_oscillations.html"><span>Next</span> Bloch oscillations</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="aharonov_bohm_ring.md">aharonov_bohm_ring.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Aharonov-Bohm ring
+
+An electron starts on one side of a ring and reaches the other side along two paths at once. A magnetic field passes through the hole of the ring, where the electron never is. The flux of this field still changes the phase between the two paths, and with it the probability of arriving.
+
+- System: one particle on a lattice
+- Lattice: ring
+- Evolution: constant Hamiltonian
+- Observable: single site
+- Size: 40 sites
+- Compared with: exact formula
+
+## Model
+
+The electron hops between neighbouring sites of a ring. A flux $\Phi$ through the ring gives a hop around the ring the phase $\varphi = 2\pi \Phi/\Phi_0$, with the flux quantum $\Phi_0 = h/e$. It does not matter how the phase is distributed, and here it sits on a single bond, from the last site to the first:
+
+$$
+H = -J \sum_n \left( e^{i \varphi_n} c^\dagger_{n+1} c_n + \mathrm{h.c.} \right), \qquad \sum_n \varphi_n = \varphi
+$$
+
+Every site becomes one qubit, $|1\rangle$ with the electron and $|0\rangle$ without. A hop with the phase $\varphi_n$ is $(XX + YY)/2$ times $\cos \varphi_n$ plus $(XY - YX)/2$ times $\sin \varphi_n$.
+
+## Observable
+
+The electron starts on one side of the ring. The measured value is the probability of finding it on the opposite site $s$ at the time $t$:
+
+$$
+P_s(t) = \langle c^\dagger_s c_s \rangle = \frac{1 - \langle Z_s \rangle}{2}
+$$
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.4).
+
+```python
+import numpy as np
+import pathtube as pt
+
+SITES, TIME = 40, 11.0
+OPPOSITE = SITES // 2
+
+bonds = [(site, (site + 1) % SITES) for site in range(SITES)]
+qubits = pt.Qubits(pt.Lattice(bonds))
+x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+one_electron = qubits.computational_basis_state([1] + [0] * (SITES - 1))
+
+
+def hamiltonian(flux):
+    """With hopping 1, and with the flux in units of the flux quantum."""
+    phases = np.zeros(SITES)
+    phases[-1] = 2 * np.pi * flux
+    return -sum(np.cos(phase) / 2 * (x[i] * x[j] + y[i] * y[j])
+                + np.sin(phase) / 2 * (x[i] * y[j] - y[i] * x[j])
+                for phase, (i, j) in zip(phases, bonds))
+
+
+def probability(flux, site=OPPOSITE, time=TIME):
+    evolution = pt.time_evolution(hamiltonian(flux), time)
+    occupation = (1 - z[site]) / 2
+    return pt.expectation(occupation, one_electron, evolution).compute(target_error=1e-4)
+
+
+def exact(flux, site=OPPOSITE, time=TIME):
+    """The sum over all numbers of turns around the ring, each with its Bessel function."""
+    angles = 2 * np.pi * np.arange(400) / 400
+    amplitude = 0
+    for turns in (-2, -1, 0, 1):
+        hops = site + turns * SITES
+        bessel = np.mean(np.cos(hops * angles - 2 * time * np.sin(angles)))
+        amplitude += 1j ** hops * bessel * np.exp(2j * np.pi * flux * turns)
+    return abs(amplitude) ** 2
+
+
+if __name__ == "__main__":
+    print("flux    PathTube   estimated error   exact")
+    for flux in (0.0, 0.25, 0.5, 0.75, 1.0):
+        result = probability(flux)
+        print(f"{flux:.2f}    {result.value:.5f}    {result.estimated_error:.0e}             {exact(flux):.5f}")
+```
+
+## Output
+
+Printed by this program in 3 s on a CPU.
+
+```text
+flux    PathTube   estimated error   exact
+0.00    0.23469    4e-05             0.23469
+0.25    0.11736    7e-05             0.11734
+0.50    0.00000    5e-15             0.00000
+0.75    0.11736    7e-05             0.11734
+1.00    0.23469    4e-05             0.23469
+```
+
+## Why the result is right
+
+The formula adds the amplitudes of all paths from the start to the site. A path that ends $m$ hops further in one direction has the amplitude $i^m J_m(2Jt)$ with the Bessel function $J_m$, and every full turn around the ring adds the phase $\varphi$. At time 11 only the two direct paths matter, and their sum is
+
+$$
+P = 4 J_{20}^2(2Jt) \cos^2 \frac{\varphi}{2}
+$$
+
+The probability vanishes at half a flux quantum and returns at a full one. The formula shares the Hamiltonian with the program, but no qubits and no time steps.
+
+## Variations
+
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
+
+### Phase spread over all bonds
+
+A vector potential that is the same everywhere on the ring describes the same flux. The Hamiltonian is different, and all probabilities are the same.
+
+```diff
+-    phases = np.zeros(SITES)
+-    phases[-1] = 2 * np.pi * flux
++    phases = np.full(SITES, 2 * np.pi * flux / SITES)
+```
+
+Output (3 s):
+
+```text
+flux    PathTube   estimated error   exact
+0.00    0.23469    4e-05             0.23469
+0.25    0.11736    7e-05             0.11734
+0.50    0.00000    8e-15             0.00000
+0.75    0.11736    7e-05             0.11734
+1.00    0.23469    4e-05             0.23469
+```
+
+### One path blocked
+
+When one bond of the left half is cut, the electron arrives along a single path. There is nothing to interfere with, and the flux has no effect.
+
+```diff
+-    phases = np.zeros(SITES)
++    phases, intact = np.zeros(SITES), np.arange(SITES) != 30
+
+-    return -sum(np.cos(phase) / 2 * (x[i] * x[j] + y[i] * y[j])
+-                + np.sin(phase) / 2 * (x[i] * y[j] - y[i] * x[j])
+-                for phase, (i, j) in zip(phases, bonds))
++    return -sum(np.cos(phase) / 2 * (x[i] * x[j] + y[i] * y[j])
++                + np.sin(phase) / 2 * (x[i] * y[j] - y[i] * x[j])
++                for phase, (i, j), whole in zip(phases, bonds, intact) if whole)
+
+-    for turns in (-2, -1, 0, 1):
++    for turns in (0,):
+```
+
+Output (2 s):
+
+```text
+flux    PathTube   estimated error   exact
+0.00    0.05868    4e-05             0.05867
+0.25    0.05868    4e-05             0.05867
+0.50    0.05868    4e-05             0.05867
+0.75    0.05868    4e-05             0.05867
+1.00    0.05868    4e-05             0.05867
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#phase-spread-over-all-bonds">Phase spread over all bonds</a></li><li class="depth2"><a href="#one-path-blocked">One path blocked</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/aharonov_bohm_ring.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

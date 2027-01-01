@@ -153,8 +153,10 @@ def draw(panel, frame, letter=None):
         grids = [decoded(one, x["count"])[::-1] for one in panel["frames"]]
         parts.append(images(entries(grids[frame], value), value["scale"], box.left, box.top, box.width, box.height, extra=' data-image=""'))
         if "line" in panel:
-            points = clipped(box, *zip(panel["line"]["x"], panel["line"]["y"]))
-            parts.append('<path class="guide" d="M{} {}L{} {}"/>'.format(*(place for x_, y_ in points for place in (box.x(x_), box.y(y_)))))
+            parts.append(f'<path class="guide" d="{straight(box, panel["line"])}"/>')
+        if "lines" in panel:                                                  # one for every frame
+            data["position"] = [straight(box, line) for line in panel["lines"]]
+            parts.append(f'<path class="guide" data-position="" d="{data["position"][frame]}"/>')
         if "position" in panel:                                               # the row that the other panel shows
             lines = [f"M{box.left} {box.y(place)}h{box.width}" for place in panel["position"]]
             parts.append(f'<path class="guide" data-position="" d="{lines[frame]}"/>')
@@ -195,6 +197,10 @@ def draw(panel, frame, letter=None):
         data["grid"] = device_grid(box, panel, size)
     svg = f'<svg viewBox="0 0 {size[0]} {size[1]}" role="img" aria-label="{html.escape(description(panel), quote=True)}">{title}{"".join(parts)}</svg>'
     return svg, data
+
+
+def straight(box, line):
+    return "M{} {}L{} {}".format(*(place for x, y in clipped(box, *zip(line["x"], line["y"])) for place in (box.x(x), box.y(y))))
 
 
 def clipped(box, first, last):

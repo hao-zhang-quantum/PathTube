@@ -115,8 +115,8 @@ result = quench.compute(target_error=0.01)
 |---|---|
 | `target_error` | the calculation grows until the estimated error is below this value, by default 0.01 |
 | `memory_limit` | the calculation does not grow beyond this, see [Size and memory](#size-and-memory) |
-| `method` | `"state_vector"`, `"linked_clusters"`, `"path_tube"` or `"averaging"`. By default PathTube chooses, see [Methods](methods.md) |
-| `largest_window` | the number of qubits in the largest windows. By default 25, or up to 28 where they are [cheap enough](methods.md) and likely to help |
+| `method` | `"state_vector"`, `"linked_clusters"`, `"windowed_path_tube"`, `"path_tube"` or `"averaging"`. By default PathTube chooses, see [Methods](methods.md) |
+| `largest_window` | the number of qubits in the largest windows. By default 25, or up to 30 where they are [cheap enough](methods.md) |
 | `max_configurations` | how many configurations the path tube keeps |
 | `kept_worldlines` | how many worldlines the averaging engine keeps, or a list of the qubits in which they start |
 | `random_draws` | how often the averaging engine draws the signs |
@@ -141,6 +141,7 @@ Every method has its own measure of size. It can be set, and read from the resul
 |---|---|---|---|
 | `"state_vector"` | amplitudes | | `result.number_of_amplitudes` |
 | `"linked_clusters"` | qubits in the largest windows | `largest_window` | `result.window_size` |
+| `"windowed_path_tube"` | configurations kept in the large window, and its qubits | `max_configurations` | `result.max_configurations`, `result.window_size` |
 | `"path_tube"` | configurations kept at every step | `max_configurations` | `result.max_configurations` |
 | `"averaging"` | worldlines kept, and draws of the signs | `kept_worldlines`, `random_draws` | `result.kept_worldlines`, `result.random_draws` |
 
@@ -154,13 +155,31 @@ are upper limits, too.
 
 ## The result
 
+`compute()` returns the result, and `quench.result` is the last one.
+
 | | |
 |---|---|
 | `result.value` | the expectation value |
 | `result.estimated_error` | the sum of `time_step_error`, `window_error` and `truncation_error`, see [Accuracy](accuracy.md) |
 | `result.converged` | whether the target error was reached |
 | `result.convergence` | how the value changed while the calculation grew |
+| `result.settings` | the method, the time step and the size that were used, also those that were chosen automatically |
 | `print(result)` | all of this in one line, with the method that was used |
+
+**Settings.** They have the names of the arguments of `time_evolution()` and `compute()`.
+
+```python
+result.settings      # for example {'method': 'linked_clusters', 'time_step': 0.05, 'order': 2, 'largest_window': 16, 'memory_limit': 4e9}
+```
+
+Here `largest_window` is the number of qubits in the largest window that was used. For a circuit, `time_step` and `order` are `None`. For an evolution
+that was joined from several parts, `time_step` is the longest one and `order` the lowest. To use the settings in another calculation, pass them on:
+
+```python
+settings = result.settings
+evolution = pt.time_evolution(heisenberg, duration=0.5, time_step=settings.pop("time_step"), order=settings.pop("order"))
+again = pt.expectation(z[3, 3], square.neel_state(), evolution).compute(target_error=0.01, **settings)
+```
 
 **Time series.** One calculation gives the whole curve.
 
@@ -170,7 +189,8 @@ series.times, series.values, series.estimated_errors
 ```
 
 **Derivatives.** They show how the value changes when a term of the Hamiltonian grows. The Hamiltonian must already have a term on the same qubits.
-They take two states at once. If the largest windows of the value do not fit into `memory_limit` twice, the derivative is computed from the smaller ones.
+A derivative can need larger windows than the value. They grow until its error reaches the target as well, as long as this takes no more than a few
+seconds. It takes two states at once. If the largest windows do not fit into `memory_limit` twice, the derivative is computed from the smaller ones.
 
 ```python
 derivative = result.derivative(with_respect_to=z[3, 3] * z[3, 4])
@@ -186,3 +206,33 @@ tube.contributions[:5]              # the largest shares in the value
 
 **Worldlines.** `echo.worldlines()` shows how quantum states move through a circuit: `paths` has the path of each one, and `order` starts with
 those that matter most for the observable.
+
+## Problems in files
+
+```python
+quench.save("magnet.json")
+same_quench = pt.load_problem("magnet.json")
+same_quench.compute(target_error=0.01)
+```
+
+The file is a text with the observable, the initial state, and the Hamiltonian with its duration, or the gates of a circuit. It can be read on another
+machine and by other programs. Only numbers and names are read from it, and no code is run. A Hamiltonian that changes in time is a Python function and
+cannot be saved.
+
+If the problem has been solved, the file also has the last result and the last time series, and `same_quench.result` is there without a calculation.
+It is left out if the problem in the file is changed later.
+
+**States.** A derivative or a path tube needs the states of the calculation, which can take gigabytes. The result keeps them as long as a variable of
+the program refers to it, and the problem keeps only the numbers. Without the states, `quench.result.derivative(...)` repeats the calculation first,
+and the states then stay until the next `compute()`. They can be saved as well:
+
+```python
+result = quench.compute(method="path_tube", max_configurations=1000)
+quench.save("quench.pathtube", states=True)
+same_quench = pt.load_problem("quench.pathtube")
+same_quench.result.path_tube(time=0.3)               # without another calculation
+```
+
+Keep the result in a variable until it is saved, as in this example. This file is a zip archive with the same text and with arrays that `numpy.load()` can read. `load_problem()` reads the text, and the arrays when they are
+needed for the first time. Another version of PathTube uses the text alone. With windows the states take only a few kilobytes, and most of the time
+of a derivative is its own calculation.

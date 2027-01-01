@@ -18,17 +18,21 @@ $$
 H = -J \sum_{i, \sigma} \left( c^\dagger_{i\sigma} c_{i+1,\sigma} + \text{h.c.} \right) + \Delta \sum_{i, \sigma} \cos(2\pi\beta i) \, n_{i\sigma} + U \sum_i n_{i\uparrow} n_{i\downarrow}
 $$
 
-Here $\beta = 532/738$ is the ratio of the two wavelengths in the experiment. The measured value is the imbalance of the atoms on even and odd sites:
-
-$$
-I = \frac{N_\text{even} - N_\text{odd}}{N_\text{even} + N_\text{odd}}
-$$
+Here $\beta = 532/738$ is the ratio of the two wavelengths in the experiment.
 
 In one dimension fermions become spins through the transformation of Jordan and Wigner. The two spin states form two chains of qubits, an atom is a qubit in $|1\rangle$, and the repulsion couples the two chains like the rungs of a ladder.
 
+## Observable
+
+The measured value is the imbalance between the atoms on even and on odd sites. There are five atoms:
+
+$$
+I = \frac{N_\text{even} - N_\text{odd}}{N_\text{even} + N_\text{odd}} = \frac{1}{5} \sum_i (-1)^i \left( \langle n_{i\uparrow} \rangle + \langle n_{i\downarrow} \rangle \right), \qquad n = \frac{1 - Z}{2}
+$$
+
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 from itertools import combinations
@@ -102,7 +106,7 @@ if __name__ == "__main__":
 
 ## Output
 
-Printed by this program in 26 s on a CPU.
+Printed by this program in 20 s on a CPU.
 
 ```text
 depth   repulsion   time   imbalance   estimated error   exact
@@ -126,9 +130,9 @@ The exact column describes the atoms as fermions, without qubits. Three atoms wi
 
 The paper reports for atoms without interactions that the imbalance remains if $\Delta$ is larger than about $2J$, which is the exact limit for one particle in this potential. Panel (b) shows how the imbalance grows in this region. A lattice of ten sites cannot give a sharp limit.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### Without disorder
 

@@ -38,6 +38,9 @@ def load():
     """The site, with every example, its record and its figure attached to its level."""
     site = tomllib.loads((HERE / "site.toml").read_text(encoding="utf-8"))
     examples = {example.name: example for example in all_examples()}
+    for level in site["level"]:
+        if "group" in level:
+            level["examples"] = [name for group in level["group"] for name in group["examples"]]
     if "--draft" in sys.argv:
         ready = [name for name in examples if all((HERE / "results" / f"{name}{end}.json").exists() for end in ("", ".figure"))]
         print("Left out:", ", ".join(sorted(set(examples) - set(ready))) or "none")
@@ -60,6 +63,7 @@ def load():
             sys.exit(f"The figure of {example.name} is older than its program. Run guide/run.py --figures again.")
     for level in site["level"]:
         level["examples"] = [examples.pop(name) for name in level["examples"]]
+        level["groups"] = groups(level)
         for example in level["examples"]:
             example.level = level
             if example.entries["level"] != level["name"]:
@@ -67,6 +71,14 @@ def load():
     if examples:
         sys.exit(f"Not in site.toml: {', '.join(examples)}")
     return site
+
+
+def groups(level):
+    """[(title, examples)] of a level. A level that is not divided has one group without a title."""
+    if "group" not in level:
+        return [("", level["examples"])]
+    found = {example.name: example for example in level["examples"]}
+    return [(group["title"], [found[name] for name in group["examples"] if name in found]) for group in level["group"]]
 
 
 def folded(line, width=100):

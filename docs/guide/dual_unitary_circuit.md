@@ -18,7 +18,11 @@ $$
 U = e^{-i h Z_1} \, e^{-i J Z_1 Z_2} \, e^{-i b (X_1 + X_2)} \, e^{-i J Z_1 Z_2} \, e^{-i h Z_1}
 $$
 
-It is dual-unitary for $J = b = \pi/4$ and any field $h$. Qubit 0 starts in the state $|+\rangle$, and all others in Bell pairs, which look completely random to any gate that touches only one of the two. The signal is the expectation value of $X$. At the solvable point it is
+It is dual-unitary for $J = b = \pi/4$ and any field $h$. Qubit 0 starts in the state $|+\rangle$, and all others in Bell pairs, which look completely random to any gate that touches only one of the two.
+
+## Observable
+
+The signal is the expectation value of $X$ on the qubit $n$ after $t$ steps. At the solvable point it is known exactly:
 
 $$
 \langle X_n(t) \rangle = \begin{cases} \cos(2h)^t & n = t \\ 0 & n \neq t \end{cases}
@@ -26,7 +30,7 @@ $$
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -75,7 +79,7 @@ if __name__ == "__main__":
 
 ## Output
 
-Printed by this program in 3 s on a CPU.
+Printed by this program in 2 s on a CPU.
 
 ```text
 steps   qubits that matter   on the edge   cos(2h)^t   one qubit inside
@@ -92,9 +96,9 @@ The formula is Eq. (2) of the paper. It follows from drawing the circuit as a di
 
 PathTube keeps the complete state of the qubits that influence the measured one, so the estimated error is 0. Their number grows by about two with every step, and twelve steps fit into the default memory of 4 GB. The experiment goes up to 45 steps, where far too many qubits matter for a complete state.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### Kick away from the solvable point
 
@@ -125,7 +129,7 @@ The field $h$ sets how fast the signal fades. At $h = 0$ all gates are Clifford 
 +QUBITS, COUPLING, KICK, FIELD = 91, np.pi / 4, np.pi / 4, 0.0
 ```
 
-Output (3 s):
+Output (2 s):
 
 ```text
 steps   qubits that matter   on the edge   cos(2h)^t   one qubit inside
@@ -147,7 +151,7 @@ Any unitary $4 \times 4$ matrix can take the place of the kicked Ising gate. A r
 +    matrix, _ = np.linalg.qr(real + 1j * imaginary)
 ```
 
-Output (4 s):
+Output (3 s):
 
 ```text
 steps   qubits that matter   on the edge   cos(2h)^t   one qubit inside

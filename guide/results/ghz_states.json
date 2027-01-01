@@ -1,5 +1,5 @@
 {
- "package": "63666559be5200ff",
+ "package": "7cf6822f71141ccd",
  "program": {
   "fingerprint": "fa5d3504139b95bd",
   "output": "one qubit        <Z>   +0.000000\nfirst and last   <ZZ>  +1.000000\nfirst and last   <XX>  +0.000000\nangle            <X...X>    exact\n0.00             +1.000000   +1.000000\n0.05             +0.540302   +0.540302\n0.10             -0.416147   -0.416147\n0.15             -0.989992   -0.989992",
@@ -251,7 +251,7 @@
      24
     ]
    ],
-   "seconds": 1.0
+   "seconds": 0.9
   },
   {
    "fingerprint": "4ad58a3580953b00",

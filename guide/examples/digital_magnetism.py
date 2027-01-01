@@ -29,8 +29,13 @@ natural test before the longer circuits. This program does it on the same lattic
 #
 #     U = e^{-i \delta H_X / 2} \, e^{-i \delta H_{ZZ}} \, e^{-i \delta H_X / 2}
 #
-# All spins start in $\cos(\theta/2) \, |0\rangle + \sin(\theta/2) \, |1\rangle$. The angle $\theta = -\pi/6$ has the lowest energy of these states, and the experiment also starts from
-# an angle that is larger by $2\pi/9$ and has more energy. Every site is equivalent, so the magnetization is $\langle Z \rangle$ on any one of them.
+# All spins start in $\cos(\theta/2) \, |0\rangle + \sin(\theta/2) \, |1\rangle$. The angle $\theta = -\pi/6$ has the lowest energy of these states,
+# and the experiment also starts from an angle that is larger by $2\pi/9$ and has more energy.
+
+# %% Observable
+# The magnetization is the average of $Z$ over all spins. Every site of the torus is equivalent, so a single spin has the same value:
+#
+#     m = \frac{1}{56} \sum_i \langle Z_i \rangle = \langle Z_0 \rangle
 
 # %% Program
 import numpy as np

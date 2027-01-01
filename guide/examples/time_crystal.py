@@ -25,9 +25,10 @@ for all kinds of first states. This program runs the same circuit."""
 #
 #     U = \exp\left( -\frac{i}{2} \sum_i h_i Z_i \right) \exp\left( -\frac{i}{4} \sum_i \phi_i Z_i Z_{i+1} \right) \exp\left( -\frac{i}{2} \pi g \sum_i X_i \right)
 #
-# The angles are drawn once from $\phi_i \in [-1.5\pi, -0.5\pi]$ and $h_i \in [-\pi, \pi]$ and stay the same in all cycles. With $g = 1$ every cycle flips all spins, and the
-# sign of the magnetization alternates. The question is whether this survives if $g$ is a little smaller.
-#
+# The angles are drawn once from $\phi_i \in [-1.5\pi, -0.5\pi]$ and $h_i \in [-\pi, \pi]$ and stay the same in all cycles. With $g = 1$ every cycle
+# flips all spins, and the sign of the magnetization alternates. The question is whether this survives if $g$ is a little smaller.
+
+# %% Observable
 # The measured value compares every qubit with its first value $s_i = \pm 1$ and averages over the chain:
 #
 #     A(t) = \frac{1}{20} \sum_i s_i \, \langle Z_i(t) \rangle

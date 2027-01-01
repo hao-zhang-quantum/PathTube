@@ -17,17 +17,21 @@ $$
 |\mathrm{GHZ}\rangle = \frac{1}{\sqrt 2} \left( |00\ldots0\rangle + |11\ldots1\rangle \right)
 $$
 
-For two qubits this is a Bell state. If every qubit is then turned about the z axis by an angle $\varphi$, the second part gains the phase $N\varphi$ relative to the first one. Only a product over all $N$ qubits sees this phase:
+For two qubits this is a Bell state. If every qubit is then turned about the z axis by an angle $\varphi$, the second part gains the phase $N\varphi$ relative to the first one.
+
+## Observable
+
+Only a product over all $N$ qubits sees the phase $N\varphi$. A single qubit looks completely random:
 
 $$
-\langle X_1 X_2 \cdots X_N \rangle = \cos N\varphi
+\langle X_1 X_2 \cdots X_N \rangle = \cos N\varphi, \qquad \langle Z_i \rangle = 0
 $$
 
 Sensors that use entangled atoms rest on this formula, because the signal changes $N$ times as fast as that of a single atom.
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 from math import cos, prod
@@ -87,9 +91,9 @@ The state can be written down by hand, and gives $\langle Z \rangle = 0$, $\lang
 
 The product $\langle X X \rangle$ of only two qubits vanishes. Without the other 18, a pair is an ordinary mixture of 00 and 11, with correlations but without entanglement. For a Bell state, which has no other qubits, the same product is 1.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### A Bell state
 
@@ -122,7 +126,7 @@ A complete state of 60 qubits does not fit into any memory. Only two configurati
 +QUBITS = 60
 ```
 
-Output (1 s):
+Output (less than 1 s):
 
 ```text
 one qubit        <Z>   +0.000000

@@ -19,16 +19,20 @@ scattered at random places interfere, and the particle stays near the place wher
 the middle of a chain with random site energies and computes how far it gets."""
 
 # %% Model
-# The particle hops with amplitude $J$ between neighbours, and site $i$ has an energy $\varepsilon_i$ that is drawn at random between $-W/2$ and $W/2$:
+# The particle hops with amplitude $J$ between neighbours, and site $i$ has an energy $\varepsilon_i$ that is drawn at random between $-W/2$ and
+# $W/2$:
 #
 #     H = -J \sum_i \left( |i\rangle\langle i+1| + |i+1\rangle\langle i| \right) + \sum_i \varepsilon_i |i\rangle\langle i|
 #
-# Every site is one qubit, $|1\rangle$ with the particle and $|0\rangle$ without. The occupation of a site is $n_i = (1 - Z_i)/2$. The width of the
-# distribution follows from the mean square distance from the start, which is a sum over all sites:
+# Every site is one qubit, $|1\rangle$ with the particle and $|0\rangle$ without.
+
+# %% Observable
+# The mean square distance from the site $i_0$, where the particle starts, is a sum over the occupations of all sites:
 #
-#     \langle r^2 \rangle = \sum_i (i - i_0)^2 \, \langle n_i \rangle
+#     \langle r^2 \rangle = \sum_i (i - i_0)^2 \, \langle n_i \rangle, \qquad n_i = \frac{1 - Z_i}{2}
 #
-# Without disorder the width is $\sqrt 2 \, Jt$ and grows until the particle reaches the ends of the chain.
+# The width of the distribution is $\sqrt{\langle r^2 \rangle}$. Without disorder it is $\sqrt 2 \, Jt$ and grows until the particle reaches the ends
+# of the chain.
 
 # %% Program
 import numpy as np

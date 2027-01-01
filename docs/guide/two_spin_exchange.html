@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exchange between two spins | PathTube</title>
+<meta name="description" content="Two opposite spins with an exchange interaction swap their directions back and forth, because the pair is a sum of a singlet and a triplet.">
+<link rel="alternate" type="text/markdown" href="two_spin_exchange.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.4</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><h3>One particle in space</h3><ul><li><a href="wave_packet.html">Free wave packet</a></li><li><a href="particle_in_a_box.html">Particle in a box</a></li><li><a href="harmonic_oscillator.html">Coherent and squeezed states</a></li><li><a href="tunnelling.html">Tunnelling through a barrier</a></li><li><a href="double_well.html">Double well</a></li><li><a href="aharonov_bohm_ring.html">Aharonov-Bohm ring</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h3>Spins and few-level systems</h3><ul><li><a href="larmor_precession.html">Larmor precession</a></li><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="two_spin_exchange.html" aria-current="page">Exchange between two spins</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#field-difference-between-the-spins">Field difference between the spins</a></li><li class="depth2"><a href="#singlet-at-the-start">Singlet at the start</a></li></ul></li><li><a href="neutrino_oscillations.html">Neutrino oscillations</a></li><li><a href="ghz_states.html">Bell and GHZ states</a></li></ul><h3>Changing fields, decay and measurement</h3><ul><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="berry_phase.html">Adiabatic turning and the Berry phase</a></li><li><a href="golden_rule.html">Decay and the golden rule</a></li><li><a href="zeno_effect.html">Quantum Zeno effect</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.4</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Basics</p><h1>Exchange between two spins</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">One spin points up and its neighbour points down. The exchange interaction between them swaps the two directions, and swaps them back after twice the time. The frequency is the energy difference between the singlet and the triplet state of the pair.</p>
+<dl class="facts"><div><dt>Size</dt><dd>2 spins</dd></div><div><dt>Run time</dt><dd>less than 1 s</dd></div><div><dt>Compared with</dt><dd>exact formula</dd></div><div><dt>Evolution</dt><dd>constant Hamiltonian</dd></div><div><dt>Observable</dt><dd>single site</dd></div></dl>
+<figure id="figure" data-figure="two_spin_exchange">
+<div class="control"><label for="setting">Field difference</label><input type="range" id="setting" min="0" max="4" value="2" aria-valuetext="b = 1 J">
+<output for="setting"><math><mrow><mi>b</mi><mo>=</mo><mn>1</mn><mspace width="0.17em"/><mi>J</mi></mrow></math></output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the S₁z, time Jt to the right and field difference b/J upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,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" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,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" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><path class="guide" data-position="" d="M50 104.2h300"/><rect class="axis" x="50" y="26" width="300" height="230"/><text x="50.9" y="272" text-anchor="middle">0</text><text x="98.4" y="272" text-anchor="middle">2</text><text x="145.8" y="272" text-anchor="middle">4</text><text x="193.3" y="272" text-anchor="middle">6</text><text x="240.7" y="272" text-anchor="middle">8</text><text x="288.2" y="272" text-anchor="middle">10</text><text x="335.6" y="272" text-anchor="middle">12</text><text x="44" y="251.4" dy="0.35em" text-anchor="end">−3</text><text x="44" y="214.6" dy="0.35em" text-anchor="end">−2</text><text x="44" y="177.8" dy="0.35em" text-anchor="end">−1</text><text x="44" y="141.0" dy="0.35em" text-anchor="end">0</text><text x="44" y="104.2" dy="0.35em" text-anchor="end">1</text><text x="44" y="67.4" dy="0.35em" text-anchor="end">2</text><text x="44" y="30.6" dy="0.35em" text-anchor="end">3</text><path class="axis" d="M50.9 256v-5M50.9 26v5M98.4 256v-5M98.4 26v5M145.8 256v-5M145.8 26v5M193.3 256v-5M193.3 26v5M240.7 256v-5M240.7 26v5M288.2 256v-5M288.2 26v5M335.6 256v-5M335.6 26v5M50 251.4h5M350 251.4h-5M50 214.6h5M350 214.6h-5M50 177.8h5M350 177.8h-5M50 141.0h5M350 141.0h-5M50 104.2h5M350 104.2h-5M50 67.4h5M350 67.4h-5M50 30.6h5M350 30.6h-5"/><text class="label" x="200.0" y="291" text-anchor="middle">time <tspan font-style="italic">J</tspan><tspan font-style="italic">t</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">field difference <tspan font-style="italic">b</tspan>/<tspan font-style="italic">J</tspan></text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUfQ4ogRYwgRo0gSI8gSZEhSpMhTJUhTZYhT5giUJoiUpwiU54iVaAiVqEjV6MjWaUjWqcjXKkjXaskX6wkYK4kYrAkY7IlZbQlZrUmaLcmabkma7snbL0nbr4ob8ApccIpcsMqdMUrdccrd8gsecoteswufM0vfc8xf9AygNEzgtM1hNQ2hdU4h9c5iNg7itk9i9o+jdtAj9xCkN1Ekt5Gk99HleBJluFLmOJNmeNPm+RRneVTnuVVoOZXoedZo+hbpOhdpulfp+piqepkqutmrOxorexqr+1ssO1vsu5xs+5zte91tu93t/B6ufB8uvF+vPGAvfKDv/KFwPOHwfOKw/SMxPSOxvWRx/WTyPWWyvaYy/abzPadzvegz/ei0Pel0ven0/iq1Pis1fiv1/ix2Pi02fi32vi53Pm83fm/3vnB3/nE4fnG4vnJ4/nM5PnO5fnR5/nU6PnW6fnZ6vnc6/ne7Pnh7fjj7/jm8Pjp8fjr8vju8/jx9Pjz9vj29/j39fL38+/38uz38On27+b27eP27OD26t316dr159f15tT05ND048304crz4Mfz3sTz3cHz277y2rvy2Ljx17Xx1bLx06/w0qzw0Knwz6bvzaPvy6Duyp3uyJruxpftxZTtw5HswY/swIzrvonrvIbqu4TquYHpt3/ptXzotHrosnfnsHXnrnLmrHDmqm7lqWvlp2nkpWfko2TjoWLjn2DinV7inFvhmlnhmFfgllXglFPfklHekE/ej03djUvci0nciUfbh0XahUPZg0HYgkDXgD7WfjzVfDrUejnTeTfSdzXRdTTQdDLOcjHNcC/Mby7KbSzJayvIairGaCnFZyjDZSfBZCbAYiW+YSW9YCS7XiO6XSK4WyK2WiG1WSGzVyCxViCwVR+uUx+sUh6rUR6pUB6nTh2mTR2kTB2iShyhSRyfSBydRxycRRuaRBuYQxuWQhuVQRuTPxqRPhqQPRqOPBqMOxqLORmJOBmHNxmGNhmENRiCMxiBMhh/MRfN0db75qjPAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEWZ2/+Y2f+W1/+U1v+S1P6Q0/6O0f2Mz/2KzvyIzPyGy/uEyfqCx/qAxvl+xPh8w/h6wfd4v/d3vvZ1vPVzu/RxufRvt/NttvJrtPFps/FosfBmr+9kru5irO1gquxfqetdp+pbpulapOhYoudWoeZVn+VTneRSnONQmuFPmeBOl99Mld1LlNxKktpJkNhIj9dHjdVGjNRFitJEiNBDh89Chc1BhMtAgslAgMg/f8Y+fcQ9fMI9esA8eb87d707drs6dLk6crc5cbU4b7M4brE3bK83a602aqs2aKk1Z6c1ZaU0ZKM0YqE0YZ8zX5wzXpoyXZgyW5YxWpQxWZIxV5AwVo0wVYsvU4kvUocvUYQuUIIuToAuTX0tTHstS3gtSnYsSHQsR3EsRm8sRWwsRGorQ2grQmUrQGMrP2AqPl4qPVsqPFkqO1YpOlQpOVIpOE8pN00pNkooNUgoM0YoMkMoMUEnMD4nLzwnLjonLTcmLDUmKzMmKjAlKS4lKCwlJykrJyQtJyQvKCQxKSQzKSQ1KiQ4KyQ6KyQ8LCQ+LCRALSVCLiVELiVHLyVJMCVLMCVNMSVPMSVRMiRTMyRWMyRYNCRaNSRcNSReNiRgNiRiNyRlOCRnOCRpOSRrOiRtOyRvOyRxPCRzPSR1PiR3PiR6PyR8QCR+QSSAQiSCQyWERCWGRSWIRiWKRyWLSCWNSSaPSiaRSyaTTCaVTSeXTyeZUCebUSedUiifUyihVCiiVimkVymmWCmoWSqqWyqsXCutXSuvXyyxYCyzYS20Yy22ZC64ZS+6Zy+7aDC9ajG/azHAbTLCbjPEcDTFcTXHczbIdDfKdjjMeDnNeTrOezvQfD3Rfj7TgD/UgkHVg0LWhUTYh0XZiUfai0nbjErcjkzdkE7ekk/flFHgllPhl1XimVbjm1jknVrln1zmoV3mo1/npWHop2PpqWXqqmfqrGnrrmrssGztsm7ttHDutnLvuHTwunbwvHjxvnnywHvywn3zw3/0xYH0x4P1yYRcYmuiFPlAAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">−0.5</text><path class="axis" d="M373 198.0h-4"/><text x="378" y="198.0" dy="0.35em">−0.25</text><path class="axis" d="M373 141.0h-4"/><text x="378" y="141.0" dy="0.35em">0</text><path class="axis" d="M373 84.0h-4"/><text x="378" y="84.0" dy="0.35em">0.25</text><path class="axis" d="M373 26.0h-4"/><text x="378" y="26.0" dy="0.35em">0.5</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle"><tspan font-style="italic">S</tspan><tspan font-size="75%" dy="3">1<tspan font-style="italic">z</tspan></tspan></text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="S₁z against time Jt: exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="63.0" y="26" width="357.0" height="230"/><text x="63.0" y="272" text-anchor="middle">0</text><text x="119.8" y="272" text-anchor="middle">2</text><text x="176.6" y="272" text-anchor="middle">4</text><text x="233.5" y="272" text-anchor="middle">6</text><text x="290.3" y="272" text-anchor="middle">8</text><text x="347.1" y="272" text-anchor="middle">10</text><text x="403.9" y="272" text-anchor="middle">12</text><text x="57.0" y="245.5" dy="0.35em" text-anchor="end">−0.5</text><text x="57.0" y="193.3" dy="0.35em" text-anchor="end">−0.25</text><text x="57.0" y="141.0" dy="0.35em" text-anchor="end">0</text><text x="57.0" y="88.7" dy="0.35em" text-anchor="end">0.25</text><text x="57.0" y="36.5" dy="0.35em" text-anchor="end">0.5</text><path class="axis" d="M63.0 256v-5M63.0 26v5M119.8 256v-5M119.8 26v5M176.6 256v-5M176.6 26v5M233.5 256v-5M233.5 26v5M290.3 256v-5M290.3 26v5M347.1 256v-5M347.1 26v5M403.9 256v-5M403.9 26v5M63.0 245.5h5M420.0 245.5h-5M63.0 193.3h5M420.0 193.3h-5M63.0 141.0h5M420.0 141.0h-5M63.0 88.7h5M420.0 88.7h-5M63.0 36.5h5M420.0 36.5h-5"/><text class="label" x="241.5" y="291" text-anchor="middle">time <tspan font-style="italic">J</tspan><tspan font-style="italic">t</tspan></text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle"><tspan font-style="italic">S</tspan><tspan font-size="75%" dy="3">1<tspan font-style="italic">z</tspan></tspan></text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M60.0 33.5h6v6h-6zM68.9 38.5h6v6h-6zM77.9 52.7h6v6h-6zM86.8 73.4h6v6h-6zM95.7 96.4h6v6h-6zM104.6 117.3h6v6h-6zM113.6 132.1h6v6h-6zM122.5 137.9h6v6h-6zM131.4 133.5h6v6h-6zM140.3 119.9h6v6h-6zM149.3 99.6h6v6h-6zM158.2 76.6h6v6h-6zM167.1 55.4h6v6h-6zM176.0 40.1h6v6h-6zM185.0 33.6h6v6h-6zM193.9 37.2h6v6h-6zM202.8 50.2h6v6h-6zM211.7 70.1h6v6h-6zM220.7 93.1h6v6h-6zM229.6 114.6h6v6h-6zM238.5 130.5h6v6h-6zM247.4 137.7h6v6h-6zM256.4 134.8h6v6h-6zM265.3 122.4h6v6h-6zM274.2 102.8h6v6h-6zM283.1 79.9h6v6h-6zM292.1 58.2h6v6h-6zM301.0 41.8h6v6h-6zM309.9 33.9h6v6h-6zM318.8 36.0h6v6h-6zM327.8 47.8h6v6h-6zM336.7 67.0h6v6h-6zM345.6 89.8h6v6h-6zM354.5 111.8h6v6h-6zM363.4 128.7h6v6h-6zM372.4 137.3h6v6h-6zM381.3 135.8h6v6h-6zM390.2 124.7h6v6h-6zM399.1 105.9h6v6h-6zM408.1 83.3h6v6h-6zM417.0 61.1h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M63.0 36.5L64.1 36.5L65.2 36.8L66.3 37.2L67.5 37.7L68.6 38.5L69.7 39.3L70.8 40.4L71.9 41.5L73.0 42.8L74.2 44.3L75.3 45.9L76.4 47.6L77.5 49.5L78.6 51.5L79.7 53.6L80.9 55.8L82.0 58.1L83.1 60.5L84.2 63.0L85.3 65.5L86.4 68.2L87.5 70.9L88.7 73.6L89.8 76.4L90.9 79.2L92.0 82.1L93.1 85.0L94.2 87.9L95.4 90.8L96.5 93.7L97.6 96.6L98.7 99.4L99.8 102.3L100.9 105.0L102.0 107.8L103.2 110.4L104.3 113.1L105.4 115.6L106.5 118.0L107.6 120.4L108.7 122.6L109.9 124.8L111.0 126.8L112.1 128.8L113.2 130.6L114.3 132.3L115.4 133.8L116.6 135.2L117.7 136.4L118.8 137.6L119.9 138.5L121.0 139.3L122.1 140.0L123.2 140.5L124.4 140.8L125.5 141.0L126.6 141.0L127.7 140.8L128.8 140.5L129.9 140.1L131.1 139.4L132.2 138.6L133.3 137.7L134.4 136.6L135.5 135.4L136.6 134.0L137.7 132.5L138.9 130.8L140.0 129.0L141.1 127.1L142.2 125.1L143.3 123.0L144.4 120.7L145.6 118.4L146.7 115.9L147.8 113.4L148.9 110.8L150.0 108.1L151.1 105.4L152.3 102.6L153.4 99.8L154.5 97.0L155.6 94.1L156.7 91.2L157.8 88.3L158.9 85.4L160.1 82.5L161.2 79.6L162.3 76.8L163.4 74.0L164.5 71.2L165.6 68.5L166.8 65.9L167.9 63.3L169.0 60.8L170.1 58.4L171.2 56.1L172.3 53.9L173.4 51.8L174.6 49.8L175.7 47.9L176.8 46.1L177.9 44.5L179.0 43.0L180.1 41.7L181.3 40.5L182.4 39.5L183.5 38.6L184.6 37.8L185.7 37.2L186.8 36.8L188.0 36.6L189.1 36.5L190.2 36.5L191.3 36.7L192.4 37.1L193.5 37.7L194.6 38.3L195.8 39.2L196.9 40.2L198.0 41.4L199.1 42.7L200.2 44.1L201.3 45.7L202.5 47.4L203.6 49.2L204.7 51.2L205.8 53.3L206.9 55.5L208.0 57.7L209.1 60.1L210.3 62.6L211.4 65.2L212.5 67.8L213.6 70.5L214.7 73.2L215.8 76.0L217.0 78.9L218.1 81.7L219.2 84.6L220.3 87.5L221.4 90.4L222.5 93.3L223.7 96.2L224.8 99.0L225.9 101.9L227.0 104.7L228.1 107.4L229.2 110.1L230.3 112.7L231.5 115.2L232.6 117.7L233.7 120.1L234.8 122.3L235.9 124.5L237.0 126.6L238.2 128.5L239.3 130.3L240.4 132.0L241.5 133.6L242.6 135.0L243.7 136.3L244.8 137.4L246.0 138.4L247.1 139.2L248.2 139.9L249.3 140.4L250.4 140.8L251.5 141.0L252.7 141.0L253.8 140.9L254.9 140.6L256.0 140.1L257.1 139.5L258.2 138.8L259.4 137.8L260.5 136.8L261.6 135.6L262.7 134.2L263.8 132.7L264.9 131.0L266.0 129.3L267.2 127.4L268.3 125.4L269.4 123.3L270.5 121.0L271.6 118.7L272.7 116.3L273.9 113.8L275.0 111.2L276.1 108.5L277.2 105.8L278.3 103.0L279.4 100.2L280.5 97.4L281.7 94.5L282.8 91.6L283.9 88.7L285.0 85.8L286.1 82.9L287.2 80.0L288.4 77.2L289.5 74.4L290.6 71.6L291.7 68.9L292.8 66.2L293.9 63.6L295.1 61.1L296.2 58.7L297.3 56.4L298.4 54.2L299.5 52.0L300.6 50.0L301.7 48.1L302.9 46.4L304.0 44.7L305.1 43.2L306.2 41.9L307.3 40.7L308.4 39.6L309.6 38.7L310.7 37.9L311.8 37.3L312.9 36.9L314.0 36.6L315.1 36.5L316.2 36.5L317.4 36.7L318.5 37.1L319.6 37.6L320.7 38.2L321.8 39.1L322.9 40.1L324.1 41.2L325.2 42.5L326.3 43.9L327.4 45.5L328.5 47.2L329.6 49.0L330.8 50.9L331.9 53.0L333.0 55.2L334.1 57.4L335.2 59.8L336.3 62.3L337.4 64.8L338.6 67.4L339.7 70.1L340.8 72.8L341.9 75.6L343.0 78.5L344.1 81.3L345.3 84.2L346.4 87.1L347.5 90.0L348.6 92.9L349.7 95.8L350.8 98.7L351.9 101.5L353.1 104.3L354.2 107.0L355.3 109.7L356.4 112.3L357.5 114.9L358.6 117.4L359.8 119.8L360.9 122.0L362.0 124.2L363.1 126.3L364.2 128.3L365.3 130.1L366.4 131.8L367.6 133.4L368.7 134.8L369.8 136.1L370.9 137.3L372.0 138.3L373.1 139.1L374.3 139.8L375.4 140.3L376.5 140.7L377.6 140.9L378.7 141.0L379.8 140.9L381.0 140.6L382.1 140.2L383.2 139.6L384.3 138.9L385.4 138.0L386.5 136.9L387.6 135.7L388.8 134.4L389.9 132.9L391.0 131.3L392.1 129.5L393.2 127.7L394.3 125.7L395.5 123.5L396.6 121.3L397.7 119.0L398.8 116.6L399.9 114.1L401.0 111.5L402.1 108.9L403.3 106.2L404.4 103.4L405.5 100.6L406.6 97.8L407.7 94.9L408.8 92.0L410.0 89.1L411.1 86.2L412.2 83.3L413.3 80.4L414.4 77.6L415.5 74.8L416.7 72.0L417.8 69.3L418.9 66.6L420.0 64.0"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) <math><mrow><mi>z</mi></mrow></math> component of the first spin against the time and the difference <math><mrow><mi>b</mi></mrow></math> of the fields at the two spins. The dashed line marks the value of <math><mrow><mi>b</mi></mrow></math> in (b). (b) The same quantity for one value of <span class="kept"><math><mrow><mi>b</mi></mrow></math>.</span> The estimated errors are at most 0.002.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>Two spins <math><mrow><msub><mi>𝐒</mi><mn>1</mn></msub></mrow></math> and <math><mrow><msub><mi>𝐒</mi><mn>2</mn></msub></mrow></math> with an exchange interaction <math><mrow><mi>J</mi></mrow></math> have the Hamiltonian</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mi>H</mi><mo>=</mo><mi>J</mi><mspace width="0.17em"/><msub><mi>𝐒</mi><mn>1</mn></msub><mo>·</mo><msub><mi>𝐒</mi><mn>2</mn></msub></mrow></math></div>
+<p>The singlet has the energy <math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mi>J</mi><mo lspace="0" rspace="0">/</mo><mn>4</mn></mrow></math> and each of the three triplet states has <span class="kept"><math><mrow><mi>J</mi><mo lspace="0" rspace="0">/</mo><mn>4</mn></mrow></math>.</span> The state with one spin up and one spin down is the sum of the singlet and one triplet state. Their phases differ by <math><mrow><mi>J</mi><mi>t</mi></mrow></math> after the time <span class="kept"><math><mrow><mi>t</mi></mrow></math>,</span> and at <math><mrow><mi>t</mi><mo>=</mo><mi>π</mi><mo lspace="0" rspace="0">/</mo><mi>J</mi></mrow></math> the sum has turned into the state with both spins reversed.</p></section>
+<section><h2 id="observable">Observable</h2>
+<p>The z components of both spins are measured, and the square of the total spin, which the exchange interaction conserves:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msubsup><mi>S</mi><mn>1</mn><mi>z</mi></msubsup><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><mfrac><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>Z</mi><mn>1</mn></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>,</mo><mspace width="2em"/><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msubsup><mi>S</mi><mn>2</mn><mi>z</mi></msubsup><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><mfrac><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>Z</mi><mn>2</mn></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>,</mo><mspace width="2em"/><mo stretchy="false" lspace="0" rspace="0">⟨</mo><mo stretchy="false" lspace="0" rspace="0">(</mo><msub><mi>𝐒</mi><mn>1</mn></msub><mo>+</mo><msub><mi>𝐒</mi><mn>2</mn></msub><msup><mo stretchy="false" lspace="0" rspace="0">)</mo><mn>2</mn></msup><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mn>2</mn><mspace width="0.17em"/><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>𝐒</mi><mn>1</mn></msub><mo>·</mo><msub><mi>𝐒</mi><mn>2</mn></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math></div></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">Field difference between the spins</option><option value="2">Singlet at the start</option></select></label>
+<a href="two_spin_exchange.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">EXCHANGE, FIELD_DIFFERENCE = <i class="n">1.0</i>, <i class="n">0.0</i>
+</span><span id="L5" data-n="5">
+</span><span id="L6" data-n="6">qubits = pt.Qubits(<i class="n">2</i>)
+</span><span id="L7" data-n="7">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="L8" data-n="8">product = (x[<i class="n">0</i>] * x[<i class="n">1</i>] + y[<i class="n">0</i>] * y[<i class="n">1</i>] + z[<i class="n">0</i>] * z[<i class="n">1</i>]) / <i class="n">4</i>                  <i class="c"># S_1 . S_2</i>
+</span><span id="L9" data-n="9">hamiltonian = EXCHANGE * product + FIELD_DIFFERENCE / <i class="n">4</i> * (z[<i class="n">0</i>] - z[<i class="n">1</i>])
+</span><span id="L10" data-n="10">
+</span><span id="L11" data-n="11">up_down = qubits.computational_basis_state([<i class="n">0</i>, <i class="n">1</i>])
+</span><span id="L12" data-n="12">observables = [z[<i class="n">0</i>] / <i class="n">2</i>, z[<i class="n">1</i>] / <i class="n">2</i>, <i class="n">3</i> / <i class="n">2</i> + <i class="n">2</i> * product]                  <i class="c"># S_1z, S_2z, total spin</i>
+</span><span id="L13" data-n="13">
+</span><span id="L14" data-n="14">
+</span><span id="L15" data-n="15"><i class="k">def</i> measured(time):
+</span><span id="L16" data-n="16">    evolution = pt.time_evolution(hamiltonian, time)
+</span><span id="L17" data-n="17">    <i class="k">return</i> [pt.expectation(observable, up_down, evolution).compute(target_error=<i class="n">1e-4</i>).value
+</span><span id="L18" data-n="18">            <i class="k">for</i> observable <i class="k">in</i> observables]
+</span><span id="L19" data-n="19">
+</span><span id="L20" data-n="20">
+</span><span id="L21" data-n="21"><i class="k">def</i> exact(time):
+</span><span id="L22" data-n="22">    <i class="s">"""The z component of the first spin."""</i>
+</span><span id="L23" data-n="23">    frequency = np.hypot(EXCHANGE, FIELD_DIFFERENCE)
+</span><span id="L24" data-n="24">    <i class="k">return</i> <i class="n">0.5</i> - (EXCHANGE / frequency * np.sin(frequency * time / <i class="n">2</i>)) ** <i class="n">2</i>
+</span><span id="L25" data-n="25">
+</span><span id="L26" data-n="26">
+</span><span id="L27" data-n="27"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L28" data-n="28">    print(<i class="s">"J t/pi   first spin   exact     second spin   total spin squared"</i>)
+</span><span id="L29" data-n="29">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">0.75</i>, <i class="n">1.0</i>, <i class="n">2.0</i>):
+</span><span id="L30" data-n="30">        time = fraction * np.pi / EXCHANGE
+</span><span id="L31" data-n="31">        first, second, squared = np.round(measured(time), <i class="n">6</i>) + <i class="n">0.0</i>
+</span><span id="L32" data-n="32">        print(<i class="s">f"</i>{fraction:<i class="s">.2f</i>}<i class="s">     </i>{first:<i class="s">7.4f</i>}<i class="s">     </i>{exact(time):<i class="s">7.4f</i>}<i class="s">     </i>{second:<i class="s">7.4f</i>}<i class="s">       </i>{squared:<i class="s">.4f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: Field difference between the spins" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><del>EXCHANGE, FIELD_DIFFERENCE = <i class="n">1.0</i>, <i class="n">0.0</i>
+</del><ins id="c1L4" data-n="4">EXCHANGE, FIELD_DIFFERENCE = <i class="n">1.0</i>, <i class="n">1.0</i>
+</ins><span id="c1L5" data-n="5">
+</span><span id="c1L6" data-n="6">qubits = pt.Qubits(<i class="n">2</i>)
+</span><span id="c1L7" data-n="7">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c1L8" data-n="8">product = (x[<i class="n">0</i>] * x[<i class="n">1</i>] + y[<i class="n">0</i>] * y[<i class="n">1</i>] + z[<i class="n">0</i>] * z[<i class="n">1</i>]) / <i class="n">4</i>                  <i class="c"># S_1 . S_2</i>
+</span><span id="c1L9" data-n="9">hamiltonian = EXCHANGE * product + FIELD_DIFFERENCE / <i class="n">4</i> * (z[<i class="n">0</i>] - z[<i class="n">1</i>])
+</span><span id="c1L10" data-n="10">
+</span><span id="c1L11" data-n="11">up_down = qubits.computational_basis_state([<i class="n">0</i>, <i class="n">1</i>])
+</span><span id="c1L12" data-n="12">observables = [z[<i class="n">0</i>] / <i class="n">2</i>, z[<i class="n">1</i>] / <i class="n">2</i>, <i class="n">3</i> / <i class="n">2</i> + <i class="n">2</i> * product]                  <i class="c"># S_1z, S_2z, total spin</i>
+</span><span id="c1L13" data-n="13">
+</span><span id="c1L14" data-n="14">
+</span><span id="c1L15" data-n="15"><i class="k">def</i> measured(time):
+</span><span id="c1L16" data-n="16">    evolution = pt.time_evolution(hamiltonian, time)
+</span><span id="c1L17" data-n="17">    <i class="k">return</i> [pt.expectation(observable, up_down, evolution).compute(target_error=<i class="n">1e-4</i>).value
+</span><span id="c1L18" data-n="18">            <i class="k">for</i> observable <i class="k">in</i> observables]
+</span><span id="c1L19" data-n="19">
+</span><span id="c1L20" data-n="20">
+</span><span id="c1L21" data-n="21"><i class="k">def</i> exact(time):
+</span><span id="c1L22" data-n="22">    <i class="s">"""The z component of the first spin."""</i>
+</span><span id="c1L23" data-n="23">    frequency = np.hypot(EXCHANGE, FIELD_DIFFERENCE)
+</span><span id="c1L24" data-n="24">    <i class="k">return</i> <i class="n">0.5</i> - (EXCHANGE / frequency * np.sin(frequency * time / <i class="n">2</i>)) ** <i class="n">2</i>
+</span><span id="c1L25" data-n="25">
+</span><span id="c1L26" data-n="26">
+</span><span id="c1L27" data-n="27"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L28" data-n="28">    print(<i class="s">"J t/pi   first spin   exact     second spin   total spin squared"</i>)
+</span><span id="c1L29" data-n="29">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">0.75</i>, <i class="n">1.0</i>, <i class="n">2.0</i>):
+</span><span id="c1L30" data-n="30">        time = fraction * np.pi / EXCHANGE
+</span><span id="c1L31" data-n="31">        first, second, squared = np.round(measured(time), <i class="n">6</i>) + <i class="n">0.0</i>
+</span><span id="c1L32" data-n="32">        print(<i class="s">f"</i>{fraction:<i class="s">.2f</i>}<i class="s">     </i>{first:<i class="s">7.4f</i>}<i class="s">     </i>{exact(time):<i class="s">7.4f</i>}<i class="s">     </i>{second:<i class="s">7.4f</i>}<i class="s">       </i>{squared:<i class="s">.4f</i>}<i class="s">"</i>)
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: Singlet at the start" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><del>EXCHANGE, FIELD_DIFFERENCE = <i class="n">1.0</i>, <i class="n">0.0</i>
+</del><ins id="c2L4" data-n="4">EXCHANGE, FIELD_DIFFERENCE = <i class="n">1.0</i>, <i class="n">1.0</i>
+</ins><span id="c2L5" data-n="5">
+</span><span id="c2L6" data-n="6">qubits = pt.Qubits(<i class="n">2</i>)
+</span><span id="c2L7" data-n="7">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c2L8" data-n="8">product = (x[<i class="n">0</i>] * x[<i class="n">1</i>] + y[<i class="n">0</i>] * y[<i class="n">1</i>] + z[<i class="n">0</i>] * z[<i class="n">1</i>]) / <i class="n">4</i>                  <i class="c"># S_1 . S_2</i>
+</span><span id="c2L9" data-n="9">hamiltonian = EXCHANGE * product + FIELD_DIFFERENCE / <i class="n">4</i> * (z[<i class="n">0</i>] - z[<i class="n">1</i>])
+</span><span id="c2L10" data-n="10">
+</span><span id="c2L11" data-n="11">up_down = qubits.computational_basis_state([<i class="n">0</i>, <i class="n">1</i>])
+</span><del>observables = [z[<i class="n">0</i>] / <i class="n">2</i>, z[<i class="n">1</i>] / <i class="n">2</i>, <i class="n">3</i> / <i class="n">2</i> + <i class="n">2</i> * product]                  <i class="c"># S_1z, S_2z, total spin</i>
+</del><ins id="c2L12" data-n="12">observables = [<i class="n">1</i> / <i class="n">4</i> - product, z[<i class="n">1</i>] / <i class="n">2</i>, <i class="n">3</i> / <i class="n">2</i> + <i class="n">2</i> * product]           <i class="c"># singlet, S_2z, total spin</i>
+</ins><ins id="c2L13" data-n="13">singlet = pt.Circuit([pt.gates.hadamard(<i class="n">0</i>), pt.gates.controlled_not(<i class="n">0</i>, <i class="n">1</i>), pt.gates.pauli_z(<i class="n">0</i>)])
+</ins><span id="c2L14" data-n="14">
+</span><span id="c2L15" data-n="15">
+</span><span id="c2L16" data-n="16"><i class="k">def</i> measured(time):
+</span><del>    evolution = pt.time_evolution(hamiltonian, time)
+</del><ins id="c2L17" data-n="17">    evolution = singlet.then(pt.time_evolution(hamiltonian, time))
+</ins><span id="c2L18" data-n="18">    <i class="k">return</i> [pt.expectation(observable, up_down, evolution).compute(target_error=<i class="n">1e-4</i>).value
+</span><span id="c2L19" data-n="19">            <i class="k">for</i> observable <i class="k">in</i> observables]
+</span><span id="c2L20" data-n="20">
+</span><span id="c2L21" data-n="21">
+</span><span id="c2L22" data-n="22"><i class="k">def</i> exact(time):
+</span><del>    <i class="s">"""The z component of the first spin."""</i>
+</del><ins id="c2L23" data-n="23">    <i class="s">"""The probability of the singlet."""</i>
+</ins><span id="c2L24" data-n="24">    frequency = np.hypot(EXCHANGE, FIELD_DIFFERENCE)
+</span><del>    <i class="k">return</i> <i class="n">0.5</i> - (EXCHANGE / frequency * np.sin(frequency * time / <i class="n">2</i>)) ** <i class="n">2</i>
+</del><ins id="c2L25" data-n="25">    <i class="k">return</i> <i class="n">1</i> - (FIELD_DIFFERENCE / frequency * np.sin(frequency * time / <i class="n">2</i>)) ** <i class="n">2</i>
+</ins><span id="c2L26" data-n="26">
+</span><span id="c2L27" data-n="27">
+</span><span id="c2L28" data-n="28"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><del>    print(<i class="s">"J t/pi   first spin   exact     second spin   total spin squared"</i>)
+</del><ins id="c2L29" data-n="29">    print(<i class="s">"J t/pi   singlet      exact     second spin   total spin squared"</i>)
+</ins><span id="c2L30" data-n="30">    <i class="k">for</i> fraction <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.25</i>, <i class="n">0.5</i>, <i class="n">0.75</i>, <i class="n">1.0</i>, <i class="n">2.0</i>):
+</span><span id="c2L31" data-n="31">        time = fraction * np.pi / EXCHANGE
+</span><span id="c2L32" data-n="32">        first, second, squared = np.round(measured(time), <i class="n">6</i>) + <i class="n">0.0</i>
+</span><span id="c2L33" data-n="33">        print(<i class="s">f"</i>{fraction:<i class="s">.2f</i>}<i class="s">     </i>{first:<i class="s">7.4f</i>}<i class="s">     </i>{exact(time):<i class="s">7.4f</i>}<i class="s">     </i>{second:<i class="s">7.4f</i>}<i class="s">       </i>{squared:<i class="s">.4f</i>}<i class="s">"</i>)
+</span></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>less than 1 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">J t/pi   first spin   exact     second spin   total spin squared
+0.00      <a href="#L31" data-to="31" title="Computed in line 31">0.5000</a>      <a href="#L21" data-to="24" title="Computed in lines 21 to 24">0.5000</a>     <a href="#L31" data-to="31" title="Computed in line 31">-0.5000</a>       <a href="#L31" data-to="31" title="Computed in line 31">1.0000</a>
+0.25      <a href="#L31" data-to="31" title="Computed in line 31" tabindex="-1">0.3536</a>      <a href="#L21" data-to="24" title="Computed in lines 21 to 24" tabindex="-1">0.3536</a>     <a href="#L31" data-to="31" title="Computed in line 31" tabindex="-1">-0.3536</a>       <a href="#L31" data-to="31" title="Computed in line 31" tabindex="-1">1.0000</a>
+0.50      <a href="#L31" data-to="31" title="Computed in line 31" tabindex="-1">0.0000</a>      <a href="#L21" data-to="24" title="Computed in lines 21 to 24" tabindex="-1">0.0000</a>      <a href="#L31" data-to="31" title="Computed in line 31">0.0000</a>       <a href="#L31" data-to="31" title="Computed in line 31" tabindex="-1">1.0000</a>
+0.75     <a href="#L31" data-to="31" title="Computed in line 31">-0.3536</a>     <a href="#L21" data-to="24" title="Computed in lines 21 to 24">-0.3536</a>      <a href="#L31" data-to="31" title="Computed in line 31" tabindex="-1">0.3536</a>       <a href="#L31" data-to="31" title="Computed in line 31" tabindex="-1">1.0000</a>
+1.00     <a href="#L31" data-to="31" title="Computed in line 31" tabindex="-1">-0.5000</a>     <a href="#L21" data-to="24" title="Computed in lines 21 to 24" tabindex="-1">-0.5000</a>      <a href="#L31" data-to="31" title="Computed in line 31" tabindex="-1">0.5000</a>       <a href="#L31" data-to="31" title="Computed in line 31" tabindex="-1">1.0000</a>
+2.00      <a href="#L31" data-to="31" title="Computed in line 31" tabindex="-1">0.5000</a>      <a href="#L21" data-to="24" title="Computed in lines 21 to 24" tabindex="-1">0.5000</a>     <a href="#L31" data-to="31" title="Computed in line 31" tabindex="-1">-0.5000</a>       <a href="#L31" data-to="31" title="Computed in line 31" tabindex="-1">1.0000</a></pre><pre class="output" data-version="1" tabindex="0" hidden>J t/pi   first spin   exact     second spin   total spin squared
+0.00      <a href="#c1L31" data-to="31" title="Computed in line 31">0.5000</a>      <a href="#c1L21" data-to="24" title="Computed in lines 21 to 24">0.5000</a>     <a href="#c1L31" data-to="31" title="Computed in line 31">-0.5000</a>       <a href="#c1L31" data-to="31" title="Computed in line 31">1.0000</a>
+0.25      <a href="#c1L31" data-to="31" title="Computed in line 31" tabindex="-1">0.3611</a>      <a href="#c1L21" data-to="24" title="Computed in lines 21 to 24" tabindex="-1">0.3610</a>     <a href="#c1L31" data-to="31" title="Computed in line 31" tabindex="-1">-0.3611</a>       <a href="#c1L31" data-to="31" title="Computed in line 31" tabindex="-1">1.2780</a>
+0.50      <a href="#c1L31" data-to="31" title="Computed in line 31" tabindex="-1">0.0986</a>      <a href="#c1L21" data-to="24" title="Computed in lines 21 to 24" tabindex="-1">0.0986</a>     <a href="#c1L31" data-to="31" title="Computed in line 31" tabindex="-1">-0.0986</a>       <a href="#c1L31" data-to="31" title="Computed in line 31" tabindex="-1">1.8028</a>
+0.75      <a href="#c1L31" data-to="31" title="Computed in line 31" tabindex="-1">0.0046</a>      <a href="#c1L21" data-to="24" title="Computed in lines 21 to 24" tabindex="-1">0.0045</a>     <a href="#c1L31" data-to="31" title="Computed in line 31" tabindex="-1">-0.0046</a>       <a href="#c1L31" data-to="31" title="Computed in line 31" tabindex="-1">1.9910</a>
+1.00      <a href="#c1L31" data-to="31" title="Computed in line 31" tabindex="-1">0.1834</a>      <a href="#c1L21" data-to="24" title="Computed in lines 21 to 24" tabindex="-1">0.1834</a>     <a href="#c1L31" data-to="31" title="Computed in line 31" tabindex="-1">-0.1834</a>       <a href="#c1L31" data-to="31" title="Computed in line 31" tabindex="-1">1.6332</a>
+2.00      <a href="#c1L31" data-to="31" title="Computed in line 31" tabindex="-1">0.0355</a>      <a href="#c1L21" data-to="24" title="Computed in lines 21 to 24" tabindex="-1">0.0354</a>     <a href="#c1L31" data-to="31" title="Computed in line 31" tabindex="-1">-0.0355</a>       <a href="#c1L31" data-to="31" title="Computed in line 31" tabindex="-1">1.9291</a></pre><pre class="output" data-version="2" tabindex="0" hidden>J t/pi   singlet      exact     second spin   total spin squared
+0.00      <a href="#c2L32" data-to="32" title="Computed in line 32">1.0000</a>      <a href="#c2L22" data-to="25" title="Computed in lines 22 to 25">1.0000</a>      <a href="#c2L32" data-to="32" title="Computed in line 32">0.0000</a>       <a href="#c2L32" data-to="32" title="Computed in line 32">0.0000</a>
+0.25      <a href="#c2L32" data-to="32" title="Computed in line 32" tabindex="-1">0.8610</a>      <a href="#c2L22" data-to="25" title="Computed in lines 22 to 25" tabindex="-1">0.8610</a>      <a href="#c2L32" data-to="32" title="Computed in line 32" tabindex="-1">0.1389</a>       <a href="#c2L32" data-to="32" title="Computed in line 32" tabindex="-1">0.2781</a>
+0.50      <a href="#c2L32" data-to="32" title="Computed in line 32" tabindex="-1">0.5986</a>      <a href="#c2L22" data-to="25" title="Computed in lines 22 to 25" tabindex="-1">0.5986</a>      <a href="#c2L32" data-to="32" title="Computed in line 32" tabindex="-1">0.4014</a>       <a href="#c2L32" data-to="32" title="Computed in line 32" tabindex="-1">0.8029</a>
+0.75      <a href="#c2L32" data-to="32" title="Computed in line 32" tabindex="-1">0.5045</a>      <a href="#c2L22" data-to="25" title="Computed in lines 22 to 25" tabindex="-1">0.5045</a>      <a href="#c2L32" data-to="32" title="Computed in line 32" tabindex="-1">0.4955</a>       <a href="#c2L32" data-to="32" title="Computed in line 32" tabindex="-1">0.9910</a>
+1.00      <a href="#c2L32" data-to="32" title="Computed in line 32" tabindex="-1">0.6834</a>      <a href="#c2L22" data-to="25" title="Computed in lines 22 to 25" tabindex="-1">0.6834</a>      <a href="#c2L32" data-to="32" title="Computed in line 32" tabindex="-1">0.3166</a>       <a href="#c2L32" data-to="32" title="Computed in line 32" tabindex="-1">0.6331</a>
+2.00      <a href="#c2L32" data-to="32" title="Computed in line 32" tabindex="-1">0.5354</a>      <a href="#c2L22" data-to="25" title="Computed in lines 22 to 25" tabindex="-1">0.5354</a>      <a href="#c2L32" data-to="32" title="Computed in line 32" tabindex="-1">0.4645</a>       <a href="#c2L32" data-to="32" title="Computed in line 32" tabindex="-1">0.9291</a></pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>The exact column follows from the two energies, without any calculation on a computer:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>S</mi><mrow><mn>1</mn><mi>z</mi></mrow></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mspace width="0.17em"/><mi>cos</mi><mspace width="0.17em"/><mi>J</mi><mi>t</mi></mrow></math></div>
+<p>The sum of the two <math><mrow><mi>z</mi></mrow></math> components stays 0. The square of the total spin stays 1, half way between the 0 of the singlet and the 2 of the triplet, because the exchange interaction does not change the share of either.</p></section>
+<section><h2 id="variations">Variations</h2>
+<p>A few changed lines turn the program above into one for a related question. Gray lines are from the program above, and the blue lines replace them.
+Every variation was run, and its output is shown.</p>
+<section class="change"><h3 id="field-difference-between-the-spins">Field difference between the spins</h3>
+<p>A field difference <math><mrow><mi>b</mi></mrow></math> between the two spins makes the energies of up-down and down-up different. The oscillation becomes faster and no longer complete.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="4" style="--in: 2">EXCHANGE, FIELD_DIFFERENCE = <i class="n">1.0</i>, <i class="n">0.0</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="4" style="--in: 2">EXCHANGE, FIELD_DIFFERENCE = <i class="n">1.0</i>, <i class="n">1.0</i>
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>less than 1 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">J t/pi   first spin   exact     second spin   total spin squared
+0.00      0.5000      0.5000     -0.5000       1.0000
+0.25      0.3611      0.3610     -0.3611       1.2780
+0.50      0.0986      0.0986     -0.0986       1.8028
+0.75      0.0046      0.0045     -0.0046       1.9910
+1.00      0.1834      0.1834     -0.1834       1.6332
+2.00      0.0355      0.0354     -0.0355       1.9291</pre></section>
+<section class="change"><h3 id="singlet-at-the-start">Singlet at the start</h3>
+<p>The singlet is not a product state, so three gates prepare it. Without a field difference it would not change at all. With one it turns into a triplet and back. The formula now gives the probability of the singlet, <span class="kept"><math><mrow><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>4</mn><mo>−</mo><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>𝐒</mi><mn>1</mn></msub><mo>·</mo><msub><mi>𝐒</mi><mn>2</mn></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math>.</span></p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="4" style="--in: 2">EXCHANGE, FIELD_DIFFERENCE = <i class="n">1.0</i>, <i class="n">0.0</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="4" style="--in: 2">EXCHANGE, FIELD_DIFFERENCE = <i class="n">1.0</i>, <i class="n">1.0</i>
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="12" style="--in: 2">observables = [z[<i class="n">0</i>] / <i class="n">2</i>, z[<i class="n">1</i>] / <i class="n">2</i>, <i class="n">3</i> / <i class="n">2</i> + <i class="n">2</i> * product]                  <i class="c"># S_1z, S_2z, total spin</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="12" style="--in: 2">observables = [<i class="n">1</i> / <i class="n">4</i> - product, z[<i class="n">1</i>] / <i class="n">2</i>, <i class="n">3</i> / <i class="n">2</i> + <i class="n">2</i> * product]           <i class="c"># singlet, S_2z, total spin</i>
+</span><span data-n="13" style="--in: 2">singlet = pt.Circuit([pt.gates.hadamard(<i class="n">0</i>), pt.gates.controlled_not(<i class="n">0</i>, <i class="n">1</i>), pt.gates.pauli_z(<i class="n">0</i>)])
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="16" style="--in: 6">    evolution = pt.time_evolution(hamiltonian, time)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="17" style="--in: 6">    evolution = singlet.then(pt.time_evolution(hamiltonian, time))
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="22" style="--in: 6">    <i class="s">"""The z component of the first spin."""</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="23" style="--in: 6">    <i class="s">"""The probability of the singlet."""</i>
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="24" style="--in: 6">    <i class="k">return</i> <i class="n">0.5</i> - (EXCHANGE / frequency * np.sin(frequency * time / <i class="n">2</i>)) ** <i class="n">2</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="25" style="--in: 6">    <i class="k">return</i> <i class="n">1</i> - (FIELD_DIFFERENCE / frequency * np.sin(frequency * time / <i class="n">2</i>)) ** <i class="n">2</i>
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="28" style="--in: 6">    print(<i class="s">"J t/pi   first spin   exact     second spin   total spin squared"</i>)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="29" style="--in: 6">    print(<i class="s">"J t/pi   singlet      exact     second spin   total spin squared"</i>)
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>less than 1 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">J t/pi   singlet      exact     second spin   total spin squared
+0.00      1.0000      1.0000      0.0000       0.0000
+0.25      0.8610      0.8610      0.1389       0.2781
+0.50      0.5986      0.5986      0.4014       0.8029
+0.75      0.5045      0.5045      0.4955       0.9910
+1.00      0.6834      0.6834      0.3166       0.6331
+2.00      0.5354      0.5354      0.4645       0.9291</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="spin_echo.html"><span>Previous</span> Spin echo</a><a href="neutrino_oscillations.html"><span>Next</span> Neutrino oscillations</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="two_spin_exchange.md">two_spin_exchange.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Exchange between two spins
+
+One spin points up and its neighbour points down. The exchange interaction between them swaps the two directions, and swaps them back after twice the time. The frequency is the energy difference between the singlet and the triplet state of the pair.
+
+- System: two spins
+- Lattice: none
+- Evolution: constant Hamiltonian
+- Observable: single site
+- Size: 2 spins
+- Compared with: exact formula
+
+## Model
+
+Two spins $\mathbf{S}_1$ and $\mathbf{S}_2$ with an exchange interaction $J$ have the Hamiltonian
+
+$$
+H = J \, \mathbf{S}_1 \cdot \mathbf{S}_2
+$$
+
+The singlet has the energy $-3J/4$ and each of the three triplet states has $J/4$. The state with one spin up and one spin down is the sum of the singlet and one triplet state. Their phases differ by $Jt$ after the time $t$, and at $t = \pi/J$ the sum has turned into the state with both spins reversed.
+
+## Observable
+
+The z components of both spins are measured, and the square of the total spin, which the exchange interaction conserves:
+
+$$
+\langle S_1^z \rangle = \frac{\langle Z_1 \rangle}{2}, \qquad \langle S_2^z \rangle = \frac{\langle Z_2 \rangle}{2}, \qquad \langle (\mathbf{S}_1 + \mathbf{S}_2)^2 \rangle = \frac{3}{2} + 2 \, \langle \mathbf{S}_1 \cdot \mathbf{S}_2 \rangle
+$$
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.4).
+
+```python
+import numpy as np
+import pathtube as pt
+
+EXCHANGE, FIELD_DIFFERENCE = 1.0, 0.0
+
+qubits = pt.Qubits(2)
+x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+product = (x[0] * x[1] + y[0] * y[1] + z[0] * z[1]) / 4                  # S_1 . S_2
+hamiltonian = EXCHANGE * product + FIELD_DIFFERENCE / 4 * (z[0] - z[1])
+
+up_down = qubits.computational_basis_state([0, 1])
+observables = [z[0] / 2, z[1] / 2, 3 / 2 + 2 * product]                  # S_1z, S_2z, total spin
+
+
+def measured(time):
+    evolution = pt.time_evolution(hamiltonian, time)
+    return [pt.expectation(observable, up_down, evolution).compute(target_error=1e-4).value
+            for observable in observables]
+
+
+def exact(time):
+    """The z component of the first spin."""
+    frequency = np.hypot(EXCHANGE, FIELD_DIFFERENCE)
+    return 0.5 - (EXCHANGE / frequency * np.sin(frequency * time / 2)) ** 2
+
+
+if __name__ == "__main__":
+    print("J t/pi   first spin   exact     second spin   total spin squared")
+    for fraction in (0.0, 0.25, 0.5, 0.75, 1.0, 2.0):
+        time = fraction * np.pi / EXCHANGE
+        first, second, squared = np.round(measured(time), 6) + 0.0
+        print(f"{fraction:.2f}     {first:7.4f}     {exact(time):7.4f}     {second:7.4f}       {squared:.4f}")
+```
+
+## Output
+
+Printed by this program in less than 1 s on a CPU.
+
+```text
+J t/pi   first spin   exact     second spin   total spin squared
+0.00      0.5000      0.5000     -0.5000       1.0000
+0.25      0.3536      0.3536     -0.3536       1.0000
+0.50      0.0000      0.0000      0.0000       1.0000
+0.75     -0.3536     -0.3536      0.3536       1.0000
+1.00     -0.5000     -0.5000      0.5000       1.0000
+2.00      0.5000      0.5000     -0.5000       1.0000
+```
+
+## Why the result is right
+
+The exact column follows from the two energies, without any calculation on a computer:
+
+$$
+\langle S_{1z} \rangle = \frac{1}{2} \cos J t
+$$
+
+The sum of the two $z$ components stays 0. The square of the total spin stays 1, half way between the 0 of the singlet and the 2 of the triplet, because the exchange interaction does not change the share of either.
+
+## Variations
+
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
+
+### Field difference between the spins
+
+A field difference $b$ between the two spins makes the energies of up-down and down-up different. The oscillation becomes faster and no longer complete.
+
+```diff
+-EXCHANGE, FIELD_DIFFERENCE = 1.0, 0.0
++EXCHANGE, FIELD_DIFFERENCE = 1.0, 1.0
+```
+
+Output (less than 1 s):
+
+```text
+J t/pi   first spin   exact     second spin   total spin squared
+0.00      0.5000      0.5000     -0.5000       1.0000
+0.25      0.3611      0.3610     -0.3611       1.2780
+0.50      0.0986      0.0986     -0.0986       1.8028
+0.75      0.0046      0.0045     -0.0046       1.9910
+1.00      0.1834      0.1834     -0.1834       1.6332
+2.00      0.0355      0.0354     -0.0355       1.9291
+```
+
+### Singlet at the start
+
+The singlet is not a product state, so three gates prepare it. Without a field difference it would not change at all. With one it turns into a triplet and back. The formula now gives the probability of the singlet, $1/4 - \langle \mathbf{S}_1 \cdot \mathbf{S}_2 \rangle$.
+
+```diff
+-EXCHANGE, FIELD_DIFFERENCE = 1.0, 0.0
++EXCHANGE, FIELD_DIFFERENCE = 1.0, 1.0
+
+-observables = [z[0] / 2, z[1] / 2, 3 / 2 + 2 * product]                  # S_1z, S_2z, total spin
++observables = [1 / 4 - product, z[1] / 2, 3 / 2 + 2 * product]           # singlet, S_2z, total spin
++singlet = pt.Circuit([pt.gates.hadamard(0), pt.gates.controlled_not(0, 1), pt.gates.pauli_z(0)])
+
+-    evolution = pt.time_evolution(hamiltonian, time)
++    evolution = singlet.then(pt.time_evolution(hamiltonian, time))
+
+-    """The z component of the first spin."""
++    """The probability of the singlet."""
+
+-    return 0.5 - (EXCHANGE / frequency * np.sin(frequency * time / 2)) ** 2
++    return 1 - (FIELD_DIFFERENCE / frequency * np.sin(frequency * time / 2)) ** 2
+
+-    print("J t/pi   first spin   exact     second spin   total spin squared")
++    print("J t/pi   singlet      exact     second spin   total spin squared")
+```
+
+Output (less than 1 s):
+
+```text
+J t/pi   singlet      exact     second spin   total spin squared
+0.00      1.0000      1.0000      0.0000       0.0000
+0.25      0.8610      0.8610      0.1389       0.2781
+0.50      0.5986      0.5986      0.4014       0.8029
+0.75      0.5045      0.5045      0.4955       0.9910
+1.00      0.6834      0.6834      0.3166       0.6331
+2.00      0.5354      0.5354      0.4645       0.9291
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#field-difference-between-the-spins">Field difference between the spins</a></li><li class="depth2"><a href="#singlet-at-the-start">Singlet at the start</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/two_spin_exchange.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

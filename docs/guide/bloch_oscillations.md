@@ -19,11 +19,19 @@ $$
 
 The lattice spacing, the charge and $\hbar$ are 1. The period is $T = 2\pi / F$.
 
-Every site becomes one qubit, $|1\rangle$ with the electron and $|0\rangle$ without. The occupation is then $(1 - Z)/2$, and hopping between two sites is $(XX + YY)/2$. The number of electrons does not change, so PathTube follows 41 configurations and not $2^{41}$.
+Every site becomes one qubit, $|1\rangle$ with the electron and $|0\rangle$ without. Hopping between two sites is $(XX + YY)/2$. The number of electrons does not change, so PathTube follows 41 configurations and not $2^{41}$.
+
+## Observable
+
+The measured value is the probability of finding the electron on the site $n$ at the time $t$:
+
+$$
+P_n(t) = \langle c^\dagger_n c_n \rangle = \frac{1 - \langle Z_n \rangle}{2}
+$$
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -95,9 +103,9 @@ It shares the Hamiltonian with the program and nothing else: no qubits, no time 
 
 The formula also says when the chain is long enough. The electron never gets much further than $4J/F$ sites from its start, and the ends of this chain are 20 sites away.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### Stronger force
 

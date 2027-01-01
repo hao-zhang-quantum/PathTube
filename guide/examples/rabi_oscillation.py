@@ -24,8 +24,13 @@ and next to it."""
 #
 #     H(t) = \frac{\omega_0}{2} Z + \frac{\Omega}{2} \left( X \cos \omega t + Y \sin \omega t \right)
 #
-# The spin starts in $|0\rangle$, which is up, and the probability of finding it down is $(1 - \langle Z \rangle)/2$. A Hamiltonian that depends on time is a
-# Python function of the time, and needs a time step that is short compared with the period of the drive.
+# The spin starts in $|0\rangle$, which is up. A Hamiltonian that depends on time is a Python function of the time, and needs a time step that is
+# short compared with the period of the drive.
+
+# %% Observable
+# The measured value is the probability of finding the spin down at the time $t$:
+#
+#     P_\downarrow(t) = \frac{1 - \langle Z \rangle}{2}
 
 # %% Program
 import numpy as np

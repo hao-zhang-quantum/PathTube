@@ -19,13 +19,17 @@ depends on how fast it is driven through. The same competition decides about che
 This program sweeps a two-level system through the crossing and computes the probability that it ends up in the excited state."""
 
 # %% Model
-# The energy difference of the two states changes with the constant speed $v$ from large negative to large positive values, and a coupling $\Delta$ opens a
-# gap at the crossing:
+# The energy difference of the two states changes with the constant speed $v$ from large negative to large positive values, and a coupling $\Delta$
+# opens a gap at the crossing:
 #
 #     H(t) = \frac{v t}{2} Z + \frac{\Delta}{2} X, \qquad -T \le t \le T
 #
-# At every moment the energies are $\pm \frac{1}{2} \sqrt{(vt)^2 + \Delta^2}$. The system starts in the ground state of $H(-T)$. The projector on the excited state
-# of $H(T)$ is $(1 + \cos\alpha \, Z + \sin\alpha \, X)/2$ with $\tan\alpha = \Delta / vT$.
+# At every moment the energies are $\pm \frac{1}{2} \sqrt{(vt)^2 + \Delta^2}$. The system starts in the ground state of $H(-T)$.
+
+# %% Observable
+# The probability of ending in the excited state of $H(T)$ is the expectation value of the projector on this state:
+#
+#     P = \frac{1 + \cos\alpha \, \langle Z \rangle + \sin\alpha \, \langle X \rangle}{2}, \qquad \tan\alpha = \frac{\Delta}{vT}
 
 # %% Program
 import numpy as np

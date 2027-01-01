@@ -22,11 +22,16 @@ transverse field. Pairs of domain walls appear and move apart, and the magnetiza
 #
 #     H = -J \sum_i Z_i Z_{i+1} - h \sum_i X_i
 #
-# At $t = 0$ all spins point up, which is a ground state for $h = 0$. The magnetization $\langle Z \rangle$ in the middle is the order parameter. A domain
-# wall moves with a velocity of at most $2h$ if $h \le J$, and the ends of the chain have no influence before walls from there arrive in the middle.
+# At $t = 0$ all spins point up, which is a ground state for $h = 0$. A domain wall moves with a velocity of at most $2h$ if $h \le J$, and the ends
+# of the chain have no influence before walls from there arrive in the middle.
+
+# %% Observable
+# The order parameter is the magnetization. It is measured on the spin $m$ in the middle of the chain:
 #
-# The Jordan-Wigner transformation turns this chain into free fermions. The magnetization remains a difficult observable, because it becomes a product of
-# two fermion operators for each site up to the middle.
+#     M(t) = \langle Z_m(t) \rangle, \qquad Z_m(t) = e^{iHt} \, Z_m \, e^{-iHt}
+#
+# The Jordan-Wigner transformation turns this chain into free fermions. The magnetization remains a difficult observable, because it becomes a product
+# of two fermion operators for each site up to the middle.
 
 # %% Program
 import numpy as np

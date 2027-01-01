@@ -23,10 +23,13 @@ of them together."""
 #
 #     |\mathrm{GHZ}\rangle = \frac{1}{\sqrt 2} \left( |00\ldots0\rangle + |11\ldots1\rangle \right)
 #
-# For two qubits this is a Bell state. If every qubit is then turned about the z axis by an angle $\varphi$, the second part gains the phase $N\varphi$ relative
-# to the first one. Only a product over all $N$ qubits sees this phase:
+# For two qubits this is a Bell state. If every qubit is then turned about the z axis by an angle $\varphi$, the second part gains the phase
+# $N\varphi$ relative to the first one.
+
+# %% Observable
+# Only a product over all $N$ qubits sees the phase $N\varphi$. A single qubit looks completely random:
 #
-#     \langle X_1 X_2 \cdots X_N \rangle = \cos N\varphi
+#     \langle X_1 X_2 \cdots X_N \rangle = \cos N\varphi, \qquad \langle Z_i \rangle = 0
 #
 # Sensors that use entangled atoms rest on this formula, because the signal changes $N$ times as fast as that of a single atom.
 

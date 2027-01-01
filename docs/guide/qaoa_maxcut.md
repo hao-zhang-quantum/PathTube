@@ -26,9 +26,17 @@ $$
 
 Whether an edge is cut depends only on the qubits up to $p$ edges away from it. The graph here is the one of Tutte and Coxeter, with 30 nodes and no cycle shorter than eight. The surroundings of each edge are therefore a tree, for which the paper gives the best possible fractions.
 
+## Observable
+
+The measured value is the fraction of the 45 edges that are cut. All edges of this graph are equivalent, so a single edge has the same value:
+
+$$
+\frac{\langle C \rangle}{45} = \frac{1 - \langle Z_i Z_j \rangle}{2}
+$$
+
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -90,9 +98,9 @@ $$
 
 Its largest value is $1/2 + 1/(3\sqrt 3) = 0.692450$. PathTube follows the complete state of the qubits that matter, so its estimated error is 0. The two calculations share the circuit and nothing else.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### A random graph
 
@@ -141,7 +149,7 @@ Output (less than 1 s):
 ```text
 45 edges
 layers   qubits that matter   fraction   published
-1        6                    0.500000   0.6924
+1        2                    0.500000   0.6924
 2        14                   0.588835   0.7559
 ```
 

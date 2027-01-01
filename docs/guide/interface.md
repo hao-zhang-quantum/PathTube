@@ -123,12 +123,28 @@ two_gates = pt.Circuit([pt.gates.unitary(phase, 0, 3), pt.gates.unitary(SWAP, 1,
 |---|---|
 | `"state_vector"` | exact for a circuit, with all configurations of the qubits that influence the observable. A time evolution still has the error of its time step, and `target_error` limits it. |
 | `"linked_clusters"` | exact calculations on growing windows around the observable, for time evolutions |
+| `"windowed_path_tube"` | exact calculations on small windows, and one large window in which a path tube keeps the configurations that matter |
 | `"path_tube"` | keeps the configurations that matter, in a basis that moves with the dynamics |
 | `"averaging"` | keeps some qubits as quantum states and replaces the others by random signs, for circuits that scramble |
 | `"auto"` | the default: small calculations first, then larger ones, until one of them reaches the target |
 
 Qubits that cannot influence the observable are left out before the calculation starts. The path tube works with up to 62 qubits that remain. If there
 are more, `"auto"` uses windows for a time evolution and averages for a circuit.
+
+`result.settings` has the method, the time step and the size that were used, also those that were chosen automatically. They have the names of the
+arguments of `time_evolution()` and `compute()`.
+
+A problem can be saved to a file together with its last result, which is also available as `problem.result`. The file is a short text. With
+`states=True` it also holds the states of the calculation, which can take gigabytes, and a derivative or a path tube does not repeat the calculation
+after loading. A Hamiltonian that is a function of time cannot be saved.
+
+```python
+result.settings["method"], result.settings["time_step"]
+problem.save("magnet.json")
+same_problem = pt.load_problem("magnet.json")
+same_problem.result.value
+problem.save("magnet.pathtube", states=True)
+```
 
 ## Classes
 
@@ -140,8 +156,8 @@ These objects come from the functions above, and a program rarely has to name th
 | `pt.ProductState` | `all_zeros()`, `neel_state()`, `product_state(...)` | the state for `expectation` |
 | `pt.Gate` | the functions in `pt.gates` | an entry in the list of a `Circuit` |
 | `pt.Evolution` | `time_evolution(...)`, `Circuit(...)` | `duration`, `then(b)`, and `adjoint()`, which runs it backwards |
-| `pt.ExpectationValue` | `expectation(...)`, `otoc(...)` | `compute()`, `time_series()`, `simulation_plan()` |
-| `pt.Result` | `compute()` | `value`, `estimated_error`, `converged`, `elapsed_seconds`, `derivative()` |
+| `pt.ExpectationValue` | `expectation(...)`, `otoc(...)` | `compute()`, `result`, `time_series()`, `save(file)`, `simulation_plan()` |
+| `pt.Result` | `compute()` | `value`, `estimated_error`, `converged`, `settings`, `elapsed_seconds`, `derivative()` |
 | `pt.PathTube` | `path_tube(time)` of a result with `method="path_tube"` | `contributions`, the shares of the kept configurations in the value |
 
 ```python
@@ -257,8 +273,10 @@ The bond that closes the ring needs a sign that depends on the number of fermion
 ## Reliable results
 
 - Look at `result.converged`. If it is `False`, a warning was printed and the value has the error `result.estimated_error`. A larger `memory_limit`, a larger
-  `largest_window` or a shorter time may help. Windows have up to 25 qubits if `largest_window` is not given, and up to 28 where this takes a few minutes at
-  most and the value has almost settled. Without a `memory_limit`, a calculation uses up to 4 GB, or half of the memory of a machine with less than 8 GB.
+  `largest_window` or a shorter time may help. Exact windows have up to 25 qubits if `largest_window` is not given, and up to 28 or 30 where this is cheap
+  enough. Where the state stays close to a few patterns, as in a magnet with strong Ising couplings, a path tube continues in a larger window, and
+  `method="windowed_path_tube"` with a larger `max_configurations` takes it further. Without a `memory_limit`, a calculation uses up to 4 GB, or
+  half of the memory of a machine with less than 8 GB.
 - The estimated error is not a strict bound. Compare with an independent value first: an exact formula, a small system that NumPy solves with matrices, or a
   published number. Every example shows one.
 - Without a `time_step`, a constant Hamiltonian gets one that suits the target. A step that you give is not made shorter, and its error is part of

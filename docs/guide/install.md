@@ -13,7 +13,7 @@ PathTube needs Python 3.9 or later and NumPy, which pip installs as well. Packag
 python -c "import pathtube; print(pathtube.__version__)"
 ```
 
-This prints 0.1.3, the version that computed all numbers on this site.
+This prints 0.1.4, the version that computed all numbers on this site.
 
 ## Run an example
 

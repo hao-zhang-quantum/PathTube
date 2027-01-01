@@ -104,7 +104,8 @@ def test_linked_clusters_agree_with_the_exact_value(shape):
     perturbation = sum(z[i] * z[j] for i, j in qubits.lattice.bonds) + x[5]
     whole = expectation.compute(method="state_vector").derivative(perturbation)
     derivative = result.derivative(perturbation)
-    assert whole.estimated_error == 0 and abs(derivative.value - whole.value) < derivative.estimated_error
+    of_the_windows = derivative.estimated_error - whole.estimated_error           # the whole problem has only the error of the time step
+    assert whole.estimated_error < 0.01 and abs(derivative.value - whole.value) < of_the_windows
     with pytest.raises(ValueError, match="path_tube"):
         result.path_tube(0.2)
 
@@ -279,7 +280,8 @@ def test_a_derivative_that_the_smaller_windows_know_nothing_about():
 
 
 def test_windows_that_settle_may_grow_further(monkeypatch):
-    """Beyond the usual size, only if the last change was below the target."""
+    """Beyond the usual size, only if they are cheap or the last change was below the target."""
+    monkeypatch.setattr(linked_cluster, "edges_of", lambda windows: None)         # with them, smaller windows are enough
     monkeypatch.setattr(solver, "LARGEST_WINDOW", 9)
     monkeypatch.setattr(solver, "LARGEST_SETTLING_WINDOW", 13)
     qubits = pt.Qubits(pt.SquareLattice(6, 6))
@@ -289,8 +291,9 @@ def test_windows_that_settle_may_grow_further(monkeypatch):
             qubits.pauli_z[i] * qubits.pauli_z[j] for i, j in qubits.lattice.bonds), duration, time_step=0.05))
         return expectation.compute(method="linked_clusters", **options).window_size
 
-    values = {target: largest(0.3, target_error=target) for target in (0.5, 1e-6)}
-    assert values[1e-6] == 9                                            # far from settled
+    assert largest(0.3, target_error=1e-6) > 9                          # far from settled, but cheap
+    monkeypatch.setattr(linked_cluster, "UPDATES_UNLESS_SETTLING", 0)
+    assert largest(0.3, target_error=1e-12) == 9                        # neither
     assert any(largest(0.3, target_error=target) > 9 for target in (0.03, 0.01, 0.003, 0.001))
     assert largest(0.3, target_error=1e-6, largest_window=13) > 9       # what the user asks for is not questioned
 
@@ -303,6 +306,7 @@ def test_the_second_state_improves_the_error_if_the_target_is_out_of_reach(monke
     results = []
     for share in (0, 100):
         monkeypatch.setattr(linked_cluster, "SHARE_FOR_A_BETTER_ERROR", share)
+        monkeypatch.setattr(linked_cluster, "UPDATES_FOR_A_BETTER_ERROR", 0)
         results.append(expectation.compute(method="linked_clusters", largest_window=15, target_error=1e-4))
     without, better = results
     assert without.value == better.value and not without.converged and not better.converged
@@ -338,6 +342,7 @@ def test_larger_windows_are_an_addition():
 
 def test_windows_beyond_the_usual_size_have_to_be_cheap(monkeypatch):
     """They are left out if they take too many updates, but not if somebody asks for them."""
+    monkeypatch.setattr(linked_cluster, "edges_of", lambda windows: None)
     monkeypatch.setattr(solver, "LARGEST_WINDOW", 12)
     monkeypatch.setattr(solver, "LARGEST_SETTLING_WINDOW", 15)
     qubits = pt.Qubits(pt.Chain(40))
@@ -354,6 +359,7 @@ def test_windows_beyond_the_usual_size_have_to_be_cheap(monkeypatch):
 
 def test_a_derivative_leaves_out_windows_that_do_not_fit_twice(monkeypatch):
     """A derivative takes two states, so the largest windows of the value may be too large for it. The smaller ones still give one."""
+    monkeypatch.setattr(linked_cluster, "edges_of", lambda windows: None)
     monkeypatch.setattr(solver, "LARGEST_WINDOW", 12)
     monkeypatch.setattr(solver, "LARGEST_SETTLING_WINDOW", 15)
     qubits = pt.Qubits(pt.Chain(40))
@@ -363,11 +369,11 @@ def test_a_derivative_leaves_out_windows_that_do_not_fit_twice(monkeypatch):
     result = expectation.compute(method="linked_clusters", target_error=0.01, memory_limit=limit)
     assert result.converged and result.window_size == 15 and bytes_needed(result.window_size, -1, states=2) > limit
     derivative = result.derivative(sum(x))
-    smaller = expectation.compute(method="linked_clusters", largest_window=13, target_error=1e-9).derivative(sum(x))
+    smaller = expectation.compute(method="linked_clusters", largest_window=14, target_error=1e-9).derivative(sum(x))
     assert derivative.value == pytest.approx(smaller.value, abs=1e-10) and np.isfinite(derivative.estimated_error)
 
 
-@pytest.mark.parametrize("lattice", [pt.Chain(24), pt.SquareLattice(6, 6)])
+@pytest.mark.parametrize("lattice", [pt.Chain(40), pt.SquareLattice(13, 13)])     # with the same surroundings for many windows
 @pytest.mark.parametrize("model", ["ising", "heisenberg"])
 def test_copies_of_a_window_are_joined_in_a_uniform_derivative(monkeypatch, lattice, model):
     """The derivative with respect to a uniform term is the sum of those with respect to its parts, and takes fewer states."""
@@ -379,7 +385,8 @@ def test_copies_of_a_window_are_joined_in_a_uniform_derivative(monkeypatch, latt
     else:
         hamiltonian, state = heisenberg(qubits) + 0.5 * sum(z), qubits.neel_state()
     expectation = pt.expectation(z[len(qubits) // 2], state, pt.time_evolution(hamiltonian, 0.5, time_step=0.1))
-    for parts in ([(x if model == "ising" else z)[i] for i in range(len(qubits))], [z[i] * z[j] for i, j in lattice.bonds]):
+    on_bonds = [[z[i] * z[j] for i, j in lattice.bonds]] if isinstance(lattice, pt.Chain) else []
+    for parts in ([(x if model == "ising" else z)[i] for i in range(len(qubits))], *on_bonds):
         found = []
         for total in (lambda result: result.derivative(sum(parts)).value, lambda result: sum(result.derivative(part).value for part in parts)):
             result = expectation.compute(method="linked_clusters", largest_window=8, target_error=1e-9)

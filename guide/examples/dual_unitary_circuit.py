@@ -27,8 +27,11 @@ point."""
 #
 #     U = e^{-i h Z_1} \, e^{-i J Z_1 Z_2} \, e^{-i b (X_1 + X_2)} \, e^{-i J Z_1 Z_2} \, e^{-i h Z_1}
 #
-# It is dual-unitary for $J = b = \pi/4$ and any field $h$. Qubit 0 starts in the state $|+\rangle$, and all others in Bell pairs, which look completely random to
-# any gate that touches only one of the two. The signal is the expectation value of $X$. At the solvable point it is
+# It is dual-unitary for $J = b = \pi/4$ and any field $h$. Qubit 0 starts in the state $|+\rangle$, and all others in Bell pairs, which look
+# completely random to any gate that touches only one of the two.
+
+# %% Observable
+# The signal is the expectation value of $X$ on the qubit $n$ after $t$ steps. At the solvable point it is known exactly:
 #
 #     \langle X_n(t) \rangle = \begin{cases} \cos(2h)^t & n = t \\ 0 & n \neq t \end{cases}
 

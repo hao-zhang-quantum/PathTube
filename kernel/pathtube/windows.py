@@ -158,6 +158,7 @@ class WindowFamilies:
 
     def __init__(self, graph, supports, most_sites, usual_sites=None):
         self.graph, self.supports = graph, sorted(set(supports))
+        self.limits = most_sites, usual_sites or most_sites
         usual_sites, sites = usual_sites or most_sites, region_of({site for support in self.supports for site in sites_of(support)})
         near = graph.within(sites, most_sites // 2)
         pairs, loops = [(site, other) for site in sites_of(near) for other in sites_of(graph.strong.get(site, 0) & near) if other > site], set()
@@ -176,25 +177,28 @@ class WindowFamilies:
     def useful_sizes(self, usual_sites, usual_centers):
         """The numbers of sites of the families, from small to large. At some numbers, such as 9, 12 and 16 on a square lattice, most windows
         grow at the same time, and at others only a few near the edges, so the former are chosen. Every term of the observable has to fit into a
-        window, and so do the strongest couplings of its qubits: what fits into no window would be missing without a trace."""
+        window, and so do the strongest couplings of its qubits: what fits into no window would be missing without a trace. Beyond the usual size
+        every further site is expensive, and the windows grow by two or three at a time, so that the next family is affordable for longer."""
         windows_of_size = Counter()
         for windows in self.growths:
             windows_of_size.update(size for size, window in ((number_of_sites(window), window) for window in windows)
                                    if (size > usual_sites or not windows[0] & ~usual_centers) and self.holds_a_term(window))
         all_sizes = [size for size in sorted(windows_of_size) if self.distance_covered(size) > 1 + TOLERANCE]
         possible, larger = ([size for size in all_sizes if (size > usual_sites) == is_larger] for is_larger in (False, True))
-        sizes, least = [], FEWEST_SITES
+        sizes, least, most_in_a_step = [], FEWEST_SITES, GROWTH[1] / GROWTH[0]
         while possible or larger:
             if not possible:
                 possible, larger, least = larger, [], min(least, max([usual_sites, *sizes[-1:]]) + 2)
+                most_in_a_step = 1 + 1 / least
             large_enough = [size for size in possible if size >= least] or [size for size in possible[-1:] if self.is_whole(size)]
             if not large_enough:
                 possible = []
                 continue
-            near = [size for size in large_enough if size <= max(large_enough[0], least * GROWTH[1] / GROWTH[0])]
+            near = [size for size in large_enough if size <= max(large_enough[0], least * most_in_a_step + TOLERANCE)]
             most = max(windows_of_size[size] for size in near)
             sizes.append(next(size for size in near if 3 * windows_of_size[size] >= 2 * most))
-            least, possible = GROWTH[0] * sizes[-1], [size for size in possible if size > sizes[-1]]
+            least = sizes[-1] + 2 if sizes[-1] > usual_sites else GROWTH[0] * sizes[-1]
+            possible = [size for size in possible if size > sizes[-1]]
         return sizes
 
     def holds_a_term(self, window):
@@ -219,6 +223,16 @@ class WindowFamilies:
             largest += [window for window in same_number[number] if not any(window & other == window for other in largest)]
         self.known_windows[support, size] = largest
         return largest
+
+    def join(self, size, large_windows):
+        """Another family: the windows with no more than `size` sites, and one large window {support: window} for every term of the observable. It is
+        known by the number of sites of the largest one, which is returned."""
+        name = max(map(number_of_sites, large_windows.values()))
+        for support, large in large_windows.items():
+            self.known_windows[support, name] = [window for window in self.holding(support, size) if window & large != window] + [large]
+            self.weights_of.pop((support, name), None)
+        self.known_distances.pop(name, None)
+        return name
 
     def windows(self, size):
         """All windows of a family, without those that lie inside another one."""

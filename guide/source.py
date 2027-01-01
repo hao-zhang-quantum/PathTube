@@ -3,6 +3,7 @@
     # /// script ... # ///     dependencies, and the entries of the guide in [tool.guide] (PEP 723)
     \"\"\"...\"\"\"                 the problem
     # %% Model                 comments, with formulas in LaTeX: $...$ in the text, or a paragraph indented by four spaces
+    # %% Observable            comments: what is measured, as a formula and in Pauli operators
     # %% Program               the program
     # %% Check                 comments: why the result is right
     # %% Change: title         comments, followed by whole lines to remove (# - ...) and to insert (# + ...)
@@ -60,10 +61,10 @@ class Example:
         parts = re.split(r"^# %% (.*)\n", body, flags=re.M)[1:]
         sections = [(title, text.strip("\n")) for title, text in zip(parts[::2], parts[1::2])]
         by_title = dict(sections)
-        unknown = [title for title in by_title if title not in ("Model", "Program", "Check", "Test") and not title.startswith("Change: ")]
+        unknown = [title for title in by_title if title not in ("Model", "Observable", "Program", "Check", "Test") and not title.startswith("Change: ")]
         if unknown:
             raise ValueError(f"{self.path.name} has a section {unknown[0]!r}")
-        self.model, self.check = (uncomment(by_title[title].splitlines()) for title in ("Model", "Check"))
+        self.model, self.observable, self.check = (uncomment(by_title[title].splitlines()) for title in ("Model", "Observable", "Check"))
         self.program, self.test = by_title["Program"], by_title["Test"]
         self.changes = [Change(title[8:], text.splitlines()) for title, text in sections if title.startswith("Change: ")]
 

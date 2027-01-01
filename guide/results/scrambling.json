@@ -1,5 +1,5 @@
 {
- "package": "63666559be5200ff",
+ "package": "7cf6822f71141ccd",
  "program": {
   "fingerprint": "a3b01edf49c1a2ba",
   "output": "cycles   average over 40 circuits   first circuit   exact\n 2       +1.0000                    +1.000000       +1.000000\n 4       -0.5250                    -1.000000       -1.000000\n 6       -0.5750                    +0.000000       +0.000000\n 8       -0.0105                    +0.000000       +0.000000\n12       +0.0001                    +0.003040       +0.003040",
@@ -110,7 +110,7 @@
     61
    ]
   ],
-  "seconds": 3.2
+  "seconds": 3.5
  },
  "changes": [
   {
@@ -223,7 +223,7 @@
      62
     ]
    ],
-   "seconds": 3.4
+   "seconds": 3.3
   },
   {
    "fingerprint": "b55d252080c2fe21",

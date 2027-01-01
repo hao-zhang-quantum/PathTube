@@ -25,12 +25,15 @@ without a repulsion between neighbours."""
 #
 # The Jordan-Wigner transformation turns them into qubits. On an open chain with nearest-neighbour hopping its signs cancel, so that a filled site is
 # $|1\rangle$, the density is $n = (1 - Z)/2$, hopping is $(XX + YY)/2$, and the repulsion is $V ZZ/4$. The state with every second site filled is the
-# Néel state. What is computed is the connected correlation
+# Néel state.
+
+# %% Observable
+# The measured value is the connected correlation of the densities on two sites at the distance $d$:
 #
-#     C(d, t) = \langle n_i n_{i+d} \rangle - \langle n_i \rangle \langle n_{i+d} \rangle
+#     C(d, t) = \langle n_i n_{i+d} \rangle - \langle n_i \rangle \langle n_{i+d} \rangle = \frac{\langle Z_i Z_{i+d} \rangle - \langle Z_i \rangle \langle Z_{i+d} \rangle}{4}
 #
-# Without repulsion, the fastest fermions move with velocity $2J$, and two of them that start at the same place in opposite directions correlate sites up to
-# $d = 4Jt$. With repulsion the velocity is a different one.
+# Without repulsion, the fastest fermions move with velocity $2J$, and two of them that start at the same place in opposite directions correlate sites
+# up to $d = 4Jt$. With repulsion the velocity is a different one.
 
 # %% Program
 import numpy as np

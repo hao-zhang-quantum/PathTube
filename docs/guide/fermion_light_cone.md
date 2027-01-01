@@ -17,17 +17,21 @@ $$
 H = -J \sum_i \left( c^\dagger_i c_{i+1} + \mathrm{h.c.} \right) + V \sum_i \left( n_i - \frac{1}{2} \right) \left( n_{i+1} - \frac{1}{2} \right)
 $$
 
-The Jordan-Wigner transformation turns them into qubits. On an open chain with nearest-neighbour hopping its signs cancel, so that a filled site is $|1\rangle$, the density is $n = (1 - Z)/2$, hopping is $(XX + YY)/2$, and the repulsion is $V ZZ/4$. The state with every second site filled is the Néel state. What is computed is the connected correlation
+The Jordan-Wigner transformation turns them into qubits. On an open chain with nearest-neighbour hopping its signs cancel, so that a filled site is $|1\rangle$, the density is $n = (1 - Z)/2$, hopping is $(XX + YY)/2$, and the repulsion is $V ZZ/4$. The state with every second site filled is the Néel state.
+
+## Observable
+
+The measured value is the connected correlation of the densities on two sites at the distance $d$:
 
 $$
-C(d, t) = \langle n_i n_{i+d} \rangle - \langle n_i \rangle \langle n_{i+d} \rangle
+C(d, t) = \langle n_i n_{i+d} \rangle - \langle n_i \rangle \langle n_{i+d} \rangle = \frac{\langle Z_i Z_{i+d} \rangle - \langle Z_i \rangle \langle Z_{i+d} \rangle}{4}
 $$
 
 Without repulsion, the fastest fermions move with velocity $2J$, and two of them that start at the same place in opposite directions correlate sites up to $d = 4Jt$. With repulsion the velocity is a different one.
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -77,7 +81,7 @@ if __name__ == "__main__":
 
 ## Output
 
-Printed by this program in 14 s on a CPU.
+Printed by this program in 11 s on a CPU.
 
 ```text
 J t = 1
@@ -103,9 +107,9 @@ Here $J_d$ is a Bessel function. The formula shares the Hamiltonian with the pro
 
 With repulsion no closed formula is known for this correlation. The reference is then a shorter chain that is solved exactly: a separate NumPy program follows all 705,432 ways to place 11 fermions on 22 sites. At $V = 2J$ and $Jt = 1$ it gives the same correlations at all distances up to 8, to within the estimated error. It is the last part of [the source of this page](https://github.com/hao-zhang-quantum/PathTube/blob/main/guide/examples/fermion_light_cone.py).
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### Attraction
 
@@ -116,7 +120,7 @@ The correlations do not change when $V$ changes its sign. The state, the Hamilto
 +SITES, HOPPING, REPULSION, TIME, FARTHEST = 40, 1.0, -2.0, 1.0, 7
 ```
 
-Output (14 s):
+Output (11 s):
 
 ```text
 J t = 1
@@ -127,7 +131,7 @@ distance   V = 0                exact       V = -2 J
 4         -0.0198 ± 0.0005   -0.0198   -0.0187 ± 0.0003
 5         -0.0043 ± 0.0004   -0.0044   -0.0088 ± 0.0004
 6         -0.0006 ± 0.0004   -0.0006   -0.0024 ± 0.0004
-7         -0.0001 ± 0.0005   -0.0001   -0.0005 ± 0.0002
+7         -0.0001 ± 0.0005   -0.0001   -0.0005 ± 0.0003
 ```
 
 ### Second-neighbour repulsion
@@ -140,7 +144,7 @@ A Hamiltonian may have terms between any two qubits. Here second neighbours repe
 +    return further + sum(-HOPPING / 2 * (x[i] * x[j] + y[i] * y[j]) + repulsion / 4 * z[i] * z[j]
 ```
 
-Output (18 s):
+Output (13 s):
 
 ```text
 J t = 1
@@ -171,7 +175,7 @@ On a square lattice the same Hamiltonian describes bosons that cannot share a si
 +    return float("nan")
 ```
 
-Output (24 s):
+Output (13 s):
 
 ```text
 J t = 0.2

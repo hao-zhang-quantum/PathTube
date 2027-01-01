@@ -18,7 +18,11 @@ $$
 H = -\sum_{i<j} J_{ij} Z_i Z_j - \sum_i (h + \Delta h_i) Z_i - g \sum_i X_i, \qquad J_{ij} = J \, e^{-0.78 (|i-j|-1)}
 $$
 
-The field $h$ gives the string its tension, and $g$ lets charges move and appear in pairs. All 13 spins start down. The additional fields $\Delta h_i$ stand for an infinite chain on both sides that does not move, with one spin down next to each end and all others up, so that two charges are held at the ends of the string. The density of charges between the spins $i-1$ and $i$ is
+The field $h$ gives the string its tension, and $g$ lets charges move and appear in pairs. All 13 spins start down. The additional fields $\Delta h_i$ stand for an infinite chain on both sides that does not move, with one spin down next to each end and all others up, so that two charges are held at the ends of the string.
+
+## Observable
+
+The measured value is the density of charges between the spins $i-1$ and $i$:
 
 $$
 q_i = \frac{1 - \langle Z_{i-1} Z_i \rangle}{2}
@@ -26,7 +30,7 @@ $$
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -109,9 +113,9 @@ The exact column adds up the power series of $e^{-iHt}$ for the 8192 states of t
 
 Among the three bonds of the table, the density is highest close to the end of the string (bond 1) up to $Jt = 1$, and in its middle (bond 6) at $Jt = 4$. This is the mechanism that the paper reports: pairs of charges appear at the ends and spread from there.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### A single charge
 

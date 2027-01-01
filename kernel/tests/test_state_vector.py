@@ -115,6 +115,6 @@ def test_the_memory_limit_holds_for_derivatives():
     evolution = pt.time_evolution(0.25 * sum(x[i] * x[i + 1] + y[i] * y[i + 1] for i in range(17)), 2.0, time_step=0.1)
     state = qubits.computational_basis_state([int(site == 9) for site in range(18)])
     result = pt.expectation(x[8] * x[9], state, evolution).compute(memory_limit="2MB", target_error=0.1)
-    assert result.derivative(x[8] * x[9] + y[8] * y[9]).estimated_error == 0
+    assert result.derivative(x[8] * x[9] + y[8] * y[9]).estimated_error < 1e-12
     with pytest.raises(ValueError, match="memory_limit"):
         result.derivative(x[8] * x[9])

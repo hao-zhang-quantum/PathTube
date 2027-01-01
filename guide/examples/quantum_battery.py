@@ -24,11 +24,15 @@ the energy, and runs the circuit on a quantum processor. This program computes t
 #
 #     U = \exp\left( -i b \sum_i X_i \right) \exp\left( -i J \sum_i Z_i Z_{i+1} \right)
 #
-# The energy of the battery is that of the turning field, and the battery is empty if all qubits are in the lowest state of $X$. The stored energy per qubit is
+# The paper writes the same model with X and Z exchanged.
+
+# %% Observable
+# The energy of the battery is that of the turning field, and the battery is empty if all qubits are in the lowest state of $X$. All qubits of the
+# ring are equivalent, so a single one gives the stored energy per qubit:
 #
-#     \frac{E}{N} = \frac{1 + \langle X \rangle}{2}
+#     \frac{E}{N} = \frac{1}{N} \sum_i \frac{1 + \langle X_i \rangle}{2} = \frac{1 + \langle X_0 \rangle}{2}
 #
-# so that it is 0 for the empty and 1 for the full battery. The paper writes the same model with X and Z exchanged.
+# It is 0 for the empty and 1 for the full battery.
 
 # %% Program
 import numpy as np

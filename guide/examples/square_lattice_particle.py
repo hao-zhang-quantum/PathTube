@@ -23,8 +23,13 @@ on a square lattice of 7 by 7 sites."""
 #
 #     H = -J \sum_{\langle ij \rangle} \left( |i\rangle\langle j| + |j\rangle\langle i| \right)
 #
-# Every site becomes one qubit, $|1\rangle$ with the particle and $|0\rangle$ without. The probability is then $(1 - Z)/2$, and hopping between two sites is
-# $(XX + YY)/2$. The lattice ends after seven sites in each direction, which makes it a box with walls.
+# Every site becomes one qubit, $|1\rangle$ with the particle and $|0\rangle$ without. Hopping between two sites is $(XX + YY)/2$. The lattice ends
+# after seven sites in each direction, which makes it a box with walls.
+
+# %% Observable
+# The measured value is the probability of finding the particle on the site $s$ at the time $t$:
+#
+#     P_s(t) = \frac{1 - \langle Z_s \rangle}{2}
 
 # %% Program
 import numpy as np

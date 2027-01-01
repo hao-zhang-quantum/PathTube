@@ -23,11 +23,19 @@ $$
 S_1(\delta) = e^{-iB\delta} \, e^{-iA\delta}, \qquad S_2(\delta) = e^{-iB\delta/2} \, e^{-iA\delta} \, e^{-iB\delta/2}
 $$
 
-Their errors per step are proportional to $\delta^2$ and $\delta^3$. A fixed time $t$ needs $t/\delta$ steps, so the errors at the end are proportional to $\delta$ and $\delta^2$. The observable is $\langle Y \rangle$ of a spin in the middle, which is proportional to the speed at which $\langle Z \rangle$ changes.
+Their errors per step are proportional to $\delta^2$ and $\delta^3$. A fixed time $t$ needs $t/\delta$ steps, so the errors at the end are proportional to $\delta$ and $\delta^2$.
+
+## Observable
+
+The measured value is $\langle Y_m \rangle$ of the spin $m$ in the middle. It gives the speed at which the magnetization of this spin changes:
+
+$$
+\frac{d}{dt} \langle Z_m \rangle = -2h \, \langle Y_m \rangle
+$$
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -100,9 +108,9 @@ The reference comes from the eigenvectors of a matrix with 1024 rows, built with
 
 The errors also follow the theory. With twice the number of steps, the error of the first order becomes half as large, and that of the second order becomes four times smaller. This holds as soon as the steps are short compared with $1/J$, here from about eight steps on.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### The Heisenberg model
 
@@ -170,7 +178,7 @@ For 20 spins the matrix would have a million rows. PathTube can evolve with the 
 +    without_steps = problem.compute(target_error=1e-5, method="state_vector").value
 ```
 
-Output (3 s):
+Output (2 s):
 
 ```text
 without steps: +0.048246

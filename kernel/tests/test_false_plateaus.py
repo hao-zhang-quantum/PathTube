@@ -2,6 +2,7 @@
 lattice, and the reason must be recognized."""
 import numpy as np
 import pytest
+from reference import few_flips
 from test_linked_cluster import heisenberg
 
 import pathtube as pt
@@ -65,6 +66,21 @@ def test_a_spin_wave_from_a_distance(field):
     else:
         states[10] = np.array([1, 1])
     assert_not_fooled(pt.expectation(qubits.pauli_x[3], qubits.product_state(states), pt.time_evolution(hamiltonian, 8.0)), 7)
+
+
+@pytest.mark.parametrize("anisotropy, duration, flips, target", [(-1, 9.5, (17, 20), 0.03), (-0.5, 8.5, (17, 18), 0.03)])
+def test_flipped_spins_that_arrive_at_the_end_of_a_chain(anisotropy, duration, flips, target):
+    """All spins point up in every window that does not hold the flipped ones, so nothing happens there. A mean field of the surroundings would not
+    change this, because the spins outside enter by an exchange, and it would hide from the second state how much can arrive."""
+    sites = 30
+    qubits = pt.Qubits(pt.Chain(sites))
+    x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+    hamiltonian = 0.5 * sum(x[i] * x[i + 1] + y[i] * y[i + 1] + anisotropy * z[i] * z[i + 1] for i in range(sites - 1))
+    state = [int(site in flips) for site in range(sites)]
+    right = few_flips(sites, [(i, i + 1) for i in range(sites - 1)], 0.5, 0.5 * anisotropy, state, duration, (0, 1))
+    result = pt.expectation(z[0] * z[1], qubits.computational_basis_state(state), pt.time_evolution(hamiltonian, duration)).compute(
+        method="linked_clusters", target_error=target, largest_window=16)
+    assert abs(result.value - right) > 0.2 and not result.converged and result.estimated_error > 3 * target
 
 
 def test_two_species_on_one_chain():
@@ -237,14 +253,17 @@ def test_the_entanglement_tells_an_echo_from_other_evolutions():
 
 
 def test_the_derivative_with_respect_to_something_that_only_the_largest_windows_hold():
+    """The windows grow until they hold it, unless the user does not allow this."""
     qubits = pt.Qubits(pt.Chain(30))
     x, y = qubits.pauli_x, qubits.pauli_y
     hop = [0.5 * (x[i] * x[i + 1] + y[i] * y[i + 1]) for i in range(29)]
     state = qubits.computational_basis_state([int(i == 3) for i in range(30)])
-    result = pt.expectation(qubits.pauli_z[0], state, pt.time_evolution(sum(hop), 4.0, time_step=0.2)).compute(
-        method="linked_clusters", target_error=1e-9)
+    problem = pt.expectation(qubits.pauli_z[0], state, pt.time_evolution(sum(hop), 3.0, time_step=0.2))
+    result, small = (problem.compute(method="linked_clusters", target_error=1e-9, largest_window=size) for size in (None, 20))
+    assert result.window_size < 30 and result.window_error < 1e-9
+    assert abs(result.derivative(hop[21]).value) <= result.derivative(hop[21]).estimated_error < 1e-9
     with pytest.warns(UserWarning, match="too small for the derivative"):
-        derivative = result.derivative(hop[21])
+        derivative = small.derivative(hop[21])
     assert derivative.estimated_error == np.inf
 
 

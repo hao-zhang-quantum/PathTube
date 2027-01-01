@@ -21,12 +21,16 @@ describes how black holes hide information. An experiment on a superconducting p
 circuit backwards, and look at another qubit. This program follows the same echo on 16 qubits."""
 
 # %% Model
-# Each cycle of the circuit $U$ applies a random root of X, Y, $(X+Y)/\sqrt 2$ or $(X-Y)/\sqrt 2$ to every qubit, and then an iSWAP gate to
-# one of four groups of bonds. The out-of-time-order correlator compares two orders of the flip $X_b$ and the measurement $Z_m$:
+# Each cycle of the circuit $U$ applies a random root of X, Y, $(X+Y)/\sqrt 2$ or $(X-Y)/\sqrt 2$ to every qubit, and then an iSWAP gate to one of
+# four groups of bonds.
+
+# %% Observable
+# The out-of-time-order correlator compares two orders of the flip $X_b$ and the measurement $Z_m$:
 #
 #     C = \langle X_b(t) \, Z_m \, X_b(t) \, Z_m \rangle, \qquad X_b(t) = U^\dagger X_b \, U
 #
-# As long as the flip has not reached the measured qubit, the two commute and $C = 1$. After complete scrambling the average over random circuits goes to 0.
+# As long as the flip has not reached the measured qubit, the two commute and $C = 1$. After complete scrambling the average over random circuits goes
+# to 0.
 
 # %% Program
 import numpy as np

@@ -21,13 +21,17 @@ trapped ions showed this process in real time for a much simpler theory with one
 couplings of the experiment."""
 
 # %% Model
-# Charges sit between the ions. There is one wherever two neighbouring spins are opposite, and a region of spins that point down is a string of the electric field:
+# Charges sit between the ions. There is one wherever two neighbouring spins are opposite, and a region of spins that point down is a string of the
+# electric field:
 #
 #     H = -\sum_{i<j} J_{ij} Z_i Z_j - \sum_i (h + \Delta h_i) Z_i - g \sum_i X_i, \qquad J_{ij} = J \, e^{-0.78 (|i-j|-1)}
 #
-# The field $h$ gives the string its tension, and $g$ lets charges move and appear in pairs. All 13 spins start down. The additional fields $\Delta h_i$ stand for an infinite chain on both
-# sides that does not move, with one spin down next to each end and all others up, so that two charges are held at the ends of the string. The density of charges between the
-# spins $i-1$ and $i$ is
+# The field $h$ gives the string its tension, and $g$ lets charges move and appear in pairs. All 13 spins start down. The additional fields $\Delta
+# h_i$ stand for an infinite chain on both sides that does not move, with one spin down next to each end and all others up, so that two charges are
+# held at the ends of the string.
+
+# %% Observable
+# The measured value is the density of charges between the spins $i-1$ and $i$:
 #
 #     q_i = \frac{1 - \langle Z_{i-1} Z_i \rangle}{2}
 

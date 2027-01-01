@@ -6,11 +6,15 @@
 """
 from collections import Counter
 from dataclasses import dataclass, field
+from functools import lru_cache
 from itertools import groupby
 
 import numpy as np
 
+from .operators import PAULI_MATRICES
+
 SWAP = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]])
+EXCHANGED = np.ix_([0, 2, 1, 3], [0, 2, 1, 3])       # a matrix on two qubits, with the qubits in the other order
 
 
 @dataclass
@@ -65,25 +69,42 @@ def is_diagonal(matrix):
     return not np.count_nonzero(matrix - np.diag(np.diag(matrix)))
 
 
+@lru_cache
+def single_paulis(number):
+    """The Pauli matrices on each of so many qubits, as an array with the indices (qubit, X Y Z, row, column)."""
+    return np.array([[np.kron(np.kron(np.eye(2 ** place), PAULI_MATRICES[letter]), np.eye(2 ** (number - place - 1))) for letter in "XYZ"]
+                     for place in range(number)])
+
+
+def conserved_axes(matrix):
+    """For every qubit of a gate or a Hamiltonian, the Pauli matrices on it that commute with it: Z on both qubits of a ZZ rotation, Z on the
+    control and X on the target of a CNOT, and all three where it does nothing."""
+    paulis = single_paulis(len(matrix).bit_length() - 1)
+    differences = np.abs(matrix @ paulis - paulis @ matrix).max(axis=(2, 3))
+    return [{letter for letter, difference in zip("XYZ", row) if difference < 1e-12} for row in differences.tolist()]
+
+
 def keep_causal_cone(gates, observable, perturbed=()):
-    """The gates that can influence the observable. Diagonal gates commute with each other, so one of them matters only if it touches a qubit on
-    which the observable, carried back in time to this gate, is not diagonal. `perturbed` are the pairs of qubits (in ascending order) on which
-    an operator that is not diagonal is going to be added to the Hamiltonian; their gates do not count as diagonal."""
-    diagonal_gates, kept = {}, []
-    general = {qubit for string in observable.terms for qubit, letter in string if letter != "Z"}
-    diagonal = set(observable.support()) - general
+    """The gates that can influence the observable. Carried back in time to a gate, the observable contains certain Pauli matrices on every qubit.
+    If the gate commutes with all of them, it does not matter: a ZZ rotation where there is nothing but Z, an XX rotation where there is nothing
+    but X. `perturbed` are the qubits (in ascending order) on which an operator that does not commute in this way is going to be added to the
+    Hamiltonian; their gates count as if they commuted with nothing."""
+    axes, contained, kept = {}, {}, []
+    for string in observable.terms:
+        for qubit, letter in string:
+            contained.setdefault(qubit, set()).add(letter)
     for gate in reversed(gates):
-        key = id(gate.matrix)
-        if key not in diagonal_gates:
-            diagonal_gates[key] = is_diagonal(gate.matrix)
-        if diagonal_gates[key] and tuple(sorted(gate.qubits)) not in perturbed:
-            if any(qubit in general for qubit in gate.qubits):
-                diagonal.update(qubit for qubit in gate.qubits if qubit not in general)
-                kept.append(gate)
-        elif any(qubit in general or qubit in diagonal for qubit in gate.qubits):
-            general.update(gate.qubits)
-            diagonal.difference_update(gate.qubits)
-            kept.append(gate)
+        if contained.keys().isdisjoint(gate.qubits):
+            continue
+        if id(gate.matrix) not in axes:
+            axes[id(gate.matrix)] = conserved_axes(gate.matrix)
+        conserved = [set()] * len(gate.qubits) if tuple(sorted(gate.qubits)) in perturbed else axes[id(gate.matrix)]
+        if all(contained.get(qubit, set()) <= letters for qubit, letters in zip(gate.qubits, conserved)):
+            continue
+        for qubit, letters in zip(gate.qubits, conserved):
+            if len(letters) < 3:
+                contained[qubit] = contained.get(qubit, set()) | (letters or {"X", "Y", "Z"})
+        kept.append(gate)
     return kept[::-1]
 
 
@@ -216,6 +237,10 @@ def product_of_gates(gates, places, dimension):
 def multiply_by_gate(gate_matrix, positions, matrix):
     """gate * matrix, where the gate acts on `positions` of the register that the rows of the matrix refer to (0 = most significant)."""
     number_of_qubits, count = int(np.log2(len(matrix)) + 0.5), len(positions)
+    if number_of_qubits == 2:                    # by far the most frequent case, and small enough for the rearrangement below to be slow
+        if count == 1:
+            return (gate_matrix @ matrix.reshape(2 ** positions[0], 2, -1)).reshape(matrix.shape)
+        return (gate_matrix if positions[0] == 0 else gate_matrix[EXCHANGED]) @ matrix
     tensor = np.moveaxis(matrix.reshape([2] * number_of_qubits + [-1]), positions, range(count))
     shape = tensor.shape
     tensor = (gate_matrix @ tensor.reshape(2 ** count, -1)).reshape(shape)

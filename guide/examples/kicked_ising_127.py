@@ -29,6 +29,11 @@ value of Z on qubit 62 in the middle of the processor after five to eight steps.
 # Clifford gate, and the angles in between are the difficult ones. The neighbours are those of an Eagle processor: seven lines of qubits, with four joining
 # qubits between each line and the next.
 
+# %% Observable
+# The measured value is the magnetization of qubit 62 after $n$ steps:
+#
+#     \langle Z_{62} \rangle = \langle 0 \ldots 0 | \, (U^\dagger)^n \, Z_{62} \, U^n \, | 0 \ldots 0 \rangle
+
 # %% Program
 import numpy as np
 import pathtube as pt

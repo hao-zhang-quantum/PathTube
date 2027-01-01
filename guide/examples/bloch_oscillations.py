@@ -24,8 +24,13 @@ started after one period. This program computes the probability of finding it on
 #
 # The lattice spacing, the charge and $\hbar$ are 1. The period is $T = 2\pi / F$.
 #
-# Every site becomes one qubit, $|1\rangle$ with the electron and $|0\rangle$ without. The occupation is then $(1 - Z)/2$, and hopping between two sites is
-# $(XX + YY)/2$. The number of electrons does not change, so PathTube follows 41 configurations and not $2^{41}$.
+# Every site becomes one qubit, $|1\rangle$ with the electron and $|0\rangle$ without. Hopping between two sites is $(XX + YY)/2$. The number of
+# electrons does not change, so PathTube follows 41 configurations and not $2^{41}$.
+
+# %% Observable
+# The measured value is the probability of finding the electron on the site $n$ at the time $t$:
+#
+#     P_n(t) = \langle c^\dagger_n c_n \rangle = \frac{1 - \langle Z_n \rangle}{2}
 
 # %% Program
 import numpy as np

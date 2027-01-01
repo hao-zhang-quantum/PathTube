@@ -24,11 +24,19 @@ $$
 U = e^{-i \delta H_X / 2} \, e^{-i \delta H_{ZZ}} \, e^{-i \delta H_X / 2}
 $$
 
-All spins start in $\cos(\theta/2) \, |0\rangle + \sin(\theta/2) \, |1\rangle$. The angle $\theta = -\pi/6$ has the lowest energy of these states, and the experiment also starts from an angle that is larger by $2\pi/9$ and has more energy. Every site is equivalent, so the magnetization is $\langle Z \rangle$ on any one of them.
+All spins start in $\cos(\theta/2) \, |0\rangle + \sin(\theta/2) \, |1\rangle$. The angle $\theta = -\pi/6$ has the lowest energy of these states, and the experiment also starts from an angle that is larger by $2\pi/9$ and has more energy.
+
+## Observable
+
+The magnetization is the average of $Z$ over all spins. Every site of the torus is equivalent, so a single spin has the same value:
+
+$$
+m = \frac{1}{56} \sum_i \langle Z_i \rangle = \langle Z_0 \rangle
+$$
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -100,7 +108,7 @@ if __name__ == "__main__":
 
 ## Output
 
-Printed by this program in 36 s on a CPU.
+Printed by this program in 28 s on a CPU.
 
 ```text
 steps   qubits that matter   first angle   <Z>        exact
@@ -118,9 +126,9 @@ In each step a spin is influenced by its neighbours only. After three steps the 
 
 The paper reports that the magnet stays ordered from the cold state, and that the warm one is close to the transition and difficult for all classical methods. Its longest circuits have 20 steps. This version of PathTube does not follow them with a small error.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### Four steps
 
@@ -138,10 +146,10 @@ One more step needs 38 spins, too many for a complete state. PathTube then avera
 +    print(f"after 4 steps from the cold state: {result.value:.3f} ± {result.estimated_error:.3f}")
 ```
 
-Output (70 s):
+Output (18 s):
 
 ```text
-after 4 steps from the cold state: 0.780 ± 0.008
+after 4 steps from the cold state: 0.774 ± 0.018
 ```
 
 ### Order between neighbours

@@ -23,10 +23,13 @@ program computes the derivatives of one value with respect to the fields on many
 #
 #     H = -J \sum_i Z_i Z_{i+1} - \sum_i h_i X_i
 #
-# All spins start up. The measured value is $\langle X \rangle$ of the spin in the middle at time $t$, and the derivative with respect to the field $h_j$
-# is the linear response to a weak field that acts on spin $j$ from the beginning:
+# All spins start up.
+
+# %% Observable
+# The measured value is $\langle X_m \rangle$ of the spin $m$ in the middle at the time $t$. Its derivative with respect to the field $h_j$ is the
+# linear response to a weak field that acts on the spin $j$ from the beginning:
 #
-#     \frac{\partial \langle X(t) \rangle}{\partial h_j} = i \int_0^t ds \, \langle [X(t), X_j(s)] \rangle
+#     \frac{\partial \langle X_m(t) \rangle}{\partial h_j} = i \int_0^t ds \, \langle [X_m(t), X_j(s)] \rangle
 #
 # PathTube computes the derivatives backwards from the observable, so that one calculation serves all parameters.
 

@@ -1,5 +1,5 @@
 {
- "package": "63666559be5200ff",
+ "package": "7cf6822f71141ccd",
  "program": {
   "fingerprint": "d6aaa2c012170a81",
   "output": "anisotropy   time     together   estimated error   exact\nΔ = 0           2/J   0.28002    3e-04             0.28020\nΔ = 0           5/J   0.10907    4e-04             0.10928\nΔ = 0          10/J   0.05376    9e-04             0.05421\nΔ = 1           2/J   0.43490    5e-04             0.43526\nΔ = 1           5/J   0.38707    3e-04             0.38724\nΔ = 1          10/J   0.37952    4e-04             0.37975\nΔ = 2           2/J   0.72885    4e-04             0.72903\nΔ = 2           5/J   0.77682    7e-04             0.77713\nΔ = 2          10/J   0.77337    4e-04             0.77363",
@@ -391,7 +391,7 @@
      39
     ]
    ],
-   "seconds": 3.5
+   "seconds": 3.0
   },
   {
    "fingerprint": "2a1b5ffb655941f7",
@@ -587,7 +587,7 @@
      39
     ]
    ],
-   "seconds": 2.2
+   "seconds": 2.0
   }
  ],
  "test": {

@@ -17,11 +17,19 @@ $$
 H = \frac{1}{2} \sum_i h_i Z_i + \frac{J}{4} \sum_i Z_i Z_{i+1}
 $$
 
-All spins start along x. The signal is the average $\frac{1}{N} \sum_i \langle X_i \rangle$. At the time $\tau$ a pulse $e^{-i \pi X / 2}$ on every spin reverses the angle that it has turned so far. Without couplings the angles of all spins have returned to zero at $2\tau$, whatever their frequencies are.
+All spins start along x. At the time $\tau$ a pulse $e^{-i \pi X / 2}$ on every spin reverses the angle that it has turned so far. Without couplings the angles of all spins have returned to zero at $2\tau$, whatever their frequencies are.
+
+## Observable
+
+The signal is the average of $X$ over all $N$ spins:
+
+$$
+S(t) = \frac{1}{N} \sum_i \langle X_i(t) \rangle
+$$
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -63,7 +71,7 @@ if __name__ == "__main__":
 
 ## Output
 
-Printed by this program in 2 s on a CPU.
+Printed by this program in 1 s on a CPU.
 
 ```text
 time   PathTube    exact
@@ -86,9 +94,9 @@ $$
 
 The formula shares the frequencies and the pulse with the program. No time step enters, because PathTube applies commuting terms exactly, and all values agree to six digits.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### Interacting spins
 
@@ -99,7 +107,7 @@ The pulse turns both spins of a pair, so that $Z_i Z_{i+1}$ stays the same and i
 +SPINS, COUPLING, PULSE_TIME = 20, 0.1, 6.0
 ```
 
-Output (25 s):
+Output (22 s):
 
 ```text
 time   PathTube    exact
@@ -124,7 +132,7 @@ Without the pulse the signal does not come back.
 +    turned = time
 ```
 
-Output (2 s):
+Output (1 s):
 
 ```text
 time   PathTube    exact
@@ -146,7 +154,7 @@ A pulse that turns the spins by $0.9\pi$ leaves a part of every spin behind. For
 +pulse = pt.Circuit([pt.gates.rotation_x(i, 0.9 * np.pi) for i in range(SPINS)])
 ```
 
-Output (3 s):
+Output (1 s):
 
 ```text
 time   PathTube    exact

@@ -20,6 +20,8 @@ $$
 
 The angles are drawn once from $\phi_i \in [-1.5\pi, -0.5\pi]$ and $h_i \in [-\pi, \pi]$ and stay the same in all cycles. With $g = 1$ every cycle flips all spins, and the sign of the magnetization alternates. The question is whether this survives if $g$ is a little smaller.
 
+## Observable
+
 The measured value compares every qubit with its first value $s_i = \pm 1$ and averages over the chain:
 
 $$
@@ -28,7 +30,7 @@ $$
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -90,7 +92,7 @@ if __name__ == "__main__":
 
 ## Output
 
-Printed by this program in 26 s on a CPU.
+Printed by this program in 14 s on a CPU.
 
 ```text
 cycles   g = 0.97   exact      g = 0.60   exact
@@ -108,9 +110,9 @@ The exact column is a separate NumPy program. It writes the state of the 20 qubi
 
 At $g = 0.97$ the sign still alternates after 40 cycles, and at $g = 0.60$ the memory is lost after a few. The paper finds the transition between the two kinds of behaviour between $g = 0.83$ and $0.88$.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### Another first state
 
@@ -121,7 +123,7 @@ In a time crystal every first state shows the alternation, and not only a few sp
 +first_state = [int(value) for value in "00111000010011001111"]
 ```
 
-Output (25 s):
+Output (15 s):
 
 ```text
 cycles   g = 0.97   exact      g = 0.60   exact
@@ -145,7 +147,7 @@ This is the second case of the experiment, in which all $\phi_i$ are equal to $-
 +couplings = np.full(QUBITS - 1, -0.4)
 ```
 
-Output (24 s):
+Output (15 s):
 
 ```text
 cycles   g = 0.97   exact      g = 0.60   exact

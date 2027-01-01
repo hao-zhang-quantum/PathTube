@@ -32,10 +32,12 @@ def example(site, item):
     parts = [
         f"# {entries['title']}\n\n{item.problem}\n\n{facts}",
         f"## Model\n\n{prose(item.model)}",
+        f"## Observable\n\n{prose(item.observable)}",
         f"## Program\n\nComplete, for `pip install pathtube` ({site['version']}).\n\n```python\n{item.program}\n```",
         f"## Output\n\nPrinted by this program in {seconds(record['program']['seconds'])} on a CPU.\n\n```text\n{record['program']['output']}\n```",
         f"## Why the result is right\n\n{prose(item.check)}",
-        "## Changes\n\nEvery change is made to the program above, and was run.\n\n" + "\n\n".join(changes),
+        "## Variations\n\nA few changed lines turn the program above into one for a related question. "
+        "Every variation was run, and its output is shown.\n\n" + "\n\n".join(changes),
         f"## Citation\n\nThe paper about PathTube: {citation(site)}."]
     return re.sub(r"\]\((\w+)\.html\)", rf"]({site['address']}{site['folder']}/\1.md)", "\n\n".join(parts))
 
@@ -52,7 +54,7 @@ PathTube is newer than the training data of most language models. Function names
 How to write a program for a new problem:
 
 1. Open the example that is closest to the problem, and copy its program. It is complete and was run as shown.
-2. Change the lines that differ. The section "Changes" of every example shows tested changes with their output.
+2. Change the lines that differ. The section "Variations" of every example shows tested changes with their output.
 3. Take names, units and signs from [the interface]({address}interface.md). It also lists the mistakes that give a wrong number without an error message.
 4. Compare with an independent value before trusting the result, as the examples do, and print `estimated_error` next to `value`.
 
@@ -62,11 +64,13 @@ How to write a program for a new problem:
 - To cite PathTube: {citation(site)}
 """
     for level in site["level"]:
-        text += f"\n## {level['title']}\n\n"
-        for item in level["examples"]:
-            entries = item.entries
-            text += (f"- [{entries['title']}]({address}{item.name}.md): {entries['find']}. {entries['summary']} "
-                     f"({entries['system']}; {entries['lattice']}; {entries['evolution']}; {entries['observable']}; {entries['size']})\n")
+        text += f"\n## {level['title']}\n"
+        for title, items in level["groups"]:
+            text += f"\n### {title}\n\n" if title else "\n"
+            for item in items:
+                entries = item.entries
+                text += (f"- [{entries['title']}]({address}{item.name}.md): {entries['find']}. {entries['summary']} "
+                         f"({entries['system']}; {entries['lattice']}; {entries['evolution']}; {entries['observable']}; {entries['size']})\n")
     return text
 
 

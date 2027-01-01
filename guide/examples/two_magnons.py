@@ -23,11 +23,12 @@ magnons and computes the probability that they are still neighbours."""
 #
 #     H = -J \sum_i \left( S^x_i S^x_{i+1} + S^y_i S^y_{i+1} + \Delta \, S^z_i S^z_{i+1} \right)
 #
-# The spin operators are half of the Pauli matrices, which gives the factor $1/4$ in the program. All spins point up except for two in the middle. The number of
-# flipped spins does not change. The first two terms let each of them hop with amplitude $J/2$, and the last one attracts neighbours with the energy
-# $J\Delta$.
-#
-# A spin is flipped with probability $(1 - \langle Z_i \rangle)/2$, and the flipped spins are neighbours with the probability
+# The spin operators are half of the Pauli matrices, which gives the factor $1/4$ in the program. All spins point up except for two in the middle. The
+# number of flipped spins does not change. The first two terms let each of them hop with amplitude $J/2$, and the last one attracts neighbours with
+# the energy $J\Delta$.
+
+# %% Observable
+# A spin is flipped with the probability $(1 - \langle Z_i \rangle)/2$, and the two flipped spins are neighbours with the probability
 #
 #     P = \sum_i \frac{\langle (1 - Z_i)(1 - Z_{i+1}) \rangle}{4}
 

@@ -1,5 +1,5 @@
 {
- "package": "63666559be5200ff",
+ "package": "7cf6822f71141ccd",
  "program": {
   "fingerprint": "ec101bb4d19ca92f",
   "output": "speed    PathTube   exact\n0.5 Δ²   0.04322    0.04321\n1.0 Δ²   0.20798    0.20788\n2.0 Δ²   0.45593    0.45594\n5.0 Δ²   0.73041    0.73040",
@@ -61,7 +61,7 @@
     24
    ]
   ],
-  "seconds": 13.2
+  "seconds": 12.1
  },
  "changes": [
   {
@@ -125,7 +125,7 @@
      24
     ]
    ],
-   "seconds": 12.8
+   "seconds": 12.2
   },
   {
    "fingerprint": "6d7a65d2317101cd",
@@ -188,7 +188,7 @@
      24
     ]
    ],
-   "seconds": 13.5
+   "seconds": 12.4
   }
  ],
  "test": {

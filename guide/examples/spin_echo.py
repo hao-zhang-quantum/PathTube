@@ -23,8 +23,13 @@ resonance imaging and of most coherence times that are quoted for qubits. This p
 #
 #     H = \frac{1}{2} \sum_i h_i Z_i + \frac{J}{4} \sum_i Z_i Z_{i+1}
 #
-# All spins start along x. The signal is the average $\frac{1}{N} \sum_i \langle X_i \rangle$. At the time $\tau$ a pulse $e^{-i \pi X / 2}$ on every spin
-# reverses the angle that it has turned so far. Without couplings the angles of all spins have returned to zero at $2\tau$, whatever their frequencies are.
+# All spins start along x. At the time $\tau$ a pulse $e^{-i \pi X / 2}$ on every spin reverses the angle that it has turned so far. Without couplings
+# the angles of all spins have returned to zero at $2\tau$, whatever their frequencies are.
+
+# %% Observable
+# The signal is the average of $X$ over all $N$ spins:
+#
+#     S(t) = \frac{1}{N} \sum_i \langle X_i(t) \rangle
 
 # %% Program
 import numpy as np

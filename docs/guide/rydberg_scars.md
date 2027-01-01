@@ -20,11 +20,19 @@ $$
 
 In the experiment $V = 2\pi \times 24$ MHz between neighbours and $\Omega = 2\pi \times 2$ MHz, so that $V = 12\,\Omega$. The program keeps the couplings up to the third neighbour, and the next one is only $0.003\,\Omega$. Two neighbours can then hardly be excited together, which is called the blockade.
 
-The measured value is the share of neighbours in the same state. It is 0 if every second atom is excited, and time is given in Rabi periods $2\pi/\Omega$.
+The time is given in Rabi periods $2\pi/\Omega$.
+
+## Observable
+
+The measured value is the share of neighbours in the same state among the $N = 11$ atoms. It is 0 if every second atom is excited:
+
+$$
+S = \frac{1}{N - 1} \sum_i \frac{1 + \langle Z_i Z_{i+1} \rangle}{2}
+$$
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -93,9 +101,9 @@ The exact column diagonalizes the Hamiltonian as a matrix with 2048 rows. It sha
 
 The share of equal neighbours is small after 0.75 and 1.5 Rabi periods. At 0.75 the excited and the other atoms have exchanged their places, and at 1.5 the first state has returned in part. C. Turner et al., Nature Physics 14, 745 (2018), found the same time in the limit of a perfect blockade: 2.35 for $\Omega = 2$, which is 0.75 Rabi periods. The experiment itself reports a return after 1.38 Rabi periods.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### All atoms in the ground state
 
@@ -141,13 +149,13 @@ The length of the chain in the experiment. A pair in the middle is measured here
 +    for time, reference in zip(TIMES, [np.nan] * 3):
 ```
 
-Output (16 s):
+Output (17 s):
 
 ```text
 Rabi periods   equal neighbours   estimated error   exact
-0.250          0.4618             0.0008            nan
-0.500          0.5241             0.0099            nan
-0.750          0.1178             0.0042            nan
+0.250          0.4618             0.0005            nan
+0.500          0.5241             0.0090            nan
+0.750          0.1178             0.0054            nan
 ```
 
 ## Citation

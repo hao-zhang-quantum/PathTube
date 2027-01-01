@@ -14,11 +14,11 @@ class GateTable:
         self.qubits = np.array([(gate.qubits[0], gate.qubits[-1]) for gate in gates], dtype=np.int64).reshape(-1, 2)
         self.times = np.array([gate.time for gate in gates], dtype=float)
         self.time_tolerance = evolution.time_tolerance
-        self.matrices, self.conserving = np.zeros((len(numbers), 4, 4), dtype=complex), np.ones(len(numbers), dtype=bool)
+        self.matrices = np.zeros((len(numbers), 4, 4), dtype=complex)
         for number, first in zip(*np.unique(self.matrix_of, return_index=True)):
             matrix = gates[first].matrix
             self.matrices[number, :len(matrix), :len(matrix)] = matrix
-            self.conserving[number] = matrix_conserves_ones(matrix)
+        self.conserving = conserve_ones(self.matrices)
 
     def window(self, indices, number):
         """The gates with these indices, with number[qubit] as the qubits."""
@@ -36,9 +36,14 @@ class GateTable:
         return bool(self.conserving[self.matrix_of].all())
 
 
+def conserve_ones(matrices):
+    """Which of the matrices conserve the number of ones. They act on two qubits, or on one, also if they are in the upper left corner."""
+    sizes, ones = np.abs(matrices), ONES[:matrices.shape[-1]]
+    return ~(sizes[:, ones[:, None] != ones[None, :]].max(axis=1, initial=0) > 1e-14 * sizes.max(axis=(1, 2), initial=0))
+
+
 def matrix_conserves_ones(matrix):
-    ones = ONES[:len(matrix)]
-    return not np.abs(matrix[ones[:, None] != ones[None, :]]).max(initial=0) > 1e-14 * np.abs(matrix).max()
+    return bool(conserve_ones(matrix[None])[0])
 
 
 def matrix_numbers(gates):

@@ -5,6 +5,8 @@ import pytest
 
 import pathtube as pt
 from pathtube import memory
+from pathtube.expectation import what_may_help
+from pathtube.result import WindowedPathTubeResult
 
 
 def test_the_memory_of_this_machine_is_known():
@@ -50,6 +52,9 @@ def test_a_warning_says_what_may_help(monkeypatch):
     assert late(method="path_tube", memory_limit="20MB").endswith('A larger memory_limit, for example "80MB", may help.')
     assert late(method="linked_clusters", largest_window=9).endswith('example "16GB", and a larger largest_window may help.')
     assert "memory_limit" not in late(max_configurations=64)                                    # the size was chosen
+    large_window = object.__new__(WindowedPathTubeResult)
+    vars(large_window).update(time_step_error=0.001, truncation_error=0.01, window_error=0.01, max_configurations=65536)
+    assert what_may_help(large_window, 16e9).endswith('. method="windowed_path_tube" with max_configurations=262144 may help.')
     monkeypatch.setattr(memory, "memory_of_the_machine", lambda: 30e6)                          # nothing more to give
     assert "memory_limit" not in late(method="path_tube", memory_limit="20MB")
 

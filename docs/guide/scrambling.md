@@ -12,7 +12,11 @@ If one qubit of a large circuit is disturbed, the disturbance spreads until no s
 
 ## Model
 
-Each cycle of the circuit $U$ applies a random root of X, Y, $(X+Y)/\sqrt 2$ or $(X-Y)/\sqrt 2$ to every qubit, and then an iSWAP gate to one of four groups of bonds. The out-of-time-order correlator compares two orders of the flip $X_b$ and the measurement $Z_m$:
+Each cycle of the circuit $U$ applies a random root of X, Y, $(X+Y)/\sqrt 2$ or $(X-Y)/\sqrt 2$ to every qubit, and then an iSWAP gate to one of four groups of bonds.
+
+## Observable
+
+The out-of-time-order correlator compares two orders of the flip $X_b$ and the measurement $Z_m$:
 
 $$
 C = \langle X_b(t) \, Z_m \, X_b(t) \, Z_m \rangle, \qquad X_b(t) = U^\dagger X_b \, U
@@ -22,7 +26,7 @@ As long as the flip has not reached the measured qubit, the two commute and $C =
 
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -92,7 +96,7 @@ if __name__ == "__main__":
 
 ## Output
 
-Printed by this program in 3 s on a CPU.
+Printed by this program in 4 s on a CPU.
 
 ```text
 cycles   average over 40 circuits   first circuit   exact
@@ -109,9 +113,9 @@ The exact column writes the state of all 16 qubits as a NumPy array and applies 
 
 Without the last two of the four roots every gate is a Clifford gate, and $C$ is exactly $+1$ or $-1$. The experiment used such circuits to calibrate its results, and the test of this page contains one.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### Fractional gates
 

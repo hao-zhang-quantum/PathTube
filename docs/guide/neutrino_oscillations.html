@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neutrino oscillations | PathTube</title>
+<meta name="description" content="A neutrino that is made as one flavour is a sum of three masses, and turns into the other flavours and back on its way.">
+<link rel="alternate" type="text/markdown" href="neutrino_oscillations.md">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.search, #menu, #theme, .views, .filters, .control, .choice, #copy-program, [data-copies], [data-show] { display: none; } @media (max-width: 860px) { #sidebar { display: block; position: static; } }</style></noscript>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch {}</script>
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="name" href="index.html">PathTube</a>
+  <div class="search" role="search"><input type="search" id="search" placeholder="Search" aria-label="Search the documentation" role="combobox" aria-expanded="false"
+    aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul><span id="hits" class="unseen" role="status"></span></div>
+  <a class="version" href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md" title="What is new in this version">0.1.4</a>
+  <a class="code" href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+</header>
+<div class="columns">
+<nav id="sidebar" aria-label="Pages"><ul><li><a href="index.html">Examples</a></li><li><a href="install.html">Install</a></li></ul><h2>Basics</h2><h3>One particle in space</h3><ul><li><a href="wave_packet.html">Free wave packet</a></li><li><a href="particle_in_a_box.html">Particle in a box</a></li><li><a href="harmonic_oscillator.html">Coherent and squeezed states</a></li><li><a href="tunnelling.html">Tunnelling through a barrier</a></li><li><a href="double_well.html">Double well</a></li><li><a href="aharonov_bohm_ring.html">Aharonov-Bohm ring</a></li><li><a href="bloch_oscillations.html">Bloch oscillations</a></li><li><a href="square_lattice_particle.html">One particle on a square lattice</a></li><li><a href="anderson_localization.html">Anderson localization</a></li></ul><h3>Spins and few-level systems</h3><ul><li><a href="larmor_precession.html">Larmor precession</a></li><li><a href="rabi_oscillation.html">Spin precession and Rabi oscillation</a></li><li><a href="spin_echo.html">Spin echo</a></li><li><a href="two_spin_exchange.html">Exchange between two spins</a></li><li><a href="neutrino_oscillations.html" aria-current="page">Neutrino oscillations</a><ul class="inside"><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#electron-antineutrinos-from-a-reactor">Electron antineutrinos from a reactor</a></li><li class="depth2"><a href="#neutrinos-in-matter">Neutrinos in matter</a></li></ul></li><li><a href="ghz_states.html">Bell and GHZ states</a></li></ul><h3>Changing fields, decay and measurement</h3><ul><li><a href="landau_zener.html">Landau-Zener transition</a></li><li><a href="berry_phase.html">Adiabatic turning and the Berry phase</a></li><li><a href="golden_rule.html">Decay and the golden rule</a></li><li><a href="zeno_effect.html">Quantum Zeno effect</a></li></ul><h2>Advanced</h2><ul><li><a href="trotter_error.html">Trotter error</a></li><li><a href="ssh_chain.html">Edge states of the SSH chain</a></li><li><a href="two_magnons.html">Two magnons and their bound state</a></li><li><a href="ising_quench.html">Quench of the Ising model</a></li><li><a href="fermion_light_cone.html">Light cone of interacting fermions</a></li><li><a href="kibble_zurek.html">Kibble-Zurek mechanism</a></li><li><a href="linear_response.html">Response to a local field</a></li><li><a href="frustrated_magnets.html">Frustrated magnets</a></li></ul><h2>Landmark papers</h2><ul><li><a href="kitaev_honeycomb.html">Kitaev honeycomb model</a></li><li><a href="qaoa_maxcut.html">Quantum approximate optimization</a></li><li><a href="rydberg_scars.html">Quantum many-body scars</a></li><li><a href="many_body_localization.html">Many-body localization</a></li><li><a href="kicked_ising_127.html">Kicked Ising model on 127 qubits</a></li><li><a href="trapped_ions.html">Long-range interacting ions</a></li><li><a href="time_crystal.html">Discrete time crystal</a></li><li><a href="scrambling.html">Scrambling of quantum information</a></li></ul><h2>Recent papers</h2><ul><li><a href="digital_magnetism.html">Digital quantum magnetism</a></li><li><a href="string_breaking.html">String breaking</a></li><li><a href="dual_unitary_circuit.html">Quantum chaos in dual-unitary circuits</a></li><li><a href="quantum_battery.html">Kicked quantum battery</a></li></ul><h2>Reference</h2><ul><li><a href="interface.html">Interface</a></li></ul>
+<p class="elsewhere"><a href="https://github.com/hao-zhang-quantum/PathTube/blob/main/CHANGELOG.md">Version 0.1.4</a> <a href="https://github.com/hao-zhang-quantum/PathTube">GitHub</a></p></nav>
+<main id="main" tabindex="-1">
+<div id="page">
+<div class="head"><div><p class="above">Basics</p><h1>Neutrino oscillations</h1></div><div class="views" role="group" aria-label="View"><button type="button" data-view="page" aria-pressed="true">Page</button><button type="button" data-view="text" aria-pressed="false">Text for AI</button></div></div>
+<p class="lead">A muon neutrino leaves an accelerator and arrives as a tau neutrino at a detector several hundred kilometres away. The three flavours are sums of three states with different masses, whose phases grow at different rates. This program computes the probability of every flavour along the way.</p>
+<dl class="facts"><div><dt>Size</dt><dd>3 flavours</dd></div><div><dt>Run time</dt><dd>1 s</dd></div><div><dt>Compared with</dt><dd>exact formula</dd></div><div><dt>Evolution</dt><dd>constant Hamiltonian</dd></div><div><dt>Observable</dt><dd>single site</dd></div></dl>
+<figure id="figure" data-figure="neutrino_oscillations">
+<div class="control"><label for="setting">Start</label><input type="range" id="setting" min="0" max="2" value="1" aria-valuetext="muon neutrino">
+<output for="setting">muon neutrino</output><span class="read" role="status"></span></div>
+<div class="panels"><div class="panel" data-panel="0" data-kind="map" tabindex="0" role="group" aria-label="Panel (a). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="Map of the probability, L/E (km/GeV) to the right and flavour (0 electron, 1 muon, 2 tau) upwards"><text class="letter" x="0" y="15">(a)</text><g class="light-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPEAAAADCAMAAAB1TxkpAAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAACaElEQVR42mNgYOHg4RcWl5ZXVtfSMzKzsnV09fQJCAmPjktKy8wtKC6vqmtsae/umzhl+qy5CxYvW7lm3cYt23bu2Xfw8NETp86cu3DpyrUbt+7cvf/w0ZOnz1+8fP3m7bv3Hz5+/PT5y5evX79+A4Lv37+DKCDvy5fPnz5+/PD+3ds3r16+eP70yaOH9+/euXXj2pVLF86dOXX86OED+3bv3LZl47rVK5ctXjB31vQpE/u62lsaa6vKiwtyMlOT4qLDgwN8PFwdbS3NjPS01JTlpcWF+bk5WED+EBAB+0Mbrz8Y/oHA379//vz5/evXzx/fv30Fuer9uzevX7549vQx0EW3b16/evki2EGHDuzdtWPrpvVrVi5fshDunobaqrLi/JyM1MS4qLBgf7B7rMyMDXQ01ZQV5WSkJCUlpaRl5RVVgGFqaGJhbe/k5ukbGBIRHQ92TEl5dV1Ta0d3/6SpM2bPX7R0xaq1GzZv27l73wFQmJ49f/EyKEjvPXj4GBiir14DAxQUnF+/ff/x89ev37///Pn79+8/qDfQ/fEBHLagoH1wDxKy5xkYGBiZmFlY2djYOTi5uLl5ePn4+AUEhYSERURFxcQlJCSlpKRlZGXl5OUVFBWVlJVVVFTV1NTVNTQ1tbS0tXV0dHX19PT1DQwMDA2NjIyMjY1NTExMgcAMBMzBwAILgMiYgxSBVAM1AbUCDTA0BBqlr6+np6uro6OtraWlqaGhrq6mqqqirKykpKggLy8nKysjLSUlKSEuLiYqIiIsJCggwM/Hy8PDzcXJwcHOxsrCwgwCLCie4hcAegrsJwDOuEwYm0gIDwAAAABJRU5ErkJggg==" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><g class="dark-only" data-image=""><image class="cells" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPEAAAADCAMAAAB1TxkpAAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAACaElEQVR42mNgYOHg4RcWl5ZXVtfSMzKzsnV09fQJCAmPjktKy8wtKC6vqmtsae/umzhl+qy5CxYvW7lm3cYt23bu2Xfw8NETp86cu3DpyrUbt+7cvf/w0ZOnz1+8fP3m7bv3Hz5+/PT5y5evX79+A4Lv37+DKCDvy5fPnz5+/PD+3ds3r16+eP70yaOH9+/euXXj2pVLF86dOXX86OED+3bv3LZl47rVK5ctXjB31vQpE/u62lsaa6vKiwtyMlOT4qLDgwN8PFwdbS3NjPS01JTlpcWF+bk5WED+EBAB+0Mbrz8Y/oHA379//vz5/evXzx/fv30Fuer9uzevX7549vQx0EW3b16/evki2EGHDuzdtWPrpvVrVi5fshDunobaqrLi/JyM1MS4qLBgf7B7rMyMDXQ01ZQV5WSkJCUlpaRl5RVVgGFqaGJhbe/k5ukbGBIRHQ92TEl5dV1Ta0d3/6SpM2bPX7R0xaq1GzZv27l73wFQmJ49f/EyKEjvPXj4GBiir14DAxQUnF+/ff/x89ev37///Pn79+8/qDfQ/fEBHLagoH1wDxKy5xkYGBiZmFlY2djYOTi5uLl5ePn4+AUEhYSERURFxcQlJCSlpKRlZGXl5OUVFBWVlJVVVFTV1NTVNTQ1tbS0tXV0dHX19PT1DQwMDA2NjIyMjY1NTExMgcAMBMzBwAILgMiYgxSBVAM1AbUCDTA0BBqlr6+np6uro6OtraWlqaGhrq6mqqqirKykpKggLy8nKysjLSUlKSEuLiYqIiIsJCggwM/Hy8PDzcXJwcHOxsrCwgwCLCie4hcAegrsJwDOuEwYm0gIDwAAAABJRU5ErkJggg==" x="50" y="26" width="300" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="50" y="26" width="300" height="230"/><text x="50.6" y="272" text-anchor="middle">0</text><text x="100.4" y="272" text-anchor="middle">200</text><text x="150.2" y="272" text-anchor="middle">400</text><text x="200.0" y="272" text-anchor="middle">600</text><text x="249.8" y="272" text-anchor="middle">800</text><text x="299.6" y="272" text-anchor="middle">1000</text><text x="349.4" y="272" text-anchor="middle">1200</text><text x="44" y="217.7" dy="0.35em" text-anchor="end">0</text><text x="44" y="141.0" dy="0.35em" text-anchor="end">1</text><text x="44" y="64.3" dy="0.35em" text-anchor="end">2</text><path class="axis" d="M50.6 256v-5M50.6 26v5M100.4 256v-5M100.4 26v5M150.2 256v-5M150.2 26v5M200.0 256v-5M200.0 26v5M249.8 256v-5M249.8 26v5M299.6 256v-5M299.6 26v5M349.4 256v-5M349.4 26v5M50 217.7h5M350 217.7h-5M50 141.0h5M350 141.0h-5M50 64.3h5M350 64.3h-5"/><text class="label" x="200.0" y="291" text-anchor="middle"><tspan font-style="italic">L</tspan>/<tspan font-style="italic">E</tspan> (km/GeV)</text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">flavour (0 electron, 1 muon, 2 tau)</text><g class="light-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEX////9/v/8/f/6/f/4/P/3+/71+v7z+v7y+f7w+P7u9/7s9/7r9v7p9f7n9P3m9P3k8/3i8v3g8f3f8f3d8P3b7/3a7vzY7fzW7fzU7PzT6/zR6vzP6vzO6fvM6PvK5/vI5/vH5vvF5fvD5PvC4/rA4/q+4vq94fq74Pq53/q33/m23vm03fmy3Pmx2/mv2/it2vis2fiq2Pio1/in1/el1vej1fei1Peg0/ae0vad0vab0faZ0PWYz/WWzvWUzfWTzPSRzPSPy/SOyvSMyfOLyPOJx/OIxvKGxfKFxPKDw/GBw/GAwvF+wfB9wPB7v/B6vu94ve93vO92u+50uu5zue5xuO1wt+1ut+1ttuxrtexqtOxos+tnsutmsepksOpjr+phrulgrelfrOldq+hcquhaqedZqOdYp+dWpuZVpeZUpOVSo+VRouVQoeROoORNn+NMnuNKneJJnOJIm+FHmuFFmeBEmOBDl99Clt9Ald4/lN0+k909ktw8kdw6kNs5j9o4jto3jdk2jNk1i9g0itcyidYxiNYwh9UvhtQuhdQthNMsg9IrgtEqgdApgM8pf88ofs4nfc0mfMwme8slesokeckkeMgjd8cjdsYidcUidMQhc8MhcsIhccEgcMAgb78gbr4gbb0fbLwfa7sfabofaLkfaLgfZ7cfZrYfZbUfZLQfY7IfYrEfYbAfYK8fX64fXq0fXawfXKofW6kfWqgfWacfWKYfV6UfVqMfVaIfVKEeU6AeUp8eUZ0eUJweUJseT5oeTpgeTZceTJYeS5UeSpMdSZIdSJEdSJAdR44dRo0dRYwcRIocQ4kcQ4gcQoccQYUcQIQcP4IbP4EbPoAbPX4bPH0bO3wbO3obOnkaOXgaOHYaOHUaN3MaNnIaNXEaNW8ZNG4ZM2wZM2sZMmoZMWgZMGcZMGYYL2QYLmMYLmEYLWAYLF8YLF0XK1wXKlsXKVkXKVgXKFYXJ1UWJ1QWJlIWJVEWJVAWJE4VI00VI0wVIkoVIUkVIUjN0dZ9+4TbAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><g class="dark-only"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAD/CAMAAAAHU0zSAAADAFBMVEUbHiQbHyUbICYcICgcISkcISodIiwdIy0dIy8dJDAeJTEeJTMeJjQeJjUfJzcfKDgfKDogKTsgKjwgKj4gKz8hK0EhLEIhLUMhLUUiLkYiL0giL0kjMEojMUwjMU0jMk8kMlAkM1IkNFMkNFUlNVYlNlclNlkmN1omOFwmOF0mOV8nOmAnOmInO2MnPGQoPGYoPWcoPmkpPmopP2wpQG0pQG8qQXAqQnEqQ3MrQ3QrRHYrRXcrRXksRnosR3ssSH0tSH4tSYAtSoEtS4IuS4QuTIUuTYYvTogvT4kvT4ovUIwwUY0wUo4wU5AwVJExVJIxVZQxVpUxV5YyWJgyWZkyWpoyWpszW50zXJ4zXZ8zXqEzX6I0YKM0YaQ0YaY0Yqc1Y6g1ZKk1Zas1Zqw1Z602aK42abA2arE2a7I3bLM3bbQ3bbY3brc4b7g4cLk4cbo4crw5c705dL45db85dsA6d8E6eMI6ecQ7esU7e8Y8fMc8fcg8fsk9f8o9gMs+gcw+gs0/g84/hM9AhdBAhtFBh9JBiNNCidRCitVDi9ZEjNdEjdhFjtlGj9pGkNpHkdtIktxIk91JlN5Kld5Llt9Ll+BMmOFNmeFOmuJPm+NPnONQneRRnuVSn+VToeZUouZVo+dVpOdWpehXpulYp+lZqOpaqepbqutcq+tdrOxerexfruxgr+1hsO1ise5jsu5ks+9ltO9nte9otvBpt/BquPFrufFsuvFtu/JvvPJwvfNxvvNyv/NzwPR1wfR2wvV3w/V5xPV6xfZ7xvZ9x/Z+yPd/yfeByfiCyviDy/iFzPmGzfmIzvmJz/qL0PqM0fqO0vuQ0/uR0/uT1PuU1fyW1vyX1/yZ2Pyb2f2c2v2e2v2f2/2h3P2j3f6k3v6m3/6o4P6p4P6r4f+t4v+u4/+w5P+y5f+z5f+15v+35/+46P+66f+86f+96v+/6//B7P/C7f/E7f/F7v/H7//J8P/K8f/M8f/O8v/P8//R9P/T9f/U9f/W9v/Y9//Z+P9cYmuPtdEnAAABYUlEQVR42gXBA5AYAAAAoGbbtm3btm3b/Nm2bdu2bdu2b+Wfv/747Zeffvjum6+++OyTjz5475233njtlZdeeO6Zp5547JGHHrjvnrvuuO2Wm2647pqrrrjskosuOO+cs8447ZSTTjjumKOOOOyQgw7Yb5+99thtl5122G6brbbYbJONNlhvnbXWWG2VlVZYbpmlllhskYUWmG+eueaYbZaZZphumqmmmGySiSYYb5yxxhhtlJFGGG6YoYYYbJCBBgjQXz999dFbLz310F03XXXRWScdddBeO2210VorLbXQXDNNNdFYIw01UF89ddVRWy011VBdNVVVUVklFVVQXjlllVFaKSWVUFwxRRVRWCEFFZBfPnnlkVsuOeWQXTZZZZFZJhllkF46aaWRWioppZBcMkklkVgiCSUQXzxxxRFbLDHFEF00UUURWSQRRRBeOGGFEVooIYUQXDBBBRFYIP4DOVV+gjoFUk0AAAAASUVORK5CYII=" x="362" y="26" width="11" height="230" preserveAspectRatio="none"/></g><rect class="axis" x="362" y="26" width="11" height="230"/><path class="axis" d="M373 256.0h-4"/><text x="378" y="256.0" dy="0.35em">0</text><path class="axis" d="M373 204.4h-4"/><text x="378" y="204.4" dy="0.35em">0.05</text><path class="axis" d="M373 152.8h-4"/><text x="378" y="152.8" dy="0.35em">0.2</text><path class="axis" d="M373 93.0h-4"/><text x="378" y="93.0" dy="0.35em">0.5</text><path class="axis" d="M373 26.0h-4"/><text x="378" y="26.0" dy="0.35em">1</text><text class="label" transform="translate(418 141.0) rotate(-90)" text-anchor="middle">probability</text></svg></div><div class="panel" data-panel="1" data-kind="curve" tabindex="0" role="group" aria-label="Panel (b). The arrow keys read out its values."><svg viewBox="0 0 430 300" role="img" aria-label="probability of the first flavour against L/E (km/GeV): exact and PathTube"><text class="letter" x="0" y="15">(b)</text><rect class="axis" x="50" y="26" width="370" height="230"/><text x="50.0" y="272" text-anchor="middle">0</text><text x="111.7" y="272" text-anchor="middle">3000</text><text x="173.3" y="272" text-anchor="middle">6000</text><text x="235.0" y="272" text-anchor="middle">9000</text><text x="296.7" y="272" text-anchor="middle">12000</text><text x="358.3" y="272" text-anchor="middle">15000</text><text x="420.0" y="272" text-anchor="middle">18000</text><text x="44" y="256.0" dy="0.35em" text-anchor="end">0</text><text x="44" y="210.9" dy="0.35em" text-anchor="end">0.2</text><text x="44" y="165.8" dy="0.35em" text-anchor="end">0.4</text><text x="44" y="120.7" dy="0.35em" text-anchor="end">0.6</text><text x="44" y="75.6" dy="0.35em" text-anchor="end">0.8</text><text x="44" y="30.5" dy="0.35em" text-anchor="end">1</text><path class="axis" d="M50.0 256v-5M50.0 26v5M111.7 256v-5M111.7 26v5M173.3 256v-5M173.3 26v5M235.0 256v-5M235.0 26v5M296.7 256v-5M296.7 26v5M358.3 256v-5M358.3 26v5M420.0 256v-5M420.0 26v5M50 256.0h5M420 256.0h-5M50 210.9h5M420 210.9h-5M50 165.8h5M420 165.8h-5M50 120.7h5M420 120.7h-5M50 75.6h5M420 75.6h-5M50 30.5h5M420 30.5h-5"/><text class="label" x="235.0" y="291" text-anchor="middle"><tspan font-style="italic">L</tspan>/<tspan font-style="italic">E</tspan> (km/GeV)</text><text class="label" transform="translate(13 141.0) rotate(-90)" text-anchor="middle">probability of the first flavour</text><path class="bars" data-bars="" d=""/><path class="pathtube" data-path="" d="M47.0 27.5h6v6h-6zM52.1 138.6h6v6h-6zM57.3 250.8h6v6h-6zM62.4 141.0h6v6h-6zM67.6 28.0h6v6h-6zM72.7 136.8h6v6h-6zM77.8 250.7h6v6h-6zM83.0 143.8h6v6h-6zM88.1 29.6h6v6h-6zM93.2 135.3h6v6h-6zM98.4 250.4h6v6h-6zM103.5 147.1h6v6h-6zM108.7 32.2h6v6h-6zM113.8 134.1h6v6h-6zM118.9 249.9h6v6h-6zM124.1 150.9h6v6h-6zM129.2 35.8h6v6h-6zM134.4 133.3h6v6h-6zM139.5 249.3h6v6h-6zM144.6 155.2h6v6h-6zM149.8 40.3h6v6h-6zM154.9 132.6h6v6h-6zM160.1 248.4h6v6h-6zM165.2 160.0h6v6h-6zM170.3 45.5h6v6h-6zM175.5 131.9h6v6h-6zM180.6 247.2h6v6h-6zM185.8 165.1h6v6h-6zM190.9 51.4h6v6h-6zM196.0 131.3h6v6h-6zM201.2 245.7h6v6h-6zM206.3 170.6h6v6h-6zM211.4 57.9h6v6h-6zM216.6 130.6h6v6h-6zM221.7 243.9h6v6h-6zM226.9 176.3h6v6h-6zM232.0 64.8h6v6h-6zM237.1 129.6h6v6h-6zM242.3 241.7h6v6h-6zM247.4 182.2h6v6h-6zM252.6 71.9h6v6h-6zM257.7 128.3h6v6h-6zM262.8 239.1h6v6h-6zM268.0 188.2h6v6h-6zM273.1 79.2h6v6h-6zM278.2 126.6h6v6h-6zM283.4 236.0h6v6h-6zM288.5 194.3h6v6h-6zM293.7 86.5h6v6h-6zM298.8 124.5h6v6h-6zM303.9 232.5h6v6h-6zM309.1 200.2h6v6h-6zM314.2 93.7h6v6h-6zM319.4 121.8h6v6h-6zM324.5 228.5h6v6h-6zM329.6 206.0h6v6h-6zM334.8 100.6h6v6h-6zM339.9 118.5h6v6h-6zM345.1 224.0h6v6h-6zM350.2 211.6h6v6h-6zM355.3 107.2h6v6h-6zM360.5 114.7h6v6h-6zM365.6 219.0h6v6h-6zM370.8 216.9h6v6h-6zM375.9 113.3h6v6h-6zM381.0 110.3h6v6h-6zM386.2 213.7h6v6h-6zM391.3 221.9h6v6h-6zM396.4 118.9h6v6h-6zM401.6 105.4h6v6h-6zM406.7 207.9h6v6h-6zM411.9 226.4h6v6h-6zM417.0 124.0h6v6h-6z"/><path class="bars" data-bars="" d=""/><path class="exact" data-path="" d="M50.0 30.5L50.3 30.9L50.5 31.9L50.8 33.6L51.0 35.9L51.3 39.0L51.5 42.6L51.8 46.9L52.1 51.7L52.3 57.1L52.6 63.0L52.8 69.4L53.1 76.3L53.3 83.5L53.6 91.2L53.9 99.1L54.1 107.3L54.4 115.7L54.6 124.2L54.9 132.9L55.1 141.6L55.4 150.4L55.7 159.1L55.9 167.6L56.2 176.1L56.4 184.3L56.7 192.3L56.9 199.9L57.2 207.2L57.5 214.1L57.7 220.6L58.0 226.5L58.2 232.0L58.5 236.9L58.7 241.3L59.0 245.0L59.2 248.1L59.5 250.5L59.8 252.3L60.0 253.4L60.3 253.8L60.5 253.6L60.8 252.7L61.0 251.0L61.3 248.8L61.6 245.8L61.8 242.3L62.1 238.1L62.3 233.3L62.6 228.0L62.8 222.1L63.1 215.8L63.4 209.0L63.6 201.8L63.9 194.3L64.1 186.4L64.4 178.2L64.6 169.9L64.9 161.3L65.2 152.7L65.4 144.0L65.7 135.3L65.9 126.6L66.2 118.0L66.4 109.6L66.7 101.3L67.0 93.4L67.2 85.7L67.5 78.4L67.7 71.4L68.0 64.9L68.2 58.9L68.5 53.4L68.8 48.4L69.0 44.0L69.3 40.3L69.5 37.1L69.8 34.6L70.0 32.7L70.3 31.5L70.6 31.0L70.8 31.2L71.1 32.1L71.3 33.6L71.6 35.8L71.8 38.7L72.1 42.2L72.4 46.3L72.6 51.0L72.9 56.2L73.1 62.0L73.4 68.3L73.6 75.0L73.9 82.2L74.2 89.7L74.4 97.5L74.7 105.6L74.9 113.9L75.2 122.4L75.4 131.1L75.7 139.8L76.0 148.5L76.2 157.1L76.5 165.7L76.7 174.2L77.0 182.4L77.2 190.4L77.5 198.1L77.8 205.5L78.0 212.5L78.3 219.0L78.5 225.1L78.8 230.7L79.0 235.7L79.3 240.2L79.5 244.0L79.8 247.3L80.1 249.9L80.3 251.8L80.6 253.1L80.8 253.7L81.1 253.6L81.3 252.9L81.6 251.4L81.9 249.3L82.1 246.6L82.4 243.2L82.6 239.2L82.9 234.6L83.1 229.4L83.4 223.8L83.7 217.6L83.9 211.0L84.2 203.9L84.4 196.5L84.7 188.7L84.9 180.7L85.2 172.4L85.5 164.0L85.7 155.4L86.0 146.8L86.2 138.1L86.5 129.5L86.7 121.0L87.0 112.6L87.3 104.3L87.5 96.3L87.8 88.7L88.0 81.3L88.3 74.3L88.5 67.7L88.8 61.6L89.1 56.1L89.3 51.0L89.6 46.5L89.8 42.6L90.1 39.3L90.3 36.6L90.6 34.6L90.9 33.3L91.1 32.6L91.4 32.6L91.6 33.3L91.9 34.7L92.1 36.7L92.4 39.4L92.7 42.7L92.9 46.6L93.2 51.2L93.4 56.2L93.7 61.8L93.9 68.0L94.2 74.5L94.5 81.5L94.7 88.9L95.0 96.6L95.2 104.5L95.5 112.7L95.7 121.1L96.0 129.7L96.2 138.3L96.5 146.9L96.8 155.5L97.0 164.1L97.3 172.5L97.5 180.7L97.8 188.7L98.0 196.4L98.3 203.8L98.6 210.8L98.8 217.5L99.1 223.6L99.3 229.3L99.6 234.4L99.8 239.0L100.1 243.0L100.4 246.3L100.6 249.1L100.9 251.2L101.1 252.6L101.4 253.4L101.6 253.5L101.9 252.9L102.2 251.7L102.4 249.8L102.7 247.2L102.9 244.1L103.2 240.3L103.4 235.9L103.7 230.9L104.0 225.4L104.2 219.5L104.5 213.0L104.7 206.2L105.0 198.9L105.2 191.3L105.5 183.5L105.8 175.4L106.0 167.1L106.3 158.6L106.5 150.1L106.8 141.6L107.0 133.0L107.3 124.6L107.6 116.2L107.8 108.0L108.1 100.1L108.3 92.4L108.6 85.0L108.8 78.0L109.1 71.5L109.4 65.3L109.6 59.7L109.9 54.5L110.1 49.9L110.4 45.9L110.6 42.5L110.9 39.7L111.2 37.6L111.4 36.1L111.7 35.2L111.9 35.1L112.2 35.6L112.4 36.8L112.7 38.6L113.0 41.1L113.2 44.2L113.5 47.9L113.7 52.2L114.0 57.1L114.2 62.5L114.5 68.4L114.8 74.7L115.0 81.5L115.3 88.7L115.5 96.2L115.8 104.0L116.0 112.0L116.3 120.3L116.5 128.7L116.8 137.1L117.1 145.7L117.3 154.2L117.6 162.6L117.8 171.0L118.1 179.1L118.3 187.1L118.6 194.8L118.9 202.2L119.1 209.2L119.4 215.8L119.6 222.0L119.9 227.7L120.1 233.0L120.4 237.6L120.7 241.7L120.9 245.2L121.2 248.1L121.4 250.4L121.7 252.0L121.9 252.9L122.2 253.2L122.5 252.8L122.7 251.8L123.0 250.1L123.2 247.8L123.5 244.8L123.7 241.3L124.0 237.1L124.3 232.4L124.5 227.2L124.8 221.4L125.0 215.2L125.3 208.6L125.5 201.6L125.8 194.2L126.1 186.6L126.3 178.7L126.6 170.6L126.8 162.3L127.1 153.9L127.3 145.5L127.6 137.1L127.9 128.8L128.1 120.5L128.4 112.5L128.6 104.6L128.9 96.9L129.1 89.6L129.4 82.6L129.7 76.0L129.9 69.9L130.2 64.2L130.4 59.0L130.7 54.3L130.9 50.2L131.2 46.7L131.5 43.8L131.7 41.5L132.0 39.8L132.2 38.8L132.5 38.5L132.7 38.8L133.0 39.7L133.2 41.4L133.5 43.6L133.8 46.5L134.0 50.0L134.3 54.0L134.5 58.6L134.8 63.8L135.0 69.4L135.3 75.6L135.6 82.1L135.8 89.0L136.1 96.3L136.3 103.9L136.6 111.7L136.8 119.8L137.1 128.0L137.4 136.3L137.6 144.6L137.9 153.0L138.1 161.3L138.4 169.5L138.6 177.6L138.9 185.5L139.2 193.1L139.4 200.5L139.7 207.5L139.9 214.1L140.2 220.3L140.4 226.1L140.7 231.3L141.0 236.1L141.2 240.3L141.5 243.9L141.7 246.9L142.0 249.3L142.2 251.1L142.5 252.3L142.8 252.7L143.0 252.6L143.3 251.8L143.5 250.3L143.8 248.3L144.0 245.6L144.3 242.3L144.6 238.4L144.8 233.9L145.1 229.0L145.3 223.5L145.6 217.6L145.8 211.2L146.1 204.5L146.4 197.4L146.6 190.0L146.9 182.3L147.1 174.4L147.4 166.4L147.6 158.2L147.9 150.0L148.2 141.8L148.4 133.6L148.7 125.5L148.9 117.6L149.2 109.8L149.4 102.2L149.7 95.0L150.0 88.0L150.2 81.5L150.5 75.3L150.7 69.6L151.0 64.3L151.2 59.6L151.5 55.4L151.8 51.8L152.0 48.7L152.3 46.3L152.5 44.5L152.8 43.3L153.0 42.7L153.3 42.8L153.5 43.6L153.8 44.9L154.1 46.9L154.3 49.5L154.6 52.7L154.8 56.5L155.1 60.9L155.3 65.7L155.6 71.1L155.9 76.9L156.1 83.2L156.4 89.9L156.6 96.9L156.9 104.2L157.1 111.7L157.4 119.5L157.7 127.5L157.9 135.6L158.2 143.7L158.4 151.9L158.7 160.0L158.9 168.1L159.2 176.0L159.5 183.8L159.7 191.3L160.0 198.6L160.2 205.6L160.5 212.2L160.7 218.4L161.0 224.2L161.3 229.5L161.5 234.3L161.8 238.6L162.0 242.3L162.3 245.5L162.5 248.1L162.8 250.0L163.1 251.4L163.3 252.1L163.6 252.1L163.8 251.6L164.1 250.4L164.3 248.6L164.6 246.2L164.9 243.2L165.1 239.6L165.4 235.5L165.6 230.8L165.9 225.6L166.1 220.0L166.4 214.0L166.7 207.5L166.9 200.7L167.2 193.6L167.4 186.2L167.7 178.6L167.9 170.9L168.2 163.0L168.5 155.0L168.7 147.0L169.0 139.0L169.2 131.1L169.5 123.3L169.7 115.6L170.0 108.2L170.2 101.0L170.5 94.2L170.8 87.6L171.0 81.5L171.3 75.7L171.5 70.5L171.8 65.7L172.0 61.4L172.3 57.7L172.6 54.5L172.8 51.9L173.1 49.9L173.3 48.5L173.6 47.8L173.8 47.6L174.1 48.1L174.4 49.2L174.6 50.9L174.9 53.2L175.1 56.1L175.4 59.6L175.6 63.6L175.9 68.2L176.2 73.2L176.4 78.7L176.7 84.7L176.9 91.0L177.2 97.7L177.4 104.7L177.7 112.0L178.0 119.5L178.2 127.1L178.5 135.0L178.7 142.9L179.0 150.8L179.2 158.7L179.5 166.6L179.8 174.4L180.0 182.0L180.3 189.4L180.5 196.6L180.8 203.5L181.0 210.0L181.3 216.2L181.6 222.0L181.8 227.4L182.1 232.3L182.3 236.6L182.6 240.5L182.8 243.8L183.1 246.5L183.4 248.6L183.6 250.2L183.9 251.1L184.1 251.4L184.4 251.2L184.6 250.3L184.9 248.7L185.2 246.6L185.4 244.0L185.7 240.7L185.9 236.9L186.2 232.6L186.4 227.8L186.7 222.5L187.0 216.8L187.2 210.7L187.5 204.3L187.7 197.5L188.0 190.5L188.2 183.2L188.5 175.7L188.8 168.1L189.0 160.4L189.3 152.6L189.5 144.9L189.8 137.2L190.0 129.6L190.3 122.1L190.5 114.8L190.8 107.7L191.1 100.9L191.3 94.5L191.6 88.4L191.8 82.6L192.1 77.3L192.3 72.5L192.6 68.1L192.9 64.3L193.1 61.0L193.4 58.2L193.6 56.0L193.9 54.4L194.1 53.5L194.4 53.1L194.7 53.3L194.9 54.1L195.2 55.5L195.4 57.5L195.7 60.0L195.9 63.2L196.2 66.8L196.5 71.0L196.7 75.7L197.0 80.8L197.2 86.4L197.5 92.4L197.7 98.7L198.0 105.3L198.3 112.3L198.5 119.4L198.8 126.8L199.0 134.3L199.3 141.9L199.5 149.6L199.8 157.3L200.1 165.0L200.3 172.5L200.6 180.0L200.8 187.2L201.1 194.3L201.3 201.1L201.6 207.6L201.9 213.8L202.1 219.5L202.4 224.9L202.6 229.9L202.9 234.3L203.1 238.3L203.4 241.7L203.7 244.6L203.9 246.9L204.2 248.7L204.4 249.9L204.7 250.5L204.9 250.5L205.2 249.9L205.5 248.7L205.7 246.9L206.0 244.6L206.2 241.7L206.5 238.3L206.7 234.4L207.0 230.0L207.2 225.1L207.5 219.8L207.8 214.1L208.0 208.0L208.3 201.6L208.5 194.9L208.8 188.0L209.0 180.9L209.3 173.6L209.6 166.2L209.8 158.7L210.1 151.2L210.3 143.7L210.6 136.3L210.8 129.0L211.1 121.9L211.4 115.0L211.6 108.3L211.9 101.9L212.1 95.8L212.4 90.1L212.6 84.8L212.9 79.9L213.2 75.4L213.4 71.5L213.7 68.0L213.9 65.1L214.2 62.7L214.4 60.9L214.7 59.7L215.0 59.0L215.2 58.9L215.5 59.4L215.7 60.5L216.0 62.1L216.2 64.3L216.5 67.0L216.8 70.3L217.0 74.1L217.3 78.4L217.5 83.1L217.8 88.3L218.0 93.8L218.3 99.8L218.6 106.0L218.8 112.6L219.1 119.4L219.3 126.4L219.6 133.6L219.8 140.9L220.1 148.2L220.4 155.7L220.6 163.1L220.9 170.4L221.1 177.7L221.4 184.8L221.6 191.7L221.9 198.4L222.2 204.8L222.4 210.9L222.7 216.7L222.9 222.1L223.2 227.1L223.4 231.6L223.7 235.7L224.0 239.3L224.2 242.3L224.5 244.9L224.7 246.9L225.0 248.3L225.2 249.2L225.5 249.5L225.8 249.3L226.0 248.4L226.3 247.0L226.5 245.1L226.8 242.6L227.0 239.6L227.3 236.1L227.5 232.1L227.8 227.6L228.1 222.8L228.3 217.5L228.6 211.8L228.8 205.8L229.1 199.5L229.3 193.0L229.6 186.2L229.9 179.3L230.1 172.2L230.4 165.1L230.6 157.9L230.9 150.7L231.1 143.5L231.4 136.4L231.7 129.5L231.9 122.7L232.2 116.1L232.4 109.8L232.7 103.8L232.9 98.1L233.2 92.7L233.5 87.8L233.7 83.2L234.0 79.2L234.2 75.6L234.5 72.4L234.7 69.9L235.0 67.8L235.3 66.3L235.5 65.3L235.8 64.9L236.0 65.0L236.3 65.7L236.5 67.0L236.8 68.8L237.1 71.1L237.3 74.0L237.6 77.3L237.8 81.2L238.1 85.5L238.3 90.2L238.6 95.3L238.9 100.8L239.1 106.6L239.4 112.8L239.6 119.2L239.9 125.8L240.1 132.6L240.4 139.5L240.7 146.6L240.9 153.7L241.2 160.8L241.4 167.9L241.7 175.0L241.9 181.9L242.2 188.6L242.5 195.2L242.7 201.6L243.0 207.6L243.2 213.4L243.5 218.8L243.7 223.8L244.0 228.5L244.2 232.7L244.5 236.4L244.8 239.7L245.0 242.4L245.3 244.7L245.5 246.4L245.8 247.6L246.0 248.2L246.3 248.3L246.6 247.9L246.8 246.9L247.1 245.4L247.3 243.3L247.6 240.7L247.8 237.7L248.1 234.1L248.4 230.1L248.6 225.7L248.9 220.9L249.1 215.7L249.4 210.1L249.6 204.3L249.9 198.1L250.2 191.8L250.4 185.2L250.7 178.5L250.9 171.7L251.2 164.8L251.4 157.9L251.7 151.0L252.0 144.1L252.2 137.3L252.5 130.7L252.7 124.3L253.0 118.0L253.2 112.1L253.5 106.4L253.8 101.0L254.0 96.0L254.3 91.4L254.5 87.2L254.8 83.4L255.0 80.1L255.3 77.3L255.6 74.9L255.8 73.1L256.1 71.8L256.3 71.1L256.6 70.9L256.8 71.2L257.1 72.0L257.4 73.4L257.6 75.3L257.9 77.7L258.1 80.5L258.4 83.9L258.6 87.7L258.9 92.0L259.2 96.6L259.4 101.7L259.7 107.0L259.9 112.7L260.2 118.7L260.4 124.9L260.7 131.3L261.0 137.9L261.2 144.6L261.5 151.4L261.7 158.2L262.0 165.0L262.2 171.8L262.5 178.5L262.8 185.1L263.0 191.6L263.3 197.8L263.5 203.8L263.8 209.6L264.0 215.0L264.3 220.1L264.5 224.8L264.8 229.2L265.1 233.1L265.3 236.5L265.6 239.5L265.8 242.1L266.1 244.1L266.3 245.6L266.6 246.6L266.9 247.1L267.1 247.0L267.4 246.5L267.6 245.4L267.9 243.8L268.1 241.7L268.4 239.1L268.7 236.0L268.9 232.5L269.2 228.6L269.4 224.2L269.7 219.5L269.9 214.4L270.2 209.0L270.5 203.3L270.7 197.4L271.0 191.2L271.2 184.9L271.5 178.4L271.7 171.9L272.0 165.3L272.3 158.6L272.5 152.0L272.8 145.4L273.0 139.0L273.3 132.7L273.5 126.5L273.8 120.6L274.1 114.9L274.3 109.5L274.6 104.5L274.8 99.7L275.1 95.4L275.3 91.4L275.6 87.9L275.9 84.8L276.1 82.2L276.4 80.1L276.6 78.5L276.9 77.3L277.1 76.7L277.4 76.6L277.7 77.0L277.9 77.9L278.2 79.3L278.4 81.2L278.7 83.6L278.9 86.5L279.2 89.8L279.5 93.6L279.7 97.7L280.0 102.2L280.2 107.1L280.5 112.4L280.7 117.9L281.0 123.6L281.2 129.6L281.5 135.8L281.8 142.1L282.0 148.6L282.3 155.1L282.5 161.6L282.8 168.2L283.0 174.7L283.3 181.1L283.6 187.4L283.8 193.6L284.1 199.5L284.3 205.3L284.6 210.7L284.8 215.9L285.1 220.7L285.4 225.2L285.6 229.3L285.9 232.9L286.1 236.2L286.4 239.0L286.6 241.3L286.9 243.2L287.2 244.6L287.4 245.5L287.7 245.8L287.9 245.7L288.2 245.1L288.4 244.0L288.7 242.4L289.0 240.3L289.2 237.7L289.5 234.7L289.7 231.3L290.0 227.4L290.2 223.2L290.5 218.6L290.8 213.7L291.0 208.5L291.3 203.0L291.5 197.3L291.8 191.3L292.0 185.2L292.3 179.0L292.6 172.7L292.8 166.4L293.1 160.0L293.3 153.6L293.6 147.3L293.8 141.1L294.1 135.1L294.4 129.2L294.6 123.6L294.9 118.1L295.1 113.0L295.4 108.2L295.6 103.7L295.9 99.5L296.2 95.8L296.4 92.4L296.7 89.5L296.9 87.1L297.2 85.1L297.4 83.5L297.7 82.5L298.0 81.9L298.2 81.9L298.5 82.3L298.7 83.2L299.0 84.6L299.2 86.5L299.5 88.8L299.8 91.6L300.0 94.8L300.3 98.5L300.5 102.5L300.8 106.9L301.0 111.6L301.3 116.6L301.5 121.9L301.8 127.5L302.1 133.2L302.3 139.2L302.6 145.3L302.8 151.5L303.1 157.7L303.3 164.0L303.6 170.3L303.9 176.6L304.1 182.7L304.4 188.8L304.6 194.7L304.9 200.4L305.1 205.9L305.4 211.1L305.7 216.0L305.9 220.7L306.2 224.9L306.4 228.8L306.7 232.4L306.9 235.5L307.2 238.1L307.5 240.4L307.7 242.1L308.0 243.4L308.2 244.3L308.5 244.6L308.7 244.5L309.0 243.9L309.3 242.8L309.5 241.2L309.8 239.2L310.0 236.7L310.3 233.8L310.5 230.5L310.8 226.8L311.1 222.7L311.3 218.3L311.6 213.5L311.8 208.5L312.1 203.2L312.3 197.7L312.6 192.0L312.9 186.1L313.1 180.1L313.4 174.1L313.6 167.9L313.9 161.8L314.1 155.7L314.4 149.6L314.7 143.7L314.9 137.8L315.2 132.2L315.4 126.7L315.7 121.5L315.9 116.5L316.2 111.9L316.5 107.5L316.7 103.5L317.0 99.9L317.2 96.7L317.5 93.9L317.7 91.5L318.0 89.6L318.2 88.1L318.5 87.1L318.8 86.5L319.0 86.4L319.3 86.8L319.5 87.7L319.8 89.0L320.0 90.8L320.3 93.0L320.6 95.7L320.8 98.8L321.1 102.3L321.3 106.1L321.6 110.3L321.8 114.9L322.1 119.7L322.4 124.8L322.6 130.1L322.9 135.7L323.1 141.4L323.4 147.3L323.6 153.2L323.9 159.3L324.2 165.4L324.4 171.4L324.7 177.4L324.9 183.4L325.2 189.2L325.4 194.9L325.7 200.5L326.0 205.8L326.2 210.8L326.5 215.6L326.7 220.1L327.0 224.2L327.2 228.0L327.5 231.5L327.8 234.5L328.0 237.1L328.3 239.3L328.5 241.0L328.8 242.3L329.0 243.1L329.3 243.5L329.6 243.4L329.8 242.9L330.1 241.8L330.3 240.4L330.6 238.4L330.8 236.1L331.1 233.3L331.4 230.2L331.6 226.6L331.9 222.7L332.1 218.4L332.4 213.9L332.6 209.0L332.9 203.9L333.2 198.6L333.4 193.1L333.7 187.5L333.9 181.7L334.2 175.8L334.4 169.9L334.7 163.9L335.0 158.0L335.2 152.1L335.5 146.3L335.7 140.6L336.0 135.1L336.2 129.8L336.5 124.7L336.8 119.9L337.0 115.3L337.3 111.1L337.5 107.2L337.8 103.6L338.0 100.4L338.3 97.6L338.5 95.3L338.8 93.3L339.1 91.8L339.3 90.8L339.6 90.2L339.8 90.0L340.1 90.3L340.3 91.1L340.6 92.3L340.9 94.0L341.1 96.1L341.4 98.6L341.6 101.5L341.9 104.9L342.1 108.5L342.4 112.6L342.7 116.9L342.9 121.6L343.2 126.5L343.4 131.6L343.7 137.0L343.9 142.5L344.2 148.2L344.5 153.9L344.7 159.8L345.0 165.7L345.2 171.6L345.5 177.4L345.7 183.2L346.0 188.9L346.3 194.5L346.5 199.9L346.8 205.1L347.0 210.0L347.3 214.7L347.5 219.1L347.8 223.2L348.1 227.0L348.3 230.4L348.6 233.4L348.8 236.0L349.1 238.2L349.3 240.0L349.6 241.3L349.9 242.2L350.1 242.6L350.4 242.6L350.6 242.2L350.9 241.2L351.1 239.9L351.4 238.1L351.7 235.9L351.9 233.3L352.2 230.2L352.4 226.8L352.7 223.1L352.9 219.0L353.2 214.6L353.5 210.0L353.7 205.0L354.0 199.9L354.2 194.5L354.5 189.0L354.7 183.4L355.0 177.7L355.2 171.9L355.5 166.1L355.8 160.3L356.0 154.5L356.3 148.9L356.5 143.3L356.8 137.9L357.0 132.6L357.3 127.6L357.6 122.8L357.8 118.3L358.1 114.1L358.3 110.2L358.6 106.6L358.8 103.4L359.1 100.6L359.4 98.2L359.6 96.2L359.9 94.6L360.1 93.5L360.4 92.8L360.6 92.5L360.9 92.7L361.2 93.4L361.4 94.4L361.7 96.0L361.9 97.9L362.2 100.3L362.4 103.0L362.7 106.2L363.0 109.7L363.2 113.6L363.5 117.7L363.7 122.2L364.0 127.0L364.2 131.9L364.5 137.1L364.8 142.5L365.0 148.0L365.3 153.7L365.5 159.4L365.8 165.1L366.0 170.9L366.3 176.7L366.6 182.4L366.8 188.0L367.1 193.5L367.3 198.8L367.6 203.9L367.8 208.9L368.1 213.5L368.4 217.9L368.6 222.0L368.9 225.8L369.1 229.2L369.4 232.3L369.6 234.9L369.9 237.2L370.2 239.1L370.4 240.5L370.7 241.5L370.9 242.0L371.2 242.1L371.4 241.8L371.7 241.0L372.0 239.8L372.2 238.1L372.5 236.1L372.7 233.6L373.0 230.7L373.2 227.5L373.5 223.9L373.8 219.9L374.0 215.7L374.3 211.2L374.5 206.4L374.8 201.3L375.0 196.1L375.3 190.7L375.5 185.2L375.8 179.6L376.1 173.9L376.3 168.2L376.6 162.4L376.8 156.7L377.1 151.1L377.3 145.6L377.6 140.2L377.9 135.0L378.1 129.9L378.4 125.1L378.6 120.6L378.9 116.3L379.1 112.3L379.4 108.7L379.7 105.4L379.9 102.5L380.2 100.0L380.4 97.9L380.7 96.2L380.9 95.0L381.2 94.2L381.5 93.8L381.7 93.8L382.0 94.3L382.2 95.3L382.5 96.6L382.7 98.4L383.0 100.7L383.3 103.3L383.5 106.3L383.8 109.6L384.0 113.3L384.3 117.4L384.5 121.7L384.8 126.3L385.1 131.2L385.3 136.3L385.6 141.5L385.8 147.0L386.1 152.5L386.3 158.2L386.6 163.9L386.9 169.6L387.1 175.3L387.4 181.0L387.6 186.6L387.9 192.0L388.1 197.4L388.4 202.5L388.7 207.5L388.9 212.2L389.2 216.6L389.4 220.8L389.7 224.7L389.9 228.2L390.2 231.3L390.5 234.1L390.7 236.4L391.0 238.4L391.2 240.0L391.5 241.1L391.7 241.7L392.0 242.0L392.2 241.8L392.5 241.1L392.8 240.0L393.0 238.5L393.3 236.6L393.5 234.2L393.8 231.5L394.0 228.4L394.3 224.9L394.6 221.1L394.8 216.9L395.1 212.5L395.3 207.8L395.6 202.8L395.8 197.7L396.1 192.4L396.4 186.9L396.6 181.3L396.9 175.6L397.1 169.9L397.4 164.2L397.6 158.5L397.9 152.8L398.2 147.3L398.4 141.8L398.7 136.6L398.9 131.5L399.2 126.6L399.4 121.9L399.7 117.6L400.0 113.5L400.2 109.8L400.5 106.4L400.7 103.4L401.0 100.7L401.2 98.5L401.5 96.6L401.8 95.2L402.0 94.3L402.3 93.7L402.5 93.7L402.8 94.0L403.0 94.8L403.3 96.0L403.6 97.7L403.8 99.8L404.1 102.3L404.3 105.1L404.6 108.4L404.8 112.0L405.1 115.9L405.4 120.2L405.6 124.7L405.9 129.5L406.1 134.6L406.4 139.8L406.6 145.2L406.9 150.7L407.2 156.3L407.4 162.0L407.7 167.8L407.9 173.5L408.2 179.2L408.4 184.8L408.7 190.4L409.0 195.8L409.2 201.0L409.5 206.1L409.7 210.9L410.0 215.4L410.2 219.7L410.5 223.7L410.8 227.3L411.0 230.6L411.3 233.5L411.5 236.0L411.8 238.1L412.0 239.8L412.3 241.0L412.5 241.8L412.8 242.2L413.1 242.1L413.3 241.6L413.6 240.6L413.8 239.2L414.1 237.4L414.3 235.1L414.6 232.5L414.9 229.5L415.1 226.0L415.4 222.3L415.6 218.2L415.9 213.8L416.1 209.1L416.4 204.2L416.7 199.1L416.9 193.7L417.2 188.2L417.4 182.6L417.7 176.9L417.9 171.2L418.2 165.4L418.5 159.6L418.7 153.8L419.0 148.2L419.2 142.6L419.5 137.2L419.7 132.0L420.0 127.0"/><g transform="translate(287 15)"><path class="exact" d="M0 0h15"/><text x="19" dy="0.35em">exact</text></g><g transform="translate(351 15)"><path class="pathtube" d="M4 -3.5h7v7h-7z"/><text x="19" dy="0.35em">PathTube</text></g></svg></div></div>
+<figcaption>(a) Probability of each flavour against the distance <math><mrow><mi>L</mi></mrow></math> divided by the energy <span class="kept"><math><mrow><mi>E</mi></mrow></math>,</span> for the flavour at the start. (b) Probability of finding the flavour of the start, on distances at which the slow oscillation between the two lighter masses becomes visible. The estimated errors are at most 0.0002.</figcaption></figure>
+<section><h2 id="model">Model</h2>
+<p>The state with the mass <math><mrow><msub><mi>m</mi><mi>j</mi></msub></mrow></math> gets the phase <math><mrow><msubsup><mi>m</mi><mi>j</mi><mn>2</mn></msubsup><mi>L</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn><mi>E</mi></mrow></math> on the distance <math><mrow><mi>L</mi></mrow></math> at the energy <span class="kept"><math><mrow><mi>E</mi></mrow></math>.</span> In the basis of the flavours the Hamiltonian is a complex matrix with the mixing matrix <span class="kept"><math><mrow><mi>U</mi></mrow></math>,</span> and <math><mrow><mi>L</mi><mo lspace="0" rspace="0">/</mo><mi>E</mi></mrow></math> takes the place of the time:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><msub><mi>H</mi><mrow><mi>α</mi><mi>β</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>U</mi><mrow><mi>α</mi><mi>j</mi></mrow></msub><mfrac><mrow><msubsup><mi>m</mi><mi>j</mi><mn>2</mn></msubsup></mrow><mrow><mn>2</mn></mrow></mfrac><msubsup><mi>U</mi><mrow><mi>β</mi><mi>j</mi></mrow><mo>*</mo></msubsup></mrow></math></div>
+<p>Each flavour becomes one qubit, <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>1</mn><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow></math> if the neutrino has it. The matrix element between two flavours is a hop <math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>X</mi><mi>X</mi><mo>+</mo><mi>Y</mi><mi>Y</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math> for its real part and <math><mrow><mo stretchy="false" lspace="0" rspace="0">(</mo><mi>Y</mi><mi>X</mi><mo>−</mo><mi>X</mi><mi>Y</mi><mo stretchy="false" lspace="0" rspace="0">)</mo><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math> for its imaginary part.</p>
+<p>The angles and mass differences in the program are rounded values of the global fit NuFIT 6.0 (arXiv:2410.05380) for the normal order of the masses. With <math><mrow><mi>L</mi></mrow></math> in kilometres, <math><mrow><mi>E</mi></mrow></math> in GeV and <math><mrow><msub><mi>m</mi><mi>j</mi></msub></mrow></math> in electronvolts, the phase is <span class="kept"><math><mrow><mn>2.534</mn><mspace width="0.17em"/><msubsup><mi>m</mi><mi>j</mi><mn>2</mn></msubsup><mi>L</mi><mo lspace="0" rspace="0">/</mo><mi>E</mi></mrow></math>.</span></p></section>
+<section><h2 id="observable">Observable</h2>
+<p>The measured value is the probability of finding the flavour <math><mrow><mi>β</mi></mrow></math> after the distance <span class="kept"><math><mrow><mi>L</mi></mrow></math>,</span> if the neutrino started with the flavour <span class="kept"><math><mrow><mi>α</mi></mrow></math>:</span></p>
+<div class="formula" tabindex="0"><math display="block"><mrow><msub><mi>P</mi><mrow><mi>α</mi><mo>→</mo><mi>β</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mo stretchy="false" lspace="0" rspace="0">⟨</mo><msub><mi>Z</mi><mi>β</mi></msub><mo stretchy="false" lspace="0" rspace="0">⟩</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div></section>
+<section class="run"><div class="bar"><h2 id="program">Program</h2><label class="choice">Show <select id="version"><option value="0">as written</option><option value="1">Electron antineutrinos from a reactor</option><option value="2">Neutrinos in matter</option></select></label>
+<a href="neutrino_oscillations.py" download data-version="0">Download</a><button type="button" class="small" id="copy-program">Copy</button></div>
+<pre class="program" data-version="0" tabindex="0" aria-label="Program"><code><span id="L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="L3" data-n="3">
+</span><span id="L4" data-n="4">FLAVOURS = [<i class="s">"electron"</i>, <i class="s">"muon"</i>, <i class="s">"tau"</i>]
+</span><span id="L5" data-n="5">START = <i class="n">1</i>                                                                <i class="c"># a muon neutrino</i>
+</span><span id="L6" data-n="6">ANGLE_12, ANGLE_13, ANGLE_23, CP_PHASE = np.radians([<i class="n">33.7</i>, <i class="n">8.5</i>, <i class="n">48.5</i>, <i class="n">177</i>])
+</span><span id="L7" data-n="7">MASSES_SQUARED = np.array([<i class="n">0</i>, <i class="n">7.49e-5</i>, <i class="n">2.534e-3</i>])                        <i class="c"># in eV^2, from the lightest</i>
+</span><span id="L8" data-n="8">
+</span><span id="L9" data-n="9">
+</span><span id="L10" data-n="10"><i class="k">def</i> mixing_matrix():
+</span><span id="L11" data-n="11">    turn = <i class="k">lambda</i> angle: (np.cos(angle), np.sin(angle))
+</span><span id="L12" data-n="12">    (c12, s12), (c13, s13), (c23, s23) = turn(ANGLE_12), turn(ANGLE_13), turn(ANGLE_23)
+</span><span id="L13" data-n="13">    phase = np.exp(<i class="n">1j</i> * CP_PHASE)
+</span><span id="L14" data-n="14">    <i class="k">return</i> (np.array([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, c23, s23], [<i class="n">0</i>, -s23, c23]])
+</span><span id="L15" data-n="15">            @ np.array([[c13, <i class="n">0</i>, s13 / phase], [<i class="n">0</i>, <i class="n">1</i>, <i class="n">0</i>], [-s13 * phase, <i class="n">0</i>, c13]])
+</span><span id="L16" data-n="16">            @ np.array([[c12, s12, <i class="n">0</i>], [-s12, c12, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]]))
+</span><span id="L17" data-n="17">
+</span><span id="L18" data-n="18">
+</span><span id="L19" data-n="19">mixing = mixing_matrix()
+</span><span id="L20" data-n="20">matrix = <i class="n">2.534</i> * mixing @ np.diag(MASSES_SQUARED) @ mixing.conj().T
+</span><span id="L21" data-n="21">
+</span><span id="L22" data-n="22">qubits = pt.Qubits(<i class="n">3</i>)
+</span><span id="L23" data-n="23">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="L24" data-n="24">has_flavour = [(<i class="n">1</i> - z[flavour]) / <i class="n">2</i> <i class="k">for</i> flavour <i class="k">in</i> range(<i class="n">3</i>)]
+</span><span id="L25" data-n="25">hamiltonian = sum(matrix[i, i].real * has_flavour[i] <i class="k">for</i> i <i class="k">in</i> range(<i class="n">3</i>))
+</span><span id="L26" data-n="26"><i class="k">for</i> i, j <i class="k">in</i> ((<i class="n">0</i>, <i class="n">1</i>), (<i class="n">0</i>, <i class="n">2</i>), (<i class="n">1</i>, <i class="n">2</i>)):
+</span><span id="L27" data-n="27">    hamiltonian += matrix[i, j].real / <i class="n">2</i> * (x[i] * x[j] + y[i] * y[j])
+</span><span id="L28" data-n="28">    hamiltonian += matrix[i, j].imag / <i class="n">2</i> * (y[i] * x[j] - x[i] * y[j])
+</span><span id="L29" data-n="29">
+</span><span id="L30" data-n="30">
+</span><span id="L31" data-n="31"><i class="k">def</i> probabilities(distance_over_energy):
+</span><span id="L32" data-n="32">    <i class="s">"""Of the three flavours, at a distance in km divided by the energy in GeV."""</i>
+</span><span id="L33" data-n="33">    start = qubits.computational_basis_state([int(flavour == START) <i class="k">for</i> flavour <i class="k">in</i> range(<i class="n">3</i>)])
+</span><span id="L34" data-n="34">    evolution = pt.time_evolution(hamiltonian, distance_over_energy)
+</span><span id="L35" data-n="35">    <i class="k">return</i> [pt.expectation(has_flavour[flavour], start, evolution).compute(target_error=<i class="n">1e-4</i>).value
+</span><span id="L36" data-n="36">            <i class="k">for</i> flavour <i class="k">in</i> range(<i class="n">3</i>)]
+</span><span id="L37" data-n="37">
+</span><span id="L38" data-n="38">
+</span><span id="L39" data-n="39"><i class="k">def</i> exact(distance_over_energy):
+</span><span id="L40" data-n="40">    phases = np.exp(-<i class="n">2.534j</i> * MASSES_SQUARED * distance_over_energy)
+</span><span id="L41" data-n="41">    <i class="k">return</i> abs(mixing @ (phases * mixing[START].conj())) ** <i class="n">2</i>
+</span><span id="L42" data-n="42">
+</span><span id="L43" data-n="43">
+</span><span id="L44" data-n="44"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="L45" data-n="45">    print(<i class="s">f"</i><i class="s">start: </i>{FLAVOURS[START]}<i class="s"> neutrino</i><i class="s">"</i>)
+</span><span id="L46" data-n="46">    print(<i class="s">"L/E (km/GeV)   electron   muon    tau        exact"</i>)
+</span><span id="L47" data-n="47">    <i class="k">for</i> ratio <i class="k">in</i> (<i class="n">0</i>, <i class="n">100</i>, <i class="n">250</i>, <i class="n">500</i>, <i class="n">1000</i>, <i class="n">15000</i>):
+</span><span id="L48" data-n="48">        print(<i class="s">f"</i>{ratio:<i class="s">6d</i>}<i class="s">         </i><i class="s">"</i> + <i class="s">"{:.4f}    {:.4f}  {:.4f}     {:.4f}  {:.4f}  {:.4f}"</i>.format(
+</span><span id="L49" data-n="49">            *np.abs(probabilities(ratio)), *exact(ratio)))
+</span></code></pre>
+<pre class="program" data-version="1" tabindex="0" aria-label="Program with the change: Electron antineutrinos from a reactor" hidden><code><span id="c1L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c1L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c1L3" data-n="3">
+</span><span id="c1L4" data-n="4">FLAVOURS = [<i class="s">"electron"</i>, <i class="s">"muon"</i>, <i class="s">"tau"</i>]
+</span><del>START = <i class="n">1</i>                                                                <i class="c"># a muon neutrino</i>
+</del><ins id="c1L5" data-n="5">START = <i class="n">0</i>                                                                <i class="c"># an electron antineutrino</i>
+</ins><span id="c1L6" data-n="6">ANGLE_12, ANGLE_13, ANGLE_23, CP_PHASE = np.radians([<i class="n">33.7</i>, <i class="n">8.5</i>, <i class="n">48.5</i>, <i class="n">177</i>])
+</span><span id="c1L7" data-n="7">MASSES_SQUARED = np.array([<i class="n">0</i>, <i class="n">7.49e-5</i>, <i class="n">2.534e-3</i>])                        <i class="c"># in eV^2, from the lightest</i>
+</span><span id="c1L8" data-n="8">
+</span><span id="c1L9" data-n="9">
+</span><span id="c1L10" data-n="10"><i class="k">def</i> mixing_matrix():
+</span><span id="c1L11" data-n="11">    turn = <i class="k">lambda</i> angle: (np.cos(angle), np.sin(angle))
+</span><span id="c1L12" data-n="12">    (c12, s12), (c13, s13), (c23, s23) = turn(ANGLE_12), turn(ANGLE_13), turn(ANGLE_23)
+</span><del>    phase = np.exp(<i class="n">1j</i> * CP_PHASE)
+</del><ins id="c1L13" data-n="13">    phase = np.exp(-<i class="n">1j</i> * CP_PHASE)
+</ins><span id="c1L14" data-n="14">    <i class="k">return</i> (np.array([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, c23, s23], [<i class="n">0</i>, -s23, c23]])
+</span><span id="c1L15" data-n="15">            @ np.array([[c13, <i class="n">0</i>, s13 / phase], [<i class="n">0</i>, <i class="n">1</i>, <i class="n">0</i>], [-s13 * phase, <i class="n">0</i>, c13]])
+</span><span id="c1L16" data-n="16">            @ np.array([[c12, s12, <i class="n">0</i>], [-s12, c12, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]]))
+</span><span id="c1L17" data-n="17">
+</span><span id="c1L18" data-n="18">
+</span><span id="c1L19" data-n="19">mixing = mixing_matrix()
+</span><span id="c1L20" data-n="20">matrix = <i class="n">2.534</i> * mixing @ np.diag(MASSES_SQUARED) @ mixing.conj().T
+</span><span id="c1L21" data-n="21">
+</span><span id="c1L22" data-n="22">qubits = pt.Qubits(<i class="n">3</i>)
+</span><span id="c1L23" data-n="23">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c1L24" data-n="24">has_flavour = [(<i class="n">1</i> - z[flavour]) / <i class="n">2</i> <i class="k">for</i> flavour <i class="k">in</i> range(<i class="n">3</i>)]
+</span><span id="c1L25" data-n="25">hamiltonian = sum(matrix[i, i].real * has_flavour[i] <i class="k">for</i> i <i class="k">in</i> range(<i class="n">3</i>))
+</span><span id="c1L26" data-n="26"><i class="k">for</i> i, j <i class="k">in</i> ((<i class="n">0</i>, <i class="n">1</i>), (<i class="n">0</i>, <i class="n">2</i>), (<i class="n">1</i>, <i class="n">2</i>)):
+</span><span id="c1L27" data-n="27">    hamiltonian += matrix[i, j].real / <i class="n">2</i> * (x[i] * x[j] + y[i] * y[j])
+</span><span id="c1L28" data-n="28">    hamiltonian += matrix[i, j].imag / <i class="n">2</i> * (y[i] * x[j] - x[i] * y[j])
+</span><span id="c1L29" data-n="29">
+</span><span id="c1L30" data-n="30">
+</span><span id="c1L31" data-n="31"><i class="k">def</i> probabilities(distance_over_energy):
+</span><span id="c1L32" data-n="32">    <i class="s">"""Of the three flavours, at a distance in km divided by the energy in GeV."""</i>
+</span><span id="c1L33" data-n="33">    start = qubits.computational_basis_state([int(flavour == START) <i class="k">for</i> flavour <i class="k">in</i> range(<i class="n">3</i>)])
+</span><span id="c1L34" data-n="34">    evolution = pt.time_evolution(hamiltonian, distance_over_energy)
+</span><span id="c1L35" data-n="35">    <i class="k">return</i> [pt.expectation(has_flavour[flavour], start, evolution).compute(target_error=<i class="n">1e-4</i>).value
+</span><span id="c1L36" data-n="36">            <i class="k">for</i> flavour <i class="k">in</i> range(<i class="n">3</i>)]
+</span><span id="c1L37" data-n="37">
+</span><span id="c1L38" data-n="38">
+</span><span id="c1L39" data-n="39"><i class="k">def</i> exact(distance_over_energy):
+</span><span id="c1L40" data-n="40">    phases = np.exp(-<i class="n">2.534j</i> * MASSES_SQUARED * distance_over_energy)
+</span><span id="c1L41" data-n="41">    <i class="k">return</i> abs(mixing @ (phases * mixing[START].conj())) ** <i class="n">2</i>
+</span><span id="c1L42" data-n="42">
+</span><span id="c1L43" data-n="43">
+</span><span id="c1L44" data-n="44"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c1L45" data-n="45">    print(<i class="s">f"</i><i class="s">start: </i>{FLAVOURS[START]}<i class="s"> neutrino</i><i class="s">"</i>)
+</span><span id="c1L46" data-n="46">    print(<i class="s">"L/E (km/GeV)   electron   muon    tau        exact"</i>)
+</span><span id="c1L47" data-n="47">    <i class="k">for</i> ratio <i class="k">in</i> (<i class="n">0</i>, <i class="n">100</i>, <i class="n">250</i>, <i class="n">500</i>, <i class="n">1000</i>, <i class="n">15000</i>):
+</span><span id="c1L48" data-n="48">        print(<i class="s">f"</i>{ratio:<i class="s">6d</i>}<i class="s">         </i><i class="s">"</i> + <i class="s">"{:.4f}    {:.4f}  {:.4f}     {:.4f}  {:.4f}  {:.4f}"</i>.format(
+</span><span id="c1L49" data-n="49">            *np.abs(probabilities(ratio)), *exact(ratio)))
+</span></code></pre>
+<pre class="program" data-version="2" tabindex="0" aria-label="Program with the change: Neutrinos in matter" hidden><code><span id="c2L1" data-n="1"><i class="k">import</i> numpy <i class="k">as</i> np
+</span><span id="c2L2" data-n="2"><i class="k">import</i> pathtube <i class="k">as</i> pt
+</span><span id="c2L3" data-n="3">
+</span><span id="c2L4" data-n="4">FLAVOURS = [<i class="s">"electron"</i>, <i class="s">"muon"</i>, <i class="s">"tau"</i>]
+</span><span id="c2L5" data-n="5">START = <i class="n">1</i>                                                                <i class="c"># a muon neutrino</i>
+</span><span id="c2L6" data-n="6">ANGLE_12, ANGLE_13, ANGLE_23, CP_PHASE = np.radians([<i class="n">33.7</i>, <i class="n">8.5</i>, <i class="n">48.5</i>, <i class="n">177</i>])
+</span><span id="c2L7" data-n="7">MASSES_SQUARED = np.array([<i class="n">0</i>, <i class="n">7.49e-5</i>, <i class="n">2.534e-3</i>])                        <i class="c"># in eV^2, from the lightest</i>
+</span><span id="c2L8" data-n="8">
+</span><span id="c2L9" data-n="9">
+</span><span id="c2L10" data-n="10"><i class="k">def</i> mixing_matrix():
+</span><span id="c2L11" data-n="11">    turn = <i class="k">lambda</i> angle: (np.cos(angle), np.sin(angle))
+</span><span id="c2L12" data-n="12">    (c12, s12), (c13, s13), (c23, s23) = turn(ANGLE_12), turn(ANGLE_13), turn(ANGLE_23)
+</span><span id="c2L13" data-n="13">    phase = np.exp(<i class="n">1j</i> * CP_PHASE)
+</span><span id="c2L14" data-n="14">    <i class="k">return</i> (np.array([[<i class="n">1</i>, <i class="n">0</i>, <i class="n">0</i>], [<i class="n">0</i>, c23, s23], [<i class="n">0</i>, -s23, c23]])
+</span><span id="c2L15" data-n="15">            @ np.array([[c13, <i class="n">0</i>, s13 / phase], [<i class="n">0</i>, <i class="n">1</i>, <i class="n">0</i>], [-s13 * phase, <i class="n">0</i>, c13]])
+</span><span id="c2L16" data-n="16">            @ np.array([[c12, s12, <i class="n">0</i>], [-s12, c12, <i class="n">0</i>], [<i class="n">0</i>, <i class="n">0</i>, <i class="n">1</i>]]))
+</span><span id="c2L17" data-n="17">
+</span><span id="c2L18" data-n="18">
+</span><span id="c2L19" data-n="19">mixing = mixing_matrix()
+</span><del>matrix = <i class="n">2.534</i> * mixing @ np.diag(MASSES_SQUARED) @ mixing.conj().T
+</del><ins id="c2L20" data-n="20">matrix = <i class="n">2.534</i> * mixing @ np.diag(MASSES_SQUARED) @ mixing.conj().T
+</ins><ins id="c2L21" data-n="21">matrix[<i class="n">0</i>, <i class="n">0</i>] += <i class="n">2.534</i> * <i class="n">1.52e-4</i> * <i class="n">0.5</i> * <i class="n">2.8</i> * <i class="n">3</i>                          <i class="c"># electrons, density, energy</i>
+</ins><span id="c2L22" data-n="22">
+</span><span id="c2L23" data-n="23">qubits = pt.Qubits(<i class="n">3</i>)
+</span><span id="c2L24" data-n="24">x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+</span><span id="c2L25" data-n="25">has_flavour = [(<i class="n">1</i> - z[flavour]) / <i class="n">2</i> <i class="k">for</i> flavour <i class="k">in</i> range(<i class="n">3</i>)]
+</span><span id="c2L26" data-n="26">hamiltonian = sum(matrix[i, i].real * has_flavour[i] <i class="k">for</i> i <i class="k">in</i> range(<i class="n">3</i>))
+</span><span id="c2L27" data-n="27"><i class="k">for</i> i, j <i class="k">in</i> ((<i class="n">0</i>, <i class="n">1</i>), (<i class="n">0</i>, <i class="n">2</i>), (<i class="n">1</i>, <i class="n">2</i>)):
+</span><span id="c2L28" data-n="28">    hamiltonian += matrix[i, j].real / <i class="n">2</i> * (x[i] * x[j] + y[i] * y[j])
+</span><span id="c2L29" data-n="29">    hamiltonian += matrix[i, j].imag / <i class="n">2</i> * (y[i] * x[j] - x[i] * y[j])
+</span><span id="c2L30" data-n="30">
+</span><span id="c2L31" data-n="31">
+</span><span id="c2L32" data-n="32"><i class="k">def</i> probabilities(distance_over_energy):
+</span><span id="c2L33" data-n="33">    <i class="s">"""Of the three flavours, at a distance in km divided by the energy in GeV."""</i>
+</span><span id="c2L34" data-n="34">    start = qubits.computational_basis_state([int(flavour == START) <i class="k">for</i> flavour <i class="k">in</i> range(<i class="n">3</i>)])
+</span><span id="c2L35" data-n="35">    evolution = pt.time_evolution(hamiltonian, distance_over_energy)
+</span><span id="c2L36" data-n="36">    <i class="k">return</i> [pt.expectation(has_flavour[flavour], start, evolution).compute(target_error=<i class="n">1e-4</i>).value
+</span><span id="c2L37" data-n="37">            <i class="k">for</i> flavour <i class="k">in</i> range(<i class="n">3</i>)]
+</span><span id="c2L38" data-n="38">
+</span><span id="c2L39" data-n="39">
+</span><span id="c2L40" data-n="40"><i class="k">def</i> exact(distance_over_energy):
+</span><del>    phases = np.exp(-<i class="n">2.534j</i> * MASSES_SQUARED * distance_over_energy)
+</del><del>    <i class="k">return</i> abs(mixing @ (phases * mixing[START].conj())) ** <i class="n">2</i>
+</del><ins id="c2L41" data-n="41">    levels, states = np.linalg.eigh(matrix)
+</ins><ins id="c2L42" data-n="42">    phases = np.exp(-<i class="n">1j</i> * levels * distance_over_energy)
+</ins><ins id="c2L43" data-n="43">    <i class="k">return</i> abs(states @ (phases * states[START].conj())) ** <i class="n">2</i>
+</ins><span id="c2L44" data-n="44">
+</span><span id="c2L45" data-n="45">
+</span><span id="c2L46" data-n="46"><i class="k">if</i> __name__ == <i class="s">"__main__"</i>:
+</span><span id="c2L47" data-n="47">    print(<i class="s">f"</i><i class="s">start: </i>{FLAVOURS[START]}<i class="s"> neutrino</i><i class="s">"</i>)
+</span><span id="c2L48" data-n="48">    print(<i class="s">"L/E (km/GeV)   electron   muon    tau        exact"</i>)
+</span><span id="c2L49" data-n="49">    <i class="k">for</i> ratio <i class="k">in</i> (<i class="n">0</i>, <i class="n">100</i>, <i class="n">250</i>, <i class="n">500</i>, <i class="n">1000</i>, <i class="n">15000</i>):
+</span><span id="c2L50" data-n="50">        print(<i class="s">f"</i>{ratio:<i class="s">6d</i>}<i class="s">         </i><i class="s">"</i> + <i class="s">"{:.4f}    {:.4f}  {:.4f}     {:.4f}  {:.4f}  {:.4f}"</i>.format(
+</span><span id="c2L51" data-n="51">            *np.abs(probabilities(ratio)), *exact(ratio)))
+</span></code></pre>
+
+<div class="bar"><h2 id="output">Output</h2><span data-version="0">1 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="1" hidden>1 s on a CPU. Underlined numbers link to the line that computes them.</span><span data-version="2" hidden>1 s on a CPU. Underlined numbers link to the line that computes them.</span></div>
+<pre class="output" data-version="0" tabindex="0">start: muon neutrino
+L/E (km/GeV)   electron   muon    tau        exact
+     0         0.0000    1.0000  0.0000     0.0000  1.0000  0.0000
+   100         0.0040    0.9060  0.0901     0.0040  0.9060  0.0901
+   250         0.0213    0.5072  0.4715     0.0213  0.5071  0.4715
+   500         0.0481    0.0096  0.9424     0.0481  0.0096  0.9424
+  1000         0.0024    0.9977  0.0000     0.0024  0.9976  0.0000
+ 15000         0.2507    0.6467  0.1025     0.2507  0.6467  0.1025</pre><pre class="output" data-version="1" tabindex="0" hidden>start: electron neutrino
+L/E (km/GeV)   electron   muon    tau        exact
+     0         1.0000    0.0000  0.0000     1.0000  0.0000  0.0000
+   100         0.9916    0.0040  0.0045     0.9916  0.0040  0.0045
+   250         0.9560    0.0213  0.0227     0.9560  0.0213  0.0227
+   500         0.9128    0.0481  0.0392     0.9128  0.0481  0.0392
+  1000         0.9924    0.0024  0.0052     0.9924  0.0024  0.0053
+ 15000         0.1546    0.2507  0.5946     0.1546  0.2507  0.5947</pre><pre class="output" data-version="2" tabindex="0" hidden>start: muon neutrino
+L/E (km/GeV)   electron   muon    tau        exact
+     0         0.0000    1.0000  0.0000     0.0000  1.0000  0.0000
+   100         0.0040    0.9060  0.0900     0.0040  0.9060  0.0900
+   250         0.0235    0.5073  0.4692     0.0235  0.5073  0.4692
+   500         0.0726    0.0076  0.9199     0.0726  0.0075  0.9199
+  1000         0.0585    0.9394  0.0021     0.0585  0.9394  0.0021
+ 15000         0.1241    0.7077  0.1682     0.1241  0.7077  0.1682</pre></section>
+<section><h2 id="check">Why the result is right</h2>
+<p>The exact columns are the formula for the oscillation of three flavours:</p>
+<div class="formula" tabindex="0"><math display="block"><mrow><msub><mi>P</mi><mrow><mi>α</mi><mo>→</mo><mi>β</mi></mrow></msub><mo>=</mo><msup><mrow><mo stretchy="true">|</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>U</mi><mrow><mi>β</mi><mi>j</mi></mrow></msub><msubsup><mi>U</mi><mrow><mi>α</mi><mi>j</mi></mrow><mo>*</mo></msubsup><mspace width="0.17em"/><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>i</mi><msubsup><mi>m</mi><mi>j</mi><mn>2</mn></msubsup><mi>L</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn><mi>E</mi></mrow></msup><mo stretchy="true">|</mo></mrow><mn>2</mn></msup></mrow></math></div>
+<p>The formula shares the mixing matrix with the program. It works with the three masses, for which the evolution is a phase, and the program works with the flavours, between which the neutrino hops. The three probabilities add up to 1, because there is always one neutrino.</p></section>
+<section><h2 id="variations">Variations</h2>
+<p>A few changed lines turn the program above into one for a related question. Gray lines are from the program above, and the blue lines replace them.
+Every variation was run, and its output is shown.</p>
+<section class="change"><h3 id="electron-antineutrinos-from-a-reactor">Electron antineutrinos from a reactor</h3>
+<p>For antineutrinos the sign of the phase <math><mrow><mi>δ</mi></mrow></math> is reversed. Starting from the electron flavour, a detector that is a few kilometres away sees only the small dip from <span class="kept"><math><mrow><msub><mi>θ</mi><mrow><mn>13</mn></mrow></msub></mrow></math>.</span> For a reactor energy of 0.004 GeV, the last line is a distance of 60 km.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="5" style="--in: 2">START = <i class="n">1</i>                                                                <i class="c"># a muon neutrino</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="5" style="--in: 2">START = <i class="n">0</i>                                                                <i class="c"># an electron antineutrino</i>
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="13" style="--in: 6">    phase = np.exp(<i class="n">1j</i> * CP_PHASE)
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="13" style="--in: 6">    phase = np.exp(-<i class="n">1j</i> * CP_PHASE)
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>1 s</span><button type="button" class="small" data-show="1">Show in the program</button></div><pre class="output" tabindex="0">start: electron neutrino
+L/E (km/GeV)   electron   muon    tau        exact
+     0         1.0000    0.0000  0.0000     1.0000  0.0000  0.0000
+   100         0.9916    0.0040  0.0045     0.9916  0.0040  0.0045
+   250         0.9560    0.0213  0.0227     0.9560  0.0213  0.0227
+   500         0.9128    0.0481  0.0392     0.9128  0.0481  0.0392
+  1000         0.9924    0.0024  0.0052     0.9924  0.0024  0.0053
+ 15000         0.1546    0.2507  0.5946     0.1546  0.2507  0.5947</pre></section>
+<section class="change"><h3 id="neutrinos-in-matter">Neutrinos in matter</h3>
+<p>In the earth the electron neutrino has an additional energy from the electrons around it, which is proportional to their density. The matrix is no longer diagonal for the three masses, so the exact columns now use its eigenvectors. The program is for a beam of 3 GeV in rock.</p>
+<div class="hunks"><p>In the program</p><p>With the change</p><pre class="old" aria-label="In the program"><code><span data-n="20" style="--in: 2">matrix = <i class="n">2.534</i> * mixing @ np.diag(MASSES_SQUARED) @ mixing.conj().T
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="20" style="--in: 2">matrix = <i class="n">2.534</i> * mixing @ np.diag(MASSES_SQUARED) @ mixing.conj().T
+</span><span data-n="21" style="--in: 2">matrix[<i class="n">0</i>, <i class="n">0</i>] += <i class="n">2.534</i> * <i class="n">1.52e-4</i> * <i class="n">0.5</i> * <i class="n">2.8</i> * <i class="n">3</i>                          <i class="c"># electrons, density, energy</i>
+</span></code></pre><pre class="old" aria-label="In the program"><code><span data-n="40" style="--in: 6">    phases = np.exp(-<i class="n">2.534j</i> * MASSES_SQUARED * distance_over_energy)
+</span><span data-n="41" style="--in: 6">    <i class="k">return</i> abs(mixing @ (phases * mixing[START].conj())) ** <i class="n">2</i>
+</span></code></pre><pre class="new" aria-label="With the change"><code><span data-n="41" style="--in: 6">    levels, states = np.linalg.eigh(matrix)
+</span><span data-n="42" style="--in: 6">    phases = np.exp(-<i class="n">1j</i> * levels * distance_over_energy)
+</span><span data-n="43" style="--in: 6">    <i class="k">return</i> abs(states @ (phases * states[START].conj())) ** <i class="n">2</i>
+</span></code></pre></div>
+<div class="bar"><h4>Output</h4><span>1 s</span><button type="button" class="small" data-show="2">Show in the program</button></div><pre class="output" tabindex="0">start: muon neutrino
+L/E (km/GeV)   electron   muon    tau        exact
+     0         0.0000    1.0000  0.0000     0.0000  1.0000  0.0000
+   100         0.0040    0.9060  0.0900     0.0040  0.9060  0.0900
+   250         0.0235    0.5073  0.4692     0.0235  0.5073  0.4692
+   500         0.0726    0.0076  0.9199     0.0726  0.0075  0.9199
+  1000         0.0585    0.9394  0.0021     0.0585  0.9394  0.0021
+ 15000         0.1241    0.7077  0.1682     0.1241  0.7077  0.1682</pre></section></section>
+<nav class="next" aria-label="Neighbouring examples"><a href="two_spin_exchange.html"><span>Previous</span> Exchange between two spins</a><a href="ghz_states.html"><span>Next</span> Bell and GHZ states</a></nav>
+</div>
+<section id="text" aria-label="This page as text" hidden><div class="bar"><a href="neutrino_oscillations.md">neutrino_oscillations.md</a><button type="button" class="small" data-copies="source">Copy</button></div>
+<pre id="source" tabindex="0"># Neutrino oscillations
+
+A muon neutrino leaves an accelerator and arrives as a tau neutrino at a detector several hundred kilometres away. The three flavours are sums of three states with different masses, whose phases grow at different rates. This program computes the probability of every flavour along the way.
+
+- System: one particle on a lattice
+- Lattice: all pairs
+- Evolution: constant Hamiltonian
+- Observable: single site
+- Size: 3 flavours
+- Compared with: exact formula
+
+## Model
+
+The state with the mass $m_j$ gets the phase $m_j^2 L/2E$ on the distance $L$ at the energy $E$. In the basis of the flavours the Hamiltonian is a complex matrix with the mixing matrix $U$, and $L/E$ takes the place of the time:
+
+$$
+H_{\alpha\beta} = \sum_j U_{\alpha j} \frac{m_j^2}{2} U^*_{\beta j}
+$$
+
+Each flavour becomes one qubit, $|1\rangle$ if the neutrino has it. The matrix element between two flavours is a hop $(XX + YY)/2$ for its real part and $(YX - XY)/2$ for its imaginary part.
+
+The angles and mass differences in the program are rounded values of the global fit NuFIT 6.0 (arXiv:2410.05380) for the normal order of the masses. With $L$ in kilometres, $E$ in GeV and $m_j$ in electronvolts, the phase is $2.534 \, m_j^2 L/E$.
+
+## Observable
+
+The measured value is the probability of finding the flavour $\beta$ after the distance $L$, if the neutrino started with the flavour $\alpha$:
+
+$$
+P_{\alpha \to \beta} = \frac{1 - \langle Z_\beta \rangle}{2}
+$$
+
+## Program
+
+Complete, for `pip install pathtube` (0.1.4).
+
+```python
+import numpy as np
+import pathtube as pt
+
+FLAVOURS = ["electron", "muon", "tau"]
+START = 1                                                                # a muon neutrino
+ANGLE_12, ANGLE_13, ANGLE_23, CP_PHASE = np.radians([33.7, 8.5, 48.5, 177])
+MASSES_SQUARED = np.array([0, 7.49e-5, 2.534e-3])                        # in eV^2, from the lightest
+
+
+def mixing_matrix():
+    turn = lambda angle: (np.cos(angle), np.sin(angle))
+    (c12, s12), (c13, s13), (c23, s23) = turn(ANGLE_12), turn(ANGLE_13), turn(ANGLE_23)
+    phase = np.exp(1j * CP_PHASE)
+    return (np.array([[1, 0, 0], [0, c23, s23], [0, -s23, c23]])
+            @ np.array([[c13, 0, s13 / phase], [0, 1, 0], [-s13 * phase, 0, c13]])
+            @ np.array([[c12, s12, 0], [-s12, c12, 0], [0, 0, 1]]))
+
+
+mixing = mixing_matrix()
+matrix = 2.534 * mixing @ np.diag(MASSES_SQUARED) @ mixing.conj().T
+
+qubits = pt.Qubits(3)
+x, y, z = qubits.pauli_x, qubits.pauli_y, qubits.pauli_z
+has_flavour = [(1 - z[flavour]) / 2 for flavour in range(3)]
+hamiltonian = sum(matrix[i, i].real * has_flavour[i] for i in range(3))
+for i, j in ((0, 1), (0, 2), (1, 2)):
+    hamiltonian += matrix[i, j].real / 2 * (x[i] * x[j] + y[i] * y[j])
+    hamiltonian += matrix[i, j].imag / 2 * (y[i] * x[j] - x[i] * y[j])
+
+
+def probabilities(distance_over_energy):
+    """Of the three flavours, at a distance in km divided by the energy in GeV."""
+    start = qubits.computational_basis_state([int(flavour == START) for flavour in range(3)])
+    evolution = pt.time_evolution(hamiltonian, distance_over_energy)
+    return [pt.expectation(has_flavour[flavour], start, evolution).compute(target_error=1e-4).value
+            for flavour in range(3)]
+
+
+def exact(distance_over_energy):
+    phases = np.exp(-2.534j * MASSES_SQUARED * distance_over_energy)
+    return abs(mixing @ (phases * mixing[START].conj())) ** 2
+
+
+if __name__ == "__main__":
+    print(f"start: {FLAVOURS[START]} neutrino")
+    print("L/E (km/GeV)   electron   muon    tau        exact")
+    for ratio in (0, 100, 250, 500, 1000, 15000):
+        print(f"{ratio:6d}         " + "{:.4f}    {:.4f}  {:.4f}     {:.4f}  {:.4f}  {:.4f}".format(
+            *np.abs(probabilities(ratio)), *exact(ratio)))
+```
+
+## Output
+
+Printed by this program in 1 s on a CPU.
+
+```text
+start: muon neutrino
+L/E (km/GeV)   electron   muon    tau        exact
+     0         0.0000    1.0000  0.0000     0.0000  1.0000  0.0000
+   100         0.0040    0.9060  0.0901     0.0040  0.9060  0.0901
+   250         0.0213    0.5072  0.4715     0.0213  0.5071  0.4715
+   500         0.0481    0.0096  0.9424     0.0481  0.0096  0.9424
+  1000         0.0024    0.9977  0.0000     0.0024  0.9976  0.0000
+ 15000         0.2507    0.6467  0.1025     0.2507  0.6467  0.1025
+```
+
+## Why the result is right
+
+The exact columns are the formula for the oscillation of three flavours:
+
+$$
+P_{\alpha \to \beta} = \left| \sum_j U_{\beta j} U^*_{\alpha j} \, e^{-i m_j^2 L / 2E} \right|^2
+$$
+
+The formula shares the mixing matrix with the program. It works with the three masses, for which the evolution is a phase, and the program works with the flavours, between which the neutrino hops. The three probabilities add up to 1, because there is always one neutrino.
+
+## Variations
+
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
+
+### Electron antineutrinos from a reactor
+
+For antineutrinos the sign of the phase $\delta$ is reversed. Starting from the electron flavour, a detector that is a few kilometres away sees only the small dip from $\theta_{13}$. For a reactor energy of 0.004 GeV, the last line is a distance of 60 km.
+
+```diff
+-START = 1                                                                # a muon neutrino
++START = 0                                                                # an electron antineutrino
+
+-    phase = np.exp(1j * CP_PHASE)
++    phase = np.exp(-1j * CP_PHASE)
+```
+
+Output (1 s):
+
+```text
+start: electron neutrino
+L/E (km/GeV)   electron   muon    tau        exact
+     0         1.0000    0.0000  0.0000     1.0000  0.0000  0.0000
+   100         0.9916    0.0040  0.0045     0.9916  0.0040  0.0045
+   250         0.9560    0.0213  0.0227     0.9560  0.0213  0.0227
+   500         0.9128    0.0481  0.0392     0.9128  0.0481  0.0392
+  1000         0.9924    0.0024  0.0052     0.9924  0.0024  0.0053
+ 15000         0.1546    0.2507  0.5946     0.1546  0.2507  0.5947
+```
+
+### Neutrinos in matter
+
+In the earth the electron neutrino has an additional energy from the electrons around it, which is proportional to their density. The matrix is no longer diagonal for the three masses, so the exact columns now use its eigenvectors. The program is for a beam of 3 GeV in rock.
+
+```diff
+-matrix = 2.534 * mixing @ np.diag(MASSES_SQUARED) @ mixing.conj().T
++matrix = 2.534 * mixing @ np.diag(MASSES_SQUARED) @ mixing.conj().T
++matrix[0, 0] += 2.534 * 1.52e-4 * 0.5 * 2.8 * 3                          # electrons, density, energy
+
+-    phases = np.exp(-2.534j * MASSES_SQUARED * distance_over_energy)
+-    return abs(mixing @ (phases * mixing[START].conj())) ** 2
++    levels, states = np.linalg.eigh(matrix)
++    phases = np.exp(-1j * levels * distance_over_energy)
++    return abs(states @ (phases * states[START].conj())) ** 2
+```
+
+Output (1 s):
+
+```text
+start: muon neutrino
+L/E (km/GeV)   electron   muon    tau        exact
+     0         0.0000    1.0000  0.0000     0.0000  1.0000  0.0000
+   100         0.0040    0.9060  0.0900     0.0040  0.9060  0.0900
+   250         0.0235    0.5073  0.4692     0.0235  0.5073  0.4692
+   500         0.0726    0.0076  0.9199     0.0726  0.0075  0.9199
+  1000         0.0585    0.9394  0.0021     0.0585  0.9394  0.0021
+ 15000         0.1241    0.7077  0.1682     0.1241  0.7077  0.1682
+```
+
+## Citation
+
+The paper about PathTube: Hao Zhang and Matthew Otten, Simulating quantum processors at both extremes of Feynman path spreading, [arXiv:2612.44801](https://arxiv.org/abs/2612.44801) (2026).</pre></section>
+<footer><p>Hao Zhang and Matthew Otten, <i>Simulating quantum processors at both extremes of Feynman path spreading</i>, <a href="https://arxiv.org/abs/2612.44801">arXiv:2612.44801</a> (2026)</p><p class="links"><a href="../index.html">Project page</a> <a href="../tutorial/index.html">Tutorial</a> <a href="https://github.com/hao-zhang-quantum/PathTube">Source code</a></p></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="depth1"><a href="#figure">Figure</a></li><li class="depth1"><a href="#model">Model</a></li><li class="depth1"><a href="#observable">Observable</a></li><li class="depth1"><a href="#program">Program</a></li><li class="depth1"><a href="#output">Output</a></li><li class="depth1"><a href="#check">Why the result is right</a></li><li class="depth1"><a href="#variations">Variations</a></li><li class="depth2"><a href="#electron-antineutrinos-from-a-reactor">Electron antineutrinos from a reactor</a></li><li class="depth2"><a href="#neutrinos-in-matter">Neutrinos in matter</a></li></ul></nav>
+</div>
+<script src="data/search.js"></script>
+<script src="data/neutrino_oscillations.js"></script>
+<script src="site.js"></script>
+<script src="figure.js"></script>
+</body>
+</html>

@@ -23,8 +23,13 @@ domains, and their number falls with the square root of the duration. This progr
 #
 #     H(t) = -\left( 1 - \frac{t}{T} \right) \sum_i X_i - \frac{t}{T} \sum_i Z_i Z_{i+1}, \qquad 0 \le t \le T
 #
-# All spins start along x, which is the ground state at $t = 0$. The critical point is passed at $t = T/2$, where the two terms are equally strong. At the end every
-# bond with opposite spins is a kink, and the density of kinks is $(1 - \langle Z_i Z_{i+1} \rangle)/2$. The strength of the terms is the unit of energy.
+# All spins start along x, which is the ground state at $t = 0$. The critical point is passed at $t = T/2$, where the two terms are equally strong.
+# The strength of the terms is the unit of energy.
+
+# %% Observable
+# At the end of the ramp, every bond with opposite spins is a kink. The density of kinks is measured on the bond in the middle of the chain:
+#
+#     n_{\mathrm{kink}} = \frac{1 - \langle Z_m Z_{m+1} \rangle}{2}
 
 # %% Program
 import numpy as np

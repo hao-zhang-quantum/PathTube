@@ -20,9 +20,17 @@ $$
 
 These are the gates $RX(\theta)$ and $RZZ(-\pi/2)$. All qubits start in $|0\rangle$. At $\theta = 0$ nothing happens, at $\theta = \pi/2$ every gate is a Clifford gate, and the angles in between are the difficult ones. The neighbours are those of an Eagle processor: seven lines of qubits, with four joining qubits between each line and the next.
 
+## Observable
+
+The measured value is the magnetization of qubit 62 after $n$ steps:
+
+$$
+\langle Z_{62} \rangle = \langle 0 \ldots 0 | \, (U^\dagger)^n \, Z_{62} \, U^n \, | 0 \ldots 0 \rangle
+$$
+
 ## Program
 
-Complete, for `pip install pathtube` (0.1.3).
+Complete, for `pip install pathtube` (0.1.4).
 
 ```python
 import numpy as np
@@ -69,7 +77,7 @@ if __name__ == "__main__":
 
 ## Output
 
-Printed by this program in 18 s on a CPU.
+Printed by this program in 15 s on a CPU.
 
 ```text
 steps   angle      qubits that matter   PathTube   estimated error   published
@@ -87,9 +95,9 @@ Up to five steps only 19 qubits influence qubit 62, and PathTube solves them exa
 
 The experiment itself goes up to 20 steps, where it had no exact values to compare with, and where this version of PathTube does not reach a small error.
 
-## Changes
+## Variations
 
-Every change is made to the program above, and was run.
+A few changed lines turn the program above into one for a related question. Every variation was run, and its output is shown.
 
 ### Other angles at five steps
 
@@ -148,7 +156,7 @@ PathTube reads OpenQASM 2 and 3, which most packages can write. Here the text is
 +    circuit = pt.Circuit.from_openqasm(text)
 ```
 
-Output (23 s):
+Output (22 s):
 
 ```text
 steps   angle      qubits that matter   PathTube   estimated error   published
